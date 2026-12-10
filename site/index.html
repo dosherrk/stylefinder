@@ -67,7 +67,7 @@ header{text-align:center;padding:26px 0 8px}
 @media(max-width:560px){.logo .thin{letter-spacing:.18em;font-size:9px}}
 .subtitle{max-width:620px;margin:26px auto 0;color:var(--muted);font-size:14.5px;line-height:1.75;font-weight:300}
 .howto{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:nowrap;margin-top:32px;white-space:nowrap}
-.how{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.045);border:1px solid var(--stroke-soft);border-radius:99px;padding:9px 15px;font-size:12px;color:#d8d8de;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.how{display:flex;align-items:center;gap:9px;background:rgba(20,20,26,.72);border:1px solid var(--stroke-soft);border-radius:99px;padding:9px 15px;font-size:12px;color:#d8d8de}
 .how b{color:#fff;font-weight:800;font-size:10.5px;letter-spacing:.08em}
 .how-arrow{color:rgba(255,255,255,.25);flex:0 0 auto;font-size:11px}
 @media(max-width:820px){.howto{flex-wrap:wrap;white-space:normal}.how-arrow{display:none}}
@@ -137,7 +137,7 @@ header{text-align:center;padding:26px 0 8px}
 .res-label{color:var(--muted2);font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
 .res-name{font-size:clamp(34px,6.4vw,62px);font-weight:200;line-height:1;margin-top:12px;letter-spacing:-.035em}
 .res-vibe{color:var(--muted);font-size:14px;margin-top:12px;font-weight:300}
-.res-pct{text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:20px;padding:20px 24px;min-width:132px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.res-pct{text-align:center;background:rgba(255,255,255,.055);border:1px solid var(--stroke);border-radius:20px;padding:20px 24px;min-width:132px}
 .pct-num{font-size:32px;font-weight:200;letter-spacing:-.02em}
 .pct-label{color:var(--muted2);font-size:10px;margin-top:6px;letter-spacing:.1em;line-height:1.4}
 .res-desc{color:#cfcfd6;line-height:1.85;font-size:14px;margin-top:22px;max-width:780px;font-weight:300}
@@ -166,7 +166,7 @@ header{text-align:center;padding:26px 0 8px}
 .alt-pill{background:rgba(255,255,255,.04);border:1px solid var(--stroke-soft);border-radius:99px;padding:8px 14px;font-size:11.5px;color:#dcdce2}
 .alt-pill b{color:#fff;font-weight:700}
 .model-tag{color:var(--muted2);font-size:10.5px;margin-top:14px;letter-spacing:.04em}
-.error-box{background:rgba(120,26,36,.28);border:1px solid rgba(255,120,130,.34);color:#ffc3c3;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:12.5px;line-height:1.7;backdrop-filter:blur(18px)}
+.error-box{background:rgba(120,26,36,.34);border:1px solid rgba(255,120,130,.34);color:#ffc3c3;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:12.5px;line-height:1.7}
 .error-box b{color:#fff}
 
 /* ===== галерея ===== */
@@ -176,7 +176,9 @@ header{text-align:center;padding:26px 0 8px}
 .sec-title b{font-weight:800}
 .sec-sub{color:var(--muted2);font-size:12.5px;margin-top:12px;font-weight:300;line-height:1.7}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-.gcard{background:rgba(255,255,255,.04);border:1px solid var(--stroke-soft);border-radius:22px;padding:0;overflow:hidden;transition:border-color .25s,transform .25s,background .25s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gcard{background:rgba(16,16,21,.72);border:1px solid var(--stroke-soft);border-radius:22px;padding:0;overflow:hidden;
+  transition:border-color .25s,transform .25s,background .25s;transform:translateZ(0)}
+.gcard:hover{transform:translateZ(0) translateY(-2px)}
 .gcard:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
 .gphotos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.09)}
 .gph{position:relative;aspect-ratio:2/3;overflow:hidden;background:#0c0c10}
@@ -185,7 +187,7 @@ header{text-align:center;padding:26px 0 8px}
 .gph .glabel{position:absolute;left:7px;bottom:7px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#eee;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px 8px;line-height:1.2}
 .gbody{padding:15px 16px 18px}
 .gcard .grank{font-size:9.5px;letter-spacing:.24em;color:var(--muted2);font-weight:700;text-transform:uppercase}
-.gcard .gn{font-weight:600;font-size:15.5px;letter-spacing:-.01em;margin-top:6px}
+.gcard .gn{font-weight:600;font-size:15.5px;letter-spacing:-.01em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard .gt{color:var(--muted2);font-size:11.5px;line-height:1.6;margin-top:7px;font-weight:300}
 .gcard .gtrend{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(232,226,212,.28);border-radius:99px;padding:4px 9px}
 /* топ-2 крупнее */
@@ -205,13 +207,14 @@ footer b{color:var(--muted);font-weight:500}
 
 /* ===== v18: модальные окна конструктора и результата ===== */
 .sheet{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
-  padding:32px 20px;background:rgba(4,4,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  opacity:0;pointer-events:none;transition:opacity .28s ease}
+  padding:32px 20px;background:rgba(3,3,6,.86);
+  opacity:0;pointer-events:none;transition:opacity .24s ease;will-change:opacity}
 .sheet.open{opacity:1;pointer-events:auto}
 .sheet-box{position:relative;width:min(1000px,100%);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);
-  display:flex;flex-direction:column;background:rgba(13,13,18,.97);border:1px solid var(--stroke);
+  display:flex;flex-direction:column;background:#0d0d12;border:1px solid var(--stroke);
   border-radius:26px;box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14);
-  overflow:hidden;transform:translateY(22px) scale(.985);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+  overflow:hidden;transform:translateY(20px) scale(.99);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  will-change:transform}
 .sheet.open .sheet-box{transform:none}
 .sheet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:18px 22px 14px;border-bottom:1px solid var(--stroke-soft);background:rgba(255,255,255,.02)}
@@ -240,6 +243,9 @@ body.sheet-open{overflow:hidden}
   .sheet-close{width:34px;height:34px;font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){.sheet,.sheet-box{transition:none}}
+/* v19: секции вне экрана не рисуются, пока не подъедут */
+#galleryCard{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+
 
 /* ===== overlay ===== */
 .overlay{position:fixed;inset:0;background:rgba(5,5,8,.9);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -314,23 +320,57 @@ body.sheet-open{overflow:hidden}
 </head>
 <body>
 <div class="bgwrap" aria-hidden="true">
-  <video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="">
-    <source src="https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/bg2.webm" type="video/webm">
-    <source src="https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/bg2.mp4" type="video/mp4">
-  </video>
+  <video id="bgVideo" autoplay muted loop playsinline preload="auto" poster=""></video>
 </div>
 <script>
 (function(){
   var bg = document.querySelector('.bgwrap');
   var v  = document.getElementById('bgVideo');
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showBg(){ if (bg) bg.classList.add('on'); }
-  if (v) {
+
+  /* источники под ширину экрана: 960 / 1280 / 1080 — меньше пикселей, стабильнее кадры.
+     Отдаём оба кодека через <source>, браузер сам выберет поддерживаемый (webm → mp4). */
+  function pickSources(){
+    var w = Math.min(window.innerWidth || 1280, 2560);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var px = w * dpr;
+    var BASE = 'https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/';
+    if (px <= 1100) return [BASE + 'bg960.webm', BASE + 'bg960.mp4'];
+    if (px <= 1700) return [BASE + 'bg1280.webm', BASE + 'bg1280.mp4'];
+    return [BASE + 'bg2.webm', BASE + 'bg2.mp4'];
+  }
+
+  if (v && !reduceMotion) {
+    var files = pickSources();
+    files.forEach(function(url){
+      var s = document.createElement('source');
+      s.src = url;
+      s.type = /\.webm$/.test(url) ? 'video/webm' : 'video/mp4';
+      v.appendChild(s);
+    });
+    v.load();
     if (v.readyState >= 2) showBg();
     v.addEventListener('loadeddata', showBg, {once:true});
     v.addEventListener('canplay', showBg, {once:true});
-    var pl = v.play(); if (pl && pl.catch) pl.catch(function(){});
+    v.addEventListener('canplay', function(){ var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); }, {once:true});
+    setTimeout(function(){ var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); }, 0);
     setTimeout(showBg, 4000); // страховка, если видео не пришло
+
+    /* пауза, когда вкладка не видна или открыто окно — не жжём кадры впустую */
+    function syncPlay(){
+      var busy = document.hidden || document.body.classList.contains('sheet-open');
+      if (busy) v.pause();
+      else { var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){}); }
+    }
+    document.addEventListener('visibilitychange', syncPlay);
+    var mo = new MutationObserver(syncPlay);
+    mo.observe(document.body, {attributes:true, attributeFilter:['class']});
+  } else if (bg) {
+    // без видео (или при reduced-motion) — тихий градиент вместо чёрного
+    bg.style.background = 'radial-gradient(120% 90% at 50% 0%,#16161d 0%,#07070a 62%)';
+    showBg();
   }
 
   function runReveal(){
@@ -1799,7 +1839,7 @@ $('galleryTop').innerHTML = TOP5.map(function(t, i){
     + '<div class="gphotos">'+photoPair(sc.id)+'</div>'
     + '<div class="gbody">'
     +   '<div class="grank">#'+(i+1)+' · '+t.note+'</div>'
-    +   '<div class="gn">'+sc.name+'</div>'
+    +   '<div class="gn" title="'+sc.name+'">'+(sc.name.split(' / ')[0])+'</div>'
     +   '<div class="gt">'+sc.tag+'</div>'
     +   '<div class="gtrend">▲ '+t.trend+'</div>'
     + '</div></div>';
@@ -1812,7 +1852,7 @@ $('galleryRest').innerHTML = rest.map(function(sc){
   const img = p.f || p.m;
   return '<div class="mini">'
     + (img?'<img loading="lazy" src="'+img+'" alt="">':'')
-    + '<div><div class="mn">'+sc.name+'</div><div class="mt">'+sc.tag+'</div></div>'
+    + '<div><div class="mn" title="'+sc.name+'">'+(sc.name.split(' / ')[0])+'</div><div class="mt">'+sc.tag+'</div></div>'
     + '</div>';
 }).join('');
 
