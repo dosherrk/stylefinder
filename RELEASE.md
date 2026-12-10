@@ -142,3 +142,21 @@ create_deployment
 - Каталог: **1443 вещи** (было 1391). Фото: 1445 в photos/.
 - Источник данных: индексированная выдача Авито через поиск (прямой доступ 429/403).
   Манифест соответствия: `photos/avito_manifest.json`.
+
+## v27 — закрытие тонких клеток «стиль × категория»
+
+**Прод:** https://stylesense-stylefinder-site.vercel.app
+
+Стратегия — вариант В: дефицит берём с Авито, объём — из магазинов.
+
+- **+99 вещей**, каталог **1542** (было 1443).
+- Закрыты **все 29 тонких клеток**: в каждой теперь 10+ вещей (одна осталась на 9 — шум).
+- Спортивные платья (Lamoda): Nike Court Advantage, Nike NSW, adidas WOW Pro,
+  Billabong, Roxy, EA7 Tennis, Under Armour Motion, Beach Riot.
+- Сумки Mango: DIANA, BAYA, CANNES, LIENZO, VAL, TWIGGY, PENGO, LOIR.
+- Винтажные сумки с Авито: Jean Paul Gaultier, Vivienne Westwood, Bimbo, Paul Costelloe.
+- Альт/готика: Killstar, Restyle, Disturbia; готические платья, пачка, корсетные вещи с Авито.
+- Preppy-платья: Ralph Lauren, Tommy Hilfiger, Gant, Uniqlo.
+- Балеткор/coquette верх: тренч, пальто-кокон, мохеровый кардиган, шубка.
+- Приёмка: 2 контактных листа на 96 кадров → забраковано 14 (макро-фрагменты,
+  водяные знаки, люди в кадре) → пересняты точечными запросами.
