@@ -1,4 +1,4 @@
-# STYLEFINDER — состояние релиза
+# StyleSense — состояние релиза
 
 **Прод:** https://stylefinder-swart.vercel.app
 **Версия движка:** v24
