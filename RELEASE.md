@@ -127,3 +127,18 @@ create_deployment
   структурный (мужских платьев не бывает, но и в женских слотах мало).
 - Цель 5367 вещей пока не достигнута: 1391 сейчас, план генерации на 2852 позиции
   лежит в `catalog_plan.json`.
+
+## v26 — первая партия вещей с Авито
+
+**Прод:** https://stylesense-stylefinder-site.vercel.app (запасной: https://stylefinder-svercel.app)
+
+- +52 вещи с Авито: кожаные куртки (Chevignon, Redskins, Levi's, Strellson, Pelle 90-х),
+  аляски 80–90-х, косухи, джинсы bootcut/baggy, худи (Champion, Nipless, Supreme),
+  кроссовки (Adidas Vintage/Bounce/Climacool, Buffalo), сумки, очки, шапки.
+- Реплики (Chrome Hearts, Jaded London, Number Nine type) идут под брендом **Archive** —
+  чужой бренд в названии не стоит, решение пользователя.
+- Настоящий винтаж сохраняет бренд (Chevignon, Redskins, Levi's, Adidas, Champion...).
+- У каждой вещи товарный кадр без людей, цвет посчитан по кадру (k-means/HSV).
+- Каталог: **1443 вещи** (было 1391). Фото: 1445 в photos/.
+- Источник данных: индексированная выдача Авито через поиск (прямой доступ 429/403).
+  Манифест соответствия: `photos/avito_manifest.json`.
