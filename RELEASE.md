@@ -184,3 +184,27 @@ create_deployment
 - Приёмка: 4 контактных листа на 219 кадров → забраковано 26 (реклама стирального
   порошка, реклама глазной клиники, манго вместо юбки, макро денима, человек в кадре,
   коллажи) → пересняты.
+
+## v29 — верхняя одежда и сумки (+131)
+
+**Прод:** https://stylesense-stylefinder-site.vercel.app
+Каталог **1879** (было 1748). O 198→262, G 187→225, T 337→349, B 300→317.
+
+- **Верхняя одежда (+64)**: пуховики The North Face Retro/1996 Nuptse, O'STIN,
+  Befree, SELA, Снежная Королева, Baon, Savage, Love Republic, 12 STOREEZ Tsey,
+  Nike Windrunner, adidas Helionic, Uniqlo Ultra Light Down, Zara стёганая;
+  пальто/тренчи Zara ZW, COS, Massimo Dutti, Mango, Uniqlo Chesterfield, H&M;
+  куртки Levi's Trucker/Sherpa, Carhartt WIP Detroit, Dickies Eisenhower,
+  Alpha Industries MA-1, Stüssy, бомберы Zara/H&M/Befree.
+- **Сумки (+38)**: Solo, Vita, Baggini, Fabretti, Puma Phase/EvoESS, Fila,
+  Demix, Outventure, Nike Aura, adidas, Vans, Dr. Martens, Liebeskind,
+  Michael Kors, Mango, Zara, Baon, SELA.
+- **Добор T/B (+29)**: футболки Gildan Heavy/Hammer, Colorful Standard,
+  Los Angeles Apparel, Nike, O'STIN; топы Stradivarius, Pull&Bear, Zarina;
+  джинсы Jack & Jones, Vero Moda, Levi's 511; брюки H&M Cargo/Sweatpants,
+  SELA, Zarina, Befree; джоггеры.
+- Приёмка: 3 контактных листа на 146 кадров → забраковано 14 и переснято;
+  кадры без замены (лукбук вместо товарного) сняты из набора — **14 позиций
+  вычищено**, всего влито 131 уникальная запись.
+- Урок: при неудачной замене fetch_photo удаляет старый файл — впредь сначала
+  бэкап кадра, потом замена; final-cleanup проверяет наличие фото у всех записей.
