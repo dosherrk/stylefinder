@@ -160,3 +160,27 @@ create_deployment
 - Балеткор/coquette верх: тренч, пальто-кокон, мохеровый кардиган, шубка.
 - Приёмка: 2 контактных листа на 96 кадров → забраковано 14 (макро-фрагменты,
   водяные знаки, люди в кадре) → пересняты точечными запросами.
+
+## v28 — «масса»: верх, низ, обувь (+206)
+
+**Прод:** https://stylesense-stylefinder-site.vercel.app
+
+Каталог **1748** (было 1542). Стили сбалансированы: 114–285 вещей на стиль.
+
+- **Верх (+126)**: футболки, лонгсливы, худи — Uniqlo U Airism/Supima, COS,
+  Carhartt WIP Chase, Champion Reverse Weave, Nike Club, adidas Trefoil, Stüssy,
+  Levi's Batwing, Dickies, Ralph Lauren, Tommy Hilfiger, Lacoste, Vans, GAP,
+  H&M, Mango, Bershka, Befree, SELA.
+- **Низ (+100)**: джинсы Levi's 501/505/512/551Z, Wrangler Texas, Lee Brooklyn,
+  Carhartt Newel, Dickies, Colin's, Tom Tailor, Cave, Muzzo, JOTO, Bochetti,
+  Face Code, Two Barrels, Zara Flared, H&M, Bershka; брюки Massimo Dutti,
+  Uniqlo Smart Ankle, Dickies 874, Carhartt Master, Lime, Love Republic, GLY,
+  oodji, O'STIN; юбки Zara, Mango, Tom Tailor, Befree, SELA, UO.
+- **Обувь (+64)**: New Balance 530/574/9060/1906R, Vans Old Skool/Knu Skool/
+  Authentic/Sk8-Hi, Converse Chuck 70/All Star/One Star, Nike AF1/Dunk/Air Max 90,
+  adidas Samba/Gazelle/Campus/Superstar, Puma Suede/Speedcat, Reebok Club C 85,
+  Salomon XT-6, Asics Gel-1130/Gel-Kayano 14, Onitsuka Tiger Mexico 66, Veja,
+  Saucony, Dr. Martens 1460/Jadon, Timberland 6-Inch, Caterpillar, Buffalo.
+- Приёмка: 4 контактных листа на 219 кадров → забраковано 26 (реклама стирального
+  порошка, реклама глазной клиники, манго вместо юбки, макро денима, человек в кадре,
+  коллажи) → пересняты.
