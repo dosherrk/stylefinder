@@ -16,6 +16,11 @@ Vercel: dpl_6imhptvyVzS4JS632T3jFvn1T5Jm (v17), dpl_3vDX4e8ysbicbrEjKZuHtpdGUeFt
 dpl_B8a37ThWr2Cug9ssNBLKXFEL8rrz (v13), dpl_BkAvk2V786V1u9J5owvxPMb1y6KS (v12).
 
 
+**GitHub:** https://github.com/dosherrk/stylefinder — публичный репозиторий, ветка `main`,
+первый коммит `b2b0913`. Внутри только исходники: без тестов, скриншотов, видео и
+`node_modules`; секретов в репозитории нет (ключ Gemini живёт только в Edge Function,
+в клиенте — публичный Supabase publishable-ключ).
+
 ## Что изменилось в v17 — иконка сайта
 
 Сайт получил фирменную иконку: монограмма **SF** (S тонкая + F жирная — как в логотипе
