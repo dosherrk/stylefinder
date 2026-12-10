@@ -211,7 +211,7 @@ create_deployment
 
 ## v29.1 — английская версия + переключатель RU/EN
 
-**Прод:** https://stylesense.stylefinder-site... → https://stylesense-stylefinder-site.vercel.app
+**Прод:** https://stylesense-stylefinder-site.vercel.app
 Каталог **1879**, движок v29. Деплой **dpl_5Jr1hRqYgRkL1D8PZ4LHTp3CLSUP** (sha 9c9f31f).
 
 - Переключатель **RU / EN** — компактная пилюля внизу слева (`position:fixed`, blur-стекло,
