@@ -203,6 +203,44 @@ header{text-align:center;padding:26px 0 8px}
 footer{text-align:center;color:var(--muted2);font-size:11px;margin-top:46px;line-height:1.8;font-weight:300;letter-spacing:.02em}
 footer b{color:var(--muted);font-weight:500}
 
+/* ===== v18: модальные окна конструктора и результата ===== */
+.sheet{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  padding:32px 20px;background:rgba(4,4,7,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;transition:opacity .28s ease}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet-box{position:relative;width:min(1000px,100%);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);
+  display:flex;flex-direction:column;background:rgba(13,13,18,.97);border:1px solid var(--stroke);
+  border-radius:26px;box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14);
+  overflow:hidden;transform:translateY(22px) scale(.985);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.sheet.open .sheet-box{transform:none}
+.sheet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px 22px 14px;border-bottom:1px solid var(--stroke-soft);background:rgba(255,255,255,.02)}
+.sheet-head .sh-kicker{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted2);margin-bottom:5px}
+.sheet-head h2{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0;color:#f2f2f4}
+.sheet-close{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke-soft);
+  background:rgba(255,255,255,.04);color:#d7d7de;font-size:19px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit}
+.sheet-close:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+.sheet-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:20px 22px 26px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.sheet-body::-webkit-scrollbar{width:9px}
+.sheet-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:99px;border:2px solid rgba(13,13,18,.9)}
+body.sheet-open{overflow:hidden}
+/* результат нейросети внутри окна — без внешней карточки */
+#aiSheet .card{margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+#aiSheet .card::before{display:none}
+#aiSheet .res-actions{padding-bottom:2px}
+#fitSheet .fitter-head{display:none}
+@media(max-width:720px){
+  .sheet{padding:0;align-items:flex-end}
+  .sheet-box{width:100%;max-height:94dvh;border-radius:22px 22px 0 0;transform:translateY(40px)}
+  .sheet-head{padding:14px 18px 12px}
+  .sheet-head h2{font-size:13.5px}
+  .sheet-body{padding:16px 16px 24px}
+  .sheet-close{width:34px;height:34px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet-box{transition:none}}
+
 /* ===== overlay ===== */
 .overlay{position:fixed;inset:0;background:rgba(5,5,8,.9);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
 .scan-card{background:rgba(14,14,19,.96);border:1px solid var(--stroke);border-radius:26px;padding:26px;width:min(430px,100%);text-align:center;box-shadow:var(--shadow)}
@@ -816,9 +854,7 @@ window.CATALOG=CATALOG;
     <p class="note">Чем больше деталей отмечено — тем точнее результат. Нейросеть объединяет анализ фото и твои отметки.</p>
   </section>
 
-  <section id="result" hidden></section>
-
-  <section class="card reveal" id="fitCard" hidden>
+  <template id="fitCardMarkup">
     <div class="fitter">
       <div class="fitter-head">
         <h3>Собери образ из реальных вещей</h3>
@@ -868,7 +904,7 @@ window.CATALOG=CATALOG;
       <div id="fitAdapted"></div>
       <div class="f-grid" id="fitGrid"></div>
     </div>
-  </section>
+  </template>
 
   <section class="card reveal" id="galleryCard">
     <div id="fitEntry" style="margin-bottom:26px;padding:16px 18px;border:1px solid var(--stroke-soft);border-radius:16px;background:rgba(255,255,255,.035);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
@@ -909,6 +945,36 @@ window.CATALOG=CATALOG;
     <div class="scan-status" id="scanStatus">Анализирую…</div>
     <div class="bar"><div class="bar-fill" id="scanBar"></div></div>
     <div class="scan-pct" id="scanPct">0%</div>
+  </div>
+</div>
+
+<!-- v18: окно конструктора образа -->
+<div class="sheet" id="fitSheet" hidden aria-hidden="true">
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="fitSheetTitle">
+    <div class="sheet-head">
+      <div>
+        <div class="sh-kicker">Конструктор</div>
+        <h2 id="fitSheetTitle">Собери образ из реальных вещей</h2>
+      </div>
+      <button class="sheet-close" id="fitSheetClose" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body" id="fitSheetBody"></div>
+  </div>
+</div>
+
+<!-- v18: окно результата подбора стиля -->
+<div class="sheet" id="aiSheet" hidden aria-hidden="true">
+  <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="aiSheetTitle">
+    <div class="sheet-head">
+      <div>
+        <div class="sh-kicker">Твой результат</div>
+        <h2 id="aiSheetTitle">Стиль определён</h2>
+      </div>
+      <button class="sheet-close" id="aiSheetClose" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="sheet-body" id="aiSheetBody">
+      <section id="result" hidden></section>
+    </div>
   </div>
 </div>
 
@@ -1125,10 +1191,27 @@ $('analyzeBtn').addEventListener('click', async ()=>{
 
 /* ================= UI: РЕЗУЛЬТАТ НЕЙРОСЕТИ ================= */
 function findStyleByName(name){
-  return STYLES.find(s=>s.name===name) || STYLES.find(s=>s.name.toLowerCase()===String(name).toLowerCase()) || null;
+  if(!name) return null;
+  const q = String(name).toLowerCase().trim();
+  const exact = STYLES.find(s=>s.name.toLowerCase()===q);
+  if(exact) return exact;
+  // «Old money» должно находить «Old money / Quiet luxury» и наоборот
+  const slug = q.replace(/[^a-z0-9]+/g,'');
+  const byId = STYLES.find(s=>s.id===slug);
+  if(byId) return byId;
+  const partial = STYLES.find(s=>{
+    const n=s.name.toLowerCase();
+    return n.indexOf(q)===0 || q.indexOf(n.split('/')[0].trim())===0;
+  });
+  if(partial) return partial;
+  // самый близкий по первому слову («smart» → Smart casual)
+  const head = q.split('/')[0].trim().split(/\s+/)[0];
+  return STYLES.find(s=>s.name.toLowerCase().split(/\s+/)[0]===head) || null;
 }
 function renderAIResult(ai){
   const style=findStyleByName(ai.style) || STYLES[0];
+  const aiTitle = $('aiSheetTitle');
+  if(aiTitle) aiTitle.textContent = 'Стиль определён: ' + style.name;
   aiResult={...ai, styleObj:style};
   const pct=Math.round((ai.confidence||0)*100);
   const conf=pct>=85?'Высокая уверенность':pct>=65?'Средняя уверенность':'Низкая — фото могло быть неясным';
@@ -1161,18 +1244,15 @@ function renderAIResult(ai){
    +   '</div>'
    + '</div>'
    + '<div class="ai-note"><span>ⓘ</span><span><b>Как это работает.</b> Фото отправилось на сервер Supabase → Gemini Vision, где нейросеть изучила образ и выбрала стиль из 20. Сервер фото не сохраняет. <span class="model-tag">Модель: '+(ai.model||'gemini')+' · '+((ai.elapsedMs||0)/1000).toFixed(1)+' с</span></span></div>'
-   + '<div class="res-actions"><button class="btn primary" id="fitBtn" type="button">Собрать образ из вещей →</button>'
+   + '<div class="res-actions"><button class="btn primary" id="fitBtn" type="button" data-style="'+style.id+'" data-gender="'+(ai.gender||'any')+'">Собрать образ из вещей →</button>'
    + '<button class="btn ghost" id="againBtn" type="button">Новое фото</button>'
    + '<button class="btn ghost" id="editBtn" type="button">Изменить детали</button></div>'
    + '</div>';
   $('result').hidden=false;
-  $('result').scrollIntoView({behavior:'smooth'});
-  $('againBtn').addEventListener('click', resetAll);
-  $('editBtn').addEventListener('click', ()=>$('step2').scrollIntoView({behavior:'smooth'}));
-  $('fitBtn').addEventListener('click', ()=>{
-    openFitCard(style.id, (aiResult && aiResult.gender) || 'any');
-    $('fitCard').scrollIntoView({behavior:'smooth'});
-  });
+  wireAIButtons();
+  var aiBody = $('aiSheetBody');
+  if(aiBody) aiBody.scrollTop = 0;
+  openSheet('aiSheet');
 }
 
 function renderAIError(err){
@@ -1194,13 +1274,27 @@ function renderAIError(err){
    + '<button class="btn ghost" id="againBtn" type="button">Новое фото</button></div>'
    + '</div>';
   $('result').hidden=false;
-  $('result').scrollIntoView({behavior:'smooth'});
-  const rb=$('retryBtn'); if(rb) rb.addEventListener('click',()=>{ $('result').hidden=true; $('analyzeBtn').click(); });
-  $('againBtn').addEventListener('click', resetAll);
+  wireAIButtons();
+  var aiBody2 = $('aiSheetBody');
+  if(aiBody2) aiBody2.scrollTop = 0;
+  // ошибку тоже показываем в окне, но с другим заголовком
+  var aiTitle = $('aiSheetTitle');
+  if(aiTitle) aiTitle.textContent = 'Нейросеть не ответила';
+  openSheet('aiSheet');
 }
 
 /* ================= UI: ПОДБОР ОБРАЗА ИЗ РЕАЛЬНЫХ ВЕЩЕЙ ================= */
 var FIT = {style:'casual', gender:'any', season:'all', budget:60000, result:null};
+
+/* содержимое конструктора живёт в <template> и один раз переносится в модалку */
+(function mountFitMarkup(){
+  var tpl = document.getElementById('fitCardMarkup');
+  var body = document.getElementById('fitSheetBody');
+  if (tpl && body && !body.hasChildNodes()) {
+    body.appendChild(tpl.content.cloneNode(true));
+    tpl.remove();
+  }
+})();
 
 function money(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' ₽'; }
 
@@ -1360,6 +1454,14 @@ function initFitCard(){
     FIT.season=t.getAttribute('data-v'); setOn(s, FIT.season); buildFit();
   });
 
+  // внешняя смена FIT.* (например, из окна результата) → синхронизируем UI
+  FIT.syncControls = function(){
+    setOn(st, FIT.style);
+    setOn(g, FIT.gender);
+    setOn(s, FIT.season);
+    if(FIT.setBudgetVisual) FIT.setBudgetVisual();
+  };
+
   initBudgetSlider();
 
   $('fitBuild').addEventListener('click', function(){
@@ -1449,16 +1551,20 @@ function initBudgetSlider(){
   });
 
   FIT.drawSlider = draw;
-  draw();
+  FIT.setBudgetVisual = function(){
+    // перерисовка без события: нужна после смены FIT.budget извне
+    $('fitBudgetVal').textContent = FIT.budget === 0 ? 'без лимита' : money(FIT.budget);
+    draw();
+  };
+  FIT.setBudgetVisual();
 }
 
 var FIT_NAMES = {};
 FIT_STYLES.forEach(function(p){ FIT_NAMES[p[0]]=p[1]; });
 
 function updateFitHead(){
-  var card=$('fitCard'); if(!card) return;
-  var head=card.querySelector('.fitter-head h3');
-  if(head) head.textContent='Образ в стиле «'+(FIT_NAMES[FIT.style]||'')+'» из реальных вещей';
+  var title=$('fitSheetTitle');
+  if(title) title.textContent='Образ в стиле «'+(FIT_NAMES[FIT.style]||'')+'» из реальных вещей';
   var st=$('fitStyle');
   if(st) Array.prototype.forEach.call(st.querySelectorAll('button'), function(x){
     x.classList.toggle('on', x.getAttribute('data-v')===FIT.style);
@@ -1466,17 +1572,166 @@ function updateFitHead(){
 }
 
 function openFitCard(styleId, genderHint){
-  var card=$('fitCard');
-  if(!card) return;
+  var body = $('fitSheetBody');
+  if(!body || !body.hasChildNodes()) return;
   var styleChanged = FIT.style !== (styleId || 'casual');
   FIT.style = styleId || 'casual';
   if(genderHint==='m'||genderHint==='f'){ FIT.gender=genderHint; }
-  card.hidden=false;
   initFitCard();
+  if(FIT.syncControls) FIT.syncControls();
   updateFitHead();
   if(styleChanged || !FIT.result) buildFit();
   else { renderFit(JSON.parse(JSON.stringify(FIT.base || FIT.result)), true); }
   if(FIT.drawSlider) FIT.drawSlider();
+}
+
+/* открыть окно конструктора; fromAI=true — пришли из окна результата */
+function openFitEntry(styleId, genderHint, fromAI){
+  openSheet('fitSheet');
+  // ширину слайдера надо пересчитать, когда окно уже в потоке
+  setTimeout(function(){
+    openFitCard(styleId, genderHint);
+    var body = $('fitSheetBody');
+    if(body) body.scrollTop = 0;
+  }, fromAI ? 140 : 40);
+}
+
+/* ================= v18: МОДАЛЬНЫЕ ОКНА ================= */
+var SHEET_STACK = [];
+var SHEET_LAST_FOCUS = null;
+
+function focusables(root){
+  return Array.prototype.filter.call(
+    root.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+    function(el){ return el.offsetParent !== null; }
+  );
+}
+
+function openSheet(id){
+  var sheet = $(id);
+  if(!sheet) return;
+  if(!SHEET_STACK.length) SHEET_LAST_FOCUS = document.activeElement;
+  if(SHEET_STACK.indexOf(id) === -1){
+    SHEET_STACK.push(id);
+    try{ history.pushState({sheet:id}, ''); }catch(_){}
+  }
+  sheet.hidden = false;
+  sheet.setAttribute('aria-hidden','false');
+  document.body.classList.add('sheet-open');
+  // перезапуск анимации
+  sheet.classList.remove('open');
+  void sheet.offsetWidth;
+  sheet.classList.add('open');
+  var close = sheet.querySelector('.sheet-close');
+  if(close) setTimeout(function(){ try{ close.focus({preventScroll:true}); }catch(_){ close.focus(); } }, 60);
+}
+
+function closeSheet(id){
+  var sheet = $(id || SHEET_STACK[SHEET_STACK.length-1]);
+  if(!sheet) return;
+  sheet.classList.remove('open');
+  sheet.setAttribute('aria-hidden','true');
+  setTimeout(function(){
+    if(!sheet.classList.contains('open')) sheet.hidden = true;
+  }, 300);
+  SHEET_STACK = SHEET_STACK.filter(function(x){ return x !== id; });
+  if(!SHEET_STACK.length){
+    document.body.classList.remove('sheet-open');
+    if(SHEET_LAST_FOCUS && SHEET_LAST_FOCUS.focus) try{ SHEET_LAST_FOCUS.focus({preventScroll:true}); }catch(_){}
+  }
+}
+
+/* закрытие с уборкой записи истории: назад → popstate → closeSheet */
+function requestClose(id){
+  if(SHEET_STACK.indexOf(id) === -1) return;
+  var st = null;
+  try{ st = history.state; }catch(_){}
+  if(st && st.sheet){ try{ history.back(); return; }catch(_){} }
+  closeSheet(id);
+}
+
+/* «назад» в браузере закрывает верхнее окно */
+window.addEventListener('popstate', function(){
+  if(SHEET_STACK.length) closeSheet(SHEET_STACK[SHEET_STACK.length-1]);
+});
+
+/* Esc и ловушка фокуса */
+document.addEventListener('keydown', function(e){
+  if(!SHEET_STACK.length) return;
+  var top = $(SHEET_STACK[SHEET_STACK.length-1]);
+  if(e.key === 'Escape'){
+    e.preventDefault();
+    requestClose(SHEET_STACK[SHEET_STACK.length-1]);
+    return;
+  }
+  if(e.key === 'Tab' && top){
+    var f = focusables(top);
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* клик по фону закрывает */
+['fitSheet','aiSheet'].forEach(function(id){
+  var sheet = $(id);
+  if(!sheet) return;
+  sheet.addEventListener('mousedown', function(e){ if(e.target === sheet) requestClose(id); });
+  var btn = sheet.querySelector('.sheet-close');
+  if(btn) btn.addEventListener('click', function(){ requestClose(id); });
+});
+
+/* кнопка закрывает текущее окно и открывает следующее поверх */
+/* переключение: закрыть одно окно и открыть другое поверх страницы */
+function goToSheet(fromId, toId, prepare){
+  var idx = SHEET_STACK.indexOf(fromId);
+  if(idx !== -1) SHEET_STACK.splice(idx, 1);
+  var st = null;
+  try{ st = history.state; }catch(_){}
+  if(st && st.sheet === fromId){
+    try{ history.replaceState(null, ''); }catch(_){}
+  }
+  var from = $(fromId);
+  if(from){
+    from.classList.remove('open');
+    from.setAttribute('aria-hidden','true');
+    setTimeout(function(){ if(!from.classList.contains('open')) from.hidden = true; }, 300);
+  }
+  if(prepare) prepare();
+  setTimeout(function(){
+    openSheet(toId);
+    if(!SHEET_STACK.length){ document.body.classList.remove('sheet-open'); }
+  }, 120);
+}
+
+/* кнопки результата: подключены один раз, переживают перерисовку */
+function wireAIButtons(){
+  var box = $('result');
+  if(!box || box.dataset.wired) return;
+  box.dataset.wired = '1';
+  box.addEventListener('click', function(e){
+    var t = e.target.closest('button, a');
+    if(!t) return;
+    if(t.id === 'fitBtn'){
+      var styleId = t.getAttribute('data-style') || (window.FIT && FIT.style) || 'casual';
+      var gender  = t.getAttribute('data-gender') || 'any';
+      goToSheet('aiSheet', 'fitSheet', function(){
+        openFitCard(styleId, gender);
+        var body = $('fitSheetBody');
+        if(body) body.scrollTop = 0;
+      });
+    } else if(t.id === 'againBtn'){
+      requestClose('aiSheet');
+      setTimeout(resetAll, 260);
+    } else if(t.id === 'editBtn'){
+      requestClose('aiSheet');
+      setTimeout(function(){ $('step2').scrollIntoView({behavior:'smooth'}); }, 240);
+    } else if(t.id === 'retryBtn'){
+      $('result').hidden = true;
+      $('analyzeBtn').click();
+    }
+  });
 }
 
 function resetAll(){
@@ -1563,8 +1818,7 @@ $('galleryRest').innerHTML = rest.map(function(sc){
 
 const fitEntryBtn=$('fitEntryBtn');
 if(fitEntryBtn) fitEntryBtn.addEventListener('click', function(){
-  openFitCard(FIT.style, 'any');
-  $('fitCard').scrollIntoView({behavior:'smooth'});
+  openFitEntry(FIT.style, 'any');
 });
 
 const moreBtn=$('moreBtn'), moreWrap=$('moreWrap');
