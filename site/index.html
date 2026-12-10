@@ -334,8 +334,17 @@ body.sheet-open{overflow:hidden}
 .f-actions .replace-btn[disabled] svg{transform:none}
 @media(max-width:720px){.f-actions .replace-btn{font-size:9.5px;padding:5px 9px 5px 7px}
   .f-actions .replace-btn svg{width:11px;height:11px}}
+.f-actions .more-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:10.5px;
+  padding:6px 10px;border-radius:99px;border:1px solid rgba(232,226,212,.42);
+  background:rgba(232,226,212,.09);color:#efe8d8;cursor:pointer;transition:all .2s;line-height:1.35;
+  min-width:34px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.f-actions .more-btn:hover{background:rgba(232,226,212,.2);border-color:rgba(232,226,212,.72);color:#fff}
+.f-actions .more-btn:active{transform:scale(.96)}
+.f-actions .more-btn:focus-visible{outline:2px solid rgba(232,226,212,.85);outline-offset:2px}
+.f-actions.expanded .more-btn{background:rgba(232,226,212,.2);border-color:rgba(232,226,212,.8);color:#fff}
 .f-actions .more-links{display:none;gap:6px;flex-wrap:wrap}
 .f-actions.expanded .more-links{display:flex}
+@media(max-width:720px){.f-actions .more-btn{font-size:9.5px;padding:5px 8px;min-width:30px}}
 @media(max-width:720px){.f-opts{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr;gap:9px}.f-card{padding:11px;min-height:auto}.f-name{font-size:12px}.f-actions .mini{font-size:9.5px;padding:5px 8px}}
 @media(max-width:420px){.f-grid{grid-template-columns:1fr}}
 </style>
@@ -1445,7 +1454,7 @@ function renderFit(res, keepBase){
     var main = it.links.slice(0, 3).map(linkTag).join('');
     var rest = it.links.slice(3);
     var extra = rest.length
-      ? '<button class="mini" data-more="1" type="button">+'+rest.length+'</button>'
+      ? '<button class="more-btn" data-more="'+rest.length+'" type="button" aria-expanded="false" aria-label="Ещё '+rest.length+' магазина">+'+rest.length+'</button>'
         + '<span class="more-links">' + rest.map(linkTag).join('') + '</span>'
       : '';
     return '<div class="f-card" data-cat="'+it.cat+'" data-idx="'+idx+'">'
@@ -1463,11 +1472,16 @@ function renderFit(res, keepBase){
   }).join('');
 
   grid.querySelectorAll('[data-more]').forEach(function(btn){
+    var count = btn.getAttribute('data-more');   // исходное число — больше не теряется
     btn.addEventListener('click', function(e){
       e.preventDefault();
+      e.stopPropagation();
       var acts = btn.closest('.f-actions');
-      acts.classList.toggle('expanded');
-      btn.textContent = acts.classList.contains('expanded') ? 'свернуть' : '+' + btn.textContent.slice(1);
+      var opened = acts.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+      btn.innerHTML = opened
+        ? '<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-right:1px"><path d="M3.5 10.5 8 6l4.5 4.5"/></svg><span>Свернуть</span>'
+        : '<span>+'+count+'</span>';
     });
   });
 
