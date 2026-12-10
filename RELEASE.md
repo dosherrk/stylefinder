@@ -130,7 +130,7 @@ create_deployment
 
 ## v26 — первая партия вещей с Авито
 
-**Прод:** https://stylesense-stylefinder-site.vercel.app (запасной: https://stylefinder-svercel.app)
+**Прод:** https://stylesense-stylefinder-site.vercel.app (запасной: https://stylefinder-swart.vercel.app)
 
 - +52 вещи с Авито: кожаные куртки (Chevignon, Redskins, Levi's, Strellson, Pelle 90-х),
   аляски 80–90-х, косухи, джинсы bootcut/baggy, худи (Champion, Nipless, Supreme),
