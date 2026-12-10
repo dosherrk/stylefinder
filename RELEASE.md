@@ -1,6 +1,6 @@
 # STYLEFINDER — публикация
 
-Дата: 10.12.2026 · версия **v19 «стабильные 60 fps»**
+Дата: 10.12.2026 · версия **v20 «выделенная кнопка замены»**
 
 ## Публичные адреса
 
@@ -12,7 +12,7 @@
 | API анализа (Gemini) | …/functions/v1/analyze | ✅ работает |
 | Шлюз (Edge Function `site`) | …/functions/v1/site | ⚠️ text/plain + CORS-блок для fetch с Vercel → теперь **резервный** источник |
 
-Vercel: dpl_4YqyGtVQXk8jwreJhNCsmL1gQEtM (v19), dpl_6Q3k2aPoW5kj68hMcFghnc48ARRP (v18), dpl_6imhptvyVzS4JS632T3jFvn1T5Jm (v17), dpl_3vDX4e8ysbicbrEjKZuHtpdGUeFt (v16), dpl_5K23k1hT9m2hiQRtvjNyyHgcVJjh (v15), dpl_CoBBMq85Hw21ktbrTqVSH8gfC8wa (v14),
+Vercel: dpl_ECdHYT7KvE1fMTDqdNnK8RdQRJn7 (v20), dpl_4YqyGtVQXk8jwreJhNCsmL1gQEtM (v19), dpl_6Q3k2aPoW5kj68hMcFghnc48ARRP (v18), dpl_6imhptvyVzS4JS632T3jFvn1T5Jm (v17), dpl_3vDX4e8ysbicbrEjKZuHtpdGUeFt (v16), dpl_5K23k1hT9m2hiQRtvjNyyHgcVJjh (v15), dpl_CoBBMq85Hw21ktbrTqVSH8gfC8wa (v14),
 dpl_B8a37ThWr2Cug9ssNBLKXFEL8rrz (v13), dpl_BkAvk2V786V1u9J5owvxPMb1y6KS (v12).
 
 
@@ -20,6 +20,24 @@ dpl_B8a37ThWr2Cug9ssNBLKXFEL8rrz (v13), dpl_BkAvk2V786V1u9J5owvxPMb1y6KS (v12).
 первый коммит `b2b0913`. Внутри только исходники: без тестов, скриншотов, видео и
 `node_modules`; секретов в репозитории нет (ключ Gemini живёт только в Edge Function,
 в клиенте — публичный Supabase publishable-ключ).
+
+## Что изменилось в v20 — выделенная кнопка «Заменить»
+
+Кнопка «Заменить» на карточках вещей была такой же серой плашкой, как ссылки магазинов,
+и терялась в ряду. Теперь это акцентный элемент:
+
+- **заливка акцентным цветом** `rgba(232,226,212,.14)` и рамка `rgba(232,226,212,.55)` —
+  читается первой, не споря с ценой;
+- **иконка циклической стрелки** слева — сразу понятно, что вещь сменится на другую;
+- **живость**: при наведении иконка проворачивается на 180°, при клике — на полный оборот
+  (0,45 с), кнопка слегка проседает (`scale .96`), при «Больше нет» гаснет;
+- жирный шрифт вместо обычного, контраст текста выше (243,236,221 против 201,201,210 у ссылок);
+- видимая обводка фокуса для клавиатуры;
+- на мобильных уменьшена до 25 px высоты, чтобы влезала в узкую карточку.
+
+**Проверки v20** — на проде: кнопка есть на всех 6 карточках образа, иконка на месте,
+замена работает (Худи Carhartt → Свитшот Wood Wood, сумма пересчитана), переполнения
+в карточке нет ни на десктопе, ни на 390 px.
 
 ## Что изменилось в v19 — стабильные 60 fps
 
