@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STYLEFINDER — определи свой стиль по фото</title>
+<link rel="icon" type="image/png" sizes="32x32" href="https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/apple-touch-icon.png">
+<meta name="theme-color" content="#07070a">
+<meta name="application-name" content="STYLEFINDER">
+<meta name="apple-mobile-web-app-title" content="STYLEFINDER">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+html,body{margin:0;background:#0a0a0a;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+.box{max-width:520px}
+.logo{font-size:22px;letter-spacing:.34em;font-weight:800;opacity:.9}
+.msg{margin-top:18px;font-size:14.5px;line-height:1.65;color:#b9b9b9}
+.actions{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+button{cursor:pointer;border-radius:10px;padding:11px 18px;font-size:14px;font-family:inherit}
+.primary{background:#f5f5f5;color:#0a0a0a;border:0;font-weight:700}
+.ghost{background:transparent;color:#ddd;border:1px solid #3a3a3a}
+a.link{color:#9c9c9c;font-size:12.5px;text-decoration:none;border-bottom:1px solid #333;padding-bottom:1px}
+.hidden{display:none}
+.mark{width:64px;height:64px;display:block;margin:0 auto 18px;border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+</style>
+</head>
+<body>
+<main>
+  <div class="box">
+    <svg class="mark" width="64" height="64" data-brand="preview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="STYLEFINDER">
+<title>STYLEFINDER</title>
+<defs>
+<linearGradient id="g-preview" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#131319"/>
+<stop offset="1" stop-color="#050508"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" rx="115.2" ry="115.2" fill="url(#g-preview)"/>
+<rect x="1" y="1" width="510" height="510" rx="115.2" ry="115.2" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.6"/>
+<path d="M222.70 210.05C222.70 196.27 221.87 192.41 217.46 183.04C206.44 159.90 183.02 147.77 149.12 147.77C105.03 147.77 77.74 170.37 77.74 206.74C77.74 231.27 90.70 246.70 117.15 253.59L167.03 266.82C192.66 273.44 203.96 283.63 203.96 299.34C203.96 310.09 198.17 321.11 189.63 327.17C181.64 332.96 168.96 335.72 152.70 335.72C130.65 335.72 116.05 330.48 106.40 318.91C98.96 310.09 95.66 300.44 95.93 288.04H71.68C71.96 306.51 75.54 318.63 83.53 329.66C97.31 348.67 120.46 358.32 151.05 358.32C175.02 358.32 194.59 352.80 207.54 342.88C221.05 332.14 229.59 314.22 229.59 296.86C229.59 272.06 214.16 253.87 186.87 246.43L136.44 232.93C112.19 226.31 103.37 218.60 103.37 203.16C103.37 182.77 121.29 169.27 148.29 169.27C180.26 169.27 198.17 183.60 198.45 210.05Z" fill="#f6f6f7"/>
+<path d="M281.17 262.14H369.08V227.69H281.17V182.22H380.93V147.77H239.83V348.67H281.17Z" fill="#f6f6f7"/>
+<circle cx="423.4" cy="165.5" r="16.9" fill="#e8e2d4"/>
+</svg>
+    <div class="logo">STYLEFINDER</div>
+
+    <div id="loading" class="msg">Загружаем сайт…</div>
+
+    <div id="error" class="msg hidden">
+      <div id="errorText">Не удалось загрузить сайт. Проверьте соединение и обновите страницу.</div>
+      <div class="actions">
+        <button class="primary" id="retry" type="button">Повторить</button>
+        <button class="ghost" id="direct" type="button">Открыть прямую ссылку</button>
+      </div>
+      <p style="margin-top:16px"><a class="link" id="alt" href="#">Резервный адрес</a></p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var SRCS = [
+    "https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/live-ca6f862c.html",
+    "https://sckvvierunssukuhmivv.supabase.co/functions/v1/site"
+  ];
+  var loading = document.getElementById("loading");
+  var error = document.getElementById("error");
+  var errorText = document.getElementById("errorText");
+  var alt = document.getElementById("alt");
+
+  alt.href = SRCS[0];
+
+  function showError(message) {
+    loading.className = "msg hidden";
+    error.className = "msg";
+    if (message) errorText.textContent = message;
+  }
+
+  function mount(html) {
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  function trySource(index) {
+    if (index >= SRCS.length) {
+      showError("Не удалось загрузить сайт. Проверьте соединение и обновите страницу.");
+      return;
+    }
+    // шлюз не терпит лишних query-параметров; Storage — терпит, поэтому кэш сбиваем только для Storage
+    var url = SRCS[index] + (index === 0 ? (SRCS[index].indexOf("?") === -1 ? "?v=" : "&v=") + Date.now() : "");
+    var done = false;
+    var timer = setTimeout(function () {
+      if (!done) { done = true; trySource(index + 1); }
+    }, 12000);
+
+    fetch(url, { cache: "no-store", mode: "cors" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (!html || html.indexOf("<html") === -1 || html.length < 5000) throw new Error("bad payload");
+        mount(html);
+      })
+      .catch(function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        trySource(index + 1);
+      });
+  }
+
+  document.getElementById("retry").addEventListener("click", function () {
+    location.reload();
+  });
+  document.getElementById("direct").addEventListener("click", function () {
+    window.open(SRCS[0], "_blank");
+  });
+
+  trySource(0);
+})();
+</script>
+</body>
+</html>

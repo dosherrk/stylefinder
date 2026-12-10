@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+BULK6 = [
+    ("Украшения", "Кольцо Tiffany Elsa Peretti", "Tiffany & Co.", 42000, ("quietluxury", "oldmoney", "minimal"), "u", "all", "Tiffany кольцо"),
+    ("Украшения", "Серьги Mejuri Hoops", "Mejuri", 6500, ("minimal", "quietluxury", "coquette"), "f", "all", "Mejuri серьги"),
+    ("Украшения", "Колье Monica Vinader", "Monica Vinader", 12000, ("quietluxury", "smart"), "f", "all", "Monica Vinader колье"),
+    ("Украшения", "Цепь Missoma", "Missoma", 9500, ("minimal", "indie"), "u", "all", "Missoma цепь"),
+    ("Украшения", "Часы Tissot PRX", "Tissot", 38000, ("classic", "smart", "sport"), "u", "all", "Tissot PRX"),
+    ("Украшения", "Часы Hamilton Khaki", "Hamilton", 52000, ("vintage", "sport", "classic"), "m", "all", "Hamilton Khaki"),
+    ("Украшения", "Часы Casio Vintage A168", "Casio", 4500, ("y2k", "vintage", "casual"), "u", "all", "Casio A168"),
+    ("Украшения", "Часы Swatch Skin", "Swatch", 9500, ("indie", "y2k", "casual"), "u", "all", "Swatch Skin"),
+    ("Украшения", "Часы Garmin Instinct", "Garmin", 28000, ("sport", "gorpcore", "techwear"), "u", "all", "Garmin Instinct"),
+    ("Украшения", "Часы Apple Watch Ultra", "Apple", 78000, ("sport", "techwear", "minimal"), "u", "all", "Apple Watch Ultra"),
+    ("Очки", "Очки Warby Parker", "Warby Parker", 12000, ("smart", "minimal", "preppy"), "u", "summer", "Warby Parker очки"),
+    ("Очки", "Очки Ace & Tate", "Ace & Tate", 9500, ("minimal", "indie"), "u", "summer", "Ace Tate очки"),
+    ("Очки", "Очки Meller", "Meller", 6500, ("casual", "indie"), "u", "summer", "Meller очки"),
+    ("Очки", "Очки Chimi", "Chimi", 12000, ("minimal", "y2k"), "u", "summer", "Chimi очки"),
+    ("Головные уборы", "Шапка Norse Cashmere", "Norse Projects", 8500, ("quietluxury", "minimal"), "u", "winter", "Norse cashmere шапка"),
+    ("Головные уборы", "Шапка And Wander", "And Wander", 6500, ("gorpcore", "techwear"), "u", "winter", "And Wander шапка"),
+    ("Шарфы", "Шарф Begg x Co", "Begg & Co", 38000, ("quietluxury", "oldmoney", "craft"), "u", "winter", "Begg & Co шарф"),
+    ("Шарфы", "Шарф Johnstons of Elgin", "Johnstons of Elgin", 28000, ("classic", "oldmoney", "craft"), "u", "winter", "Johnstons Elgin шарф"),
+    ("Перчатки", "Перчатки Merola", "Merola", 18000, ("quietluxury", "classic"), "u", "winter", "Merola перчатки"),
+    ("Перчатки", "Перчатки Hestra", "Hestra", 12000, ("gorpcore", "sport", "classic"), "u", "winter", "Hestra перчатки"),
+]
