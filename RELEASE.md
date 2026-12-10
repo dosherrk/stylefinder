@@ -7,7 +7,7 @@
 | Что | Адрес | Статус |
 |---|---|---|
 | **Основной сайт (Vercel)** | https://stylefinder-swart.vercel.app | ✅ 200, без авторизации, e2e пройден |
-| Источник (Supabase Storage) | https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/live-ca6f862c.html | ✅ 1 279 164 B |
+| Источник (Supabase Storage) | https://sckvvierunssukuhmivv.supabase.co/storage/v1/object/public/site/live-5fa55325.html | ✅ 1 290 277 B |
 | Фоновое видео | …/object/public/site/bg2.webm + bg2.mp4 | ✅ Full HD 1920×1080 |
 | API анализа (Gemini) | …/functions/v1/analyze | ✅ работает |
 | Шлюз (Edge Function `site`) | …/functions/v1/site | ⚠️ text/plain + CORS-блок для fetch с Vercel → теперь **резервный** источник |
