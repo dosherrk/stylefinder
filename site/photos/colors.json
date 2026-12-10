@@ -2961,11 +2961,10 @@
   "confident": true
  },
  "Чиносы Uniqlo Chino": {
-  "c": null,
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.41,
-  "confident": false
+  "share": 0.526,
+  "confident": true
  },
  "Брюки карго Rick Owens Pods": {
   "c": "чёрный",
@@ -4074,11 +4073,10 @@
   "confident": true
  },
  "Ремень с шипами Restyle": {
-  "c": null,
+  "c": "серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.34,
-  "confident": false
+  "share": 0.43,
+  "confident": true
  },
  "Наручи кожаные Punk Rave": {
   "c": "чёрный",
@@ -4099,13 +4097,6 @@
   "accent": null,
   "neutral": true,
   "share": 0.78,
-  "confident": true
- },
- "Бандана в клетку Dr. Martens": {
-  "c": "тёмно-серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.65,
   "confident": true
  },
  "Сумка с шипами Restyle": {
@@ -4458,13 +4449,6 @@
   "share": 0.54,
   "confident": true
  },
- "Кольцо Rick Owens": {
-  "c": "чёрный",
-  "accent": null,
-  "neutral": true,
-  "share": 0.71,
-  "confident": true
- },
  "Перчатки Rick Owens": {
   "c": "чёрный",
   "accent": null,
@@ -4662,10 +4646,9 @@
   "confident": true
  },
  "Рюкзак Nike Sportswear": {
-  "c": "коричневый",
-  "accent": "коричневый",
-  "neutral": false,
-  "share": 0.8,
+  "c": "зелёный",
+  "accent": "зелёный",
+  "share": 0.603,
   "confident": true
  },
  "Спортивная сумка Nike Brasilia": {
@@ -5544,10 +5527,9 @@
   "confident": true
  },
  "Ободок с бантом Shushu/Tong": {
-  "c": "серый",
-  "accent": "оранжевый",
-  "neutral": true,
-  "share": 0.5,
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.485,
   "confident": true
  },
  "Серьги-жемчуг Simone Rocha": {
@@ -8295,10 +8277,9 @@
   "confident": false
  },
  "Колье Monica Vinader": {
-  "c": "тёмно-серый",
+  "c": "бежевый",
   "accent": null,
-  "neutral": true,
-  "share": 0.67,
+  "share": 0.646,
   "confident": true
  },
  "Цепь Missoma": {
@@ -8438,16 +8419,1708 @@
   "share": 0.711,
   "confident": true
  },
- "Брюки Massimo Dutti Slim Wool": {
-  "c": "тёмно-серый",
+ "Брюки Wide Leg Acne Studios": {
+  "c": "синий",
   "accent": null,
-  "share": 0.589,
+  "share": 0.55,
   "confident": true
  },
- "Лоферы G.H. Bass Larson": {
+ "Жилет Down Our Legacy": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.824,
+  "confident": true
+ },
+ "Очки Rectangular Garage": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.652,
+  "confident": true
+ },
+ "Ботинки 1460 в шипах Arc'teryx": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.513,
+  "confident": true
+ },
+ "Ремень Woven H&M": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.756,
+  "confident": true
+ },
+ "Шоппер Tote Banana Republic": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.755,
+  "confident": true
+ },
+ "Шоппер Tote Reserved": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.758,
+  "confident": true
+ },
+ "Ремень Buckle H&M": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.498,
+  "confident": true
+ },
+ "Жилет Quilted Theory": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.581,
+  "confident": true
+ },
+ "Куртка Bomber Polo Ralph Lauren": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.63,
+  "confident": true
+ },
+ "Лоферы Chunky Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.673,
+  "confident": true
+ },
+ "Джинсы Wide Leg Arket": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.544,
+  "confident": true
+ },
+ "Пальто Wool Ralph Lauren": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.573,
+  "confident": true
+ },
+ "Шоппер Round COS": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.526,
+  "confident": true
+ },
+ "Ремень Woven Weekday": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.756,
+  "confident": true
+ },
+ "Ремень Double Ring Stradivarius": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.485,
+  "confident": true
+ },
+ "Джинсы Straight Banana Republic": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.844,
+  "confident": true
+ },
+ "Пальто Midi Polo Ralph Lauren": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.574,
+  "confident": true
+ },
+ "Брюки Straight Zara": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Сумка Bucket Longchamp": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.664,
+  "confident": true
+ },
+ "Очки Round Mango": {
   "c": "красный",
   "accent": "красный",
-  "share": 0.466,
+  "share": 0.359,
+  "confident": false
+ },
+ "Брюки Straight Isabel Marant": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.705,
+  "confident": true
+ },
+ "Жилет Quilted Baracuta": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.576,
+  "confident": true
+ },
+ "Лоферы Chunky COS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.596,
+  "confident": true
+ },
+ "Юбка Wrap Sam Edelman": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Чиносы Alpha Polo Ralph Lauren": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.536,
+  "confident": true
+ },
+ "Балетки Mesh Bershka": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Куртка Tech Tommy Hilfiger": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.464,
+  "confident": true
+ },
+ "Сумка Crossbody Reserved": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.646,
+  "confident": true
+ },
+ "Брюки Straight Garage": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.9,
+  "confident": true
+ },
+ "Ремень Chain Weekday": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.473,
+  "confident": true
+ },
+ "Ремень Webbing Birkenstock": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Рубашка Linen Love Republic": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.521,
+  "confident": true
+ },
+ "Пальто Long Scotch & Soda": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.729,
+  "confident": true
+ },
+ "Рюкзак Mantis JanSport": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.411,
+  "confident": false
+ },
+ "Футболка Boxy Reserved": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.654,
+  "confident": true
+ },
+ "Ботинки Stack Isabel Marant": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.568,
+  "confident": true
+ },
+ "Берет Bermuda Pull&Bear": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.899,
+  "confident": true
+ },
+ "Бандана Print Uniqlo": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.856,
+  "confident": true
+ },
+ "Чиносы Slim Madewell": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.828,
+  "confident": true
+ },
+ "Чиносы Slim Calvin Klein": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.539,
+  "confident": true
+ },
+ "Ремень Webbing Garage": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Сумка Mini Restyle": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.66,
+  "confident": true
+ },
+ "Ремень Buckle Madewell": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.647,
+  "confident": true
+ },
+ "Ободок атласный Terranova": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.655,
+  "confident": true
+ },
+ "Ботинки Stag Our Legacy": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.554,
+  "confident": true
+ },
+ "Кольцо Dome Carhartt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.494,
+  "confident": true
+ },
+ "Ботинки Iron Ranger Prada": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.471,
+  "confident": true
+ },
+ "Куртка Tech Reserved": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.648,
+  "confident": true
+ },
+ "Кепка Tweed Stradivarius": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.433,
+  "confident": true
+ },
+ "Ботинки 6-Inch Arc'teryx": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.555,
+  "confident": true
+ },
+ "Пуховик Puffer Object": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.757,
+  "confident": true
+ },
+ "Берет Wool Gant": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.606,
+  "confident": true
+ },
+ "Боди Lace H&M": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.795,
+  "confident": true
+ },
+ "Ремень Buckle Arket": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.576,
+  "confident": true
+ },
+ "Кепка 9FORTY Zolla": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.781,
+  "confident": true
+ },
+ "Ремень Double Ring Object": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Кепка Club Love Republic": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.488,
+  "confident": true
+ },
+ "Джинсы Bootcut Uniqlo": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.587,
+  "confident": true
+ },
+ "Очки Aviator Ray-Ban": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.588,
+  "confident": true
+ },
+ "Ободок атласный & Other Stories": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.828,
+  "confident": true
+ },
+ "Ремень Double Ring & Other Stories": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Чиносы Classic Uniqlo": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.517,
+  "confident": true
+ },
+ "Юбка Mini Wolford": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.93,
+  "confident": true
+ },
+ "Ботинки Desert Boot COS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.753,
+  "confident": true
+ },
+ "Джинсы 90s & Other Stories": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.482,
+  "confident": true
+ },
+ "Серьги Drop Bershka": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.544,
+  "confident": true
+ },
+ "Сумка Leather COS": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.631,
+  "confident": true
+ },
+ "Ремень Chain Zolla": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.547,
+  "confident": true
+ },
+ "Куртка Windrunner Saint Laurent": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.621,
+  "confident": true
+ },
+ "Берет Wool Laulhère": {
+  "c": "светло-серый",
+  "accent": "синий",
+  "share": 0.496,
+  "confident": true
+ },
+ "Очки Aviator Alt": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.553,
+  "confident": true
+ },
+ "Кепка Flat Cap Zara": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.508,
+  "confident": true
+ },
+ "Юбка Wrap Banana Republic": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.468,
+  "confident": true
+ },
+ "Ремень Slim Baby Phat": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.623,
+  "confident": true
+ },
+ "Сумка Leather Madewell": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.793,
+  "confident": true
+ },
+ "Юбка Pleated H&M": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.482,
+  "confident": true
+ },
+ "Боди Ribbed Monki": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.707,
+  "confident": true
+ },
+ "Ремень Buckle Dockers": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.573,
+  "confident": true
+ },
+ "Джоггеры Fleece Levi's": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.732,
+  "confident": true
+ },
+ "Платье Wrap H&M": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.57,
+  "confident": true
+ },
+ "Очки Square Befree": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.51,
+  "confident": true
+ },
+ "Пуховик Nuptse Zolla": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.561,
+  "confident": true
+ },
+ "Косуха Faux Leather Acne Studios": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.708,
+  "confident": true
+ },
+ "Ботинки 6-Inch Salomon": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.521,
+  "confident": true
+ },
+ "Ремень Webbing Ostin": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.814,
+  "confident": true
+ },
+ "Лоферы Tassel Lacoste": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.499,
+  "confident": true
+ },
+ "Шапка Merino Zara": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.459,
+  "confident": true
+ },
+ "Сумка Top Handle Arket": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.655,
+  "confident": true
+ },
+ "Лоферы Chunky G.H. Bass": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.531,
+  "confident": true
+ },
+ "Ботинки 1460 Dr. Martens": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.732,
+  "confident": true
+ },
+ "Ремень Double Ring Pull&Bear": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.637,
+  "confident": true
+ },
+ "Очки Rectangular Rick Owens": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.592,
+  "confident": true
+ },
+ "Балетки Ballet Flat H&M": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.677,
+  "confident": true
+ },
+ "Кепка Flat Cap Uniqlo": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.374,
+  "confident": false
+ },
+ "Шапка Merino Sinsay": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.667,
+  "confident": true
+ },
+ "Панама Panama COS": {
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.54,
+  "confident": true
+ },
+ "Клатч Evening Noisy May": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.4,
+  "confident": false
+ },
+ "Брюки Pleated & Other Stories": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.511,
+  "confident": true
+ },
+ "Очки Shield Massimo Dutti": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.621,
+  "confident": true
+ },
+ "Рубашка Check H&M": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.588,
+  "confident": true
+ },
+ "Боди Ribbed Zara": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.772,
+  "confident": true
+ },
+ "Платье Linen Reformation": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.705,
+  "confident": true
+ },
+ "Джинсы Bootcut Gap": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.561,
+  "confident": true
+ },
+ "Шапка Merino Terranova": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.435,
+  "confident": true
+ },
+ "Ремень Leather & Other Stories": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.639,
+  "confident": true
+ },
+ "Рюкзак Mantis & Other Stories": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.402,
+  "confident": false
+ },
+ "Лоферы Horsebit & Other Stories": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Кроссовки Samba Lacoste": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.495,
+  "confident": true
+ },
+ "Чиносы Slim Arket": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.707,
+  "confident": true
+ },
+ "Серьги Hoops Ostin": {
+  "c": "зелёный",
+  "accent": "бирюзовый",
+  "share": 0.669,
+  "confident": true
+ },
+ "Сумка Bucket H&M": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.734,
+  "confident": true
+ },
+ "Куртка Field Massimo Dutti": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.797,
+  "confident": true
+ },
+ "Брюки Tailored Banana Republic": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.538,
+  "confident": true
+ },
+ "Сумка Tote Arket": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Ободок атласный Uniqlo": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.815,
+  "confident": true
+ },
+ "Пуховик Nuptse Monki": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.342,
+  "confident": false
+ },
+ "Очки Oval & Other Stories": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.47,
+  "confident": true
+ },
+ "Рубашка Flannel Gucci": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.569,
+  "confident": true
+ },
+ "Берет Bermuda Weekday": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.727,
+  "confident": true
+ },
+ "Сумка Hobo Tommy Hilfiger": {
+  "c": "розовый",
+  "accent": "красный",
+  "share": 0.606,
+  "confident": true
+ },
+ "Ремень Woven Bershka": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.541,
+  "confident": true
+ },
+ "Поло Knit Ralph Lauren": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.478,
+  "confident": true
+ },
+ "Лонгслив Clean Garage": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.571,
+  "confident": true
+ },
+ "Шляпа Felt Gant": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.557,
+  "confident": true
+ },
+ "Кепка Club Ostin": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.533,
+  "confident": true
+ },
+ "Пальто Midi Massimo Dutti": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.905,
+  "confident": true
+ },
+ "Худи College Massimo Dutti": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.915,
+  "confident": true
+ },
+ "Балетки Ballet Flat Sinsay": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.558,
+  "confident": true
+ },
+ "Ремень Chain Monki": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Очки Rectangular Pull&Bear": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.471,
+  "confident": true
+ },
+ "Куртка Bomber COS": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.7,
+  "confident": true
+ },
+ "Поло Knit Gant": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.404,
+  "confident": false
+ },
+ "Ремень Woven Uniqlo": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Ободок с бантом Reserved": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.612,
+  "confident": true
+ },
+ "Ремень Webbing Terranova": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.831,
+  "confident": true
+ },
+ "Очки Shield Cider": {
+  "c": "светло-серый",
+  "accent": "оливковый",
+  "share": 0.721,
+  "confident": true
+ },
+ "Брюки Tailored Arket": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.68,
+  "confident": true
+ },
+ "Панама Classic Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.822,
+  "confident": true
+ },
+ "Джинсы 511 Levi's": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.455,
+  "confident": true
+ },
+ "Джинсы 511 Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.799,
+  "confident": true
+ },
+ "Цепь Chain Terranova": {
+  "c": "оливковый",
+  "accent": "оливковый",
+  "share": 0.395,
+  "confident": false
+ },
+ "Брюки Pleated Gant": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.585,
+  "confident": true
+ },
+ "Ботинки Stag Balenciaga": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.818,
+  "confident": true
+ },
+ "Куртка Padded & Other Stories": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.77,
+  "confident": true
+ },
+ "Косуха DIY Ghurka": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.498,
+  "confident": true
+ },
+ "Панама Classic Love Republic": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.838,
+  "confident": true
+ },
+ "Кепка Trucker Stradivarius": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.692,
+  "confident": true
+ },
+ "Бандана Cottom H&M": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.585,
+  "confident": true
+ },
+ "Джинсы Loose Isabel Marant": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.522,
+  "confident": true
+ },
+ "Джинсы 501 & Other Stories": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.413,
+  "confident": false
+ },
+ "Ремень Webbing Reserved": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.51,
+  "confident": true
+ },
+ "Лоферы Penny Birkenstock": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.543,
+  "confident": true
+ },
+ "Ботинки Hiking Ralph Lauren": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.561,
+  "confident": true
+ },
+ "Очки Wrap Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.564,
+  "confident": true
+ },
+ "Кроссовки Speedcat Polo Ralph Lauren": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.503,
+  "confident": true
+ },
+ "Ремень Buckle Carhartt": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.508,
+  "confident": true
+ },
+ "Сумка Crossbody Lacoste": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Боди Cami Reserved": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Очки Wrap Ray-Ban": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.521,
+  "confident": true
+ },
+ "Очки Shield Noisy May": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.403,
+  "confident": false
+ },
+ "Лоферы Tassel & Other Stories": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.458,
+  "confident": true
+ },
+ "Кепка Von Dutch Trucker": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.546,
+  "confident": true
+ },
+ "Панама Classic Levi's": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.621,
+  "confident": true
+ },
+ "Брюки Wide Leg Tommy Hilfiger": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.574,
+  "confident": true
+ },
+ "Ремень Buckle Stradivarius": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.685,
+  "confident": true
+ },
+ "Очки Wrap Arket": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.626,
+  "confident": true
+ },
+ "Сумка Hobo Uniqlo": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.488,
+  "confident": true
+ },
+ "Очки Round Befree": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.432,
+  "confident": true
+ },
+ "Ремень Webbing Zolla": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.807,
+  "confident": true
+ },
+ "Очки Aviator Terranova": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.507,
+  "confident": true
+ },
+ "Сумка Top Handle Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.84,
+  "confident": true
+ },
+ "Джинсы Wide Leg Tommy Hilfiger": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.574,
+  "confident": true
+ },
+ "Панама Panama Levi's": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.728,
+  "confident": true
+ },
+ "Сумка Mini Massimo Dutti": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.568,
+  "confident": true
+ },
+ "Кепка Trucker New Era": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.747,
+  "confident": true
+ },
+ "Ремень Chain Bershka": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.655,
+  "confident": true
+ },
+ "Сумка Leather Banana Republic": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.614,
+  "confident": true
+ },
+ "Платье Satin & Other Stories": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.687,
+  "confident": true
+ },
+ "Кроссовки 574 Arket": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.765,
+  "confident": true
+ },
+ "Брюки Straight Carhartt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.846,
+  "confident": true
+ },
+ "Очки Clubmaster Mango": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.722,
+  "confident": true
+ },
+ "Куртка Bomber A.P.C.": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.597,
+  "confident": true
+ },
+ "Рубашка Poplin Zolla": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Ремень COS Slim Leather": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.459,
+  "confident": true
+ },
+ "Рубашка Poplin Ostin": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Сумка Leather Stone Island": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.722,
+  "confident": true
+ },
+ "Джинсы Flared & Other Stories": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.734,
+  "confident": true
+ },
+ "Поясная сумка Round H&M": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.777,
+  "confident": true
+ },
+ "Лоферы Weejuns Lacoste": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.717,
+  "confident": true
+ },
+ "Брюки Pleated Arket": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.668,
+  "confident": true
+ },
+ "Пальто Double Face Massimo Dutti": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.526,
+  "confident": true
+ },
+ "Бини Arc'teryx Bird": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.499,
+  "confident": true
+ },
+ "Ремень Leather Weekday": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.503,
+  "confident": true
+ },
+ "Юбка Pencil COS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.564,
+  "confident": true
+ },
+ "Ремень Webbing Dockers": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.568,
+  "confident": true
+ },
+ "Чиносы Classic Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.612,
+  "confident": true
+ },
+ "Поло Knit Everlane": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.529,
+  "confident": true
+ },
+ "Брюки Pleated Loewe": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.79,
+  "confident": true
+ },
+ "Ободок с бантом Ostin": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.612,
+  "confident": true
+ },
+ "Футболка Crew Ostin": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.544,
+  "confident": true
+ },
+ "Сумка Hobo L.L.Bean": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.516,
+  "confident": true
+ },
+ "Чиносы Classic Zara": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Ремень Massimo Dutti Leather": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.47,
+  "confident": true
+ },
+ "Лоферы Penny Dr. Martens": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.559,
+  "confident": true
+ },
+ "Очки Round Arket": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.457,
+  "confident": true
+ },
+ "Серьги Studs Bershka": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.574,
+  "confident": true
+ },
+ "Кроссовки 574 Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.549,
+  "confident": true
+ },
+ "Футболка Boxy H&M": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.486,
+  "confident": true
+ },
+ "Косуха Biker Ralph Lauren": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.587,
+  "confident": true
+ },
+ "Ремень Buckle Levi's": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.737,
+  "confident": true
+ },
+ "Джинсы Bootcut & Other Stories": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.482,
+  "confident": true
+ },
+ "Ботинки 1460 в шипах Salomon": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.596,
+  "confident": true
+ },
+ "Шапка Cashmere Mango": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.553,
+  "confident": true
+ },
+ "Косуха Biker Scotch & Soda": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.502,
+  "confident": true
+ },
+ "Ремень Webbing Weekday": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.585,
+  "confident": true
+ },
+ "Панама Classic & Other Stories": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.437,
+  "confident": true
+ },
+ "Берет Classic Uniqlo": {
+  "c": "розовый",
+  "accent": "бордо",
+  "share": 0.457,
+  "confident": true
+ },
+ "Косуха Biker COS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Сумка C.P. Company Nylon": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.586,
+  "confident": true
+ },
+ "Часы A168 & Other Stories": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.419,
+  "confident": false
+ },
+ "Сумка Crossbody Repetto": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.722,
+  "confident": true
+ },
+ "Ремень Chain Arket": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.502,
+  "confident": true
+ },
+ "Шляпа Wide Arket": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.648,
+  "confident": true
+ },
+ "Рюкзак Classic Arket": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.513,
+  "confident": true
+ },
+ "Джоггеры Fleece Calvin Klein": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.621,
+  "confident": true
+ },
+ "Лоферы Penny Sam Edelman": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.698,
+  "confident": true
+ },
+ "Сумка Crossbody Mango": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.774,
+  "confident": true
+ },
+ "Джинсы Straight Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.612,
+  "confident": true
+ },
+ "Очки Rectangular Oakley": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.548,
+  "confident": true
+ },
+ "Ободок атласный Zolla": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.691,
+  "confident": true
+ },
+ "Пальто Midi Mango": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.749,
+  "confident": true
+ },
+ "Ремень Chain Sinsay": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.613,
+  "confident": true
+ },
+ "Джинсы 90s Joseph": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.771,
+  "confident": true
+ },
+ "Цепь Silver & Other Stories": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.507,
+  "confident": true
+ },
+ "Серьги Hoops Befree": {
+  "c": "оливковый",
+  "accent": "оливковый",
+  "share": 0.387,
+  "confident": false
+ },
+ "Сумка Crossbody Madewell": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.51,
+  "confident": true
+ },
+ "Ремень Slim Bershka": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Шляпа Wide Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Брюки Straight Prada": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.567,
+  "confident": true
+ },
+ "Сумка Shoulder COS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Кепка Trucker Nike": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.611,
+  "confident": true
+ },
+ "Лоферы Horsebit Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.673,
+  "confident": true
+ },
+ "Ремень Buckle Reserved": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.737,
+  "confident": true
+ },
+ "Топ Cami COS": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.426,
+  "confident": true
+ },
+ "Сумка Top Handle Massimo Dutti": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.625,
+  "confident": true
+ },
+ "Бини мшистая Carhartt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.618,
+  "confident": true
+ },
+ "Очки Wayfarer Ostin": {
+  "c": "фиолетовый",
+  "accent": "фиолетовый",
+  "share": 0.505,
+  "confident": true
+ },
+ "Косуха Faux Leather Isabel Marant": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.502,
+  "confident": true
+ },
+ "Худи Tech BAPE": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.567,
+  "confident": true
+ },
+ "Очки Square Bershka": {
+  "c": "синий",
+  "accent": "голубой",
+  "share": 0.425,
+  "confident": true
+ },
+ "Сумка Carhartt WIP": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.519,
+  "confident": true
+ },
+ "Рубашка Linen Yohji Yamamoto": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.557,
+  "confident": true
+ },
+ "Балетки Ballet Weekday": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.702,
+  "confident": true
+ },
+ "Шляпа Borsalino Felt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Ремень Leather Bershka": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.772,
+  "confident": true
+ },
+ "Очки Aviator Persol": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.538,
+  "confident": true
+ },
+ "Цепь Pendant Monki": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.464,
+  "confident": true
+ },
+ "Панама Panama & Other Stories": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.437,
+  "confident": true
+ },
+ "Платье Floral Uniqlo": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.537,
+  "confident": true
+ },
+ "Ремень Webbing Dr. Martens": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.546,
+  "confident": true
+ },
+ "Ободок с бантом Sinsay": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.445,
+  "confident": true
+ },
+ "Лоферы Penny Our Legacy": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.728,
+  "confident": true
+ },
+ "Сумка Mini Befree": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.823,
+  "confident": true
+ },
+ "Лоферы Weejuns Massimo Dutti": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.52,
+  "confident": true
+ },
+ "Брюки Wide Leg Dickies": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.53,
+  "confident": true
+ },
+ "Берет Kangol Wool": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.802,
+  "confident": true
+ },
+ "Берет Bermuda Mango": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.477,
+  "confident": true
+ },
+ "Футболка Heavy Cotton Weekday": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.619,
+  "confident": true
+ },
+ "Очки American Optical Pilot": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.5,
+  "confident": true
+ },
+ "Поло Tipped Arket": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.694,
+  "confident": true
+ },
+ "Лоферы Weejuns Birkenstock": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.707,
+  "confident": true
+ },
+ "Чиносы Polo Ralph Lauren": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.536,
+  "confident": true
+ },
+ "Сумка Hobo COS": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.65,
+  "confident": true
+ },
+ "Цепь Chain COS": {
+  "c": "оливковый",
+  "accent": null,
+  "share": 0.558,
+  "confident": true
+ },
+ "Брюки Wide Leg C.P. Company": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.577,
+  "confident": true
+ },
+ "Лоферы Tassel Converse": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.527,
+  "confident": true
+ },
+ "Сумка Mini Stradivarius": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.568,
+  "confident": true
+ },
+ "Балетки Ballet Terranova": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.543,
+  "confident": true
+ },
+ "Очки Wrap Monki": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.459,
+  "confident": true
+ },
+ "Очки Round Garage": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.684,
+  "confident": true
+ },
+ "Брюки Tailored Object": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.68,
+  "confident": true
+ },
+ "Ботинки 6-Inch Vagabond": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.616,
+  "confident": true
+ },
+ "Чиносы Slim Uniqlo": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.526,
   "confident": true
  }
 }
