@@ -71,6 +71,38 @@ Jimmy Choo, Louboutin) лежали в очках (Y), «Очки узкие Y2K
 
 ---
 
+## v31.1 — честный archive
+
+Жалоба: «archive собирается из неподходящих вещей». Разобрался в причинах — их было три,
+и все в данных, а не в нехватке вещей.
+
+**1. Бренд «Archive» — это филлер, а не бренд.** В каталоге так помечены 51 безымянная
+вещь (курьёзно, что их же я занёс в список «универсальных» брендов, поэтому они проходили
+фильтр). Теперь `PSEUDO_BRANDS` — это ярлык «бренда нет», и в archive он не проходит вовсе
+(−26), в grunge/punk почти не мешает (−5), потому что там нужны как раз мерч-вещи без бренда.
+
+**2. Мимикрия под дизайнеров.** Пять вещей называют в заголовке Yohji, Chrome Hearts или
+Opium, а бренд у них «Archive». Детектор `impersonates()` сравнивает имя и бренд и снимает 70
+баллов. «Пуховик Alaska Yohji Type» ушёл в −54.
+
+**3. Масс-маркет с тегом archive.** Отдельная беда: десятки вещей Befree, Zara, H&M, Bershka,
+Face Code несли тег `ar` (в основном `avar` — «авангард + архив»), хотя никакого архива в них нет.
+Введён `BRAND_ONLY = { archive: 1 }`: в archive нейтральные марки не берутся (−80).
+
+Плюс описан mid-tier: C.P. Company, A-COLD-WALL*, Ader Error, Coperni, Maharishi, Marine Serre,
+Dries Van Noten, Proenza Schouler, Andersson Bell, Wooyoungmi, Études, And Wander, Onitsuka Tiger.
+
+**Побочно:** grunge получил бренд-строгость — Killstar/Restyle/Punk Rave в него больше не
+проходят, зато добавлены имена групп (Nirvana, Soundgarden, Pearl Jam, Sex Pistols, The Clash…),
+чтобы мерч-футболки проходили честно, а не за счёт тега.
+
+Как теперь выглядит archive (женский, круглый год):
+Raf Simons + Margiela + Kiko Kostadinov + Margiela Tabi + Rick Owens + Issey Miyake.
+При бюджете 150 000 ₽ — A-COLD-WALL* + Ader Error + True Religion + Arc'teryx.
+Grunge: фланель Urban Outfitters + футболка Soundgarden + рваные Levi's 501 DIY + Dr. Martens.
+
+---
+
 ## История: v24 и ранее
 
 ## Что изменилось в v24 относительно v23
