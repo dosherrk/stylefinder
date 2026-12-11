@@ -10,6 +10,7 @@ import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.GridLayout;
@@ -294,23 +295,26 @@ final class CatalogTab {
         imageFrame.addView(image, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        TextView favorite = a.label("♡", 22, MainActivity.INK);
+        TextView favorite = a.label("♡", 23, 0xFFFFFFFF);
         favorite.setGravity(Gravity.CENTER);
-        favorite.setBackground(a.rounded(MainActivity.SOFT_FILL, a.dp(99)));
+        favorite.setIncludeFontPadding(false);
+        favorite.setBackground(a.outlined(0xC9000000, 0x80FFFFFF, a.dp(99)));
+        favorite.setElevation(a.dp(2));
         favorite.setContentDescription(a.t("Добавить в избранное"));
-        FrameLayout.LayoutParams favoriteLp = new FrameLayout.LayoutParams(a.dp(38), a.dp(38),
+        favorite.setFocusable(true);
+        FrameLayout.LayoutParams favoriteLp = new FrameLayout.LayoutParams(a.dp(40), a.dp(40),
                 Gravity.TOP | Gravity.RIGHT);
-        favoriteLp.topMargin = a.dp(6);
-        favoriteLp.rightMargin = a.dp(6);
+        favoriteLp.topMargin = a.dp(7);
+        favoriteLp.rightMargin = a.dp(7);
         imageFrame.addView(favorite, favoriteLp);
         updateFavoriteHeart(favorite, item);
         favorite.setClickable(true);
         favorite.setOnClickListener(v -> {
             LocalData.toggleFavoriteItem(a, item);
             updateFavoriteHeart(favorite, item);
+            animateFavoriteHeart(favorite);
             a.refreshFavoritesUi();
         });
-        a.addPressEffect(favorite);
         card.addView(imageFrame, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, a.dp(imageHeightDp())));
         card.setTag(item);
@@ -359,8 +363,19 @@ final class CatalogTab {
     private void updateFavoriteHeart(TextView button, OutfitEngine.Item item) {
         boolean saved = LocalData.isFavoriteItem(a, item.pid);
         button.setText(saved ? "♥" : "♡");
-        button.setTextColor(saved ? MainActivity.ACCENT : MainActivity.INK);
+        button.setTextColor(0xFFFFFFFF);
         button.setContentDescription(a.t(saved ? "Удалить из избранного" : "Добавить в избранное"));
+    }
+
+    private void animateFavoriteHeart(View button) {
+        button.animate().cancel();
+        button.setScaleX(0.76f);
+        button.setScaleY(0.76f);
+        button.animate().scaleX(1.22f).scaleY(1.22f).setDuration(160)
+                .setInterpolator(new OvershootInterpolator(2.1f))
+                .withEndAction(() -> button.animate().scaleX(1f).scaleY(1f)
+                        .setDuration(100).start())
+                .start();
     }
 
     private static final class FilterIconDrawable extends Drawable {

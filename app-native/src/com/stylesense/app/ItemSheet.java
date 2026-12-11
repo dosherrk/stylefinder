@@ -35,12 +35,34 @@ final class ItemSheet {
         box.setPadding(a.dp(17), a.dp(17), a.dp(17), a.dp(20));
         box.setOnClickListener(v -> {});
 
+        FrameLayout imageFrame = new FrameLayout(a);
+        imageFrame.setBackground(a.rounded(MainActivity.IMAGE_BG, a.dp(18)));
+        imageFrame.setClipToOutline(true);
+        imageFrame.setClipChildren(true);
+
         ImageView image = new ImageView(a);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        image.setBackground(a.rounded(MainActivity.ACCENT_INK, a.dp(16)));
-        image.setClipToOutline(true);
+        imageFrame.addView(image, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         Photos.load(image, item.pid);
-        box.addView(image, new LinearLayout.LayoutParams(
+
+        TextView closeButton = a.label("×", 25, 0xFFFFFFFF);
+        closeButton.setGravity(Gravity.CENTER);
+        closeButton.setIncludeFontPadding(false);
+        closeButton.setContentDescription(a.t("Закрыть"));
+        closeButton.setBackground(a.outlined(0xC9000000, 0x80FFFFFF, a.dp(99)));
+        closeButton.setElevation(a.dp(2));
+        closeButton.setClickable(true);
+        closeButton.setFocusable(true);
+        closeButton.setOnClickListener(v -> a.dismissModalOverlay(overlay));
+        a.addPressEffect(closeButton);
+        FrameLayout.LayoutParams closeLp = new FrameLayout.LayoutParams(
+                a.dp(42), a.dp(42), Gravity.TOP | Gravity.RIGHT);
+        closeLp.topMargin = a.dp(9);
+        closeLp.rightMargin = a.dp(9);
+        imageFrame.addView(closeButton, closeLp);
+
+        box.addView(imageFrame, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, a.dp(280)));
 
         TextView category = a.label(item.catName().toUpperCase(), 9.5f, MainActivity.MUTED2);
@@ -110,14 +132,6 @@ final class ItemSheet {
             lp.topMargin = a.dp(7);
             box.addView(button, lp);
         }
-
-        TextView close = a.label("Закрыть", 12.5f, MainActivity.MUTED);
-        close.setGravity(Gravity.CENTER);
-        close.setPadding(0, a.dp(16), 0, a.dp(3));
-        close.setClickable(true);
-        close.setOnClickListener(v -> a.dismissModalOverlay(overlay));
-        a.addPressEffect(close);
-        box.addView(close);
 
         scroll.addView(box);
         FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(
