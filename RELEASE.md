@@ -1,4 +1,23 @@
-# StyleSense — состояние релиза
+# Stylefinder — релиз v33.5 (TikTok-партия)
+**2026-12-11 · каталог 2573 позиции · 20 стилей · https://stylefinder-eight.vercel.app**
+
+## v33.5 — партия «мода как в тиктоке»
+**Добавлено 187 вещей, каталог 2386 → 2573, брендов 490 → 505.**
+
+Новые бренды из TikTok-повестки 2026: Jaded London (Colossus-джинсы, парашюты, графика), Edikted (baby tee, ультра-мини, низкая посадка), Aelfric Eden (star-худи, washed-графика), White Fox (оверсайз-худи, джоггеры), Damson Madder, Peachy Den, Odd Muse, House of Sunny, Minga London, Deadish Studios, Comfrt, Scuffers, NAMED Collective, Stan Ray, Buffalo, Solovair, Miss Me, Alo, Skims, Adanola.
+
+Вирусные вещи, которых в каталоге не было: jorts, гетры, пуховые жилеты, дублёнка, палаццо, джинсовая юбка-макси, кроп-худи, балаклава, arm warmers, тракер-кепки Von Dutch/Ed Hardy, оксфорды на платформе.
+
+**Правки движка:**
+- карта `FRESH` по pid — вещи новой партии получают бонус к отбору (иначе проигрывали «раскрученным» Corteiz/Stüssy); поля записи не тронуты, палитра цела;
+- выборка на слот расширена 14 → 22 позиций;
+- масс-маркет-нейтрал (Zara, H&M, Bershka, Sinsay, Terranova…) больше не проходит в 9 молодёжных стилей без своего тега — жёсткий возврат −100;
+- исправлен порядок объявления `isAcc`/`tagId` в `styleFit` (был `undefined` из-за hoisting);
+- словари: y2k (камисоль, леопард, стразин, halter), indie (рюши, багет, печатка), grunge (вафельн, вельвет, косами, Harley), goth (бархат, луна, камн), vintage (сарафан, поло, тракер, бомбер);
+- зоны брендов: Nike/New Balance/ASICS/Salomon/adidas → archive+y2k, Vivienne Westwood → indie+y2k, Urban Outfitters → coquette, New Rock → y2k;
+- аксессуары: штраф за разрыв формальности сглажен (≤2), чтобы сумки/ремни не выпадали из образов.
+
+**Тесты:** 20/20 стилей × 6 сборок = 6/6 уникальных, 0 пустых, 0 JS-ошибок; масс-маркет в молодёжных стилях — 0 попаданий; в образах задействовано 71 из 187 новых вещей.
 
 **Прод:** https://stylesense-stylefinder-site.vercel.app
 **Версия движка:** v33.4
