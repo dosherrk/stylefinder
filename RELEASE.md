@@ -1,3 +1,32 @@
+# Stylefinder — релиз v35.1 (Android-приложение)
+**2026-12-11 · каталог 2482 позиции · 20 стилей · https://stylefinder-eight.vercel.app**
+
+## Android-приложение
+
+- APK: https://stylefinder-eight.vercel.app/apk/stylesense.apk — 42 КБ, versionCode 2, versionName 1.0.2
+- Пакет `com.stylefinder.app`, minSdk 23 (Android 6+), targetSdk 34
+- Обёртка сайта: WebView на весь экран, фото из галереи/камеры, кнопка «назад», внешние ссылки в браузере
+- Самообновление: при холодном старте читает `/apk/version.json`, показывает диалог
+  «Доступно обновление X» (Скачать / Позже / Пропустить), качает через DownloadManager,
+  открывает установщик. Резерв: разбор бинарного AndroidManifest APK, если version.json недоступен
+- Подпись: `app-android/keystore/stylefinder.jks`, SHA-256 `6b02ecdc…3316`; без этого keystore обновления не встанут
+- Кнопка на сайте: иконка Android 34×34 слева вверху (opacity .5), внутри приложения скрыта по User-Agent
+
+## Уборка
+
+- Бакет Supabase `site`: удалено 16 файлов (13 `live-*.html` 15.0 МБ + 3 дубля видео 2.7 МБ), 29→13 файлов, 24→6 МБ
+- Удалены нерабочие `deploy/preview.html` и `deploy/vercel.html` (ссылались на удалённый `live-*.html`)
+
+## Проверки
+
+- APK на проде: sha256 `3a5c5cf7…3385`, `aapt2 badging` — versionCode 2 / versionName 1.0.2
+- Парсер версии: `version.json` → 1.0.2 (code 2); резервный разбор APK с прода → 1.0.2 (code 2)
+- Скачивание APK с прода: HTTP 200, 42 030 байт
+- Сайт: кнопка видна (`display:flex`, x14 y14 34×34), в User-Agent приложения — `display:none`, 0 JS-ошибок
+- Образ собирается, фото 6/6 с собственного домена
+
+---
+
 # Stylefinder — релиз v34.1 (партия 5: деловая и вечерняя линия)
 **2026-12-10 · каталог 2482 позиции · 20 стилей · https://stylefinder-eight.vercel.app**
 
