@@ -556,8 +556,11 @@ window.CATALOG=CATALOG;
     },
     archive: {
       form: 2.4, pal: { black: 1, grey: 1, olive: 1, brown: 1 },
-      words: /margiela|rick owens|raf simons|yohji|kiko|junya|cdg|comme des|issey|undercover|helmut|ann demeulemeester|balenciaga|prada.*(нилон|nylon)|асимметр|деконструк|драпир|объёмн|структурн|скульптурн|геометричн|архитектурн|oversize.*(крой|силуэт)|трансформ|многослойн|авангард|avant/i,
-      ban: /(?:футболк.*(befree|oversize t-shirt)|свитшот.*(логотип|принт)|джинс.*(классич|прям)|лонгслив.*(базов)|поло.*(классич))|(?:пачка|каблук|лодочк|пайетк|sequin|гламур|mini skirt)/i
+      /* archive — это дизайнерский крой и кросс-категорийные коллаборации:
+         Margiela Tabi, Rick Owens Geobasket, Margiela × Salomon, Junya × Nike */
+      words: /margiela|rick owens|raf simons|yohji|kiko|junya|cdg|comme des|issey|undercover|helmut|ann demeulemeester|balenciaga|c\.p\. ?company|a-cold-wall|coperni|maharishi|stone island|arc'teryx|vetements|marine serre|dries van noten|proenza|marques|anderson bell|wooyoungmi|demeulemeester|ader error|acne studios|бао ?бао|bao bao|tabi|geobasket|drkshdw|replica|асимметр|деконструк|драпир|объёмн|структурн|скульптурн|геометричн|архитектурн|oversize.*(крой|силуэт)|трансформ|многослойн|авангард|avant/i,
+      /* масс-маркет в архив не пускаем: тег в каталоге стоит, но стиля там нет */
+      ban: /befree|\bo'?stin\b|love republic|12 storeez|face code|govorili|(футболк|худи|свитшот|лонгслив|брюки|джинс|юбк|шарф|шапк|сумк).*(zara|\bh&m\b|bershka|mango|uniqlo|cos|arket|reserved|stradivarius|pull&bear|terranova|sinsay|colin'?s)|пачка|каблук|лодочк|пайетк|sequin|гламур|mini skirt|прозрачн|рюш|тюлев|блестк|клёш дыряв|худи|мастермайнд|mastermind/i
     },
     vintage: {
       form: 2.0, pal: { brown: 1, beige: 1, olive: 1, blue: 1, red: 1 },
@@ -567,13 +570,13 @@ window.CATALOG=CATALOG;
     },
     grunge: {
       form: 1.5, pal: { black: 1, grey: 1, olive: 1, brown: 1, red: 1 },
-      words: /фланел|flannel|клетк|клетчат|плед|checked|рван|ripped|distressed|джинс.*рван|ботинк|dr\.? ?martens|мартинс|кардиган.*оверсайз|свитер.*оверсайз|цепь|чокер|бини|шапк|косух|кожан.*куртк|сетчат|майк.*рван|футболк.*групп|band tee/i,
+      words: /фланел|flannel|клетк|клетчат|плед|checked|рван|ripped|distressed|джинс.*рван|ботинк|dr\.? ?martens|мартинс|кардиган.*оверсайз|свитер.*оверсайз|цепь|чокер|бини|шапк|косух|кожан.*куртк|сетчат|майк.*рван|футболк.*групп|band tee|nirvana|soundgarden|pearl jam|alice in chains|mudhoney|hole|smashing pumpkins/i,
       ban: /худи.*(dr\.? ?martens|логотип)|смокинг|tuxedo|пачка|корсет.*атлас|деловой костюм/i,
       avoid: /пастель|розов.*светл|пайетк|sequin|гламур|лодочк/i
     },
     punk: {
       form: 1.6, pal: { black: 1, red: 1, white: 1, grey: 1 },
-      words: /косух|biker|кожаная куртк|шип|stud|булавк|pin|клетк|plaid|tartan|джинс.*рван|ripped|dr\.? ?martens|мартинс|гриндерс|grinders|solovair|британк|кепк.*сетк|ирокез|могавк|анarchy|панк|punk|лент.*шип|нашивк|patch/i,
+      words: /косух|biker|кожаная куртк|шип|stud|булавк|pin|клетк|plaid|tartan|джинс.*рван|ripped|dr\.? ?martens|мартинс|гриндерс|grinders|solovair|британк|кепк.*сетк|ирокез|могавк|anarchy|панк|punk|лент.*шип|нашивк|patch|sex pistols|clash|ramones|damned|exploited|групп|band tee/i,
       ban: /пастель|кашемир|cashmere|пайетк|гламур|атлас|шёлк|silk|лодочк|пуант|минимализм/i
     },
     indie: {
@@ -784,6 +787,7 @@ window.CATALOG=CATALOG;
   var BRAND_HOME = {
     /* готика / альтернатива / панк */
     "Restyle": ["goth", "alt", "punk"], "Killstar": ["goth", "alt"], "Punk Rave": ["punk", "goth", "alt"],
+    "Disturbia": ["goth", "alt"], "Demonia": ["goth", "alt"],
     "Dr. Martens": ["goth", "alt", "punk", "grunge", "indie"],
     "Vivienne Westwood": ["punk", "goth", "alt", "archive"],
     /* люкс / деловой */
@@ -822,13 +826,13 @@ window.CATALOG=CATALOG;
     "Lime": ["classic", "smart", "casual"], "Zarina": ["smart", "classic", "casual"],
     /* нейтральные: везде и нигде — не ограничиваем */
     "_neutral": ["Zara", "H&M", "Uniqlo", "COS", "Arket", "Mango", "Befree", "Bershka", "SELA",
-                 "Ostin", "Weekday", "& Other Stories", "Reserved", "Love Republic", "Archive", "Vintage",
+                 "Ostin", "Weekday", "& Other Stories", "Reserved", "Love Republic", "ASOS", "Two Barrels", "Ace & Tate",
                  "Unbranded", "Monki", "Pull&Bear", "Stradivarius", "Sinsay", "Terranova", "Colin's"]
   };
   /* бренды, которые встречаются в любом стиле честно */
   var EVERYWHERE = {};
   ["Uniqlo","COS","Arket","Massimo Dutti","& Other Stories","Zara","H&M","Mango","Befree","Bershka",
-   "SELA","Ostin","Weekday","Reserved","Love Republic","Archive","Vintage","Unbranded","Monki",
+   "SELA","Ostin","Weekday","Reserved","Love Republic","Unbranded","Monki",
    "Pull&Bear","Stradivarius","Sinsay","Terranova","Colin's","Ray-Ban","Levi's","Converse","Vans"].forEach(function (b) { EVERYWHERE[b] = null; });
   /* чисто спортивные марки: в деловых и «тихих» стилях их не бывает */
   var SPORT_BRANDS = {};
@@ -836,6 +840,23 @@ window.CATALOG=CATALOG;
    "Kappa","Diadora","New Balance","Salomon","The North Face","Patagonia","Arc'teryx","Columbia",
    "Decathlon","Demix","Wilson","Head","Speedo","Arena","Swatch","Casio","Garmin","Suunto","Oakley"]
     .forEach(function (b) { SPORT_BRANDS[b] = 1; });
+  /* «бренды»-филлеры: в каталоге так помечены вещи без настоящего бренда */
+  var PSEUDO_BRANDS = {};
+  ["Archive", "Vintage", "Unbranded", "No name", "Без бренда"].forEach(function (b) { PSEUDO_BRANDS[b] = 1; });
+
+  /* настоящие архивные дизайнеры: имя в названии и бренд должны совпадать */
+  var DESIGNER_NAMES = ["margiela", "rick owens", "raf simons", "yohji", "kiko", "junya",
+    "comme des", "cdg", "issey", "undercover", "helmut lang", "ann demeulemeester",
+    "balenciaga", "prada", "chrome hearts", "vetements", "opium", "acne", "stüssy", "supreme"];
+
+  /* вещь называет дизайнера, но бренд другой — подделка под архив */
+  function impersonates(name, brand) {
+    var nm = (name || "").toLowerCase(), br = (brand || "").toLowerCase();
+    for (var i = 0; i < DESIGNER_NAMES.length; i++) {
+      if (nm.indexOf(DESIGNER_NAMES[i]) !== -1 && br.indexOf(DESIGNER_NAMES[i]) === -1) return true;
+    }
+    return false;
+  }
   var NEUTRAL_BRANDS = {};
   (BRAND_HOME._neutral || []).forEach(function (b) { NEUTRAL_BRANDS[b] = 1; });
 
@@ -848,9 +869,12 @@ window.CATALOG=CATALOG;
   }
 
   /* режим «бренд решает»: в этих стилях бренд важнее тега каталога */
-  var BRAND_STRICT = { goth: 1, alt: 1, punk: 1, indie: 1, archive: 1, avantgarde: 1,
+  /* стили, где бренд обязателен: нейтральные марки там не берутся вовсе */
+  var BRAND_ONLY = { archive: 1 };
+
+  var BRAND_STRICT = { goth: 1, alt: 1, punk: 1, indie: 1, archive: 1, avantgarde: 1, grunge: 1,
                        preppy: 1, oldmoney: 1, classic: 1, smart: 1, sport: 1, coquette: 1, balletcore: 1,
-                       cottagecore: 1 };
+                       cottagecore: 1, archive: 1 };
 
   /* крупные логотипы и «спортивный» нейминг в формальных стилях */
   var LOGO_RX = /stüssy|supreme|box logo|nike|adidas|puma|reebok|under armour|champion|kappa|fila/i;
@@ -899,6 +923,7 @@ window.CATALOG=CATALOG;
     var P = profileOf(tag);
     if (!P) return 0;
     var p = profile(it), s = it[1], score = 0;
+    var tagId0 = TAG_TO_ID[tag] || tag;
 
     /* 1. стоп-слова стиля — жёсткий запрет */
     if (P.ban && P.ban.test(s)) return -100;
@@ -926,8 +951,16 @@ window.CATALOG=CATALOG;
     if (NEON_RX.test(s)) score -= 8;
     /* крупный спортивный логотип в формальном стиле */
     if (P.form >= 3.0 && LOGO_RX.test(s)) score -= 8;
+    /* филлер вместо бренда: ноунейм, который косит под стиль словами в названии.
+       В archive бренд — суть стиля, поэтому там заглушка не проходит вовсе;
+       в grunge/punk нужны как раз мерч-вещи без бренда — там она почти не мешает */
+    if (PSEUDO_BRANDS[p.brand]) score -= (tagId0 === "ar") ? 26 : 5;
+    if (impersonates(s, p.brand)) score -= 70;
     /* чисто спортивная марка в формальном стиле — мимо */
     if (P.form >= 3 && SPORT_BRANDS[p.brand]) score -= 60;
+    /* стиль, в котором «нормальный» бренд не годится: нужен дизайнерский */
+    if (BRAND_ONLY[tagId0] && (NEUTRAL_BRANDS[p.brand] || EVERYWHERE[p.brand] === null || PSEUDO_BRANDS[p.brand]))
+      score -= 80;
     /* бренд не из «зоны» стиля — мимо (в строгих стилях) */
     var tagId = TAG_TO_ID[tag] || tag;
     if (BRAND_STRICT[tagId] && !(EVERYWHERE[p.brand] === null)) {
