@@ -1204,7 +1204,7 @@ window.CATALOG=CATALOG;
       styleId: styleId, tag: tag, prof: STYLE_PROFILE[tag],
       gender: gender, season: season,
       chosen: {}, usedNames: {}, usedBrands: {}, softUsed: false, borrowed: [],
-      target: {}, tried: {}, log: []
+      target: {}, tried: {}, log: [], seen: {}, seed: 0
     };
   }
 
@@ -1274,6 +1274,15 @@ window.CATALOG=CATALOG;
     return sum;
   }
 
+  /* детерминированный ГПСЧ (mulberry32): один и тот же сид — один и тот же образ */
+  function rnd(run){
+    run.seed = (run.seed + 0x6D2B79F5) >>> 0;
+    var t = run.seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
   function pick(run, code, opts) {
     opts = opts || {};
     var list = pool(run, code, opts);
@@ -1281,24 +1290,71 @@ window.CATALOG=CATALOG;
     var partners = [];
     for (var k in run.chosen) if (run.chosen.hasOwnProperty(k) && k !== code) partners.push(run.chosen[k]);
 
-    var best = null, bestVal = -1e9;
+    /* очередь лучших кандидатов с оценкой — нужна для «Пересобрать»/«Сменить образ» */
+    var ranked = [];
     for (var i = 0; i < list.length; i++) {
-      var it = list[i][0], fit = list[i][1];
-      var v = fit * 2;
-      v -= Math.abs(profile(it).form - run.prof.form) * (GARMENT_CAT[code] ? 2.2 : 1);
-      for (var j = 0; j < partners.length; j++) v += pairPenalty(partners[j], it) * 2;
-      /* аксессуары: даём приоритет вещам с ярко выраженным характером стиля */
-      if (ACC_CODES[code] && fit >= ACCEPT + 8) v += 4;
-      if (run.usedBrands[it[2]]) v -= 6;
-      if (v > bestVal) { bestVal = v; best = it; }
+      var it0 = list[i][0], fit0 = list[i][1];
+      var v0 = fit0 * 2;
+      v0 -= Math.abs(profile(it0).form - run.prof.form) * (GARMENT_CAT[code] ? 2.2 : 1);
+      for (var j0 = 0; j0 < partners.length; j0++) v0 += pairPenalty(partners[j0], it0) * 2;
+      if (ACC_CODES[code] && fit0 >= ACCEPT + 8) v0 += 4;
+      if (run.usedBrands[it0[2]]) v0 -= 6;
+      ranked.push({ it: it0, fit: fit0, v: v0 });
     }
-    return best;
+    ranked.sort(function (a, b) { return b.v - a.v || (a.it[1] < b.it[1] ? -1 : a.it[1] > b.it[1] ? 1 : 0); });
+    /* «Пересобрать»: выбор из близких по качеству кандидатов.
+       Порог = отставание не больше 8% оценки и не больше 12 пунктов styleFit —
+       поэтому образ реально меняется, но в образ не попадают случайные вещи. */
+    if (run.seed && ranked.length > 1) {
+      var best = ranked[0].v;
+      var margin = Math.max(Math.abs(best) * 0.08, 6);
+      var near = [];
+      for (var q = 0; q < ranked.length; q++) {
+        if (ranked[q].v >= best - margin && ranked[q].fit >= ranked[0].fit - 12) near.push(ranked[q]);
+      }
+      if (near.length > 1) return near[Math.floor(rnd(run) * near.length)].it;
+    }
+    return ranked[0].it;
+  }
+
+  /* «Пересобрать»: свежий прогон с другим зерном — набор вещей меняется,
+     а планка качества та же (берём только лучших, как и в первом проходе). */
+  function buildShuffled(styleId, gender, season, seed) {
+    var run = makeRun(styleId, gender, season);
+    run.seed = seed >>> 0;
+    var seedOpts = { seed: run.seed };
+    var plan = planFor(run);
+    run.planCodes = plan; run.accCodes = accessoriesFor(run);
+    for (var i = 0; i < plan.length; i++) {
+      var got = take(run, plan[i], seedOpts);
+      if (!got) got = borrow(run, plan[i], seedOpts);
+    }
+    for (var a = 0; a < run.accCodes.length; a++) {
+      var acode = run.accCodes[a];
+      if (run.chosen[acode]) continue;
+      var accPick = pick(run, acode, seedOpts);
+      if (!accPick) continue;
+      var clash = 0, pk;
+      for (pk in run.chosen) clash += pairPenalty(run.chosen[pk], accPick);
+      if (clash <= -12) { run.log.push("skip " + acode); continue; }
+      run.chosen[acode] = accPick; run.usedNames[accPick[1]] = 1; run.usedBrands[accPick[2]] = 1; run.seen[accPick[1]] = 1;
+    }
+    var ORDER = ["O","T","D","B","S","G","H","Y","J","R","F","P","K","C"], items = [];
+    for (var m = 0; m < ORDER.length; m++) if (run.chosen[ORDER[m]]) items.push(itemJson(run.chosen[ORDER[m]]));
+    var warns = [];
+    for (var w1 = 0; w1 < items.length; w1++)
+      for (var w2 = w1 + 1; w2 < items.length; w2++) {
+        if (pairPenalty(run.chosen[items[w1].cat], run.chosen[items[w2].cat]) <= -6)
+          warns.push(items[w1].name + " \u00d7 " + items[w2].name);
+      }
+    return { style: styleId, gender: gender, season: season, items: items,
+             adapted: run.softUsed, borrowed: run.borrowed, warns: warns, log: run.log };
   }
 
   function take(run, code, opts) {
     var it = pick(run, code, opts);
     if (!it) { run.log.push("NO " + code); return null; }
-    run.chosen[code] = it; run.usedNames[it[1]] = 1; run.usedBrands[it[2]] = 1;
+    run.chosen[code] = it; run.usedNames[it[1]] = 1; run.usedBrands[it[2]] = 1; run.seen[it[1]] = 1;
     run.log.push(code + " -> " + it[1]);
     return it;
   }
@@ -1316,7 +1372,7 @@ window.CATALOG=CATALOG;
          сандалии Birkenstock в balletcore — мусор, даже если их дал cottagecore */
       if (it && minFitFor(code) > 0 && styleFit(it, homeTag) < MINOR_FIT(code)) continue;
       if (it) {
-        run.chosen[code] = it; run.usedNames[it[1]] = 1; run.usedBrands[it[2]] = 1;
+        run.chosen[code] = it; run.usedNames[it[1]] = 1; run.usedBrands[it[2]] = 1; run.seen[it[1]] = 1;
         run.softUsed = true; run.borrowed.push(code + ":" + nb[i]);
         run.log.push("borrow " + code + " [" + nb[i] + "] -> " + it[1]);
         return it;
@@ -1354,6 +1410,7 @@ window.CATALOG=CATALOG;
      СБОРКА ОБРАЗА
      ------------------------------------------------------------------------ */
   function build(styleId, gender, season) {
+    var vopts = {};
     var run = makeRun(styleId, gender, season);
     var plan = planFor(run);
     run.planCodes = plan;
@@ -1362,21 +1419,21 @@ window.CATALOG=CATALOG;
     /* тело образа: выбираем по совпадению со стилем, без оглядки на цену */
     for (var i = 0; i < plan.length; i++) {
       var code = plan[i];
-      var got = take(run, code, {});
-      if (!got) got = borrow(run, code, {});
+      var got = take(run, code, vopts);
+      if (!got) got = borrow(run, code, vopts);
     }
 
     /* аксессуары — только «свои», без насилия */
     for (var a = 0; a < run.accCodes.length; a++) {
       var acode = run.accCodes[a];
       if (run.chosen[acode]) continue;
-      var accPick = pick(run, acode, {});
+      var accPick = pick(run, acode, vopts);
       if (!accPick) continue;
       /* если аксессуар ссорится с телом образа — лучше без него */
       var clash = 0, pk;
       for (pk in run.chosen) clash += pairPenalty(run.chosen[pk], accPick);
       if (clash <= -12) { run.log.push("skip " + acode + " (clash " + clash.toFixed(1) + ")"); continue; }
-      run.chosen[acode] = accPick; run.usedNames[accPick[1]] = 1; run.usedBrands[accPick[2]] = 1;
+      run.chosen[acode] = accPick; run.usedNames[accPick[1]] = 1; run.usedBrands[accPick[2]] = 1; run.seen[accPick[1]] = 1;
       run.log.push(acode + " -> " + accPick[1]);
     }
 
@@ -1432,12 +1489,12 @@ window.CATALOG=CATALOG;
   }
 
   root.OutfitEngine = {
-    build: build, replace: replaceItem, CAT_NAME: CAT_NAME, STORES: STORES,
+    build: build, rebuild: buildShuffled, replace: replaceItem, CAT_NAME: CAT_NAME, STORES: STORES,
     profile: profile, pairPenalty: pairPenalty, setPenalty: setPenalty,
     styleFit: styleFit, isStyleOk: isStyleOk, STYLE_PROFILE: STYLE_PROFILE,
     resetProfiles: function () { PROFILES = {}; },
     _makeRun: makeRun, _pool: pool, _plan: planFor, _acc: accessoriesFor,
-    version: "v33.1"
+    version: "v33.2"
   };
 })(typeof window !== "undefined" ? window : this);
 
@@ -1944,7 +2001,7 @@ function renderAIError(err){
 }
 
 /* ================= UI: ПОДБОР ОБРАЗА ИЗ РЕАЛЬНЫХ ВЕЩЕЙ ================= */
-var FIT = {style:'casual', gender:'any', season:'all', result:null};
+var FIT = {style:'casual', gender:'any', season:'all', result:null, seed:1};
 
 /* содержимое конструктора живёт в <template> и один раз переносится в модалку */
 (function mountFitMarkup(){
@@ -2133,15 +2190,17 @@ function renderFit(res, keepBase){
   });
 }
 
+/* v33.2: «Пересобрать» больше не возвращает тот же эталон — каждый раз
+   берётся следующий вариант из ещё не показанных вещей того же качества. */
 function buildFit(reset){
-  if(reset && FIT.base && FIT.base.style===FIT.style && FIT.base.gender===FIT.gender
-     && FIT.base.season===FIT.season){
-    // параметры не менялись — просто возвращаем эталонный образ
-    renderFit(JSON.parse(JSON.stringify(FIT.base)), true);
+  if(reset){
+    /* новый сид → другой набор лучших вещей */
+    FIT.seed = (FIT.seed || 1) + 1;
+    renderFit(OutfitEngine.rebuild(FIT.style, FIT.gender, FIT.season, FIT.seed * 7919));
     return;
   }
-  var res = OutfitEngine.build(FIT.style, FIT.gender, FIT.season);
-  renderFit(res);
+  FIT.seed = 1;
+  renderFit(OutfitEngine.build(FIT.style, FIT.gender, FIT.season));
 }
 
 var FIT_STYLES = [
@@ -2199,9 +2258,9 @@ function initFitCard(){
   };
 
   $('fitBuild').addEventListener('click', function(){
-    buildFit(true);                       // true = собрать заново, не сохраняя ручные замены
+    buildFit(true);                       // true = следующий вариант, ручные замены не сохраняем
     var btn=$('fitBuild');
-    btn.textContent=t('Собрано заново ✓');
+    btn.textContent=t('Новый образ ✓');
     setTimeout(function(){ btn.textContent=t('Пересобрать образ'); }, 1400);
   });
 }
