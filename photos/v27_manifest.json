@@ -1,0 +1,502 @@
+{
+ "Платье Nike Court Advantage": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье Nike NSW Swoosh": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье adidas WOW Dress Pro": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье Billabong чёрное": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье Roxy спортивное": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье EA7 Tennis Dynamic": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье Under Armour Motion": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Платье Beach Riot Zephyra": {
+  "src": "shop",
+  "style": "sport",
+  "cell": "D"
+ },
+ "Сумка Mango Diana": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Baya": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Cannes": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Lienzo": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Val кросс-боди": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Twiggy": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Pengo": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Сумка Mango Loir": {
+  "src": "shop",
+  "style": "smart",
+  "cell": "G"
+ },
+ "Куртка кожаная с шипами Alt": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Плащ чёрный с клёпками": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Куртка Killstar Coffin": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Куртка Restyle Bondage": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Кардиган длинный сетчатый": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Куртка с капюшоном Techno": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Пальто-халат чёрное": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "O"
+ },
+ "Жакет укороченный с бантом": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Тренч бежевый с поясом": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Кардиган мохеровый пудровый": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Пальто-кокон молочное": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Куртка-балетка атласная": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Плащ прозрачный с рюшами": {
+  "src": "avito",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Шубка искусственная розовая": {
+  "src": "shop",
+  "style": "balletcore",
+  "cell": "O"
+ },
+ "Платье-комбинация с кружевом": {
+  "src": "shop",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Платье слип чёрное": {
+  "src": "shop",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Платье трикотажное рваное": {
+  "src": "shop",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Платье бархатное винтаж": {
+  "src": "avito",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Платье 90-х вечернее": {
+  "src": "avito",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Платье махровое 90-х": {
+  "src": "avito",
+  "style": "grunge",
+  "cell": "D"
+ },
+ "Жакет твидовый с бантом": {
+  "src": "shop",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Куртка кроп розовая": {
+  "src": "shop",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Тренч с рюшами": {
+  "src": "shop",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Пальто с меховым воротом": {
+  "src": "shop",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Болеро кружевное": {
+  "src": "avito",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Костюм из 90-х кружевной": {
+  "src": "avito",
+  "style": "coquette",
+  "cell": "O"
+ },
+ "Платье-футболка оверсайз": {
+  "src": "avito",
+  "style": "streetwear",
+  "cell": "D"
+ },
+ "Платье Carhartt WIP": {
+  "src": "shop",
+  "style": "streetwear",
+  "cell": "D"
+ },
+ "Платье Nike Air": {
+  "src": "shop",
+  "style": "streetwear",
+  "cell": "D"
+ },
+ "Платье худи длинное": {
+  "src": "avito",
+  "style": "streetwear",
+  "cell": "D"
+ },
+ "Платье джинсовое baggy": {
+  "src": "shop",
+  "style": "streetwear",
+  "cell": "D"
+ },
+ "Платье готическое кружевное": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "D"
+ },
+ "Платье Hell Bunny кружево": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "D"
+ },
+ "Платье летучая мышь": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "D"
+ },
+ "Платье Killstar Occult": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "D"
+ },
+ "Платье Disturbia": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "D"
+ },
+ "Сумка Jean Paul Gaultier винтаж": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "G"
+ },
+ "Сумка Vivienne Westwood архив": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "G"
+ },
+ "Сумка архивная Bimbo": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "G"
+ },
+ "Сумка Paul Costelloe": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "G"
+ },
+ "Сумка Lacoste винтаж": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "G"
+ },
+ "Брюки карго с ремнями": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "B"
+ },
+ "Брюки кожаные чёрные": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "B"
+ },
+ "Юбка с шипами": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "B"
+ },
+ "Джинсы чёрные рваные": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "B"
+ },
+ "Платье тартан мини": {
+  "src": "avito",
+  "style": "punk",
+  "cell": "D"
+ },
+ "Платье с булавками": {
+  "src": "shop",
+  "style": "punk",
+  "cell": "D"
+ },
+ "Платье сетка чёрное": {
+  "src": "avito",
+  "style": "punk",
+  "cell": "D"
+ },
+ "Сарафан кожаный": {
+  "src": "shop",
+  "style": "punk",
+  "cell": "D"
+ },
+ "Платье-поло Ralph Lauren": {
+  "src": "shop",
+  "style": "preppy",
+  "cell": "D"
+ },
+ "Платье Tommy Hilfiger": {
+  "src": "shop",
+  "style": "preppy",
+  "cell": "D"
+ },
+ "Платье в клетку с воротником": {
+  "src": "shop",
+  "style": "preppy",
+  "cell": "D"
+ },
+ "Платье трикотажное с гольфом": {
+  "src": "shop",
+  "style": "preppy",
+  "cell": "D"
+ },
+ "Джинсовка выцветшая": {
+  "src": "shop",
+  "style": "grunge",
+  "cell": "O"
+ },
+ "Косуха потёртая серая": {
+  "src": "avito",
+  "style": "grunge",
+  "cell": "O"
+ },
+ "Куртка фланель клетка": {
+  "src": "shop",
+  "style": "grunge",
+  "cell": "O"
+ },
+ "Пальто драповое 80-х": {
+  "src": "avito",
+  "style": "grunge",
+  "cell": "O"
+ },
+ "Кимоно с бахромой": {
+  "src": "shop",
+  "style": "boho",
+  "cell": "O"
+ },
+ "Куртка замшевая бежевая": {
+  "src": "avito",
+  "style": "boho",
+  "cell": "O"
+ },
+ "Пончо вязаное": {
+  "src": "shop",
+  "style": "boho",
+  "cell": "O"
+ },
+ "Кардиган длинный с узором": {
+  "src": "avito",
+  "style": "boho",
+  "cell": "O"
+ },
+ "Платье викторианское": {
+  "src": "avito",
+  "style": "goth",
+  "cell": "D"
+ },
+ "Платье велюровое миди": {
+  "src": "avito",
+  "style": "goth",
+  "cell": "D"
+ },
+ "Платье готическое y2k": {
+  "src": "avito",
+  "style": "goth",
+  "cell": "D"
+ },
+ "Сумка с шипами": {
+  "src": "shop",
+  "style": "punk",
+  "cell": "G"
+ },
+ "Сумка Dr. Martens": {
+  "src": "shop",
+  "style": "punk",
+  "cell": "G"
+ },
+ "Сумка кожаная на цепи": {
+  "src": "avito",
+  "style": "punk",
+  "cell": "G"
+ },
+ "Платье-комбинация бежевое": {
+  "src": "shop",
+  "style": "casual",
+  "cell": "D"
+ },
+ "Платье трикотажное базовое": {
+  "src": "shop",
+  "style": "casual",
+  "cell": "D"
+ },
+ "Платье бархатное 90-х": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "D"
+ },
+ "Платье винтажное из 90-х": {
+  "src": "avito",
+  "style": "vintage",
+  "cell": "D"
+ },
+ "Сарафан вискозный": {
+  "src": "avito",
+  "style": "boho",
+  "cell": "D"
+ },
+ "Платье с вышивкой": {
+  "src": "shop",
+  "style": "boho",
+  "cell": "D"
+ },
+ "Лонгслив сетчатый": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "T"
+ },
+ "Топ с кольцами": {
+  "src": "shop",
+  "style": "alt",
+  "cell": "T"
+ },
+ "Брюки клёш с принтом": {
+  "src": "avito",
+  "style": "avantgarde",
+  "cell": "B"
+ },
+ "Платье кружевное архив": {
+  "src": "avito",
+  "style": "archive",
+  "cell": "D"
+ },
+ "Платье y2k с блестками": {
+  "src": "avito",
+  "style": "y2k",
+  "cell": "D"
+ },
+ "Платье-пачка тюлевое": {
+  "src": "avito",
+  "style": "balletcore",
+  "cell": "D"
+ },
+ "Сумка-седло кожаная": {
+  "src": "avito",
+  "style": "indie",
+  "cell": "G"
+ },
+ "Сумка-багет чёрная": {
+  "src": "avito",
+  "style": "goth",
+  "cell": "G"
+ },
+ "Сумка мини на цепочке": {
+  "src": "avito",
+  "style": "alt",
+  "cell": "G"
+ },
+ "Балетки атласные": {
+  "src": "shop",
+  "style": "cottagecore",
+  "cell": "S"
+ },
+ "Блуза с рюшами": {
+  "src": "shop",
+  "style": "boho",
+  "cell": "T"
+ }
+}

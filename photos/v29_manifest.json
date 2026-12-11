@@ -1,0 +1,737 @@
+{
+ "Пуховик The North Face Retro Nuptse": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "O"
+ },
+ "Пуховик O'STIN Утеплённая куртка": {
+  "src": "shop",
+  "style": "go",
+  "cat": "O"
+ },
+ "Пуховик Befree Утеплённая куртка": {
+  "src": "shop",
+  "style": "al",
+  "cat": "O"
+ },
+ "Пуховик SELA Утеплённая куртка": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "O"
+ },
+ "Пуховик Снежная Королева Пуховик JSW": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "O"
+ },
+ "Пуховик Baon Пуховик": {
+  "src": "shop",
+  "style": "av",
+  "cat": "O"
+ },
+ "Пуховик Savage Утеплённая куртка": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "O"
+ },
+ "Пуховик Love Republic Пуховик": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "O"
+ },
+ "Пуховик 12 STOREEZ Пуховик Istra": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "O"
+ },
+ "Пуховик Karl Lagerfeld Jeans Пуховик": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "O"
+ },
+ "Пуховик Nike Sportswear Therma-FIT": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "O"
+ },
+ "Пуховик adidas Essentials Down": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "O"
+ },
+ "Пуховик Uniqlo Ultra Light Down": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "O"
+ },
+ "Пуховик Zara Пуховик короткий": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "O"
+ },
+ "Пуховик The North Face 1996 Nuptse": {
+  "src": "shop",
+  "style": "st",
+  "cat": "O"
+ },
+ "Пуховик O'STIN Пуховик": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "O"
+ },
+ "Пуховик Befree Пуховик короткий": {
+  "src": "shop",
+  "style": "om",
+  "cat": "O"
+ },
+ "Пуховик SELA Парка": {
+  "src": "shop",
+  "style": "co",
+  "cat": "O"
+ },
+ "Пуховик Снежная Королева Парка зимняя": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "O"
+ },
+ "Пуховик Baon Парка": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "O"
+ },
+ "Пуховик Love Republic Утеплённая куртка": {
+  "src": "shop",
+  "style": "in",
+  "cat": "O"
+ },
+ "Пуховик 12 STOREEZ Пуховик Tsey": {
+  "src": "shop",
+  "style": "al",
+  "cat": "O"
+ },
+ "Пуховик Karl Lagerfeld Jeans Утеплённая куртка": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "O"
+ },
+ "Пуховик Nike Windrunner": {
+  "src": "shop",
+  "style": "om",
+  "cat": "O"
+ },
+ "Пуховик adidas Helionic": {
+  "src": "shop",
+  "style": "co",
+  "cat": "O"
+ },
+ "Пуховик Uniqlo Seamless Down": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "O"
+ },
+ "Пуховик Zara Стеганая куртка": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "O"
+ },
+ "Пуховик The North Face Lhotse": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "O"
+ },
+ "Пуховик O'STIN Парка": {
+  "src": "shop",
+  "style": "in",
+  "cat": "O"
+ },
+ "Пальто Zara Тренч ZW Collection": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "O"
+ },
+ "Пальто COS Wool Coat": {
+  "src": "shop",
+  "style": "av",
+  "cat": "O"
+ },
+ "Пальто Massimo Dutti Wool Coat": {
+  "src": "shop",
+  "style": "st",
+  "cat": "O"
+ },
+ "Пальто Mango Тренч": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "O"
+ },
+ "Пальто Befree Пальто": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "O"
+ },
+ "Пальто SELA Пальто": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "O"
+ },
+ "Пальто Love Republic Пальто": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "O"
+ },
+ "Пальто Zarina Пальто": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "O"
+ },
+ "Пальто H&M Пальто шерстяное": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "O"
+ },
+ "Пальто Uniqlo Wool Blend Coat": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "O"
+ },
+ "Пальто Zara Тренч water-repellent": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "O"
+ },
+ "Пальто COS Double Breasted Coat": {
+  "src": "shop",
+  "style": "go",
+  "cat": "O"
+ },
+ "Пальто Massimo Dutti Trench Coat": {
+  "src": "shop",
+  "style": "om",
+  "cat": "O"
+ },
+ "Пальто Mango Пальто шерстяное": {
+  "src": "shop",
+  "style": "co",
+  "cat": "O"
+ },
+ "Пальто Befree Тренч": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "O"
+ },
+ "Пальто SELA Пальто-халат": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "O"
+ },
+ "Пальто Love Republic Пальто-кокон": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "O"
+ },
+ "Пальто Zarina Тренч": {
+  "src": "shop",
+  "style": "in",
+  "cat": "O"
+ },
+ "Пальто H&M Тренч": {
+  "src": "shop",
+  "style": "al",
+  "cat": "O"
+ },
+ "Пальто Uniqlo Chesterfield Coat": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "O"
+ },
+ "Пальто Zara Пальто двубортное": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "O"
+ },
+ "Пальто Zara Пальто с поясом": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "O"
+ },
+ "Куртка Levi's Trucker Jacket": {
+  "src": "shop",
+  "style": "al",
+  "cat": "O"
+ },
+ "Куртка Carhartt WIP Detroit Jacket": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "O"
+ },
+ "Куртка Dickies Eisenhower Jacket": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "O"
+ },
+ "Куртка Alpha Industries MA-1 Bomber": {
+  "src": "shop",
+  "style": "av",
+  "cat": "O"
+ },
+ "Куртка Zara Бомбер": {
+  "src": "shop",
+  "style": "st",
+  "cat": "O"
+ },
+ "Куртка Befree Джинсовая куртка": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "O"
+ },
+ "Куртка SELA Джинсовая куртка": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "O"
+ },
+ "Куртка H&M Бомбер": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "O"
+ },
+ "Куртка Stüssy Work Jacket": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "O"
+ },
+ "Куртка Obey Bold Bomber": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "O"
+ },
+ "Куртка Levi's Sherpa Trucker": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "O"
+ },
+ "Куртка Carhartt WIP Michigan Coat": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "O"
+ },
+ "Куртка Dickies Lined Eisenhower": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "O"
+ },
+ "Куртка Alpha Industries L-2B Scout": {
+  "src": "shop",
+  "style": "go",
+  "cat": "O"
+ },
+ "Куртка Zara Куртка-рубашка": {
+  "src": "shop",
+  "style": "om",
+  "cat": "O"
+ },
+ "Куртка Befree Бомбер": {
+  "src": "shop",
+  "style": "co",
+  "cat": "O"
+ },
+ "Куртка SELA Куртка-рубашка": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "O"
+ },
+ "Куртка H&M Джинсовая куртка": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "O"
+ },
+ "Куртка Stüssy Zip Jacket": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "O"
+ },
+ "Куртка Zara Джинсовая куртка": {
+  "src": "shop",
+  "style": "st",
+  "cat": "O"
+ },
+ "Сумка Mango Сумка с ручками": {
+  "src": "shop",
+  "style": "st",
+  "cat": "G"
+ },
+ "Сумка Zara Сумка-багет": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "G"
+ },
+ "Сумка H&M Сумка через плечо": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "G"
+ },
+ "Сумка Befree Сумка": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "G"
+ },
+ "Сумка SELA Сумка": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "G"
+ },
+ "Сумка Solo Сумка": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "G"
+ },
+ "Сумка Vita Сумка": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "G"
+ },
+ "Сумка Baggini Сумка поясная": {
+  "src": "shop",
+  "style": "go",
+  "cat": "G"
+ },
+ "Сумка Fabretti Сумка": {
+  "src": "shop",
+  "style": "om",
+  "cat": "G"
+ },
+ "Сумка Nike Aura Waistpack": {
+  "src": "shop",
+  "style": "co",
+  "cat": "G"
+ },
+ "Сумка Puma Phase Waist Bag": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "G"
+ },
+ "Сумка Fila Сумка поясная": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "G"
+ },
+ "Сумка adidas Сумка кросс-боди": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "G"
+ },
+ "Сумка Vans Сумка через плечо": {
+  "src": "shop",
+  "style": "in",
+  "cat": "G"
+ },
+ "Сумка The North Face Сумка-мешок": {
+  "src": "shop",
+  "style": "al",
+  "cat": "G"
+ },
+ "Сумка Dr. Martens Сумка кожаная": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "G"
+ },
+ "Сумка Liebeskind Сумка кожаная": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "G"
+ },
+ "Сумка Michael Kors Сумка кросс-боди": {
+  "src": "shop",
+  "style": "av",
+  "cat": "G"
+ },
+ "Сумка Mango Сумка через плечо": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "G"
+ },
+ "Сумка Zara Сумка кросс-боди": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "G"
+ },
+ "Сумка H&M Сумка-шоппер": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "G"
+ },
+ "Сумка Befree Сумка-шоппер": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "G"
+ },
+ "Сумка SELA Сумка через плечо": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "G"
+ },
+ "Сумка Solo Сумка деловая": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "G"
+ },
+ "Сумка Vita Сумка с ручками": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "G"
+ },
+ "Сумка Baggini Сумка кросс-боди": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "G"
+ },
+ "Сумка Fabretti Сумка-тоут": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "G"
+ },
+ "Сумка Nike Sportswear Futura": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "G"
+ },
+ "Сумка Puma EvoESS Waist Bag": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "G"
+ },
+ "Сумка Fila Сумка кросс-боди": {
+  "src": "shop",
+  "style": "in",
+  "cat": "G"
+ },
+ "Сумка adidas Сумка-мешок": {
+  "src": "shop",
+  "style": "al",
+  "cat": "G"
+ },
+ "Сумка Vans Сумка-мешок": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "G"
+ },
+ "Сумка The North Face Сумка кросс-боди": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "G"
+ },
+ "Сумка Dr. Martens Сумка с цепью": {
+  "src": "shop",
+  "style": "av",
+  "cat": "G"
+ },
+ "Сумка Liebeskind Сумка-тоут": {
+  "src": "shop",
+  "style": "st",
+  "cat": "G"
+ },
+ "Сумка Michael Kors Сумка-тоут": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "G"
+ },
+ "Сумка Mango Сумка-тоут": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "G"
+ },
+ "Сумка Zara Сумка-тоут": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "G"
+ },
+ "Футболка Gildan Heavy Cotton Tee": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "T"
+ },
+ "Топ Hanes Beefy-T": {
+  "src": "shop",
+  "style": "go",
+  "cat": "T"
+ },
+ "Футболка Los Angeles Apparel Heavyweight Tee": {
+  "src": "shop",
+  "style": "om",
+  "cat": "T"
+ },
+ "Футболка Colorful Standard Organic Tee": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "T"
+ },
+ "Футболка Weekday Standard Tee": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "T"
+ },
+ "Футболка Monki Relaxed Tee": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "T"
+ },
+ "Футболка Pull&Bear Basic Tee": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "T"
+ },
+ "Топ Stradivarius Knit Top": {
+  "src": "shop",
+  "style": "in",
+  "cat": "T"
+ },
+ "Топ Zarina Basic Top": {
+  "src": "shop",
+  "style": "al",
+  "cat": "T"
+ },
+ "Футболка O'STIN T-Shirt Basic": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "T"
+ },
+ "Футболка Gildan Hammer Tee": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "T"
+ },
+ "Футболка Hanes ComfortSoft Tee": {
+  "src": "shop",
+  "style": "av",
+  "cat": "T"
+ },
+ "Футболка Los Angeles Apparel Boxy Tee": {
+  "src": "shop",
+  "style": "st",
+  "cat": "T"
+ },
+ "Футболка Weekday Boxy Tee": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "T"
+ },
+ "Топ Pull&Bear Boxy Crop Top": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "T"
+ },
+ "Топ Stradivarius Rib Top": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "T"
+ },
+ "Лонгслив Zarina Long Sleeve": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "T"
+ },
+ "Лонгслив O'STIN Long Sleeve": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "T"
+ },
+ "Джинсы Levi's 511 Slim": {
+  "src": "shop",
+  "style": "pu",
+  "cat": "B"
+ },
+ "Джинсы Wrangler Texas Slim": {
+  "src": "shop",
+  "style": "go",
+  "cat": "B"
+ },
+ "Джинсы Jack & Jones Chris Original": {
+  "src": "shop",
+  "style": "om",
+  "cat": "B"
+ },
+ "Джинсы Vero Moda Mom Jeans": {
+  "src": "shop",
+  "style": "co",
+  "cat": "B"
+ },
+ "Джинсы Only Straight Jeans": {
+  "src": "shop",
+  "style": "sp",
+  "cat": "B"
+ },
+ "Брюки Zarina Wide Trousers": {
+  "src": "shop",
+  "style": "sm",
+  "cat": "B"
+ },
+ "Брюки Befree Straight Trousers": {
+  "src": "shop",
+  "style": "vi",
+  "cat": "B"
+ },
+ "Брюки H&M Cargo Trousers": {
+  "src": "shop",
+  "style": "in",
+  "cat": "B"
+ },
+ "Брюки SELA Cargo Pants": {
+  "src": "shop",
+  "style": "al",
+  "cat": "B"
+ },
+ "Брюки Zara Wide Leg Trousers": {
+  "src": "shop",
+  "style": "cl",
+  "cat": "B"
+ },
+ "Брюки Levi's 502 Taper": {
+  "src": "shop",
+  "style": "ba",
+  "cat": "B"
+ },
+ "Брюки Wrangler Greensboro": {
+  "src": "shop",
+  "style": "av",
+  "cat": "B"
+ },
+ "Джинсы Jack & Jones Glenn Slim": {
+  "src": "shop",
+  "style": "st",
+  "cat": "B"
+ },
+ "Джинсы Vero Moda Wide Jeans": {
+  "src": "shop",
+  "style": "gr",
+  "cat": "B"
+ },
+ "Брюки Only Cargo Trousers": {
+  "src": "shop",
+  "style": "y2",
+  "cat": "B"
+ },
+ "Брюки Zarina Straight Pants": {
+  "src": "shop",
+  "style": "pr",
+  "cat": "B"
+ },
+ "Брюки Befree Joggers": {
+  "src": "shop",
+  "style": "bo",
+  "cat": "B"
+ },
+ "Брюки H&M Sweatpants": {
+  "src": "shop",
+  "style": "cc",
+  "cat": "B"
+ },
+ "Брюки SELA Sweatpants": {
+  "src": "shop",
+  "style": "ca",
+  "cat": "B"
+ },
+ "Брюки Zara Pleated Trousers": {
+  "src": "shop",
+  "style": "ar",
+  "cat": "B"
+ }
+}

@@ -1,9 +1,62 @@
 # StyleSense — состояние релиза
 
 **Прод:** https://stylesense-stylefinder-site.vercel.app
-**Версия движка:** v33.3
-**Каталог:** 2075 вещей, у каждой проверенный товарный кадр
-**Обновлено:** 2026-12-10
+**Версия движка:** v33.4
+**Каталог:** 2386 вещей, у каждой проверенный товарный кадр
+**Обновлено:** 2026-12-11
+
+---
+
+## v33.4 — каталог молодёжных стилей пересобран под 2026 год
+
+Масс-маркет из молодёжных стилей убран, вместо него — вещи, которые правда носят:
+Corteiz, Trapstar, Broken Planet, Syna World, Hellstar, Represent, Palace; Diesel,
+Low-rise Y2K (Juicy Couture, Von Dutch, Motel Rocks, Urban Outfitters BDG); indie sleaze
+(Schott NYC, Vagabond, Ksubi); alt/emo (Drop Dead, Affliction, Ed Hardy, Tripp NYC,
+The Ragged Priest); archive (Helmut Lang, Undercover, Ann Demeulemeester, Number (N)ine,
+Oakley Archive). Каждая вещь нашлась через реальный поиск кадров — у всех 2386 позиций есть фото.
+
+| Стиль | было | стало |
+|---|---|---|
+| streetwear | 309 | 321 |
+| archive | 187 | 206 |
+| y2k | 194 | 203 |
+| indie | 179 | 206 |
+| alt | 147 | 181 |
+| grunge | 139 | 152 |
+| punk | 187 | 190 |
+| goth | 203 | 213 |
+| vintage | 201 | 214 |
+| **всего** | **2075** | **2386** |
+
+Что именно изменилось в данных:
+- **удалено 110 вещей** — Gildan, Champion, H&M, Zara, Befree, Ostin, Sela, Mango, Monki,
+  Reserved, Unbranded и прочие «просто вещи из магазина» из молодёжных стилей;
+- **у 98 вещей срезаны молодёжные теги**, если вещь осталась нужна другим стилям
+  (джинсы Uniqlo остаются в casual, но больше не попадают в streetwear);
+- **добавлено 457 новых позиций** по 9 стилям: streetwear (Corteiz cargos, Trapstar Irongate,
+  Broken Planet, Nike Air Max 95/TN/Shox, ASICS Gel-Kayano, Salomon XT-6), y2k (baby tee,
+  low-rise baggy, платформы, микросумки, заколки-бабочки), indie (косуха, скинни, мэри-джейн,
+  челси, чокер), alt (Tripp NYC, Affliction, Drop Dead, демония, нарукавники), archive
+  (Margiela tabi, Rick Owens, Helmut Lang, Oakley Flesh), grunge/punk (фланель, доки, шипы,
+  DIY-нашивки), goth (Killstar, Restyle, New Rock), vintage (Levi's 501, Carhartt Detroit,
+  M-65, Harrington).
+
+Что поправили в движке, чтобы новые вещи реально попадали в образы:
+- карта `BRAND_HOME` знала 99 марок — новые (Corteiz, Trapstar, Margiela-соседи, Affliction..)
+  не были описаны вовсе, из-за чего вещь отбрасывалась как «чужая». Добавлено 68 домов и
+  расширены зоны у 24 существующих;
+- `inferFormality` брала **последнюю** подходящую ступень: слово «карго» в названии уводило
+  брюки в деловое. Теперь берётся **самая низкая** ступень — «карго-брюки с защипами»
+  остаются уличными;
+- убраны ложные запреты в словарях: архив больше не банит «худи», панк — «атлас/шёлк»
+  в корсетах, альт получил кружево и корсеты, indie — балетки, кружево и мини;
+- коллаборации кроссовок (Sacai × Nike, NB 1906, Salomon XT-6) считаются архивными.
+
+Замеры после замены каталога (кнопка «Пересобрать», 6 кликов, 20 стилей):
+**20/20 стилей дают 6 уникальных образов из 6**, 0 пустых, 0 повторов подряд, 0 JS-ошибок,
+средний общий вещей между соседними образами 0–1.8 (из 6–7 позиций).
+Пулы выросли в среднем в 2–4 раза (например, punk: верх 14 → 22, обувь 29 → 41).
 
 ---
 

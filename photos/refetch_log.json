@@ -1,0 +1,662 @@
+{
+ "Футболка Gildan Hammer Boxy": {
+  "ok": true,
+  "title": "Gildan Hammer Maxweight Tee | Product | Company Casuals",
+  "color": "коричневый"
+ },
+ "Футболка Nike Sportswear Club": {
+  "ok": true,
+  "title": "Under $70 Nike Club Fleece. Nike US",
+  "color": "светло-серый"
+ },
+ "Футболка The Row Wesler": {
+  "ok": false
+ },
+ "Футболка Rick Owens Level": {
+  "ok": false
+ },
+ "Рубашка Uniqlo Oxford": {
+  "ok": true,
+  "title": "Oxford Shirt｜Masterpiece | UNIQLO US",
+  "color": "светло-серый"
+ },
+ "Рубашка Massimo Dutti Slim Linen": {
+  "ok": true,
+  "title": "Massimo Dutti 100% LINEN SLIM FIT SHIRT - Shirt - mottled dark brown - Zalando.c",
+  "color": "коричневый"
+ },
+ "Рубашка Ganni Cotton Poplin": {
+  "ok": true,
+  "title": "Ganni Cotton Poplin Peplum Blouse | Saks Fifth Avenue",
+  "color": "чёрный"
+ },
+ "Рубашка в клетку L.L.Bean Flannel": {
+  "ok": true,
+  "title": "L.L.Bean Flannel Lined Camp Sleeping Bag, 40°",
+  "color": "синий"
+ },
+ "Худи Champion Reverse Weave": {
+  "ok": true,
+  "title": "Champion Reverse Weave Made in USA Sweatshirt (L) – The Atelier",
+  "color": "синий"
+ },
+ "Худи Carhartt WIP Hooded Chase": {
+  "ok": false
+ },
+ "Свитшот Acne Studios Face": {
+  "ok": true,
+  "title": "Acne Studios ACNE STUDIOS College L Face Sweatshirt B… - Gem",
+  "color": "чёрный"
+ },
+ "Свитшот Comme des Garçons PLAY Heart": {
+  "ok": true,
+  "title": "Comme Des Garçons Play Signature Heart Print Cotton T-shirt | Grey | FARFETCH",
+  "color": "светло-серый"
+ },
+ "Поло Fred Perry M12": {
+  "ok": true,
+  "title": "Fred Perry M12 polo – Posers Hollywood",
+  "color": "красный"
+ },
+ "Джемпер Pringle of Scotland": {
+  "ok": true,
+  "title": "Pringle Of Scotland logo-embroidered crew-neck Jumper - Farfetch",
+  "color": "синий"
+ },
+ "Свитер Loro Piana Cashmere": {
+  "ok": true,
+  "title": "Cashmere cardigan Loro Piana Brown size Taille Unique International in Cashmere ",
+  "color": "чёрный"
+ },
+ "Свитер Brunello Cucinelli": {
+  "ok": false
+ },
+ "Свитер Vince Cashmere": {
+  "ok": true,
+  "title": "Vince Crewneck Cashmere Sweater - 5772953 | REVERSIBLE",
+  "color": "чёрный"
+ },
+ "Свитер Rick Owens Wool Knit": {
+  "ok": true,
+  "title": "Rick Owens Ribbed-knit wool sweater Rick Owens",
+  "color": "чёрный"
+ },
+ "Куртка-бомбер Alpha Industries MA-1": {
+  "ok": true,
+  "title": "ᐉ Куртка бомбер Alpha Industries Ma-1 Flight Jcket M White (MJM21000C1WM) • Купи",
+  "color": "светло-серый"
+ },
+ "Куртка The North Face Nuptse": {
+  "ok": true,
+  "title": "Мужская куртка The North Face Retro Nuptse Jacket NF0A3C8D5PO1 купить в Москве с",
+  "color": "красный"
+ },
+ "Косуха AllSaints Balfern": {
+  "ok": false
+ },
+ "Джинсовая куртка Levi's Trucker": {
+  "ok": false
+ },
+ "Джинсовая куртка Wrangler Heritage": {
+  "ok": true,
+  "title": "Джинсовая куртка Wrangler с логотипной нашивкой и пуговичной застежкой, 100% хло",
+  "color": "синий"
+ },
+ "Тренч Burberry Kensington": {
+  "ok": false
+ },
+ "Тренч Massimo Dutti Belted": {
+  "ok": false
+ },
+ "Пальто Max Mara Manuela": {
+  "ok": false
+ },
+ "Пальто COS Wool Overcoat": {
+  "ok": false
+ },
+ "Пальто Uniqlo Wool Cashmere": {
+  "ok": true,
+  "title": "Wool Cashmere Chesterfield Coat | UNIQLO US",
+  "color": "синий"
+ },
+ "Пальто Harris Tweed Classic": {
+  "ok": true,
+  "title": "Мужское коричневое пальто Harris Tweed в ёлочку купить в Москве | Цена в СПб",
+  "color": "коричневый"
+ },
+ "Куртка Barbour Bedale": {
+  "ok": true,
+  "title": "Barbour（バブアー）の「Barbour White Label Bedale Slim-Fit Hooded Shell Jacket（テーラードジャケッ",
+  "color": "хаки"
+ },
+ "Блейзер Sébline Deconstructed": {
+  "ok": false
+ },
+ "Пиджак Karl Lagerfeld Slim": {
+  "ok": false
+ },
+ "Парка Stone Island Ice Jacket": {
+  "ok": false
+ },
+ "Куртка Arc'teryx Beta LT": {
+  "ok": false
+ },
+ "Шуба искусственная Stand Studio": {
+  "ok": true,
+  "title": "Premium Photo | Product stand in white room studio scene for product minimal des",
+  "color": "коричневый"
+ },
+ "Джинсы Levi's 501 Original": {
+  "ok": true,
+  "title": "501® Original Jeans - White | Levi's® NL",
+  "color": "светло-серый"
+ },
+ "Джинсы Levi's 501 '90s": {
+  "ok": true,
+  "title": "Levi's 501 90's Mid Rise Straight Jeans, Fine Forever",
+  "color": "синий"
+ },
+ "Джинсы Acne Studios 1996": {
+  "ok": true,
+  "title": "ACNE STUDIOS 1996 VINTAGE DENIM",
+  "color": "тёмно-серый"
+ },
+ "Джинсы Wrangler Texas": {
+  "ok": true,
+  "title": "Купить джинсы wrangler texas w12133009 в интернет-магазине l-l-w.ru",
+  "color": "синий"
+ },
+ "Джинсы Diesel Kake": {
+  "ok": true,
+  "title": "Джинсы Diesel цвет синий купить в ЦУМ OUTLET, арт. A03594/0NFAM",
+  "color": "синий"
+ },
+ "Джинсы рваные R13 Boyfriend": {
+  "ok": true,
+  "title": "R13 Distressed boyfriend jeans | NET-A-PORTER",
+  "color": "розовый"
+ },
+ "Джинсы Uniqlo Selvedge Regular": {
+  "ok": true,
+  "title": "UNIQLO U Selvedge Regular-Fit Jeans | StyleHint",
+  "color": "синий"
+ },
+ "Чиносы Dickies 874 Work Pant": {
+  "ok": true,
+  "title": "Dickies Original 874 Navy Work Pants | Zumiez",
+  "color": "чёрный"
+ },
+ "Чиносы Ralph Lauren Slim Fit": {
+  "ok": false
+ },
+ "Брюки Theory Wide Leg": {
+  "ok": false
+ },
+ "Брюки с защипами COS Tailored": {
+  "ok": true,
+  "title": "Брюки COS - купить с доставкой по выгодным ценам в интернет-магазине OZON (15498",
+  "color": "чёрный"
+ },
+ "Брюки Lululemon ABC": {
+  "ok": false
+ },
+ "Джоггеры Nike Tech Fleece": {
+  "ok": false
+ },
+ "Леггинсы Lululemon Align": {
+  "ok": false
+ },
+ "Юбка плиссированная COS": {
+  "ok": false
+ },
+ "Юбка в клетку Burberry": {
+  "ok": false
+ },
+ "Юбка-карго Stüssy": {
+  "ok": true,
+  "title": "Stüssy Stussy Ripstop Surplus Cargo Pant | endclothing | REVERSIBLE",
+  "color": "тёмно-серый"
+ },
+ "Юбка-карандаш Theory": {
+  "ok": false
+ },
+ "Платье Zimmermann Silk": {
+  "ok": false
+ },
+ "Платье COS Maxi Slip": {
+  "ok": true,
+  "title": "Cos PLEATED LINEN MAXI DRESS | King's Cross",
+  "color": "тёмно-серый"
+ },
+ "Платье кружевное Self-Portrait": {
+  "ok": false
+ },
+ "Платье Y2K Miaou": {
+  "ok": false
+ },
+ "Сарафан в цветочек Ganni": {
+  "ok": true,
+  "title": "Сарафан Ganni, цвет: черный, MP002XW13CGJ — купить в интернет-магазине Lamoda",
+  "color": "чёрный"
+ },
+ "Платье Altuzarra Wrap": {
+  "ok": true,
+  "title": "Altuzarra Kirsty Wrap-effect Paneled Leather Midi Dress In Black | ModeSens",
+  "color": "тёмно-серый"
+ },
+ "Шорты Patagonia Baggies": {
+  "ok": true,
+  "title": "Patagonia Baggies Lights Shorts 6 1/2\" (Evening Mauve) - 58048-EVMA - Consortium",
+  "color": "красный"
+ },
+ "Кроссовки Converse Chuck 70": {
+  "ok": true,
+  "title": "White Converse Chuck 70 HI | SVD UAE",
+  "color": "светло-серый"
+ },
+ "Ботинки Timberland 6-Inch": {
+  "ok": true,
+  "title": "Ботинки Timberland Premium 6-Inch Waterproof TB0A64KD804 для детей, цвет: Горчич",
+  "color": "бежевый"
+ },
+ "Угги UGG Classic Short": {
+  "ok": true,
+  "title": "Ugg Classic Short ll Navy Blue, сапоги, угги купить в ugges.ru",
+  "color": "синий"
+ },
+ "Кеды Veja Campo": {
+  "ok": true,
+  "title": "CAMPO LEATHER WHITE BABE SILVER | VEJA",
+  "color": "светло-серый"
+ },
+ "Сумка Goyard Saint Louis": {
+  "ok": true,
+  "title": "Goyard White Canvas Goyardine Saint Louis GM Tote Bag w/ Insert For Sale at 1stD",
+  "color": "светло-серый"
+ },
+ "Сумка Jacquemus Le Bambino": {
+  "ok": true,
+  "title": "Buy JACQUEMUS Le Bambino white from £363.50 (December 2026) – Best Deals on idea",
+  "color": "белый"
+ },
+ "Шоппер Longchamp Le Pliage": {
+  "ok": true,
+  "title": "Longchamp Le Pliage Original M Tote Bag Pebble – складная сумка шоппер из перера",
+  "color": "светло-серый"
+ },
+ "Шапка белая Uniqlo": {
+  "ok": false
+ },
+ "Ремень с пряжкой Dr. Martens": {
+  "ok": true,
+  "title": "Туфли Мэри Джейн Dr. Martens с кожаным верхом и пряжкой для максимального комфор",
+  "color": "тёмно-серый"
+ },
+ "Шарф Burberry Check": {
+  "ok": false
+ },
+ "Шарф Acne Studios Canada": {
+  "ok": true,
+  "title": "Acne Studios | Canada Narrow Scarf | Cruise Fashion",
+  "color": "серый"
+ },
+ "Шарф Loro Piana Cashmere": {
+  "ok": true,
+  "title": "Loro Piana Cashmere Plaid Print Scarf - Red Scarves, Accessories - LOR230378 | T",
+  "color": "красный"
+ },
+ "Снуд Yohji Yamamoto": {
+  "ok": false
+ },
+ "Очки-капли Miu Miu": {
+  "ok": false
+ },
+ "Очки Jacques Marie Mage": {
+  "ok": false
+ },
+ "Цепь серебряная Vega": {
+  "ok": false
+ },
+ "Колье Mejuri Pearl": {
+  "ok": true,
+  "title": "Mejuri: For your pearl portfolio | Milled",
+  "color": "чёрный"
+ },
+ "Пирсинг-набор Urban Body": {
+  "ok": true,
+  "title": "Body Jewelry Plugs & Tunnels at Low Prices Online | UrbanBodyJewelry.com",
+  "color": "серый"
+ },
+ "Гольфы Pantherella": {
+  "ok": true,
+  "title": "Michael Andrews Bespoke | Pantherella Ultramarine Cotton Socks",
+  "color": "синий"
+ },
+ "Гетры Ballet": {
+  "ok": false
+ },
+ "Платье Selkie The Lover": {
+  "ok": false
+ },
+ "Платье Selkie Puff Dress": {
+  "ok": false
+ },
+ "Платье Miu Miu Mini Silk": {
+  "ok": false
+ },
+ "Платье Vivienne Westwood Mini Corset": {
+  "ok": true,
+  "title": "Vivienne Westwood Vintage F/W 1991 White Gold Boulle Satin 90s Corset Top For Sa",
+  "color": "светло-серый"
+ },
+ "Платье Rixo Floral": {
+  "ok": false
+ },
+ "Платье Reformation Juliette": {
+  "ok": false
+ },
+ "Платье Ganni Mesh": {
+  "ok": false
+ },
+ "Платье Miaou Cupid": {
+  "ok": false
+ },
+ "Платье Nasty Gal Milkmaid": {
+  "ok": false
+ },
+ "Платье LoveShackFancy Mini": {
+  "ok": false
+ },
+ "Платье House of CB Corset": {
+  "ok": false
+ },
+ "Платье Repetto Ballet Wrap": {
+  "ok": false
+ },
+ "Платье Simone Rocha Tulle": {
+  "ok": false
+ },
+ "Боди Capezio Camisole": {
+  "ok": false
+ },
+ "Купальник-боди Repetto": {
+  "ok": false
+ },
+ "Платье Doen Meadow": {
+  "ok": false
+ },
+ "Платье The Vampire's Wife": {
+  "ok": false
+ },
+ "Платье Ganni Cotton Poplin": {
+  "ok": true,
+  "title": "Cotton Poplin Gathered U-Neck Mini Dress Bright White | Ganni | Dame | Retro",
+  "color": "коричневый"
+ },
+ "Платье H&M Smocked": {
+  "ok": true,
+  "title": "Smocked Poplin Dress | H&M UAE",
+  "color": "синий"
+ },
+ "Платье Sézane Gaspard Wrap": {
+  "ok": false
+ },
+ "Платье Sézane Robe Lauren": {
+  "ok": true,
+  "title": "Robe Sézane 36 Coton Blanc ref.641582 - Joli Closet",
+  "color": "белый"
+ },
+ "Платье Zimmermann Matchmaker": {
+  "ok": false
+ },
+ "Платье Zimmermann Halliday": {
+  "ok": false
+ },
+ "Платье Free People Adella": {
+  "ok": false
+ },
+ "Платье Ulla Johnson Amina": {
+  "ok": false
+ },
+ "Платье Isabel Marant Étoile": {
+  "ok": false
+ },
+ "Платье Spell & The Gypsy": {
+  "ok": true,
+  "title": "Spell & The Gypsy Collective Paisley Print Long Dress - Purple Dresses, Clothing",
+  "color": "синий"
+ },
+ "Платье Mango Ethnic": {
+  "ok": false
+ },
+ "Платье Ganni Babaton": {
+  "ok": true,
+  "title": "Платье Ganni цвет разноцветный купить в ЦУМ OUTLET, арт. F9243/6491",
+  "color": "серый"
+ },
+ "Платье Henrik Vibskov": {
+  "ok": false
+ },
+ "Платье Reformation Vintage Floral": {
+  "ok": true,
+  "title": "Reformation Floral Print Mini Dress - Green Dresses, Clothing - WRFMN421237 | Th",
+  "color": "светло-серый"
+ },
+ "Платье Rixo Zelda": {
+  "ok": false
+ },
+ "Платье & Other Stories Puff Sleeve": {
+  "ok": true,
+  "title": "& OTHER STORIES Puff-Sleeve Mini Dress | endource",
+  "color": "тёмно-серый"
+ },
+ "Платье Collectif 50s Swing": {
+  "ok": false
+ },
+ "Платье Hell Bunny Dottie": {
+  "ok": false
+ },
+ "Платье Killstar Occult": {
+  "ok": false
+ },
+ "Платье Restyle Batwing": {
+  "ok": true,
+  "title": "Restyle Placas - Batwing, € 24,90",
+  "color": "чёрный"
+ },
+ "Платье Rick Owens Slip": {
+  "ok": false
+ },
+ "Платье Disturbia Sabbath": {
+  "ok": true,
+  "title": "DISTURBIA - Metalshop.se",
+  "color": "тёмно-серый"
+ },
+ "Платье Banned Reaper": {
+  "ok": false
+ },
+ "Платье Max Mara Manuela": {
+  "ok": false
+ },
+ "Платье Theory Sheath": {
+  "ok": true,
+  "title": "Theory Sheath Felted Wool-Cashmere Dress in Black Multi",
+  "color": "фиолетовый"
+ },
+ "Платье Diesel Cargo Mini": {
+  "ok": false
+ },
+ "Платье Meshki Mini": {
+  "ok": false
+ },
+ "Платье Motel Rocks Mini": {
+  "ok": false
+ },
+ "Платье COS Tailored": {
+  "ok": false
+ },
+ "Платье Urban Outfitters Plaid": {
+  "ok": false
+ },
+ "Платье Adidas Adicolor": {
+  "ok": true,
+  "title": "adidas Adicolor Classics 3-Stripes Maxi Dress - Black | adidas Australia",
+  "color": "чёрный"
+ },
+ "Платье Lululemon Court Crush": {
+  "ok": false
+ },
+ "Платье Margiela Artisanal": {
+  "ok": false
+ },
+ "Платье Rick Owens Tecuatl": {
+  "ok": false
+ },
+ "Платье Uniqlo Cotton": {
+  "ok": true,
+  "title": "Smooth Cotton Tiered Sleeveless Dress | UNIQLO US",
+  "color": "серый"
+ },
+ "Платье Zara Long": {
+  "ok": false
+ },
+ "Футболка Acne Studios Face": {
+  "ok": true,
+  "title": "Acne Studios Face Smile T-Shirt Black | END. (US)",
+  "color": "тёмно-серый"
+ },
+ "Футболка Stone Island Compass": {
+  "ok": true,
+  "title": "Stone Island - Синя футболка Light Compass L1S152100001S0363 купити в Symbol",
+  "color": "синий"
+ },
+ "Лонгслив Toteme": {
+  "ok": true,
+  "title": "Toteme - официальный интернет-магазин в России | Online-fashion.ru",
+  "color": "чёрный"
+ },
+ "Лонгслив Nike Dri-FIT": {
+  "ok": true,
+  "title": "Лонгслив Nike Pro Dri-FIT | DD1990-010",
+  "color": "чёрный"
+ },
+ "Худи Nike Club Fleece": {
+  "ok": false
+ },
+ "Свитшот Stone Island Crew": {
+  "ok": true,
+  "title": "Свитшот Stone Island купить на OZON по низкой цене (1758622262)",
+  "color": "чёрный"
+ },
+ "Свитер Toteme Wool": {
+  "ok": true,
+  "title": "Toteme - Wool and cotton turtleneck sweater Toteme",
+  "color": "тёмно-серый"
+ },
+ "Свитер Acne Studios Face Knit": {
+  "ok": false
+ },
+ "Свитер Lacoste V-Neck": {
+  "ok": true,
+  "title": "Lacoste V Neck Sweater | Dressinn",
+  "color": "синий"
+ },
+ "Свитер Diesel Knit": {
+  "ok": false
+ },
+ "Свитер Marni Striped": {
+  "ok": true,
+  "title": "MARNI - Striped Logo-Intarsia Wool Sweater - White Marni",
+  "color": "светло-серый"
+ },
+ "Свитер Sézane Barry": {
+  "ok": false
+ },
+ "Свитер Free People Chunky": {
+  "ok": false
+ },
+ "Кардиган Miu Miu Cashmere": {
+  "ok": false
+ },
+ "Кардиган Sézane Gaspard": {
+  "ok": false
+ },
+ "Кардиган COS Merino": {
+  "ok": false
+ },
+ "Рубашка Toteme Oversized": {
+  "ok": true,
+  "title": "TOTEME White Oversized Shirt Toteme",
+  "color": "белый"
+ },
+ "Рубашка L.L.Bean Flannel": {
+  "ok": false
+ },
+ "Рубашка Uniqlo Linen": {
+  "ok": false
+ },
+ "Рубашка Zara Poplin": {
+  "ok": true,
+  "title": "Zara Рубашка из поплина с подплечниками - Цвет морской синий - navy blue | 8626/",
+  "color": "фиолетовый"
+ },
+ "Рубашка Gant Oxford": {
+  "ok": false
+ },
+ "Рубашка Scotch & Soda Check": {
+  "ok": true,
+  "title": "Scotch & Soda Lightweight check overshirt - Brave",
+  "color": "голубой"
+ },
+ "Поло Stone Island Badge": {
+  "ok": false
+ },
+ "Боди Wolford Colorado": {
+  "ok": false
+ },
+ "Боди Zara Rib": {
+  "ok": false
+ },
+ "Топ Free People Bralette": {
+  "ok": false
+ },
+ "Топ Ganni Mesh": {
+  "ok": false
+ },
+ "Топ Miu Miu Knit": {
+  "ok": false
+ },
+ "Топ COS Ribbed": {
+  "ok": false
+ },
+ "Майка Calvin Klein Logo": {
+  "ok": false
+ },
+ "Майка Diesel Logo": {
+  "ok": true,
+  "title": "Хлопковая майка DIESEL черного цвета купить в интернет-магазине ЦУМ, арт. A19908",
+  "color": "тёмно-серый"
+ },
+ "Майка Nike Air": {
+  "ok": true,
+  "title": "Nike Air Force White Sneaker | KLAIM",
+  "color": "светло-серый"
+ },
+ "Блуза Sézane Chloé": {
+  "ok": true,
+  "title": "Blouse Sézane Rose taille 36 FR en Viscose - 73852333",
+  "color": "бордо"
+ },
+ "Блуза Zara Satin": {
+  "ok": false
+ },
+ "Блуза The Row Silk": {
+  "ok": false
+ },
+ "Блуза Ganni Collar": {
+  "ok": false
+ },
+ "Жилет Suitsupply Wool": {
+  "ok": false
+ }
+}

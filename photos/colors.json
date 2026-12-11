@@ -1,9 +1,8 @@
 {
  "Футболка Gildan Hammer Boxy": {
-  "c": "оранжевый",
+  "c": "коричневый",
   "accent": null,
-  "neutral": false,
-  "share": 0.43,
+  "share": 0.817,
   "confident": true
  },
  "Футболка Uniqlo U Crew Neck": {
@@ -14,10 +13,9 @@
   "confident": true
  },
  "Футболка Nike Sportswear Club": {
-  "c": "розовый",
-  "accent": null,
-  "neutral": false,
-  "share": 0.48,
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.511,
   "confident": true
  },
  "Футболка Carhartt WIP Chase": {
@@ -56,10 +54,9 @@
   "confident": true
  },
  "Рубашка Uniqlo Oxford": {
-  "c": "синий",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.54,
+  "share": 0.487,
   "confident": true
  },
  "Рубашка Charles Tyrwhitt Non-Iron": {
@@ -84,24 +81,21 @@
   "confident": true
  },
  "Рубашка Massimo Dutti Slim Linen": {
-  "c": "светло-серый",
+  "c": "коричневый",
   "accent": null,
-  "neutral": true,
-  "share": 0.63,
+  "share": 0.553,
   "confident": true
  },
  "Рубашка Ganni Cotton Poplin": {
-  "c": "фиолетовый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": false,
-  "share": 0.68,
+  "share": 0.666,
   "confident": true
  },
  "Рубашка в клетку L.L.Bean Flannel": {
-  "c": "тёмно-серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.47,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.445,
   "confident": true
  },
  "Рубашка Dickies Sherman Flannel": {
@@ -112,10 +106,9 @@
   "confident": true
  },
  "Худи Champion Reverse Weave": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.55,
+  "c": "синий",
+  "accent": null,
+  "share": 0.611,
   "confident": true
  },
  "Худи Carhartt WIP Hooded Chase": {
@@ -147,17 +140,15 @@
   "confident": true
  },
  "Свитшот Acne Studios Face": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.5,
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.535,
   "confident": true
  },
  "Свитшот Comme des Garçons PLAY Heart": {
-  "c": "оливковый",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.74,
+  "share": 0.811,
   "confident": true
  },
  "Водолазка Uniqlo Heattech": {
@@ -196,10 +187,9 @@
   "confident": true
  },
  "Поло Fred Perry M12": {
-  "c": "коричневый",
-  "accent": null,
-  "neutral": false,
-  "share": 0.49,
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.772,
   "confident": true
  },
  "Кардиган Maison Margiela четырёхшовный": {
@@ -224,17 +214,15 @@
   "confident": true
  },
  "Джемпер Pringle of Scotland": {
-  "c": "зелёный",
-  "accent": "зелёный",
-  "neutral": false,
-  "share": 0.46,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.781,
   "confident": true
  },
  "Свитер Loro Piana Cashmere": {
-  "c": "бежевый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.92,
+  "share": 0.849,
   "confident": true
  },
  "Свитер Brunello Cucinelli": {
@@ -247,8 +235,7 @@
  "Свитер Vince Cashmere": {
   "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.52,
+  "share": 0.476,
   "confident": true
  },
  "Свитер с узором Barbour Fair Isle": {
@@ -266,25 +253,22 @@
   "confident": true
  },
  "Свитер Rick Owens Wool Knit": {
-  "c": "бежевый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.95,
+  "share": 0.603,
   "confident": true
  },
  "Куртка-бомбер Alpha Industries MA-1": {
-  "c": "бежевый",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.63,
+  "share": 0.69,
   "confident": true
  },
  "Куртка The North Face Nuptse": {
-  "c": null,
-  "accent": null,
-  "neutral": true,
-  "share": 0.37,
-  "confident": false
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.703,
+  "confident": true
  },
  "Пуховик Moncler Maya": {
   "c": "чёрный",
@@ -296,8 +280,7 @@
  "Пуховик Uniqlo Ultra Light Down": {
   "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.58,
+  "share": 0.601,
   "confident": true
  },
  "Кожаная куртка Schott NYC Perfecto": {
@@ -330,9 +313,8 @@
  },
  "Джинсовая куртка Wrangler Heritage": {
   "c": "синий",
-  "accent": null,
-  "neutral": false,
-  "share": 0.56,
+  "accent": "синий",
+  "share": 0.63,
   "confident": true
  },
  "Тренч Burberry Kensington": {
@@ -364,24 +346,21 @@
   "confident": true
  },
  "Пальто Uniqlo Wool Cashmere": {
-  "c": "коричневый",
+  "c": "синий",
   "accent": null,
-  "neutral": false,
-  "share": 0.86,
+  "share": 0.521,
   "confident": true
  },
  "Пальто Harris Tweed Classic": {
-  "c": null,
+  "c": "коричневый",
   "accent": null,
-  "neutral": true,
-  "share": 0.39,
-  "confident": false
+  "share": 0.798,
+  "confident": true
  },
  "Куртка Barbour Bedale": {
-  "c": "тёмно-серый",
+  "c": "хаки",
   "accent": null,
-  "neutral": true,
-  "share": 0.51,
+  "share": 0.894,
   "confident": true
  },
  "Блейзер Sébline Deconstructed": {
@@ -441,31 +420,27 @@
   "confident": true
  },
  "Шуба искусственная Stand Studio": {
-  "c": null,
-  "accent": "оранжевый",
-  "neutral": true,
-  "share": 0.36,
-  "confident": false
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.522,
+  "confident": true
  },
  "Джинсы Levi's 501 Original": {
-  "c": "светло-серый",
+  "c": "коричневый",
   "accent": null,
-  "neutral": true,
-  "share": 0.52,
+  "share": 0.664,
   "confident": true
  },
  "Джинсы Levi's 511 Slim": {
-  "c": "тёмно-серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.6,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.554,
   "confident": true
  },
  "Джинсы Levi's 501 '90s": {
-  "c": "голубой",
-  "accent": null,
-  "neutral": false,
-  "share": 0.47,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.435,
   "confident": true
  },
  "Джинсы Acne Studios 2021M": {
@@ -478,22 +453,19 @@
  "Джинсы Acne Studios 1996": {
   "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.55,
+  "share": 0.602,
   "confident": true
  },
  "Джинсы Wrangler Texas": {
   "c": "синий",
-  "accent": null,
-  "neutral": false,
-  "share": 0.72,
-  "confident": true
+  "accent": "синий",
+  "share": 0.419,
+  "confident": false
  },
  "Джинсы Diesel Kake": {
-  "c": "чёрный",
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.64,
+  "share": 0.611,
   "confident": true
  },
  "Джинсы Balenciaga Baggy": {
@@ -504,24 +476,21 @@
   "confident": true
  },
  "Джинсы рваные R13 Boyfriend": {
-  "c": "оранжевый",
+  "c": "розовый",
   "accent": null,
-  "neutral": false,
-  "share": 0.59,
+  "share": 0.465,
   "confident": true
  },
  "Джинсы Uniqlo Selvedge Regular": {
-  "c": "тёмно-серый",
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.55,
+  "share": 0.482,
   "confident": true
  },
  "Чиносы Dickies 874 Work Pant": {
-  "c": "синий",
+  "c": "чёрный",
   "accent": null,
-  "neutral": false,
-  "share": 0.44,
+  "share": 0.766,
   "confident": true
  },
  "Чиносы Ralph Lauren Slim Fit": {
@@ -546,10 +515,9 @@
   "confident": true
  },
  "Брюки с защипами COS Tailored": {
-  "c": "тёмно-серый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.82,
+  "share": 0.707,
   "confident": true
  },
  "Брюки карго Carhartt WIP Aviation": {
@@ -609,10 +577,9 @@
   "confident": true
  },
  "Юбка-карго Stüssy": {
-  "c": "бирюзовый",
-  "accent": "бирюзовый",
-  "neutral": false,
-  "share": 0.44,
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.504,
   "confident": true
  },
  "Юбка-карандаш Theory": {
@@ -644,10 +611,9 @@
   "confident": true
  },
  "Платье COS Maxi Slip": {
-  "c": "оливковый",
+  "c": "тёмно-серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.66,
+  "share": 0.548,
   "confident": true
  },
  "Платье The Row Bateau": {
@@ -672,17 +638,15 @@
   "confident": false
  },
  "Сарафан в цветочек Ganni": {
-  "c": "оранжевый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": false,
-  "share": 0.67,
+  "share": 0.557,
   "confident": true
  },
  "Платье Altuzarra Wrap": {
   "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.44,
+  "share": 0.537,
   "confident": true
  },
  "Шорты Dickies 42283": {
@@ -693,10 +657,9 @@
   "confident": true
  },
  "Шорты Patagonia Baggies": {
-  "c": "коричневый",
-  "accent": "коричневый",
-  "neutral": false,
-  "share": 0.94,
+  "c": "красный",
+  "accent": null,
+  "share": 0.586,
   "confident": true
  },
  "Кроссовки Nike Air Force 1 '07": {
@@ -707,25 +670,22 @@
   "confident": true
  },
  "Кроссовки Nike Dunk Low": {
-  "c": null,
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.38,
+  "share": 0.388,
   "confident": false
  },
  "Кроссовки adidas Samba OG": {
-  "c": "тёмно-серый",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.43,
+  "share": 0.478,
   "confident": true
  },
  "Кроссовки adidas Gazelle": {
-  "c": "серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.6,
-  "confident": true
+  "c": "светло-серый",
+  "accent": "бирюзовый",
+  "share": 0.412,
+  "confident": false
  },
  "Кроссовки New Balance 550": {
   "c": null,
@@ -742,24 +702,21 @@
   "confident": true
  },
  "Кроссовки Salomon XT-6": {
-  "c": "тёмно-серый",
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.58,
+  "share": 0.48,
   "confident": true
  },
  "Кроссовки Asics Gel-1130": {
-  "c": null,
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.41,
-  "confident": false
+  "share": 0.712,
+  "confident": true
  },
  "Кроссовки Converse Chuck 70": {
-  "c": "оливковый",
+  "c": "бежевый",
   "accent": null,
-  "neutral": false,
-  "share": 0.49,
+  "share": 0.501,
   "confident": true
  },
  "Кеды Vans Old Skool": {
@@ -784,24 +741,21 @@
   "confident": true
  },
  "Кроссовки Puma Speedcat": {
-  "c": "чёрный",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.69,
+  "share": 0.551,
   "confident": true
  },
  "Ботинки Dr. Martens 1460": {
-  "c": "чёрный",
+  "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.71,
+  "share": 0.717,
   "confident": true
  },
  "Ботинки Dr. Martens Jadon": {
-  "c": "чёрный",
+  "c": "коричневый",
   "accent": null,
-  "neutral": true,
-  "share": 0.68,
+  "share": 0.471,
   "confident": true
  },
  "Ботинки Solovair Derby": {
@@ -812,11 +766,10 @@
   "confident": true
  },
  "Ботинки Timberland 6-Inch": {
-  "c": null,
-  "accent": "оранжевый",
-  "neutral": true,
-  "share": 0.39,
-  "confident": false
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.759,
+  "confident": true
  },
  "Ботинки Blundstone 550": {
   "c": "тёмно-серый",
@@ -925,9 +878,8 @@
  },
  "Сандалии Birkenstock Arizona": {
   "c": "коричневый",
-  "accent": "коричневый",
-  "neutral": false,
-  "share": 0.69,
+  "accent": null,
+  "share": 0.575,
   "confident": true
  },
  "Сандалии Dr. Martens Blaire": {
@@ -945,10 +897,9 @@
   "confident": true
  },
  "Угги UGG Classic Short": {
-  "c": "оранжевый",
+  "c": "синий",
   "accent": null,
-  "neutral": false,
-  "share": 0.43,
+  "share": 0.72,
   "confident": true
  },
  "Кроссовки On Cloud 5": {
@@ -959,11 +910,10 @@
   "confident": true
  },
  "Кеды Veja Campo": {
-  "c": null,
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.39,
-  "confident": false
+  "share": 0.567,
+  "confident": true
  },
  "Сумка Hermès Kelly": {
   "c": "синий",
@@ -987,10 +937,9 @@
   "confident": true
  },
  "Сумка Goyard Saint Louis": {
-  "c": "тёмно-серый",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.46,
+  "share": 0.49,
   "confident": true
  },
  "Кросс-боди COS Leather": {
@@ -1015,17 +964,15 @@
   "confident": true
  },
  "Сумка Jacquemus Le Bambino": {
-  "c": "оливковый",
-  "accent": "жёлтый",
-  "neutral": false,
-  "share": 0.45,
+  "c": "белый",
+  "accent": null,
+  "share": 0.456,
   "confident": true
  },
  "Шоппер Longchamp Le Pliage": {
-  "c": "коричневый",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.59,
+  "share": 0.802,
   "confident": true
  },
  "Сумка Prada Re-Edition": {
@@ -1106,10 +1053,9 @@
   "confident": true
  },
  "Ремень с пряжкой Dr. Martens": {
-  "c": "чёрный",
-  "accent": "коричневый",
-  "neutral": true,
-  "share": 0.45,
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.468,
   "confident": true
  },
  "Ремень Ralph Lauren Reversible": {
@@ -1127,18 +1073,16 @@
   "confident": true
  },
  "Шарф Acne Studios Canada": {
-  "c": "коричневый",
+  "c": "серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.75,
+  "share": 0.51,
   "confident": true
  },
  "Шарф Loro Piana Cashmere": {
-  "c": null,
+  "c": "красный",
   "accent": null,
-  "neutral": true,
-  "share": 0.36,
-  "confident": false
+  "share": 0.579,
+  "confident": true
  },
  "Снуд Yohji Yamamoto": {
   "c": "чёрный",
@@ -1204,17 +1148,15 @@
   "confident": true
  },
  "Колье Mejuri Pearl": {
-  "c": "оранжевый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": false,
-  "share": 0.58,
-  "confident": true
+  "share": 0.335,
+  "confident": false
  },
  "Пирсинг-набор Urban Body": {
-  "c": "розовый",
-  "accent": "оранжевый",
-  "neutral": false,
-  "share": 0.52,
+  "c": "серый",
+  "accent": null,
+  "share": 0.443,
   "confident": true
  },
  "Часы Casio G-Shock DW-5600": {
@@ -1281,10 +1223,9 @@
   "confident": true
  },
  "Гольфы Pantherella": {
-  "c": "чёрный",
-  "accent": null,
-  "neutral": true,
-  "share": 0.65,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.537,
   "confident": true
  },
  "Носки Nike Everyday": {
@@ -1323,10 +1264,9 @@
   "confident": true
  },
  "Платье Vivienne Westwood Mini Corset": {
-  "c": "чёрный",
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.64,
+  "share": 0.776,
   "confident": true
  },
  "Платье Rixo Floral": {
@@ -1463,11 +1403,10 @@
   "confident": true
  },
  "Платье Ganni Cotton Poplin": {
-  "c": "чёрный",
-  "accent": null,
-  "neutral": true,
-  "share": 0.66,
-  "confident": true
+  "c": "коричневый",
+  "accent": "красный",
+  "share": 0.383,
+  "confident": false
  },
  "Сарафан Uniqlo Linen": {
   "c": "красный",
@@ -1477,10 +1416,9 @@
   "confident": true
  },
  "Платье H&M Smocked": {
-  "c": "чёрный",
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.73,
+  "share": 0.563,
   "confident": true
  },
  "Платье Sézane Gaspard Wrap": {
@@ -1491,11 +1429,10 @@
   "confident": true
  },
  "Платье Sézane Robe Lauren": {
-  "c": null,
+  "c": "белый",
   "accent": null,
-  "neutral": true,
-  "share": 0.41,
-  "confident": false
+  "share": 0.753,
+  "confident": true
  },
  "Платье Zimmermann Matchmaker": {
   "c": null,
@@ -1533,10 +1470,9 @@
   "confident": true
  },
  "Платье Spell & The Gypsy": {
-  "c": "коричневый",
-  "accent": "коричневый",
-  "neutral": false,
-  "share": 0.44,
+  "c": "синий",
+  "accent": null,
+  "share": 0.461,
   "confident": true
  },
  "Платье Mango Ethnic": {
@@ -1561,10 +1497,9 @@
   "confident": true
  },
  "Платье Ganni Babaton": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.52,
+  "c": "серый",
+  "accent": null,
+  "share": 0.554,
   "confident": true
  },
  "Платье Stine Goya": {
@@ -1582,11 +1517,10 @@
   "confident": true
  },
  "Платье Reformation Vintage Floral": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.52,
-  "confident": true
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.392,
+  "confident": false
  },
  "Платье The Vampire's Wife Falconetti": {
   "c": "красный",
@@ -1605,8 +1539,7 @@
  "Платье & Other Stories Puff Sleeve": {
   "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.54,
+  "share": 0.499,
   "confident": true
  },
  "Платье Collectif 50s Swing": {
@@ -1631,17 +1564,15 @@
   "confident": true
  },
  "Платье Killstar Occult": {
-  "c": null,
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.37,
-  "confident": false
+  "share": 0.627,
+  "confident": true
  },
  "Платье Restyle Batwing": {
   "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.65,
+  "share": 0.475,
   "confident": true
  },
  "Платье Black Milk Mesh": {
@@ -1675,8 +1606,7 @@
  "Платье Disturbia Sabbath": {
   "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.66,
+  "share": 0.475,
   "confident": true
  },
  "Платье Banned Reaper": {
@@ -1715,10 +1645,9 @@
   "confident": true
  },
  "Платье Theory Sheath": {
-  "c": "синий",
+  "c": "фиолетовый",
   "accent": null,
-  "neutral": false,
-  "share": 0.5,
+  "share": 0.538,
   "confident": true
  },
  "Платье Joseph Silk": {
@@ -1820,10 +1749,9 @@
   "confident": false
  },
  "Платье Adidas Adicolor": {
-  "c": "бежевый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.46,
+  "share": 0.463,
   "confident": true
  },
  "Платье Lululemon Court Crush": {
@@ -1876,10 +1804,9 @@
   "confident": true
  },
  "Платье Uniqlo Cotton": {
-  "c": "синий",
+  "c": "серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.62,
+  "share": 0.476,
   "confident": true
  },
  "Платье H&M Jersey": {
@@ -1897,10 +1824,9 @@
   "confident": true
  },
  "Футболка Acne Studios Face": {
-  "c": "фиолетовый",
-  "accent": "фиолетовый",
-  "neutral": false,
-  "share": 0.72,
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.715,
   "confident": true
  },
  "Футболка Comme des Garçons Play": {
@@ -1911,10 +1837,9 @@
   "confident": true
  },
  "Футболка Stone Island Compass": {
-  "c": "тёмно-серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.67,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.865,
   "confident": true
  },
  "Футболка Supreme Box Logo": {
@@ -1953,10 +1878,9 @@
   "confident": true
  },
  "Лонгслив Toteme": {
-  "c": "красный",
+  "c": "чёрный",
   "accent": null,
-  "neutral": false,
-  "share": 0.63,
+  "share": 0.629,
   "confident": true
  },
  "Лонгслив COS Ribbed": {
@@ -1969,8 +1893,7 @@
  "Лонгслив Nike Dri-FIT": {
   "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.49,
+  "share": 0.569,
   "confident": true
  },
  "Худи Nike Club Fleece": {
@@ -2009,10 +1932,9 @@
   "confident": true
  },
  "Свитшот Stone Island Crew": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.44,
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.555,
   "confident": true
  },
  "Свитшот Champion Script": {
@@ -2037,10 +1959,9 @@
   "confident": true
  },
  "Свитер Toteme Wool": {
-  "c": "чёрный",
+  "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.8,
+  "share": 0.524,
   "confident": true
  },
  "Свитер Acne Studios Face Knit": {
@@ -2058,10 +1979,9 @@
   "confident": true
  },
  "Свитер Lacoste V-Neck": {
-  "c": "розовый",
-  "accent": "розовый",
-  "neutral": false,
-  "share": 0.82,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.853,
   "confident": true
  },
  "Свитер Gant Cotton": {
@@ -2079,10 +1999,9 @@
   "confident": true
  },
  "Свитер Marni Striped": {
-  "c": "бордо",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.49,
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.557,
   "confident": true
  },
  "Свитер Kenzo Tiger": {
@@ -2156,10 +2075,9 @@
   "confident": true
  },
  "Рубашка Toteme Oversized": {
-  "c": "жёлтый",
+  "c": "белый",
   "accent": null,
-  "neutral": false,
-  "share": 0.44,
+  "share": 0.442,
   "confident": true
  },
  "Рубашка L.L.Bean Flannel": {
@@ -2198,10 +2116,9 @@
   "confident": true
  },
  "Рубашка Zara Poplin": {
-  "c": "бежевый",
+  "c": "фиолетовый",
   "accent": null,
-  "neutral": true,
-  "share": 0.48,
+  "share": 0.481,
   "confident": true
  },
  "Рубашка Hugo Boss Slim": {
@@ -2219,10 +2136,9 @@
   "confident": true
  },
  "Рубашка Scotch & Soda Check": {
-  "c": "бордо",
+  "c": "голубой",
   "accent": null,
-  "neutral": false,
-  "share": 0.56,
+  "share": 0.469,
   "confident": true
  },
  "Поло Sunspel Riviera": {
@@ -2296,24 +2212,21 @@
   "confident": true
  },
  "Майка Diesel Logo": {
-  "c": "бежевый",
+  "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.92,
+  "share": 0.953,
   "confident": true
  },
  "Майка Nike Air": {
-  "c": "тёмно-серый",
-  "accent": "оранжевый",
-  "neutral": true,
-  "share": 0.57,
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.606,
   "confident": true
  },
  "Блуза Sézane Chloé": {
-  "c": "коричневый",
-  "accent": null,
-  "neutral": false,
-  "share": 0.44,
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.464,
   "confident": true
  },
  "Блуза Zara Satin": {
@@ -3212,10 +3125,9 @@
   "confident": true
  },
  "Кроссовки Nike Air Max 90": {
-  "c": "тёмно-серый",
+  "c": "чёрный",
   "accent": null,
-  "neutral": true,
-  "share": 0.5,
+  "share": 0.689,
   "confident": true
  },
  "Кроссовки Nike Air Max 95": {
@@ -3226,17 +3138,15 @@
   "confident": true
  },
  "Кроссовки adidas Superstar": {
-  "c": "чёрный",
+  "c": "синий",
   "accent": null,
-  "neutral": true,
-  "share": 0.51,
+  "share": 0.608,
   "confident": true
  },
  "Кроссовки New Balance 574": {
-  "c": "синий",
-  "accent": "синий",
-  "neutral": false,
-  "share": 0.59,
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.615,
   "confident": true
  },
  "Кеды Converse Chuck Taylor 70": {
@@ -3247,10 +3157,9 @@
   "confident": true
  },
  "Кеды Vans Authentic": {
-  "c": "красный",
-  "accent": "красный",
-  "neutral": false,
-  "share": 0.56,
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.563,
   "confident": true
  },
  "Кеды Puma Suede": {
@@ -3394,10 +3303,9 @@
   "confident": true
  },
  "Ботинки Caterpillar Colorado": {
-  "c": "коричневый",
-  "accent": "коричневый",
-  "neutral": false,
-  "share": 0.7,
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.492,
   "confident": true
  },
  "Ботинки Chelsea Vagabond": {
@@ -7241,10 +7149,9 @@
   "confident": true
  },
  "Кроссовки Nike Cortez": {
-  "c": "белый",
+  "c": "тёмно-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.53,
+  "share": 0.59,
   "confident": true
  },
  "Кроссовки Nike Blazer Mid": {
@@ -7269,10 +7176,9 @@
   "confident": true
  },
  "Кроссовки adidas Campus 00s": {
-  "c": "тёмно-серый",
-  "accent": null,
-  "neutral": true,
-  "share": 0.53,
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.496,
   "confident": true
  },
  "Кроссовки adidas Country OG": {
@@ -7290,18 +7196,16 @@
   "confident": true
  },
  "Кроссовки New Balance 2002R": {
-  "c": "синий",
+  "c": "серый",
   "accent": null,
-  "neutral": false,
-  "share": 0.49,
+  "share": 0.482,
   "confident": true
  },
  "Кроссовки New Balance 9060": {
-  "c": null,
+  "c": "светло-серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.36,
-  "confident": false
+  "share": 0.718,
+  "confident": true
  },
  "Кроссовки New Balance 327": {
   "c": "тёмно-серый",
@@ -7340,9 +7244,8 @@
  },
  "Кроссовки Salomon Speedcross": {
   "c": "фиолетовый",
-  "accent": null,
-  "neutral": false,
-  "share": 0.52,
+  "accent": "фиолетовый",
+  "share": 0.519,
   "confident": true
  },
  "Кроссовки Saucony ProGrid": {
@@ -7353,17 +7256,15 @@
   "confident": false
  },
  "Кроссовки Veja V-10": {
-  "c": "оливковый",
+  "c": "синий",
   "accent": null,
-  "neutral": false,
-  "share": 0.52,
-  "confident": true
+  "share": 0.402,
+  "confident": false
  },
  "Кроссовки Veja Campo": {
-  "c": "оранжевый",
+  "c": "белый",
   "accent": null,
-  "neutral": false,
-  "share": 0.45,
+  "share": 0.607,
   "confident": true
  },
  "Кроссовки Common Projects Achilles": {
@@ -7437,10 +7338,9 @@
   "confident": false
  },
  "Кеды Converse Run Star Hike": {
-  "c": "бежевый",
+  "c": "белый",
   "accent": null,
-  "neutral": true,
-  "share": 0.48,
+  "share": 0.462,
   "confident": true
  },
  "Кеды Vans Knu Skool": {
@@ -7514,10 +7414,9 @@
   "confident": true
  },
  "Ботинки Timberland Euro Hiker": {
-  "c": "бордо",
+  "c": "коричневый",
   "accent": null,
-  "neutral": false,
-  "share": 0.68,
+  "share": 0.666,
   "confident": true
  },
  "Ботинки Grenson Fred": {
@@ -7549,17 +7448,15 @@
   "confident": true
  },
  "Ботинки Birkenstock Boston Clog": {
-  "c": "оранжевый",
+  "c": "коричневый",
   "accent": null,
-  "neutral": false,
-  "share": 0.61,
+  "share": 0.499,
   "confident": true
  },
  "Ботинки Crocs Classic Clog": {
-  "c": "чёрный",
+  "c": "серый",
   "accent": null,
-  "neutral": true,
-  "share": 0.53,
+  "share": 0.518,
   "confident": true
  },
  "Ботинки Balenciaga Crocs": {
@@ -8270,11 +8167,10 @@
   "confident": true
  },
  "Серьги Mejuri Hoops": {
-  "c": null,
-  "accent": "оранжевый",
-  "neutral": true,
-  "share": 0.41,
-  "confident": false
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.497,
+  "confident": true
  },
  "Колье Monica Vinader": {
   "c": "бежевый",
@@ -10121,6 +10017,4716 @@
   "c": "синий",
   "accent": null,
   "share": 0.526,
+  "confident": true
+ },
+ "Куртка Avangard на замках Y2K": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.637,
+  "confident": true
+ },
+ "Бомбер Chrome Hearts с мехом": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.601,
+  "confident": true
+ },
+ "Косуха кожаная Archive": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.494,
+  "confident": true
+ },
+ "Куртка аляска Opium Archive": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.366,
+  "confident": false
+ },
+ "Джинсы bootcut Indie Sleaze": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.603,
+  "confident": true
+ },
+ "Футболка Archive Opium": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.473,
+  "confident": true
+ },
+ "Шапка Opium Archive": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.621,
+  "confident": true
+ },
+ "Кепка у2к архив": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.776,
+  "confident": true
+ },
+ "Сумка-багет Y2K принт": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.655,
+  "confident": true
+ },
+ "Сумка Y2K винил Archive": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.422,
+  "confident": true
+ },
+ "Очки узкие Y2K": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.486,
+  "confident": true
+ },
+ "Ремень кожаный винтажный": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.401,
+  "confident": false
+ },
+ "Куртка Chevignon натуральная кожа": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.45,
+  "confident": true
+ },
+ "Куртка Chevignon Legend Label": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.655,
+  "confident": true
+ },
+ "Куртка Adidas 90-х": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.524,
+  "confident": true
+ },
+ "Куртка Levi's бомбер XXL": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.806,
+  "confident": true
+ },
+ "Бомбер в клетку ASOS": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Олимпийка Adidas 90-х": {
+  "c": "розовый",
+  "accent": "бордо",
+  "share": 0.562,
+  "confident": true
+ },
+ "Куртка кожаная Japan Archive": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.638,
+  "confident": true
+ },
+ "Пуховик Alaska Yohji Type": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.494,
+  "confident": true
+ },
+ "Футболка 20471120 Avangard": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.811,
+  "confident": true
+ },
+ "Джинсы мятые bootcut Y2K": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.54,
+  "confident": true
+ },
+ "Куртка Chevignon Redskins 90": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.464,
+  "confident": true
+ },
+ "Бомбер авиатор зимний": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.548,
+  "confident": true
+ },
+ "Футболка Archive Wash": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.555,
+  "confident": true
+ },
+ "Куртка кожаная косуха 90-х": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Куртка Bieraodio Y2K": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.621,
+  "confident": true
+ },
+ "Куртка кожаная 90-х": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.644,
+  "confident": true
+ },
+ "Куртка кожаная с мехом 90-х": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.491,
+  "confident": true
+ },
+ "Пальто драповое 80-х": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.867,
+  "confident": true
+ },
+ "Куртка кожаная Levi's 567 90s": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.578,
+  "confident": true
+ },
+ "Куртка Manifacturer In Pelle 90-е": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.611,
+  "confident": true
+ },
+ "Куртка кожаная винтажная 90-х": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Куртка кожаная с мехом волка Archive": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.675,
+  "confident": true
+ },
+ "Куртка кожаная Indie Sleaze Archive": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.433,
+  "confident": true
+ },
+ "Джинсы клёш дырявые Y2K": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.542,
+  "confident": true
+ },
+ "Джинсы клеш чёрные Zara Type": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.712,
+  "confident": true
+ },
+ "Футболка Hatsune Miku Y2K": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.815,
+  "confident": true
+ },
+ "Футболка Deftones Archive": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.516,
+  "confident": true
+ },
+ "Худи Mastermind Playboy Y2K": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.845,
+  "confident": true
+ },
+ "Зип худи Nipless архив": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.595,
+  "confident": true
+ },
+ "Зип худи Supreme розовое": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.903,
+  "confident": true
+ },
+ "Кроссовки Adidas Vintage": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.451,
+  "confident": true
+ },
+ "Кроссовки Adidas Bounce Y2K": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.538,
+  "confident": true
+ },
+ "Кроссовки Adidas Climacool 2003": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.52,
+  "confident": true
+ },
+ "Кроссовки Buffalo London": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.717,
+  "confident": true
+ },
+ "Ботинки Buffalo на платформе": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.54,
+  "confident": true
+ },
+ "Джинсы клеш bootcut Jaded Type": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.608,
+  "confident": true
+ },
+ "Юбка вельветовая годе Y2K": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.765,
+  "confident": true
+ },
+ "Худи Champion архив": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.587,
+  "confident": true
+ },
+ "Худи Rolling Stones леопард": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.806,
+  "confident": true
+ },
+ "Свитшот Scooby-Doo Y2K": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.577,
+  "confident": true
+ },
+ "Платье Nike NSW Swoosh": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.49,
+  "confident": true
+ },
+ "Платье adidas WOW Dress Pro": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.552,
+  "confident": true
+ },
+ "Платье Billabong чёрное": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.487,
+  "confident": true
+ },
+ "Платье Roxy спортивное": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.742,
+  "confident": true
+ },
+ "Платье EA7 Tennis Dynamic": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.813,
+  "confident": true
+ },
+ "Платье Under Armour Motion": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.386,
+  "confident": false
+ },
+ "Сумка Mango Diana": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.57,
+  "confident": true
+ },
+ "Сумка Mango Baya": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.618,
+  "confident": true
+ },
+ "Сумка Mango Cannes": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.467,
+  "confident": true
+ },
+ "Сумка Mango Lienzo": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.58,
+  "confident": true
+ },
+ "Сумка Mango Val кросс-боди": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.465,
+  "confident": true
+ },
+ "Сумка Mango Twiggy": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.667,
+  "confident": true
+ },
+ "Сумка Mango Pengo": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.643,
+  "confident": true
+ },
+ "Сумка Mango Loir": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.588,
+  "confident": true
+ },
+ "Куртка кожаная с шипами Alt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.506,
+  "confident": true
+ },
+ "Плащ чёрный с клёпками": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.698,
+  "confident": true
+ },
+ "Куртка Killstar Coffin": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.861,
+  "confident": true
+ },
+ "Кардиган длинный сетчатый": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.765,
+  "confident": true
+ },
+ "Куртка с капюшоном Techno": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.627,
+  "confident": true
+ },
+ "Пальто-халат чёрное": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.672,
+  "confident": true
+ },
+ "Тренч бежевый с поясом": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.7,
+  "confident": true
+ },
+ "Кардиган мохеровый пудровый": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.49,
+  "confident": true
+ },
+ "Пальто-кокон молочное": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.651,
+  "confident": true
+ },
+ "Платье-комбинация с кружевом": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.47,
+  "confident": true
+ },
+ "Платье слип чёрное": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.604,
+  "confident": true
+ },
+ "Платье бархатное винтаж": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.882,
+  "confident": true
+ },
+ "Платье 90-х вечернее": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Куртка кроп розовая": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.465,
+  "confident": true
+ },
+ "Пальто с меховым воротом": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.7,
+  "confident": true
+ },
+ "Болеро кружевное": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.427,
+  "confident": true
+ },
+ "Костюм из 90-х кружевной": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.6,
+  "confident": true
+ },
+ "Платье-футболка оверсайз": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.604,
+  "confident": true
+ },
+ "Платье Carhartt WIP": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.627,
+  "confident": true
+ },
+ "Платье Nike Air": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.49,
+  "confident": true
+ },
+ "Платье готическое кружевное": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.781,
+  "confident": true
+ },
+ "Платье летучая мышь": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.555,
+  "confident": true
+ },
+ "Сумка Jean Paul Gaultier винтаж": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.569,
+  "confident": true
+ },
+ "Сумка Vivienne Westwood архив": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.628,
+  "confident": true
+ },
+ "Сумка архивная Bimbo": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.492,
+  "confident": true
+ },
+ "Сумка Paul Costelloe": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.462,
+  "confident": true
+ },
+ "Сумка Lacoste винтаж": {
+  "c": "зелёный",
+  "accent": "зелёный",
+  "share": 0.577,
+  "confident": true
+ },
+ "Брюки карго с ремнями": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.819,
+  "confident": true
+ },
+ "Брюки кожаные чёрные": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.433,
+  "confident": true
+ },
+ "Юбка с шипами": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.703,
+  "confident": true
+ },
+ "Джинсы чёрные рваные": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.631,
+  "confident": true
+ },
+ "Платье тартан мини": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.456,
+  "confident": true
+ },
+ "Платье с булавками": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.485,
+  "confident": true
+ },
+ "Платье сетка чёрное": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.744,
+  "confident": true
+ },
+ "Сарафан кожаный": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.643,
+  "confident": true
+ },
+ "Платье-поло Ralph Lauren": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Платье Tommy Hilfiger": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.701,
+  "confident": true
+ },
+ "Платье в клетку с воротником": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.56,
+  "confident": true
+ },
+ "Платье трикотажное с гольфом": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.801,
+  "confident": true
+ },
+ "Джинсовка выцветшая": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.447,
+  "confident": true
+ },
+ "Косуха потёртая серая": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.622,
+  "confident": true
+ },
+ "Куртка замшевая бежевая": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.486,
+  "confident": true
+ },
+ "Пончо вязаное": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.733,
+  "confident": true
+ },
+ "Кардиган длинный с узором": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.427,
+  "confident": true
+ },
+ "Платье викторианское": {
+  "c": "фиолетовый",
+  "accent": "фиолетовый",
+  "share": 0.593,
+  "confident": true
+ },
+ "Платье велюровое миди": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.467,
+  "confident": true
+ },
+ "Платье готическое y2k": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.614,
+  "confident": true
+ },
+ "Сумка с шипами": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.352,
+  "confident": false
+ },
+ "Сумка Dr. Martens": {
+  "c": "бордо",
+  "accent": null,
+  "share": 0.678,
+  "confident": true
+ },
+ "Сумка кожаная на цепи": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.49,
+  "confident": true
+ },
+ "Платье-комбинация бежевое": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.523,
+  "confident": true
+ },
+ "Платье трикотажное базовое": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.8,
+  "confident": true
+ },
+ "Платье бархатное 90-х": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.693,
+  "confident": true
+ },
+ "Платье винтажное из 90-х": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.481,
+  "confident": true
+ },
+ "Лонгслив сетчатый": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.579,
+  "confident": true
+ },
+ "Топ с кольцами": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.581,
+  "confident": true
+ },
+ "Брюки клёш с принтом": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.767,
+  "confident": true
+ },
+ "Платье кружевное архив": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.463,
+  "confident": true
+ },
+ "Платье y2k с блестками": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.536,
+  "confident": true
+ },
+ "Платье-пачка тюлевое": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.503,
+  "confident": true
+ },
+ "Сумка-седло кожаная": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.71,
+  "confident": true
+ },
+ "Сумка-багет чёрная": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.543,
+  "confident": true
+ },
+ "Сумка мини на цепочке": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.719,
+  "confident": true
+ },
+ "Балетки атласные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.457,
+  "confident": true
+ },
+ "Блуза с рюшами": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.468,
+  "confident": true
+ },
+ "Куртка-балетка атласная": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.599,
+  "confident": true
+ },
+ "Платье Disturbia": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.514,
+  "confident": true
+ },
+ "Куртка фланель клетка": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.52,
+  "confident": true
+ },
+ "Куртка Restyle Bondage": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.876,
+  "confident": true
+ },
+ "Жакет укороченный с бантом": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.695,
+  "confident": true
+ },
+ "Платье махровое 90-х": {
+  "c": "светло-серый",
+  "accent": "бордо",
+  "share": 0.382,
+  "confident": false
+ },
+ "Жакет твидовый с бантом": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.658,
+  "confident": true
+ },
+ "Платье худи длинное": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.685,
+  "confident": true
+ },
+ "Платье Hell Bunny кружево": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.565,
+  "confident": true
+ },
+ "Кимоно с бахромой": {
+  "c": "бордо",
+  "accent": "красный",
+  "share": 0.611,
+  "confident": true
+ },
+ "Платье с вышивкой": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.466,
+  "confident": true
+ },
+ "Плащ прозрачный с рюшами": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.613,
+  "confident": true
+ },
+ "Тренч с рюшами": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.489,
+  "confident": true
+ },
+ "Платье Nike Court Advantage": {
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.373,
+  "confident": false
+ },
+ "Платье Beach Riot Zephyra": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.508,
+  "confident": true
+ },
+ "Платье трикотажное рваное": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.593,
+  "confident": true
+ },
+ "Платье джинсовое baggy": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.469,
+  "confident": true
+ },
+ "Шубка искусственная розовая": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.57,
+  "confident": true
+ },
+ "Сарафан вискозный": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.67,
+  "confident": true
+ },
+ "Футболка Uniqlo U Airism Oversized Crew": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.585,
+  "confident": true
+ },
+ "Футболка COS Regular Cotton T-Shirt": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.897,
+  "confident": true
+ },
+ "Футболка Zara Basic Cotton Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.895,
+  "confident": true
+ },
+ "Футболка SELA Basic Cotton Tee": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.714,
+  "confident": true
+ },
+ "Футболка Carhartt WIP Chase T-Shirt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.627,
+  "confident": true
+ },
+ "Футболка Dickies Pocket Tee": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.503,
+  "confident": true
+ },
+ "Футболка Stüssy Basic Logo Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.893,
+  "confident": true
+ },
+ "Футболка Obey Bold Logo Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.721,
+  "confident": true
+ },
+ "Футболка Ralph Lauren Custom Slim Fit Tee": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.898,
+  "confident": true
+ },
+ "Футболка Lacoste Cotton Jersey Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.586,
+  "confident": true
+ },
+ "Футболка Nike Sportswear Club Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.679,
+  "confident": true
+ },
+ "Футболка adidas Adicolor Trefoil Tee": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.605,
+  "confident": true
+ },
+ "Футболка Vans Classic Logo Tee": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.638,
+  "confident": true
+ },
+ "Футболка Levi's Housemark Tee": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.521,
+  "confident": true
+ },
+ "Футболка GAP Vintage Wash Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.875,
+  "confident": true
+ },
+ "Футболка H&M Relaxed Fit Tee": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.839,
+  "confident": true
+ },
+ "Футболка Mango Cotton Basic Top": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.677,
+  "confident": true
+ },
+ "Футболка Bershka Boxy Crop Top": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.401,
+  "confident": false
+ },
+ "Футболка Uniqlo Supima Cotton Crew Neck": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.729,
+  "confident": true
+ },
+ "Футболка COS Clean Cut Heavy Jersey": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.737,
+  "confident": true
+ },
+ "Футболка Befree Cotton Boxy Tee": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.739,
+  "confident": true
+ },
+ "Футболка Carhartt WIP Pocket T-Shirt": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.819,
+  "confident": true
+ },
+ "Футболка Dickies Horseshoe Tee": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.786,
+  "confident": true
+ },
+ "Футболка Stüssy Stock Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.867,
+  "confident": true
+ },
+ "Футболка Obey Eyes Tee": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.875,
+  "confident": true
+ },
+ "Футболка Ralph Lauren Polo Bear Tee": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.669,
+  "confident": true
+ },
+ "Футболка Tommy Hilfiger Monotype Tee": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.644,
+  "confident": true
+ },
+ "Футболка Lacoste Sport Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.612,
+  "confident": true
+ },
+ "Футболка Nike ACG Lungs Tee": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.734,
+  "confident": true
+ },
+ "Футболка adidas Essentials Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.645,
+  "confident": true
+ },
+ "Футболка Vans Off The Wall Tee": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.647,
+  "confident": true
+ },
+ "Футболка Levi's Batwing Tee": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.883,
+  "confident": true
+ },
+ "Футболка GAP Essential Crew": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.845,
+  "confident": true
+ },
+ "Футболка H&M Washed Jersey Top": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.587,
+  "confident": true
+ },
+ "Футболка Mango Rib Knit Top": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.505,
+  "confident": true
+ },
+ "Футболка Uniqlo UT Graphic Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.91,
+  "confident": true
+ },
+ "Футболка COS Relaxed Cotton Tee": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.725,
+  "confident": true
+ },
+ "Лонгслив COS Ribbed Long Sleeve Top": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.491,
+  "confident": true
+ },
+ "Лонгслив Carhartt WIP L/S Chase T-Shirt": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.852,
+  "confident": true
+ },
+ "Лонгслив Nike Academy Long Sleeve": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.772,
+  "confident": true
+ },
+ "Лонгслив adidas Techfit Long Sleeve": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.488,
+  "confident": true
+ },
+ "Лонгслив Massimo Dutti Merino Sweater": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.492,
+  "confident": true
+ },
+ "Лонгслив Arket Merino Crew Neck": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.93,
+  "confident": true
+ },
+ "Лонгслив Zara Knit Sweater": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.67,
+  "confident": true
+ },
+ "Лонгслив SELA Knit Sweater": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.784,
+  "confident": true
+ },
+ "Лонгслив Befree Oversize Sweatshirt": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.441,
+  "confident": true
+ },
+ "Лонгслив Uniqlo Souffle Yarn Long Sleeve": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.693,
+  "confident": true
+ },
+ "Лонгслив COS Boiled Wool Top": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.789,
+  "confident": true
+ },
+ "Лонгслив Carhartt WIP Pocket L/S Tee": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.952,
+  "confident": true
+ },
+ "Лонгслив Nike Dri-FIT Long Sleeve": {
+  "c": "зелёный",
+  "accent": "бирюзовый",
+  "share": 0.489,
+  "confident": true
+ },
+ "Лонгслив adidas Adicolor Long Sleeve": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.502,
+  "confident": true
+ },
+ "Лонгслив Massimo Dutti Fine Knit Polo": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.491,
+  "confident": true
+ },
+ "Лонгслив Arket Boiled Wool Jumper": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.672,
+  "confident": true
+ },
+ "Лонгслив Zara Cable Knit Cardigan": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.487,
+  "confident": true
+ },
+ "Лонгслив SELA Long Sleeve Basic": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.714,
+  "confident": true
+ },
+ "Лонгслив Befree Knit Jumper": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.481,
+  "confident": true
+ },
+ "Лонгслив Uniqlo Merino Crew Neck": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.912,
+  "confident": true
+ },
+ "Худи Champion Reverse Weave Hoodie": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.659,
+  "confident": true
+ },
+ "Худи Carhartt WIP Hooded Chase Sweat": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.799,
+  "confident": true
+ },
+ "Худи Nike Club Fleece Hoodie": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.753,
+  "confident": true
+ },
+ "Худи adidas Essentials Fleece Hoodie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.676,
+  "confident": true
+ },
+ "Худи Vans Vintage Wash Hoodie": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.846,
+  "confident": true
+ },
+ "Худи Levi's Batwing Hoodie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.713,
+  "confident": true
+ },
+ "Худи Stüssy Stock Logo Hoodie": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.859,
+  "confident": true
+ },
+ "Худи Befree Oversize Hoodie": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.763,
+  "confident": true
+ },
+ "Худи H&M Loose Fit Hoodie": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.644,
+  "confident": true
+ },
+ "Худи Zara Crop Hoodie": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.692,
+  "confident": true
+ },
+ "Худи Champion Powerblend Crew": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.663,
+  "confident": true
+ },
+ "Худи Carhartt WIP American Script Hoodie": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.483,
+  "confident": true
+ },
+ "Худи Nike Sportswear Club Pullover": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.753,
+  "confident": true
+ },
+ "Худи adidas Trefoil Hoodie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.534,
+  "confident": true
+ },
+ "Худи Vans By Vans Hoodie": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.443,
+  "confident": true
+ },
+ "Худи Levi's Original Housemark Hoodie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.519,
+  "confident": true
+ },
+ "Худи Stüssy Grape Hoodie": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.913,
+  "confident": true
+ },
+ "Худи Befree Basic Sweatshirt": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.533,
+  "confident": true
+ },
+ "Худи SELA Cropped Hoodie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.738,
+  "confident": true
+ },
+ "Худи H&M Sweatshirt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.778,
+  "confident": true
+ },
+ "Худи Zara Zip Hoodie": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.448,
+  "confident": true
+ },
+ "Футболка Befree Oversize T-Shirt": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.767,
+  "confident": true
+ },
+ "Футболка Tommy Hilfiger Essential Logo Tee": {
+  "c": "красный",
+  "accent": "бирюзовый",
+  "share": 0.753,
+  "confident": true
+ },
+ "Футболка Zara Boxy Fit T-Shirt": {
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.482,
+  "confident": true
+ },
+ "Футболка SELA Loose Fit T-Shirt": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.703,
+  "confident": true
+ },
+ "Футболка Zara Ribbed Knit Top": {
+  "c": "зелёный",
+  "accent": "зелёный",
+  "share": 0.517,
+  "confident": true
+ },
+ "Футболка Uniqlo AIRism Cotton Boxy": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.822,
+  "confident": true
+ },
+ "Лонгслив Uniqlo Heattech Crew Long Sleeve": {
+  "c": "розовый",
+  "accent": "бордо",
+  "share": 0.601,
+  "confident": true
+ },
+ "Джинсы Wrangler Texas Stretch": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.516,
+  "confident": true
+ },
+ "Джинсы Lee Brooklyn Straight": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.674,
+  "confident": true
+ },
+ "Джинсы Carhartt WIP Newel Pant Denim": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.478,
+  "confident": true
+ },
+ "Джинсы Dickies Chase Denim": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.591,
+  "confident": true
+ },
+ "Джинсы Befree Baggy Jeans": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.547,
+  "confident": true
+ },
+ "Джинсы Colin's David Regular Fit": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.594,
+  "confident": true
+ },
+ "Джинсы Tom Tailor Marvin Straight": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.446,
+  "confident": true
+ },
+ "Джинсы Zarina Basic Straight Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.582,
+  "confident": true
+ },
+ "Джинсы Cave Classic Straight": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.357,
+  "confident": false
+ },
+ "Джинсы Muzzo Wide Leg": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.731,
+  "confident": true
+ },
+ "Джинсы JOTO Regular Fit": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.721,
+  "confident": true
+ },
+ "Джинсы Bochetti Straight Fit": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.5,
+  "confident": true
+ },
+ "Джинсы Zara Flared Jeans": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.476,
+  "confident": true
+ },
+ "Джинсы H&M Loose Fit Jeans": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.389,
+  "confident": false
+ },
+ "Джинсы Bershka Low Rise Flare": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.656,
+  "confident": true
+ },
+ "Джинсы SELA Mom Jeans": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.606,
+  "confident": true
+ },
+ "Джинсы Face Code Banana Fit Jeans": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.599,
+  "confident": true
+ },
+ "Джинсы Two Barrels Fleece Lined Jeans": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.392,
+  "confident": false
+ },
+ "Джинсы Levi's 505 Regular": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Джинсы Wrangler Arizona Regular": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.474,
+  "confident": true
+ },
+ "Джинсы Lee Rider Loose": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.59,
+  "confident": true
+ },
+ "Джинсы Carhartt WIP Klondike Pant": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.489,
+  "confident": true
+ },
+ "Джинсы Dickies Houston Straight": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.72,
+  "confident": true
+ },
+ "Джинсы Befree Mom Fit Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.453,
+  "confident": true
+ },
+ "Джинсы Colin's Anselmo Slim": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Джинсы Tom Tailor Alexa Slim": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.442,
+  "confident": true
+ },
+ "Джинсы Zarina Skinny Jeans": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.518,
+  "confident": true
+ },
+ "Джинсы Cave Indigo Slim": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.58,
+  "confident": true
+ },
+ "Джинсы Muzzo Straight Fit": {
+  "c": "чёрный",
+  "accent": "синий",
+  "share": 0.435,
+  "confident": true
+ },
+ "Джинсы JOTO Truba Fit": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.411,
+  "confident": false
+ },
+ "Джинсы Bochetti Regular Fit": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.387,
+  "confident": false
+ },
+ "Джинсы Zara Wide Leg Denim": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.395,
+  "confident": false
+ },
+ "Джинсы H&M Straight Regular": {
+  "c": "голубой",
+  "accent": "синий",
+  "share": 0.497,
+  "confident": true
+ },
+ "Джинсы Bershka Baggy Jeans": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.469,
+  "confident": true
+ },
+ "Джинсы SELA Wide Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.609,
+  "confident": true
+ },
+ "Джинсы Face Code Regular Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.53,
+  "confident": true
+ },
+ "Джинсы Two Barrels Straight Denim": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Джинсы Levi's 512 Slim Taper": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.58,
+  "confident": true
+ },
+ "Джинсы Befree Wide Leg Jeans": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.606,
+  "confident": true
+ },
+ "Брюки SELA Suit Trousers": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.546,
+  "confident": true
+ },
+ "Брюки Lime Straight Trousers": {
+  "c": "оливковый",
+  "accent": "оливковый",
+  "share": 0.841,
+  "confident": true
+ },
+ "Брюки Calliope Wide Leg Trousers": {
+  "c": "белый",
+  "accent": "розовый",
+  "share": 0.549,
+  "confident": true
+ },
+ "Брюки Love Republic Suit Trousers": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.552,
+  "confident": true
+ },
+ "Брюки Zarina Basic Trousers": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.685,
+  "confident": true
+ },
+ "Брюки Face Code Regular Fit Trousers": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.518,
+  "confident": true
+ },
+ "Брюки GLY Wide Trousers": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.373,
+  "confident": false
+ },
+ "Брюки oodji Chino Trousers": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Брюки O'STIN Chino Regular": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.527,
+  "confident": true
+ },
+ "Брюки Befree Cargo Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.834,
+  "confident": true
+ },
+ "Брюки Massimo Dutti Slim Wool Trousers": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.494,
+  "confident": true
+ },
+ "Брюки Uniqlo Smart Ankle Pants": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.701,
+  "confident": true
+ },
+ "Брюки Carhartt WIP Regular Cargo Pant": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Брюки Dickies 874 Work Pant": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.506,
+  "confident": true
+ },
+ "Брюки Zara Culotte Trousers": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.775,
+  "confident": true
+ },
+ "Брюки H&M Wide Leg Trousers": {
+  "c": "бордо",
+  "accent": "красный",
+  "share": 0.558,
+  "confident": true
+ },
+ "Брюки SELA Sport Trousers": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.772,
+  "confident": true
+ },
+ "Брюки Lime Suit Pants": {
+  "c": "зелёный",
+  "accent": "зелёный",
+  "share": 0.425,
+  "confident": true
+ },
+ "Брюки Calliope Straight Pants": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.763,
+  "confident": true
+ },
+ "Брюки Love Republic Palazzo Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.599,
+  "confident": true
+ },
+ "Брюки Zarina Slim Trousers": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.802,
+  "confident": true
+ },
+ "Брюки Face Code Lamoda Exclusive Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.46,
+  "confident": true
+ },
+ "Брюки GLY Cargo Pants": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.666,
+  "confident": true
+ },
+ "Брюки oodji Straight Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.596,
+  "confident": true
+ },
+ "Брюки O'STIN Cargo Pants": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.544,
+  "confident": true
+ },
+ "Брюки Befree Sport Trousers": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.501,
+  "confident": true
+ },
+ "Брюки Massimo Dutti Pleated Chinos": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.46,
+  "confident": true
+ },
+ "Брюки Uniqlo Wide Fit Chino": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.602,
+  "confident": true
+ },
+ "Брюки Carhartt WIP Master Pant": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.583,
+  "confident": true
+ },
+ "Брюки Dickies Elizaville Pant": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.916,
+  "confident": true
+ },
+ "Брюки Zara Cargo Trousers": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Брюки H&M Joggers": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.508,
+  "confident": true
+ },
+ "Брюки SELA Wide Trousers": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.542,
+  "confident": true
+ },
+ "Юбка Zara Midi Skirt": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.587,
+  "confident": true
+ },
+ "Юбка Befree Mini Skirt": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Юбка SELA Denim Skirt": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.57,
+  "confident": true
+ },
+ "Юбка H&M Pleated Midi Skirt": {
+  "c": "чёрный",
+  "accent": "красный",
+  "share": 0.507,
+  "confident": true
+ },
+ "Юбка Mango Satin Midi Skirt": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.609,
+  "confident": true
+ },
+ "Юбка Tom Tailor Denim Skirt": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.519,
+  "confident": true
+ },
+ "Юбка Bershka Denim Cargo Skirt": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.432,
+  "confident": true
+ },
+ "Юбка Zara Denim Mini Skirt": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.478,
+  "confident": true
+ },
+ "Юбка Befree Midi Skirt": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.394,
+  "confident": false
+ },
+ "Юбка SELA Pleated Skirt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.429,
+  "confident": true
+ },
+ "Юбка H&M Denim Skirt": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.456,
+  "confident": true
+ },
+ "Юбка Mango Wrap Skirt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.515,
+  "confident": true
+ },
+ "Кроссовки New Balance 530": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.631,
+  "confident": true
+ },
+ "Кроссовки Vans Old Skool": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.436,
+  "confident": true
+ },
+ "Кроссовки Converse Chuck 70 High": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.528,
+  "confident": true
+ },
+ "Кроссовки Nike Air Force 1": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.46,
+  "confident": true
+ },
+ "Кроссовки Puma Suede Classic": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.475,
+  "confident": true
+ },
+ "Кроссовки Reebok Club C 85": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Кроссовки Onitsuka Tiger Mexico 66": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.657,
+  "confident": true
+ },
+ "Кроссовки Saucony Jazz Original": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.361,
+  "confident": false
+ },
+ "Кроссовки New Balance 574 Core": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.546,
+  "confident": true
+ },
+ "Кроссовки Vans Knu Skool": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.51,
+  "confident": true
+ },
+ "Кроссовки Converse Chuck Taylor All Star": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.514,
+  "confident": true
+ },
+ "Кроссовки Reebok Classic Leather": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.743,
+  "confident": true
+ },
+ "Кроссовки Asics Gel-Kayano 14": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.489,
+  "confident": true
+ },
+ "Кроссовки Saucony Shadow 6000": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Кроссовки Vans Authentic": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.509,
+  "confident": true
+ },
+ "Кроссовки Converse One Star": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.493,
+  "confident": true
+ },
+ "Кроссовки New Balance 1906R": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.38,
+  "confident": false
+ },
+ "Кроссовки Vans Sk8-Hi": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.425,
+  "confident": true
+ },
+ "Ботинки Dr. Martens 1460 Smooth": {
+  "c": "чёрный",
+  "accent": "зелёный",
+  "share": 0.359,
+  "confident": false
+ },
+ "Ботинки Timberland 6-Inch Premium": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.608,
+  "confident": true
+ },
+ "Ботинки Buffalo Platform Boot": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.6,
+  "confident": true
+ },
+ "Ботинки Grinders Camelot Steel": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.363,
+  "confident": false
+ },
+ "Ботинки Vagabond Kenova Boot": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.591,
+  "confident": true
+ },
+ "Ботинки Zara Chunky Boot": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.665,
+  "confident": true
+ },
+ "Ботинки ECCO Soft 7 Boot": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.481,
+  "confident": true
+ },
+ "Ботинки Dr. Martens Jadon Platform": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.714,
+  "confident": true
+ },
+ "Ботинки Caterpillar Second Shift": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.791,
+  "confident": true
+ },
+ "Ботинки Buffalo Classic 1339": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.629,
+  "confident": true
+ },
+ "Ботинки Vagabond Alex W": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.444,
+  "confident": true
+ },
+ "Ботинки Zara Chelsea Boot": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.675,
+  "confident": true
+ },
+ "Ботинки ECCO Metropole": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.537,
+  "confident": true
+ },
+ "Ботинки Dr. Martens 2976 Chelsea": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.603,
+  "confident": true
+ },
+ "Худи Urban Outfitters Out From Under Hoodie": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.806,
+  "confident": true
+ },
+ "Худи Urban Outfitters BDG Sweatshirt": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.858,
+  "confident": true
+ },
+ "Худи SELA Oversized Hoodie": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.806,
+  "confident": true
+ },
+ "Футболка Bershka Washed Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.564,
+  "confident": true
+ },
+ "Юбка Urban Outfitters Pleated Mini Skirt": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.469,
+  "confident": true
+ },
+ "Пуховик The North Face Retro Nuptse": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.607,
+  "confident": true
+ },
+ "Пуховик O'STIN Утеплённая куртка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.548,
+  "confident": true
+ },
+ "Пуховик Befree Утеплённая куртка": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.512,
+  "confident": true
+ },
+ "Пуховик SELA Утеплённая куртка": {
+  "c": "оливковый",
+  "accent": null,
+  "share": 0.507,
+  "confident": true
+ },
+ "Пуховик Снежная Королева Пуховик JSW": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.701,
+  "confident": true
+ },
+ "Пуховик Baon Пуховик": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.552,
+  "confident": true
+ },
+ "Пуховик Savage Утеплённая куртка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.542,
+  "confident": true
+ },
+ "Пуховик Love Republic Пуховик": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.496,
+  "confident": true
+ },
+ "Пуховик 12 STOREEZ Пуховик Istra": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.533,
+  "confident": true
+ },
+ "Пуховик Karl Lagerfeld Jeans Пуховик": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.504,
+  "confident": true
+ },
+ "Пуховик Nike Sportswear Therma-FIT": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.481,
+  "confident": true
+ },
+ "Пуховик adidas Essentials Down": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.483,
+  "confident": true
+ },
+ "Пуховик Zara Пуховик короткий": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.571,
+  "confident": true
+ },
+ "Пуховик The North Face 1996 Nuptse": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.607,
+  "confident": true
+ },
+ "Пуховик O'STIN Пуховик": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Пуховик Befree Пуховик короткий": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.867,
+  "confident": true
+ },
+ "Пуховик SELA Парка": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.675,
+  "confident": true
+ },
+ "Пуховик Снежная Королева Парка зимняя": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.527,
+  "confident": true
+ },
+ "Пуховик Baon Парка": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.529,
+  "confident": true
+ },
+ "Пуховик Love Republic Утеплённая куртка": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.442,
+  "confident": true
+ },
+ "Пуховик 12 STOREEZ Пуховик Tsey": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.633,
+  "confident": true
+ },
+ "Пуховик Karl Lagerfeld Jeans Утеплённая куртка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.629,
+  "confident": true
+ },
+ "Пуховик Nike Windrunner": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.515,
+  "confident": true
+ },
+ "Пуховик adidas Helionic": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Пуховик Uniqlo Seamless Down": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.745,
+  "confident": true
+ },
+ "Пуховик Zara Стеганая куртка": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.603,
+  "confident": true
+ },
+ "Пуховик The North Face Lhotse": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.54,
+  "confident": true
+ },
+ "Пуховик O'STIN Парка": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.571,
+  "confident": true
+ },
+ "Пальто Zara Тренч ZW Collection": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.492,
+  "confident": true
+ },
+ "Пальто COS Wool Coat": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.761,
+  "confident": true
+ },
+ "Пальто Massimo Dutti Wool Coat": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.905,
+  "confident": true
+ },
+ "Пальто Mango Тренч": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.642,
+  "confident": true
+ },
+ "Пальто Befree Пальто": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.867,
+  "confident": true
+ },
+ "Пальто SELA Пальто": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.466,
+  "confident": true
+ },
+ "Пальто Love Republic Пальто": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.645,
+  "confident": true
+ },
+ "Пальто Zarina Пальто": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.648,
+  "confident": true
+ },
+ "Пальто H&M Пальто шерстяное": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.482,
+  "confident": true
+ },
+ "Пальто Uniqlo Wool Blend Coat": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.487,
+  "confident": true
+ },
+ "Пальто Zara Тренч water-repellent": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.736,
+  "confident": true
+ },
+ "Пальто COS Double Breasted Coat": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.62,
+  "confident": true
+ },
+ "Пальто Massimo Dutti Trench Coat": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.594,
+  "confident": true
+ },
+ "Пальто Mango Пальто шерстяное": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.64,
+  "confident": true
+ },
+ "Пальто Befree Тренч": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.867,
+  "confident": true
+ },
+ "Пальто SELA Пальто-халат": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.763,
+  "confident": true
+ },
+ "Пальто Love Republic Пальто-кокон": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.58,
+  "confident": true
+ },
+ "Пальто Zarina Тренч": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.648,
+  "confident": true
+ },
+ "Пальто H&M Тренч": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.567,
+  "confident": true
+ },
+ "Пальто Uniqlo Chesterfield Coat": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.523,
+  "confident": true
+ },
+ "Пальто Zara Пальто двубортное": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.538,
+  "confident": true
+ },
+ "Пальто Zara Пальто с поясом": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.726,
+  "confident": true
+ },
+ "Куртка Levi's Trucker Jacket": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.474,
+  "confident": true
+ },
+ "Куртка Carhartt WIP Detroit Jacket": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.608,
+  "confident": true
+ },
+ "Куртка Dickies Eisenhower Jacket": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Куртка Alpha Industries MA-1 Bomber": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Куртка Zara Бомбер": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.759,
+  "confident": true
+ },
+ "Куртка Befree Джинсовая куртка": {
+  "c": "синий",
+  "accent": "бордо",
+  "share": 0.587,
+  "confident": true
+ },
+ "Куртка SELA Джинсовая куртка": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.524,
+  "confident": true
+ },
+ "Куртка H&M Бомбер": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.569,
+  "confident": true
+ },
+ "Куртка Stüssy Work Jacket": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.625,
+  "confident": true
+ },
+ "Куртка Obey Bold Bomber": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.586,
+  "confident": true
+ },
+ "Куртка Levi's Sherpa Trucker": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Куртка Carhartt WIP Michigan Coat": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.906,
+  "confident": true
+ },
+ "Куртка Dickies Lined Eisenhower": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Куртка Alpha Industries L-2B Scout": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.501,
+  "confident": true
+ },
+ "Куртка Zara Куртка-рубашка": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.741,
+  "confident": true
+ },
+ "Куртка Befree Бомбер": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.867,
+  "confident": true
+ },
+ "Куртка SELA Куртка-рубашка": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.685,
+  "confident": true
+ },
+ "Куртка H&M Джинсовая куртка": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.762,
+  "confident": true
+ },
+ "Куртка Stüssy Zip Jacket": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.885,
+  "confident": true
+ },
+ "Куртка Zara Джинсовая куртка": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.642,
+  "confident": true
+ },
+ "Сумка Mango Сумка с ручками": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.541,
+  "confident": true
+ },
+ "Сумка Zara Сумка-багет": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.58,
+  "confident": true
+ },
+ "Сумка H&M Сумка через плечо": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.587,
+  "confident": true
+ },
+ "Сумка Befree Сумка": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.468,
+  "confident": true
+ },
+ "Сумка SELA Сумка": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.594,
+  "confident": true
+ },
+ "Сумка Solo Сумка": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.753,
+  "confident": true
+ },
+ "Сумка Vita Сумка": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.541,
+  "confident": true
+ },
+ "Сумка Baggini Сумка поясная": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.678,
+  "confident": true
+ },
+ "Сумка Fabretti Сумка": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.728,
+  "confident": true
+ },
+ "Сумка Nike Aura Waistpack": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.634,
+  "confident": true
+ },
+ "Сумка Puma Phase Waist Bag": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.525,
+  "confident": true
+ },
+ "Сумка Fila Сумка поясная": {
+  "c": "синий",
+  "accent": "красный",
+  "share": 0.497,
+  "confident": true
+ },
+ "Сумка adidas Сумка кросс-боди": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.607,
+  "confident": true
+ },
+ "Сумка Vans Сумка через плечо": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.547,
+  "confident": true
+ },
+ "Сумка The North Face Сумка-мешок": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.565,
+  "confident": true
+ },
+ "Сумка Dr. Martens Сумка кожаная": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.658,
+  "confident": true
+ },
+ "Сумка Liebeskind Сумка кожаная": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.613,
+  "confident": true
+ },
+ "Сумка Michael Kors Сумка кросс-боди": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.5,
+  "confident": true
+ },
+ "Сумка Mango Сумка через плечо": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.684,
+  "confident": true
+ },
+ "Сумка Zara Сумка кросс-боди": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.504,
+  "confident": true
+ },
+ "Сумка H&M Сумка-шоппер": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.412,
+  "confident": false
+ },
+ "Сумка Befree Сумка-шоппер": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.387,
+  "confident": false
+ },
+ "Сумка SELA Сумка через плечо": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.62,
+  "confident": true
+ },
+ "Сумка Solo Сумка деловая": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.444,
+  "confident": true
+ },
+ "Сумка Vita Сумка с ручками": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.556,
+  "confident": true
+ },
+ "Сумка Baggini Сумка кросс-боди": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.697,
+  "confident": true
+ },
+ "Сумка Fabretti Сумка-тоут": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.377,
+  "confident": false
+ },
+ "Сумка Nike Sportswear Futura": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.507,
+  "confident": true
+ },
+ "Сумка Puma EvoESS Waist Bag": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.474,
+  "confident": true
+ },
+ "Сумка Fila Сумка кросс-боди": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.801,
+  "confident": true
+ },
+ "Сумка adidas Сумка-мешок": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.558,
+  "confident": true
+ },
+ "Сумка Vans Сумка-мешок": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.602,
+  "confident": true
+ },
+ "Сумка The North Face Сумка кросс-боди": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.862,
+  "confident": true
+ },
+ "Сумка Dr. Martens Сумка с цепью": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.594,
+  "confident": true
+ },
+ "Сумка Liebeskind Сумка-тоут": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.597,
+  "confident": true
+ },
+ "Сумка Michael Kors Сумка-тоут": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.583,
+  "confident": true
+ },
+ "Сумка Mango Сумка-тоут": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.517,
+  "confident": true
+ },
+ "Сумка Zara Сумка-тоут": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.666,
+  "confident": true
+ },
+ "Футболка Gildan Heavy Cotton Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.75,
+  "confident": true
+ },
+ "Топ Hanes Beefy-T": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.618,
+  "confident": true
+ },
+ "Футболка Los Angeles Apparel Heavyweight Tee": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.822,
+  "confident": true
+ },
+ "Футболка Colorful Standard Organic Tee": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.558,
+  "confident": true
+ },
+ "Футболка Weekday Standard Tee": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.912,
+  "confident": true
+ },
+ "Футболка Monki Relaxed Tee": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.532,
+  "confident": true
+ },
+ "Футболка Pull&Bear Basic Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.618,
+  "confident": true
+ },
+ "Топ Stradivarius Knit Top": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Топ Zarina Basic Top": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.416,
+  "confident": false
+ },
+ "Футболка O'STIN T-Shirt Basic": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.449,
+  "confident": true
+ },
+ "Футболка Gildan Hammer Tee": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.55,
+  "confident": true
+ },
+ "Футболка Hanes ComfortSoft Tee": {
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.346,
+  "confident": false
+ },
+ "Футболка Los Angeles Apparel Boxy Tee": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.767,
+  "confident": true
+ },
+ "Футболка Weekday Boxy Tee": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.724,
+  "confident": true
+ },
+ "Топ Pull&Bear Boxy Crop Top": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.613,
+  "confident": true
+ },
+ "Топ Stradivarius Rib Top": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.582,
+  "confident": true
+ },
+ "Лонгслив Zarina Long Sleeve": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.568,
+  "confident": true
+ },
+ "Лонгслив O'STIN Long Sleeve": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.636,
+  "confident": true
+ },
+ "Джинсы Wrangler Texas Slim": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.857,
+  "confident": true
+ },
+ "Джинсы Jack & Jones Chris Original": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.511,
+  "confident": true
+ },
+ "Джинсы Vero Moda Mom Jeans": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.51,
+  "confident": true
+ },
+ "Джинсы Only Straight Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.497,
+  "confident": true
+ },
+ "Брюки Befree Straight Trousers": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.739,
+  "confident": true
+ },
+ "Брюки H&M Cargo Trousers": {
+  "c": "оливковый",
+  "accent": null,
+  "share": 0.865,
+  "confident": true
+ },
+ "Брюки SELA Cargo Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.746,
+  "confident": true
+ },
+ "Брюки Zara Wide Leg Trousers": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.499,
+  "confident": true
+ },
+ "Брюки Levi's 502 Taper": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Брюки Wrangler Greensboro": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.522,
+  "confident": true
+ },
+ "Джинсы Jack & Jones Glenn Slim": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.569,
+  "confident": true
+ },
+ "Джинсы Vero Moda Wide Jeans": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.476,
+  "confident": true
+ },
+ "Брюки Only Cargo Trousers": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.635,
+  "confident": true
+ },
+ "Брюки Zarina Straight Pants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.564,
+  "confident": true
+ },
+ "Брюки Befree Joggers": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.425,
+  "confident": true
+ },
+ "Брюки H&M Sweatpants": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.58,
+  "confident": true
+ },
+ "Брюки SELA Sweatpants": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.679,
+  "confident": true
+ },
+ "Брюки Zara Pleated Trousers": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.548,
+  "confident": true
+ },
+ "Брюки Zarina Wide": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.511,
+  "confident": true
+ },
+ "Брюки SELA Cargo": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.619,
+  "confident": true
+ },
+ "Джоггеры Befree": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.496,
+  "confident": true
+ },
+ "Шарф Mango Cashmere Scarf": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.673,
+  "confident": true
+ },
+ "Шарф Acne Studios Canada Scarf": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.919,
+  "confident": true
+ },
+ "Шарф COS Wool Scarf": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.773,
+  "confident": true
+ },
+ "Шарф Uniqlo Heattech Scarf": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.485,
+  "confident": true
+ },
+ "Шарф H&M Knit Scarf": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.51,
+  "confident": true
+ },
+ "Шарф 12 STOREEZ Шерстяной шарф": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.658,
+  "confident": true
+ },
+ "Снуд Befree Шарф-снуд": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.738,
+  "confident": true
+ },
+ "Шарф Mango Wool Scarf Knit": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.498,
+  "confident": true
+ },
+ "Шарф COS Cashmere Blend Scarf": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.773,
+  "confident": true
+ },
+ "Шарф Uniqlo Wool Blend Scarf": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.809,
+  "confident": true
+ },
+ "Шарф H&M Wool Scarf": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.426,
+  "confident": true
+ },
+ "Шарф Massimo Dutti Wool Scarf": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.509,
+  "confident": true
+ },
+ "Шарф 12 STOREEZ Кашемировый шарф": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.572,
+  "confident": true
+ },
+ "Шарф Marni Scarf": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.336,
+  "confident": false
+ },
+ "Шарф Mango Selection": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.519,
+  "confident": true
+ },
+ "Шарф H&M Checked Scarf": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.638,
+  "confident": true
+ },
+ "Шарф Massimo Dutti Cashmere Scarf": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Шарф Barberry Check Cashmere Scarf": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.453,
+  "confident": true
+ },
+ "Шарф Mango Fringed Scarf": {
+  "c": "бордо",
+  "accent": "красный",
+  "share": 0.458,
+  "confident": true
+ },
+ "Шарф Acne Studios Wool Mohair Scarf": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.796,
+  "confident": true
+ },
+ "Перчатки Mango Перчатки BASIC": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.455,
+  "confident": true
+ },
+ "Перчатки 12 STOREEZ Перчатки кожаные": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.596,
+  "confident": true
+ },
+ "Перчатки COS Leather Gloves": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.793,
+  "confident": true
+ },
+ "Перчатки Mango Перчатки BEATRIZ": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.731,
+  "confident": true
+ },
+ "Перчатки Lichi Перчатки длинные": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.643,
+  "confident": true
+ },
+ "Варежки Mango Варежки BETTYG": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.587,
+  "confident": true
+ },
+ "Перчатки Askent Перчатки кожаные": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.716,
+  "confident": true
+ },
+ "Перчатки Govorili Перчатки овечья кожа": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.653,
+  "confident": true
+ },
+ "Перчатки Mango Кожаные перчатки с заклёпками": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.707,
+  "confident": true
+ },
+ "Перчатки EKONIKA Перчатки удлинённые": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.473,
+  "confident": true
+ },
+ "Галстук Hermès Silk Tie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.856,
+  "confident": true
+ },
+ "Галстук Brooks Brothers Regimental Tie": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.673,
+  "confident": true
+ },
+ "Галстук Boss Silk Tie": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.492,
+  "confident": true
+ },
+ "Галстук Uniqlo Tie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.584,
+  "confident": true
+ },
+ "Галстук-бабочка Boss Bow Tie": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.808,
+  "confident": true
+ },
+ "Носки Nike Носки Everyday": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.923,
+  "confident": true
+ },
+ "Носки Jordan Носки 3 пары": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.915,
+  "confident": true
+ },
+ "Носки Uniqlo Носки с держателем": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.83,
+  "confident": true
+ },
+ "Носки Nike Носки 3 пары": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.923,
+  "confident": true
+ },
+ "Колготки Uniqlo Тайтсы Heattech": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.64,
+  "confident": true
+ },
+ "Шарф Loro Piana Cashmere Scarf": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.652,
+  "confident": true
+ },
+ "Шарф Zarina Шарф": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.367,
+  "confident": false
+ },
+ "Шарф Aknife Scarf": {
+  "c": "серый",
+  "accent": "красный",
+  "share": 0.427,
+  "confident": true
+ },
+ "Шарф Zara Knit Scarf": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.498,
+  "confident": true
+ },
+ "Шарф Befree Шарф вязаный": {
+  "c": "синий",
+  "accent": "бирюзовый",
+  "share": 0.628,
+  "confident": true
+ },
+ "Шарф Zarina Шарф клетка": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.417,
+  "confident": false
+ },
+ "Шарф Zara Check Scarf": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.693,
+  "confident": true
+ },
+ "Перчатки Hestra Deerskin Wool Terry": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.526,
+  "confident": true
+ },
+ "Перчатки Massimo Dutti Перчатки кожаные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.649,
+  "confident": true
+ },
+ "Перчатки Zara Перчатки кожаные": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.627,
+  "confident": true
+ },
+ "Перчатки Barbour Leather Gloves": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.559,
+  "confident": true
+ },
+ "Перчатки Hestra Utsjö": {
+  "c": "хаки",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Перчатки Massimo Dutti Перчатки шерсть": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.858,
+  "confident": true
+ },
+ "Перчатки Zara Митенки": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.624,
+  "confident": true
+ },
+ "Перчатки Hestra Arthur": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.837,
+  "confident": true
+ },
+ "Галстук Drakes London Silk Tie": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.759,
+  "confident": true
+ },
+ "Галстук Paul Smith Silk Tie": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.705,
+  "confident": true
+ },
+ "Галстук Tom Ford Silk Tie": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.516,
+  "confident": true
+ },
+ "Галстук Charvet Silk Tie": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.403,
+  "confident": false
+ },
+ "Галстук Massimo Dutti Галстук шёлк": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.546,
+  "confident": true
+ },
+ "Галстук Zara Галстук": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.822,
+  "confident": true
+ },
+ "Галстук Drakes London Repp Tie": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.764,
+  "confident": true
+ },
+ "Галстук-бабочка Paul Smith Галстук-бабочка": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.519,
+  "confident": true
+ },
+ "Галстук-бабочка Massimo Dutti Галстук-бабочка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.671,
+  "confident": true
+ },
+ "Галстук Zara Галстук тонкий": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.724,
+  "confident": true
+ },
+ "Носки Calzedonia Носки": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.561,
+  "confident": true
+ },
+ "Носки Omsa Носки 3 пары": {
+  "c": "зелёный",
+  "accent": null,
+  "share": 0.448,
+  "confident": true
+ },
+ "Носки Under Armour Носки 3 пары UA Perf Tech Pro": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.692,
+  "confident": true
+ },
+ "Носки Happy Socks Gift Socks": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.583,
+  "confident": true
+ },
+ "Колготки Tezenis Колготки 50 DEN Conte elegant": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.628,
+  "confident": true
+ },
+ "Носки Pantherella Merino Socks": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.691,
+  "confident": true
+ },
+ "Носки Hugo Носки 2 пары": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.616,
+  "confident": true
+ },
+ "Носки Mark Formelle Носки 3 пары": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.438,
+  "confident": true
+ },
+ "Колготки Conte elegant Колготки": {
+  "c": "светло-серый",
+  "accent": "красный",
+  "share": 0.546,
+  "confident": true
+ },
+ "Гольфы Calzedonia Гольфы": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.645,
+  "confident": true
+ },
+ "Колготки Omsa Колготки": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.822,
+  "confident": true
+ },
+ "Носки Happy Socks Сolorful Socks": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.784,
+  "confident": true
+ },
+ "Гольфы Tezenis Гольфы": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.793,
+  "confident": true
+ },
+ "Колготки Calzedonia Колготки 40 Den": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.65,
+  "confident": true
+ },
+ "Колготки Calzedonia Колготки 50 Den матовые": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.559,
+  "confident": true
+ },
+ "Очки солнцезащитные Oakley Sliver": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.496,
+  "confident": true
+ },
+ "Очки солнцезащитные Gentle Monster Boni BRC17": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.48,
+  "confident": true
+ },
+ "Очки солнцезащитные Prada Symbole Cat-Eye": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.512,
+  "confident": true
+ },
+ "Очки солнцезащитные Persol 649 Original": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.422,
+  "confident": true
+ },
+ "Очки солнцезащитные Tom Ford Maxwell": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.539,
+  "confident": true
+ },
+ "Очки солнцезащитные Meller Kubiks": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.517,
+  "confident": true
+ },
+ "Очки солнцезащитные Urban Outfitters Rectangular Sunglasses": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.345,
+  "confident": false
+ },
+ "Очки солнцезащитные Bershka Очки узкие": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.791,
+  "confident": true
+ },
+ "Очки солнцезащитные Le Specs Bandwagon": {
+  "c": "коричневый",
+  "accent": "красный",
+  "share": 0.485,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Aviator": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.546,
+  "confident": true
+ },
+ "Очки солнцезащитные Oakley Holbrook": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.667,
+  "confident": true
+ },
+ "Очки солнцезащитные Gentle Monster Musubi 02": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.71,
+  "confident": true
+ },
+ "Очки солнцезащитные Gucci Oval Frame": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.732,
+  "confident": true
+ },
+ "Очки солнцезащитные Meller Marlin": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.517,
+  "confident": true
+ },
+ "Очки солнцезащитные Zara Очки солнцезащитные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.71,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Clubmaster": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.368,
+  "confident": false
+ },
+ "Очки солнцезащитные Oakley Sutro Lite": {
+  "c": "бордо",
+  "accent": "бордо",
+  "share": 0.483,
+  "confident": true
+ },
+ "Очки солнцезащитные Gentle Monster La Sola 01": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.534,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Round Metal": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.577,
+  "confident": true
+ },
+ "Очки солнцезащитные Oakley Rslv Lite": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.638,
+  "confident": true
+ },
+ "Ремень Levi's Leather Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Ремень Ralph Lauren Reversible Belt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.534,
+  "confident": true
+ },
+ "Ремень Calvin Klein Logo Buckle Belt": {
+  "c": "фиолетовый",
+  "accent": null,
+  "share": 0.715,
+  "confident": true
+ },
+ "Ремень Carhartt WIP Script Belt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.647,
+  "confident": true
+ },
+ "Ремень Dr. Martens Belt with Buckle": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.601,
+  "confident": true
+ },
+ "Ремень Hermès H Belt Kit": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.429,
+  "confident": true
+ },
+ "Ремень Zara Ремень кожаный": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.603,
+  "confident": true
+ },
+ "Ремень Mango Ремень кожаный": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.482,
+  "confident": true
+ },
+ "Ремень Massimo Dutti Ремень кожаный": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.495,
+  "confident": true
+ },
+ "Ремень Vanzetti Ремень": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.499,
+  "confident": true
+ },
+ "Ремень Tommy Hilfiger Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.701,
+  "confident": true
+ },
+ "Ремень Dickies Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.636,
+  "confident": true
+ },
+ "Ремень Levi's Baton Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.59,
+  "confident": true
+ },
+ "Ремень Ralph Lauren Leather Belt": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.631,
+  "confident": true
+ },
+ "Ремень Carhartt WIP Vista Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.526,
+  "confident": true
+ },
+ "Ремень Zara Ремень с пряжкой": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.64,
+  "confident": true
+ },
+ "Колье Vivienne Westwood Orb Necklace": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.606,
+  "confident": true
+ },
+ "Колье Mejuri Pearl Necklace": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.777,
+  "confident": true
+ },
+ "Цепь Titanium Silver Цепь": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.369,
+  "confident": false
+ },
+ "Пирсинг Urban Body Пирсинг-набор": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.456,
+  "confident": true
+ },
+ "Браслет Pandora Charm Bracelet": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.505,
+  "confident": true
+ },
+ "Колье Swarovski Necklace": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.413,
+  "confident": false
+ },
+ "Серьги Mango Серьги": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.458,
+  "confident": true
+ },
+ "Серьги Zara Серьги крупные": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.377,
+  "confident": false
+ },
+ "Кольцо Restyle Кольцо-печатка": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.497,
+  "confident": true
+ },
+ "Кольцо Fjällräven Кольцо-компас": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.435,
+  "confident": true
+ },
+ "Колье Tiffany & Co Return to Tiffany Necklace": {
+  "c": "белый",
+  "accent": "бирюзовый",
+  "share": 0.495,
+  "confident": true
+ },
+ "Цепь Monica Vinader Linear Chain": {
+  "c": "бежевый",
+  "accent": "красный",
+  "share": 0.384,
+  "confident": false
+ },
+ "Серьги Vivienne Westwood Earrings Mini Bas Relief": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.43,
+  "confident": true
+ },
+ "Кольцо Mejuri Bold Ring": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.648,
+  "confident": true
+ },
+ "Цепь Titanium Silver Цепь Bahia": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.565,
+  "confident": true
+ },
+ "Серьги Urban Body Серьги кольца": {
+  "c": "бежевый",
+  "accent": "красный",
+  "share": 0.708,
+  "confident": true
+ },
+ "Серьги Swarovski Earrings": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.798,
+  "confident": true
+ },
+ "Колье Mango Колье": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.562,
+  "confident": true
+ },
+ "Колье Zara Колье": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.437,
+  "confident": true
+ },
+ "Серьги Restyle Серьги кресты": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.538,
+  "confident": true
+ },
+ "Браслет Vivienne Westwood Orb Bracelet": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.493,
+  "confident": true
+ },
+ "Кепка New Era 9FORTY New York Yankees": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.789,
+  "confident": true
+ },
+ "Шапка Carhartt WIP Watch Cap": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.933,
+  "confident": true
+ },
+ "Кепка Nike Club Cap": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Кепка adidas Trefoil Cap": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.81,
+  "confident": true
+ },
+ "Кепка The North Face Logo Box Cap": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.9,
+  "confident": true
+ },
+ "Кепка Patagonia P-6 Label Trad Cap": {
+  "c": "светло-серый",
+  "accent": "голубой",
+  "share": 0.629,
+  "confident": true
+ },
+ "Кепка Kangol Bermuda Casual": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.502,
+  "confident": true
+ },
+ "Шляпа Borsalino Classic Fedora": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.67,
+  "confident": true
+ },
+ "Кепка Palace P Cap": {
+  "c": "розовый",
+  "accent": null,
+  "share": 0.787,
+  "confident": true
+ },
+ "Кепка Stüssy Stock Logo Cap": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.702,
+  "confident": true
+ },
+ "Шапка H&M Шапка вязаная": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.495,
+  "confident": true
+ },
+ "Шапка Befree Шапка с помпоном": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.816,
+  "confident": true
+ },
+ "Кепка New Era 9TWENTY Wordmark": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.454,
+  "confident": true
+ },
+ "Кепка Carhartt WIP Madison Cap": {
+  "c": "оливковый",
+  "accent": null,
+  "share": 0.44,
+  "confident": true
+ },
+ "Кепка Nike Heritage86 Cap": {
+  "c": "бирюзовый",
+  "accent": "бирюзовый",
+  "share": 0.582,
+  "confident": true
+ },
+ "Шапка adidas Beanie Knit": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.601,
+  "confident": true
+ },
+ "Шапка The North Face Salty Lined Beanie": {
+  "c": "синий",
+  "accent": "красный",
+  "share": 0.54,
+  "confident": true
+ },
+ "Шапка Patagonia Brodeo Beanie": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.514,
+  "confident": true
+ },
+ "Шляпа Kangol Wool 504": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.689,
+  "confident": true
+ },
+ "Шапка Palace Beanie": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.635,
+  "confident": true
+ },
+ "Шапка Stüssy Wool Beanie": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.547,
+  "confident": true
+ },
+ "Кепка Zara Кепка бейсболка": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.576,
+  "confident": true
+ },
+ "Шляпа H&M Бейсболка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Кепка New Era 940 League Basic": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.46,
+  "confident": true
+ },
+ "Кепка Carhartt WIP Tolon Cap": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.463,
+  "confident": true
+ },
+ "Шапка Nike Sportswear Beanie": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Шляпа New Era Flawless Logo Basic": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.692,
+  "confident": true
+ },
+ "Ботинки Timberland 6-Inch Boot": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.589,
+  "confident": true
+ },
+ "Ботинки UGG Classic Ultra Mini": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.534,
+  "confident": true
+ },
+ "Кроссовки Converse Chuck Taylor All Star Core": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.708,
+  "confident": true
+ },
+ "Кроссовки New Balance 515": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.578,
+  "confident": true
+ },
+ "Кроссовки Birkenstock Arizona": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.653,
+  "confident": true
+ },
+ "Кроссовки Converse Run Star Hike": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.388,
+  "confident": false
+ },
+ "Кроссовки New Balance 370": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.476,
+  "confident": true
+ },
+ "Кроссовки Puma Palermo": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.476,
+  "confident": true
+ },
+ "Кроссовки Converse Jack Purcell": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.467,
+  "confident": true
+ },
+ "Кроссовки New Balance 5740": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.506,
+  "confident": true
+ },
+ "Кроссовки Vans Slip-On": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.414,
+  "confident": false
+ },
+ "Шарф H&M Шарф вязаный": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.436,
+  "confident": true
+ },
+ "Шарф Zara Шарф с бахромой": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.628,
+  "confident": true
+ },
+ "Шарф Befree Шарф объёмный": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.741,
+  "confident": true
+ },
+ "Шарф Sela Шарф в клетку": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.405,
+  "confident": false
+ },
+ "Шарф Ostin Шарф вязаный": {
+  "c": "розовый",
+  "accent": "розовый",
+  "share": 0.921,
+  "confident": true
+ },
+ "Шарф Uniqlo Шарф HEATTECH": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.67,
+  "confident": true
+ },
+ "Шарф COS Шарф шерстяной": {
+  "c": "бежевый",
+  "accent": "красный",
+  "share": 0.461,
+  "confident": true
+ },
+ "Шарф Massimo Dutti Шарф кашемировый": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.617,
+  "confident": true
+ },
+ "Шарф Acne Studios Шарф Canada": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.919,
+  "confident": true
+ },
+ "Шарф Mango Шарф с бахромой": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.868,
+  "confident": true
+ },
+ "Шарф Zarina Шарф клетчатый": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.417,
+  "confident": false
+ },
+ "Шарф 12 STOREEZ Шарф шерстяной": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.588,
+  "confident": true
+ },
+ "Шарф H&M Шарф клетчатый": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.663,
+  "confident": true
+ },
+ "Снуд Befree Снуд вязаный": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.766,
+  "confident": true
+ },
+ "Шарф Sela Шарф вязаный": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.833,
+  "confident": true
+ },
+ "Шарф Uniqlo Шарф шерстяной": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.751,
+  "confident": true
+ },
+ "Шарф COS Шарф кашемировый": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.773,
+  "confident": true
+ },
+ "Шарф Massimo Dutti Шарф шерстяной": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.71,
+  "confident": true
+ },
+ "Шарф Acne Studios Шарф шерстяной": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.871,
+  "confident": true
+ },
+ "Шарф Mango Шарф объёмный в клетку": {
+  "c": "голубой",
+  "accent": "синий",
+  "share": 0.391,
+  "confident": false
+ },
+ "Перчатки Mango Перчатки кожаные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.479,
+  "confident": true
+ },
+ "Перчатки H&M Перчатки вязаные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.65,
+  "confident": true
+ },
+ "Варежки Befree Варежки вязаные": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.493,
+  "confident": true
+ },
+ "Перчатки Sela Перчатки вязаные": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.787,
+  "confident": true
+ },
+ "Перчатки COS Перчатки кожаные": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.597,
+  "confident": true
+ },
+ "Перчатки Hestra Перчатки лосиные": {
+  "c": "розовый",
+  "accent": "бордо",
+  "share": 0.472,
+  "confident": true
+ },
+ "Перчатки Barbour Перчатки кожаные": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.493,
+  "confident": true
+ },
+ "Перчатки 12 STOREEZ Перчатки шерстяные": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.563,
+  "confident": true
+ },
+ "Перчатки Govorili Перчатки кожаные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.585,
+  "confident": true
+ },
+ "Перчатки Ostin Перчатки вязаные": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.645,
+  "confident": true
+ },
+ "Перчатки Mango Перчатки с шерстью": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.459,
+  "confident": true
+ },
+ "Перчатки Zara Перчатки вязаные": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.796,
+  "confident": true
+ },
+ "Перчатки H&M Перчатки с манжетой": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.65,
+  "confident": true
+ },
+ "Перчатки Befree Перчатки вязаные": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.515,
+  "confident": true
+ },
+ "Перчатки Massimo Dutti Перчатки шерстяные": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.858,
+  "confident": true
+ },
+ "Варежки Hestra Варежки шерстяные": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.511,
+  "confident": true
+ },
+ "Варежки Mango Митенки": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.439,
+  "confident": true
+ },
+ "Галстук Massimo Dutti Галстук шёлковый": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.467,
+  "confident": true
+ },
+ "Галстук Zara Галстук шёлковый": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.62,
+  "confident": true
+ },
+ "Галстук Boss Галстук шёлковый": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.624,
+  "confident": true
+ },
+ "Галстук Paul Smith Галстук полосатый": {
+  "c": "голубой",
+  "accent": null,
+  "share": 0.678,
+  "confident": true
+ },
+ "Галстук Drakes London Галстук шерстяной": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.764,
+  "confident": true
+ },
+ "Галстук Brooks Brothers Галстук полосатый": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.553,
+  "confident": true
+ },
+ "Галстук Charvet Галстук шёлковый": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.403,
+  "confident": false
+ },
+ "Галстук Tom Ford Галстук шёлковый": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.676,
+  "confident": true
+ },
+ "Галстук Uniqlo Галстук": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.483,
+  "confident": true
+ },
+ "Галстук Ostin Галстук узкий": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.723,
+  "confident": true
+ },
+ "Галстук H&M Галстук": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.717,
+  "confident": true
+ },
+ "Галстук Suitsupply Галстук шёлковый": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.917,
+  "confident": true
+ },
+ "Галстук Massimo Dutti Галстук в горох": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.563,
+  "confident": true
+ },
+ "Галстук-бабочка Zara Галстук-бабочка": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.592,
+  "confident": true
+ },
+ "Галстук Boss Галстук полосатый": {
+  "c": "бирюзовый",
+  "accent": null,
+  "share": 0.376,
+  "confident": false
+ },
+ "Носки Calzedonia Носки короткие": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.549,
+  "confident": true
+ },
+ "Колготки Tezenis Колготки 50 Den": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.344,
+  "confident": false
+ },
+ "Носки Uniqlo Носки": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.472,
+  "confident": true
+ },
+ "Носки Happy Socks Носки в горох": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.528,
+  "confident": true
+ },
+ "Носки H&M Носки 5 пар": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.489,
+  "confident": true
+ },
+ "Носки Pantherella Носки шерстяные": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.691,
+  "confident": true
+ },
+ "Носки Falke Носки шерстяные": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.503,
+  "confident": true
+ },
+ "Колготки Подружки Колготки": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.487,
+  "confident": true
+ },
+ "Носки Under Armour Носки 3 пары": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.659,
+  "confident": true
+ },
+ "Носки Calzedonia Носки с полоской": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.551,
+  "confident": true
+ },
+ "Колготки Omsa Колготки 40 Den": {
+  "c": "хаки",
+  "accent": "хаки",
+  "share": 0.822,
+  "confident": true
+ },
+ "Носки Uniqlo Носки HEATTECH": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.64,
+  "confident": true
+ },
+ "Носки Happy Socks Носки полосатые": {
+  "c": "синий",
+  "accent": null,
+  "share": 0.522,
+  "confident": true
+ },
+ "Колготки H&M Колготки 40 Den": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.676,
+  "confident": true
+ },
+ "Колготки Falke Колготки": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.415,
+  "confident": false
+ },
+ "Шарф Zara Blanket Scarf": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.558,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Wayfarer": {
+  "c": "синий",
+  "accent": "синий",
+  "share": 0.523,
+  "confident": true
+ },
+ "Шапка Zara Шапка вязаная": {
+  "c": "красный",
+  "accent": "бордо",
+  "share": 0.504,
+  "confident": true
+ },
+ "Шарф Zara Шарф объёмный": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.688,
+  "confident": true
+ },
+ "Ремень BOSS Leather Belt 3.5": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Ремень Tommy Hilfiger Casual Leather": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.656,
+  "confident": true
+ },
+ "Ремень Lacoste Piqué Leather": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень GANT Classic Leather": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень Massimo Dutti Buckle Leather": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень Zara Wide Leather": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень Mango Slim Leather": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень Befree Waist Belt": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Ремень Carhartt WIP Clip Belt": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.607,
+  "confident": true
+ },
+ "Ремень Vans Deppster II": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.548,
+  "confident": true
+ },
+ "Ремень Dickies Industrial Belt": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.467,
+  "confident": true
+ },
+ "Ремень Calvin Klein Monogram Belt": {
+  "c": "коричневый",
+  "accent": null,
+  "share": 0.551,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Clubmaster Classic": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.597,
+  "confident": true
+ },
+ "Очки солнцезащитные Ray-Ban Round Metal 3447": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.603,
+  "confident": true
+ },
+ "Очки солнцезащитные Meller Kubik": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.517,
+  "confident": true
+ },
+ "Очки солнцезащитные Zara Oval Metal": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.589,
+  "confident": true
+ },
+ "Очки солнцезащитные Mango Rectangular": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.537,
+  "confident": true
+ },
+ "Очки солнцезащитные Bershka Slim Oval": {
+  "c": "тёмно-серый",
+  "accent": null,
+  "share": 0.513,
+  "confident": true
+ },
+ "Очки солнцезащитные Persol Po3007s": {
+  "c": "чёрный",
+  "accent": null,
+  "share": 0.5,
+  "confident": true
+ },
+ "Очки солнцезащитные Prada Pillow Frame": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.537,
+  "confident": true
+ },
+ "Очки солнцезащитные Gucci Oval Frame GG": {
+  "c": "красный",
+  "accent": null,
+  "share": 0.467,
+  "confident": true
+ },
+ "Очки солнцезащитные Tom Ford Morgan": {
+  "c": "серый",
+  "accent": null,
+  "share": 0.537,
+  "confident": true
+ },
+ "Серьги SOKOLOV Кольца с фианитом": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.662,
+  "confident": true
+ },
+ "Кольцо SOKOLOV Печатка": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.527,
+  "confident": true
+ },
+ "Цепь Titanium Плетение бисмарк": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.468,
+  "confident": true
+ },
+ "Браслет Titanium Плетение бисмарк": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.476,
+  "confident": true
+ },
+ "Кольцо MEJURI Stackable": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.496,
+  "confident": true
+ },
+ "Серьги MEJURI Hoop": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.428,
+  "confident": true
+ },
+ "Серьги Zara Hoop Chunky": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.519,
+  "confident": true
+ },
+ "Колье Mango Chain": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.555,
+  "confident": true
+ },
+ "Кольцо H&M Stack Set": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.571,
+  "confident": true
+ },
+ "Браслет Pandora Moments": {
+  "c": "бежевый",
+  "accent": null,
+  "share": 0.426,
+  "confident": true
+ },
+ "Кольцо Restyle Oval Signet": {
+  "c": "красный",
+  "accent": "красный",
+  "share": 0.503,
+  "confident": true
+ },
+ "Серьги Swarovski Solitaire": {
+  "c": "светло-серый",
+  "accent": null,
+  "share": 0.519,
+  "confident": true
+ },
+ "Кроссовки adidas Gazelle Indoor": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.716,
+  "confident": true
+ },
+ "Кеды Converse Chuck 70 High": {
+  "c": "белый",
+  "accent": null,
+  "share": 0.462,
   "confident": true
  }
 }
