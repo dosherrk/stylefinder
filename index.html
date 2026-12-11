@@ -1595,6 +1595,35 @@ window.CATALOG=CATALOG;
         picked.push({ it: chosen.it, fit: chosen.fit, code: slot.code });
         usedName[chosen.it[1]] = 1; usedBrand[chosen.it[2]] = 1; usedCat[slot.code] = 1;
       }
+      /* СУМКА — часть базы, а не «слой»: конкурс аксессуаров её вытеснял
+         (в демисезоне образ уходил вообще без сумки). Берём её первой,
+         из соседних стилей — если в чистом не осталось.
+         Но только там, где сумка действительно входит в образ: у кокетки
+         и балерины слот «сумка» стоит вместо шарфа, и принудительный добор
+         ломал их набор. */
+      var bagIt = null;
+      if (accs.indexOf("G") !== -1 && !usedCat["G"] && accs[0] === "G") {
+        var bagList = pool(run, "G", {});
+        if (!bagList.length) {
+          var nbB = NEIGHBOURS[run.tag] || [];
+          for (var n2 = 0; n2 < nbB.length && !bagList.length; n2++) {
+            var sT = run.tag, sP = run.prof;
+            run.tag = nbB[n2]; run.prof = STYLE_PROFILE[nbB[n2]];
+            bagList = pool(run, "G", {});
+            run.tag = sT; run.prof = sP;
+          }
+        }
+        for (var q9 = 0; q9 < Math.min(bagList.length, 5) && !bagIt; q9++) {
+          var cand9 = bagList[q9][0], cl9 = 0;
+          if (usedName[cand9[1]]) continue;
+          for (var b9 = 0; b9 < picked.length; b9++) cl9 += pairPenalty(picked[b9].it, cand9);
+          if (cl9 > -12) bagIt = cand9;
+        }
+        if (bagIt) {
+          picked.push({ it: bagIt, fit: 0, code: "G" });
+          usedName[bagIt[1]] = 1; usedCat["G"] = 1;
+        }
+      }
       /* аксессуары: только если не ссорятся с телом образа.
          Слоты НЕ берутся в порядке списка — иначе лимит всегда съедали первые
          (сумка, ремень, очки), а перчатки и броши в конце не появлялись никогда.
@@ -1605,6 +1634,17 @@ window.CATALOG=CATALOG;
         var ac = accs[a2];
         if (usedCat[ac]) continue;
         var alist = pool(run, ac, {});
+        /* сумка — обязательная часть образа, а не «опция»: если в чистом стиле
+           её не осталось, добираем из соседних (как это уже делает тело образа) */
+        if (!alist.length && ac === "G") {
+          var nbG = NEIGHBOURS[run.tag] || [];
+          for (var n1 = 0; n1 < nbG.length && !alist.length; n1++) {
+            var savedT = run.tag, savedP = run.prof;
+            run.tag = nbG[n1]; run.prof = STYLE_PROFILE[nbG[n1]];
+            alist = pool(run, ac, {});
+            run.tag = savedT; run.prof = savedP;
+          }
+        }
         var accCands = [];
         for (var q2 = 0; q2 < Math.min(alist.length, 10); q2++) {
           var ait = alist[q2][0];
@@ -1633,7 +1673,7 @@ window.CATALOG=CATALOG;
       var brooch = null;
       for (var a4 = 0; a4 < accBest.length; a4++) if (accBest[a4].code === "W") { brooch = accBest[a4]; break; }
       accBest.sort(function (x, y) { return y.v - x.v; });
-      var accTaken = 0;
+      var accTaken = bagIt ? 1 : 0;
       if (brooch) {
         var bClash = 0;
         for (var b5 = 0; b5 < picked.length; b5++) bClash += pairPenalty(picked[b5].it, brooch.it);
@@ -1852,7 +1892,7 @@ window.CATALOG=CATALOG;
     styleFit: styleFit, isStyleOk: isStyleOk, STYLE_PROFILE: STYLE_PROFILE,
     resetProfiles: function () { PROFILES = {}; },
     _makeRun: makeRun, _pool: pool, _plan: planFor, _acc: accessoriesFor,
-    version: "v33.9"
+    version: "v34.0"
   };
 })(typeof window !== "undefined" ? window : this);
 
