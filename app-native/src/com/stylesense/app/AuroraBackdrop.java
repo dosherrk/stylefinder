@@ -8,7 +8,7 @@ import android.graphics.RadialGradient;
 import android.graphics.Shader;
 import android.view.View;
 
-/** Soft animated color fields behind the translucent glass surfaces. */
+/** Slow, low-contrast grayscale light fields behind the translucent glass surfaces. */
 final class AuroraBackdrop extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int baseColor;
@@ -24,18 +24,18 @@ final class AuroraBackdrop extends View {
         this.light = light;
         setLayerType(View.LAYER_TYPE_HARDWARE, null);
         if (light) {
-            baseColor = 0xFFF0F2F9;
+            baseColor = 0xFFF3F3F3;
             colors = new int[]{
-                    Color.rgb(238, 96, 174), Color.rgb(130, 104, 232),
-                    Color.rgb(32, 177, 213), Color.rgb(151, 194, 105),
-                    Color.rgb(247, 159, 104)
+                    Color.rgb(144, 144, 144), Color.rgb(180, 180, 180),
+                    Color.rgb(120, 120, 120), Color.rgb(205, 205, 205),
+                    Color.rgb(158, 158, 158)
             };
         } else {
-            baseColor = 0xFF090816;
+            baseColor = 0xFF070707;
             colors = new int[]{
-                    Color.rgb(250, 68, 164), Color.rgb(124, 93, 255),
-                    Color.rgb(0, 196, 226), Color.rgb(91, 205, 150),
-                    Color.rgb(255, 158, 102)
+                    Color.rgb(77, 77, 77), Color.rgb(112, 112, 112),
+                    Color.rgb(58, 58, 58), Color.rgb(138, 138, 138),
+                    Color.rgb(94, 94, 94)
             };
         }
         setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -50,8 +50,8 @@ final class AuroraBackdrop extends View {
 
         float time = (System.currentTimeMillis() - startedAt) / 1000f;
         float span = Math.max(width, height) * 0.57f;
-        int coreAlpha = light ? 86 : 112;
-        int midAlpha = light ? 42 : 64;
+        int coreAlpha = light ? 28 : 48;
+        int midAlpha = light ? 12 : 24;
         float[] positions = {0f, 0.42f, 1f};
         for (int i = 0; i < colors.length; i++) {
             float wobbleX = 0.095f * (float) Math.sin(time * (0.19f + i * 0.013f) + phase[i]);

@@ -63,41 +63,43 @@ public class MainActivity extends Activity implements Store.Ready {
 
     private static void applyPalette(boolean light) {
         if (light) {
-            BG = 0xFFF0F2F9;
-            CARD = 0xE8FBFCFF;
-            CARD2 = 0xD7E8EAF4;
-            INK = 0xFF20212A;
-            MUTED = 0xFF5C6170;
-            MUTED2 = 0xFF777C8C;
-            ACCENT = 0xFFE4D8FF;
-            ACCENT_INK = 0xFF31224C;
-            STROKE = 0xFFCBC7D8;
-            STROKE_SOFT = 0x70FFFFFF;
-            SOFT_FILL = 0x72FFFFFF;
-            IMAGE_BG = 0xFFE3E4EF;
-            NAV_BG = 0xF0F2F2FA;
-            NAV_LINE = 0x70FFFFFF;
+            // Neutral light mode: white glass on a soft grayscale canvas.
+            BG = 0xFFF3F3F3;
+            CARD = 0xE8FFFFFF;
+            CARD2 = 0xDDE3E3E3;
+            INK = 0xFF1B1B1B;
+            MUTED = 0xFF5D5D5D;
+            MUTED2 = 0xFF7A7A7A;
+            ACCENT = 0xFFE2E2E2;
+            ACCENT_INK = 0xFF111111;
+            STROKE = 0xFFC7C7C7;
+            STROKE_SOFT = 0x33000000;
+            SOFT_FILL = 0x14000000;
+            IMAGE_BG = 0xFFE6E6E6;
+            NAV_BG = 0xF2F2F2F2;
+            NAV_LINE = 0x30000000;
             DIM = 0x99000000;
-            ERROR = 0xFFB3264E;
-            SELECTED_TAB = 0x88FFFFFF;
+            ERROR = 0xFF555555;
+            SELECTED_TAB = 0x18000000;
         } else {
-            BG = 0xFF090816;
-            CARD = 0xCF1A1829;
-            CARD2 = 0xB8201E31;
-            INK = 0xFFF7F5FF;
-            MUTED = 0xFFB6B1C9;
-            MUTED2 = 0xFF8D87A5;
-            ACCENT = 0xFFEAD6FF;
-            ACCENT_INK = 0xFF28153B;
-            STROKE = 0xFF544B6B;
-            STROKE_SOFT = 0x58FFFFFF;
-            SOFT_FILL = 0x18FFFFFF;
-            IMAGE_BG = 0xFF10101B;
-            NAV_BG = 0xED11101D;
-            NAV_LINE = 0x43FFFFFF;
+            // Match the website's black canvas, white type, and graphite glass panels.
+            BG = 0xFF070707;
+            CARD = 0xDC111111;
+            CARD2 = 0xC51A1A1A;
+            INK = 0xFFF6F6F6;
+            MUTED = 0xFFA5A5A5;
+            MUTED2 = 0xFF747474;
+            ACCENT = 0xFFEDEDED;
+            ACCENT_INK = 0xFF0A0A0A;
+            STROKE = 0xFF393939;
+            STROKE_SOFT = 0x35FFFFFF;
+            SOFT_FILL = 0x10FFFFFF;
+            IMAGE_BG = 0xFF0B0B0B;
+            NAV_BG = 0xED0C0C0C;
+            NAV_LINE = 0x30FFFFFF;
             DIM = 0xCC000000;
-            ERROR = 0xFFFFAFC6;
-            SELECTED_TAB = 0x35C9B6FF;
+            ERROR = 0xFFDFDFDF;
+            SELECTED_TAB = 0x25FFFFFF;
         }
     }
 
@@ -168,7 +170,7 @@ public class MainActivity extends Activity implements Store.Ready {
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         w.setStatusBarColor(BG);
         w.setNavigationBarColor(LocalData.isLightTheme(this)
-                && android.os.Build.VERSION.SDK_INT < 26 ? 0xFF16171A : NAV_BG);
+                && android.os.Build.VERSION.SDK_INT < 26 ? 0xFF161616 : NAV_BG);
         if (android.os.Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(NAV_LINE);
         if (android.os.Build.VERSION.SDK_INT >= 23) {
             int flags = LocalData.isLightTheme(this) ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
