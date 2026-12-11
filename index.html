@@ -1437,7 +1437,7 @@ window.CATALOG=CATALOG;
     styleFit: styleFit, isStyleOk: isStyleOk, STYLE_PROFILE: STYLE_PROFILE,
     resetProfiles: function () { PROFILES = {}; },
     _makeRun: makeRun, _pool: pool, _plan: planFor, _acc: accessoriesFor,
-    version: "v33"
+    version: "v33.1"
   };
 })(typeof window !== "undefined" ? window : this);
 
@@ -2222,13 +2222,15 @@ function updateFitHead(){
 
 function openFitCard(styleId, genderHint){
   var body = $('fitSheetBody');
-  if(!body || !body.hasChildNodes()) return;
+  if(!body) return;
   var styleChanged = FIT.style !== (styleId || 'casual');
   FIT.style = styleId || 'casual';
   if(genderHint==='m'||genderHint==='f'){ FIT.gender=genderHint; }
   initFitCard();
   if(FIT.syncControls) FIT.syncControls();
   updateFitHead();
+  /* первый заход в конструктор: тела ещё нет, его создаёт renderFit() */
+  if(!body.hasChildNodes()){ buildFit(); return; }
   if(styleChanged || !FIT.result) buildFit();
   else { renderFit(JSON.parse(JSON.stringify(FIT.base || FIT.result)), true); }
 }
