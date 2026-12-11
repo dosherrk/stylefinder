@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 17 / versionName 2.5.2. Never commit keystores, signing passwords, or generated files under `build/`.
+The build script defaults to versionCode 18 / versionName 2.5.3. Never commit keystores, signing passwords, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-Version 2.5.2 improves catalog favorites and product-detail controls. See `../apk/RELEASE_NOTES_2.5.2.md` for details and validation notes.
+Version 2.5.3 moves automatic update checks to GitHub first, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.5.3.md` for details and validation notes.

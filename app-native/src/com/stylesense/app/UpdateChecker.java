@@ -40,8 +40,13 @@ import java.util.concurrent.Executors;
 /** Проверка обновления, фирменный диалог и видимый прогресс скачивания. */
 final class UpdateChecker {
 
-    private static final String VERSION_URL =
-            "https://stylesense-eight.vercel.app/apk/version.json";
+    private static final String GITHUB_RAW_BASE =
+            "https://raw.githubusercontent.com/dosherrk/stylefinder/main";
+    private static final String VERCEL_BASE = "https://stylesense-eight.vercel.app";
+    private static final String[] VERSION_URLS = {
+            GITHUB_RAW_BASE + "/apk/version.json",
+            VERCEL_BASE + "/apk/version.json"
+    };
     private static final String PREFS = "sf_app";
     private static final String KEY_SKIP = "skip_version";
 
@@ -97,19 +102,27 @@ final class UpdateChecker {
         checking = true;
         if (manual) ui.post(() -> toast("Проверяем обновления…"));
         bg.execute(() -> {
-            String apkUrl = null, verName = null;
+            String apkUrl = null, verName = null, sourceBase = null;
             long verCode = -1;
-            boolean failed = false;
-            try {
-                JSONObject j = new JSONObject(get(VERSION_URL + "?t=" + System.currentTimeMillis()));
-                apkUrl = j.optString("apkUrl", null);
-                verName = j.optString("versionName", null);
-                verCode = j.optLong("versionCode", -1);
-            } catch (Exception ignored) {
-                failed = true;
+            boolean failed = true;
+            for (String endpoint : VERSION_URLS) {
+                try {
+                    JSONObject j = new JSONObject(get(endpoint + "?t=" + System.currentTimeMillis()));
+                    String candidateUrl = j.optString("apkUrl", null);
+                    long candidateCode = j.optLong("versionCode", -1);
+                    if (candidateUrl == null || candidateUrl.trim().isEmpty() || candidateCode <= 0) continue;
+                    apkUrl = candidateUrl;
+                    verName = j.optString("versionName", null);
+                    verCode = candidateCode;
+                    sourceBase = endpoint.startsWith(GITHUB_RAW_BASE) ? GITHUB_RAW_BASE : VERCEL_BASE;
+                    failed = false;
+                    break;
+                } catch (Exception ignored) {
+                }
             }
             final String foundUrl = apkUrl;
             final String foundName = verName;
+            final String foundBase = sourceBase;
             final long foundCode = verCode;
             final boolean requestFailed = failed;
             final long currentCode = installedCode();
@@ -130,8 +143,8 @@ final class UpdateChecker {
                 String name = foundName == null ? ("код " + foundCode) : foundName;
                 if (!manual && name.equals(p.getString(KEY_SKIP, ""))) return;
 
-                final String fUrl = foundUrl.startsWith("/")
-                        ? "https://stylesense-eight.vercel.app" + foundUrl : foundUrl;
+                String base = foundBase == null ? VERCEL_BASE : foundBase;
+                final String fUrl = foundUrl.startsWith("/") ? base + foundUrl : foundUrl;
                 ask(name, fUrl);
             });
         });
