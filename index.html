@@ -894,7 +894,7 @@ window.CATALOG=CATALOG;
     "Persol": ["classic", "oldmoney", "archive"],
     "Meller": ["streetwear", "casual", "y2k"],
 
-    /* ---- добавлено v33.5: молодёжные марки, которые носят в 2026 ---- */
+    /* ---- добавлено v33.6: молодёжные марки, которые носят в 2026 ---- */
     "Corteiz": ["streetwear"], "Trapstar": ["streetwear"], "Broken Planet Market": ["streetwear"],
     "Syna World": ["streetwear"], "Hellstar": ["streetwear"], "Sp5der": ["streetwear"],
     "Denim Tears": ["streetwear"], "Represent": ["streetwear"], "Cole Buxton": ["streetwear"],
@@ -924,7 +924,7 @@ window.CATALOG=CATALOG;
     "Versace": ["archive", "y2k", "classic"], "Dolce & Gabbana": ["archive", "y2k", "classic"],
     "Marni": ["archive", "avantgarde"], "Maison Kitsuné": ["casual", "smart"],
     "Edwin": ["vintage", "streetwear"], "Lee": ["vintage", "casual"], "Lonsdale": ["streetwear", "sport"],
-    /* ---- добавлено v33.5: TikTok-бренды 2026 ---- */
+    /* ---- добавлено v33.6: TikTok-бренды 2026 ---- */
     "Jaded London": ["streetwear", "y2k", "grunge"], "Aelfric Eden": ["streetwear", "y2k", "grunge"],
     "Edikted": ["y2k", "indie", "streetwear", "coquette"], "White Fox": ["streetwear", "casual", "sport"],
     "Damson Madder": ["indie", "y2k", "casual"], "Peachy Den": ["indie", "y2k"],
@@ -1289,7 +1289,7 @@ window.CATALOG=CATALOG;
       if (!genderOk(it[5], run.gender) || !seasonOk(it[6], run.season)) continue;
       /* куртка не может второй раз занять слот «верх» */
       if (code === "T" && run.chosen["O"] && /куртк|косух|бомбер|пальто|жилет|плащ|пуховик|ветровк|пиджак|блейзер|тренч/i.test(it[1])) continue;
-      var fit = styleFit(it, run.tag);
+      var fit = styleFitCached(it, run.tag);
       if (fit < ACCEPT) continue;
       /* свежесть: вещи последних партий не должны проигрывать старым брендам
          только за счёт «сытости» движка — небольшой бонус выводит их в топ */
@@ -1310,6 +1310,19 @@ window.CATALOG=CATALOG;
     var gen = FRESH[it[8]];
     return gen ? 8 + gen * 2 : 0;
   }
+
+  /* КЭШ styleFit: каталог после загрузки не меняется, профиль стиля — тоже.
+     Раньше pool() пересчитывал одни и те же совпадения по 2573 вещам на каждый
+     слот и на каждую из 6 попыток «Пересобрать» — отсюда 5 секунд зависания.
+     Ключ: тег + pid. Сброс — FIT_CACHE.reset(). */
+  var FIT_CACHE = Object.create(null);
+  function styleFitCached(it, tag) {
+    var key = tag + "|" + it[8];
+    var v = FIT_CACHE[key];
+    if (v === undefined) { v = styleFit(it, tag); FIT_CACHE[key] = v; }
+    return v;
+  }
+  FIT_CACHE.reset = function () { FIT_CACHE = Object.create(null); };
 
   function hasStyle(run, code) { return pool(run, code, {}).length > 0; }
 
@@ -1712,11 +1725,12 @@ window.CATALOG=CATALOG;
 
   root.OutfitEngine = {
     build: build, rebuild: buildShuffled, replace: replaceItem, CAT_NAME: CAT_NAME, STORES: STORES,
+    clearFitCache: function () { FIT_CACHE.reset(); },
     profile: profile, pairPenalty: pairPenalty, setPenalty: setPenalty,
     styleFit: styleFit, isStyleOk: isStyleOk, STYLE_PROFILE: STYLE_PROFILE,
     resetProfiles: function () { PROFILES = {}; },
     _makeRun: makeRun, _pool: pool, _plan: planFor, _acc: accessoriesFor,
-    version: "v33.5"
+    version: "v33.6"
   };
 })(typeof window !== "undefined" ? window : this);
 
@@ -2425,7 +2439,9 @@ function buildFit(reset){
     });
     /* несколько сидов: берём свежий набор с лучшей сочетаемостью */
     var next = null, bestScore = -1e9;
-    for(var attempt = 0; attempt < 6; attempt++){
+    /* 3 попытки вместо 6: кэш styleFit делает каждую следующую почти бесплатной,
+       а ранний выход не даёт крутить полный перебор, когда вариант уже хорош */
+    for(var attempt = 0; attempt < 3; attempt++){
       var cand = OutfitEngine.rebuild(FIT.style, FIT.gender, FIT.season,
                                       (FIT.seed + attempt) * 7919, avoid);
       if(!cand || !cand.items.length) continue;
@@ -2434,6 +2450,7 @@ function buildFit(reset){
       var fresh = !known && cand.items.every(function(i){ return avoid.indexOf(i.name) < 0; });
       var sc = (cand.cohesion != null ? cand.cohesion : 0) + (fresh ? 40 : 0) - (known ? 40 : 0);
       if(sc > bestScore){ bestScore = sc; next = cand; }
+      if(fresh && sc >= 40) break;   /* свежий и без конфликтов — дальше незачем */
     }
     FIT.history = FIT.history || [];
     FIT.historyKeys = FIT.historyKeys || {};
@@ -2491,15 +2508,15 @@ function initFitCard(){
   st.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
     FIT.style=t.getAttribute('data-v'); setOn(st, FIT.style);
-    resetHistory(); updateFitHead(); buildFit();
+    resetHistory(); updateFitHead(); raf2(buildFit);
   });
   g.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
-    FIT.gender=t.getAttribute('data-v'); setOn(g, FIT.gender); resetHistory(); buildFit();
+    FIT.gender=t.getAttribute('data-v'); setOn(g, FIT.gender); resetHistory(); raf2(buildFit);
   });
   s.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
-    FIT.season=t.getAttribute('data-v'); setOn(s, FIT.season); resetHistory(); buildFit();
+    FIT.season=t.getAttribute('data-v'); setOn(s, FIT.season); resetHistory(); raf2(buildFit);
   });
 
   // внешняя смена FIT.* (например, из окна результата) → синхронизируем UI
@@ -2511,11 +2528,28 @@ function initFitCard(){
 
   function resetHistory(){ FIT.history = []; FIT.historyKeys = {}; FIT.seed = 1; }
 
+  /* два кадра: первый — браузер успевает нарисовать «Собираю…» */
+  function raf2(fn){
+    (window.requestAnimationFrame||function(f){setTimeout(f,16);})(function(){
+      (window.requestAnimationFrame||function(f){setTimeout(f,16);})(fn);
+    });
+  }
+
   $('fitBuild').addEventListener('click', function(){
-    buildFit(true);                       // true = следующий вариант, ручные замены не сохраняем
     var btn=$('fitBuild');
-    btn.textContent=t('Новый образ ✓');
-    setTimeout(function(){ btn.textContent=t('Пересобрать образ'); }, 1400);
+    if(btn.dataset.busy) return;           // защита от двойного тапа
+    btn.dataset.busy='1';
+    btn.textContent=t('Собираю…');
+    /* сборка синхронная и на телефоне занимает ~0.4 с — уступаем кадр,
+       чтобы кнопка успела показать состояние, и только потом считаем */
+    raf2(function(){
+      try { buildFit(true); }              // true = следующий вариант, ручные замены не сохраняем
+      finally {
+        delete btn.dataset.busy;
+        btn.textContent=t('Новый образ ✓');
+        setTimeout(function(){ btn.textContent=t('Пересобрать образ'); }, 1400);
+      }
+    });
   });
 }
 
