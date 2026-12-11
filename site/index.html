@@ -1317,38 +1317,175 @@ window.CATALOG=CATALOG;
     return ranked[0].it;
   }
 
-  /* «Пересобрать»: свежий прогон с другим зерном — набор вещей меняется,
-     а планка качества та же (берём только лучших, как и в первом проходе). */
-  function buildShuffled(styleId, gender, season, seed) {
+  /* «Пересобрать»: полностью новый образ, собранный так, чтобы вещи сочетались.
+     Перебираем кандидатов по каждой ячейке плана и берём композицию с максимальной
+     суммарной сочетаемостью (pairPenalty по всем парам + палитра + рисунок),
+     при этом каждая вещь остаётся не ниже планки качества стиля. */
+  function buildShuffled(styleId, gender, season, seed, avoidNames) {
     var run = makeRun(styleId, gender, season);
-    run.seed = seed >>> 0;
-    var seedOpts = { seed: run.seed };
     var plan = planFor(run);
-    run.planCodes = plan; run.accCodes = accessoriesFor(run);
-    for (var i = 0; i < plan.length; i++) {
-      var got = take(run, plan[i], seedOpts);
-      if (!got) got = borrow(run, plan[i], seedOpts);
+    var accs = accessoriesFor(run);
+    var avoid = {}; (avoidNames || []).forEach(function (n) { avoid[n] = 1; });
+
+    /* 1) кандидаты по каждой ячейке — только те, что проходят порог стиля */
+    var slots = [], i, j;
+    for (i = 0; i < plan.length; i++) {
+      var lst = pool(run, plan[i], {});
+      if (!lst.length) {
+        /* в стиле нет вещи этой категории — берём ближайшие стили, иначе образ
+           получается недособранным, а повторные сборки одинаковыми */
+        var nb = NEIGHBOURS[run.tag] || [];
+        for (var n0 = 0; n0 < nb.length && !lst.length; n0++) {
+          var saveTag = run.tag, saveProf = run.prof;
+          run.tag = nb[n0]; run.prof = STYLE_PROFILE[nb[n0]];
+          lst = pool(run, plan[i], {});
+          run.tag = saveTag; run.prof = saveProf;
+        }
+      }
+      if (!lst.length) continue;
+      slots.push({ code: plan[i], list: lst.slice(0, 14) });
     }
-    for (var a = 0; a < run.accCodes.length; a++) {
-      var acode = run.accCodes[a];
-      if (run.chosen[acode]) continue;
-      var accPick = pick(run, acode, seedOpts);
-      if (!accPick) continue;
-      var clash = 0, pk;
-      for (pk in run.chosen) clash += pairPenalty(run.chosen[pk], accPick);
-      if (clash <= -12) { run.log.push("skip " + acode); continue; }
-      run.chosen[acode] = accPick; run.usedNames[accPick[1]] = 1; run.usedBrands[accPick[2]] = 1; run.seen[accPick[1]] = 1;
+    if (!slots.length) return build(styleId, gender, season);
+
+    /* генератор по сиду: одна и та же кнопка при одном сиде даёт один и тот же образ */
+    var st = ((seed >>> 0) || 1) ^ 0x9E3779B9;
+    function rnd() {
+      st = (st + 0x6D2B79F5) >>> 0;
+      var t = st;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     }
-    var ORDER = ["O","T","D","B","S","G","H","Y","J","R","F","P","K","C"], items = [];
-    for (var m = 0; m < ORDER.length; m++) if (run.chosen[ORDER[m]]) items.push(itemJson(run.chosen[ORDER[m]]));
+    function shuffle(arr) {
+      var a = arr.slice();
+      for (var k = a.length - 1; k > 0; k--) { var r = Math.floor(rnd() * (k + 1)); var tmp = a[k]; a[k] = a[r]; a[r] = tmp; }
+      return a;
+    }
+
+    /* 2) оценка готовой композиции: сочетаемость + стиль */
+    function scoreSet(picked) {
+      var items = picked.map(function (p) { return p.it; });
+      var fitSum = 0, k;
+      for (k = 0; k < picked.length; k++) fitSum += picked[k].fit;
+      var pairSum = 0, worst = 0;
+      for (var a = 0; a < items.length; a++)
+        for (var b2 = a + 1; b2 < items.length; b2++) {
+          var pen = pairPenalty(items[a], items[b2]);
+          pairSum += pen;
+          if (pen < worst) worst = pen;
+        }
+      /* палитра: больше трёх активных цветов — образ «рассыпается» */
+      var cf = colorFamilies(items);
+      var colorPen = cf > 3 ? -(cf - 3) * 2.5 : 0;
+      /* свежесть: всё, что уже было в прошлом образе, штрафуем — нужен полностью новый набор */
+      var same = 0;
+      for (k = 0; k < items.length; k++) if (avoid[items[k][1]]) same++;
+      /* формула: стиль — база, сочетаемость — главный вес, штраф за худшую пару */
+      /* сочетаемость и стиль — база; повтор прошлых вещей — сильный минус,
+         но не сильнее, чем испорченная сочетаемость (иначе выбор вырождается) */
+      return fitSum * 1.0 + pairSum * 5.0 + colorPen * 2 + worst * 6.0 - same * 9;
+    }
+
+    /* 3) жадная сборка с несколькими проходами: на каждом шаге из перемешанных
+          кандидатов берём того, кто лучше всех сочетается с уже выбранными */
+    var best = null, bestScore = -1e9, pool0 = {}, allSets = [];
+    var tries = 70;
+    for (var t = 0; t < tries; t++) {
+      var picked = [], usedCat = {}, usedName = {}, usedBrand = {};
+      var order = shuffle(slots);
+      for (var s = 0; s < order.length; s++) {
+        var slot = order[s], cands = [], c;
+        for (c = 0; c < slot.list.length; c++) {
+          var it = slot.list[c][0], fit = slot.list[c][1];
+          if (usedName[it[1]]) continue;
+          /* куртка не занимает второй раз слот «верх» */
+          if (slot.code === 'T' && /куртк|косух|бомбер|пальто|жилет|плащ|пуховик|ветровк|пиджак|блейзер|тренч/i.test(it[1])) continue;
+          var v = fit * 2;
+          for (var q = 0; q < picked.length; q++) v += pairPenalty(picked[q].it, it) * 5.5;
+          if (usedBrand[it[2]]) v -= 6;
+          if (avoid[it[1]]) v -= 22;
+          cands.push({ it: it, fit: fit, v: v });
+        }
+        if (!cands.length) continue;
+        cands.sort(function (x, y) { return y.v - x.v; });
+        /* немного случайности среди ближайших — иначе все проходы идентичны */
+        var topN = Math.min(cands.length, 5);
+        var chosen = cands[Math.floor(rnd() * topN)];
+        picked.push({ it: chosen.it, fit: chosen.fit, code: slot.code });
+        usedName[chosen.it[1]] = 1; usedBrand[chosen.it[2]] = 1; usedCat[slot.code] = 1;
+      }
+      /* аксессуары: только если не ссорятся с телом образа */
+      for (var a2 = 0; a2 < accs.length; a2++) {
+        var ac = accs[a2];
+        if (usedCat[ac]) continue;
+        var alist = pool(run, ac, {});
+        var bestAcc = null, bestV = -1e9;
+        for (var q2 = 0; q2 < Math.min(alist.length, 10); q2++) {
+          var ait = alist[q2][0];
+          if (usedName[ait[1]]) continue;
+          var av = alist[q2][1] * 2;
+          for (var b3 = 0; b3 < picked.length; b3++) av += pairPenalty(picked[b3].it, ait) * 5.5;
+          if (avoid[ait[1]]) av -= 22;
+          if (av > bestV) { bestV = av; bestAcc = ait; }
+        }
+        if (!bestAcc) continue;
+        var clash = 0;
+        for (var b4 = 0; b4 < picked.length; b4++) clash += pairPenalty(picked[b4].it, bestAcc);
+        if (clash <= -12) continue;
+        picked.push({ it: bestAcc, fit: 0, code: ac });
+        usedName[bestAcc[1]] = 1; usedCat[ac] = 1;
+      }
+      if (!picked.length) continue;
+      var sc = scoreSet(picked);
+      var key0 = picked.map(function (p) { return p.it[1]; }).sort().join('|');
+      if (!pool0[key0]) {
+        pool0[key0] = { picked: picked, score: sc,
+                        overlap: picked.filter(function (p) { return avoid[p.it[1]]; }).length };
+        allSets.push(pool0[key0]);
+      }
+      if (sc > bestScore) { bestScore = sc; best = picked; }
+    }
+    if (!best) return build(styleId, gender, season);
+
+    /* если пришли за «полностью новым» образом — берём лучший набор,
+       в котором нет вещей прошлых образов (или их минимум), с просадкой не больше 14 пунктов */
+    if (avoidNames && avoidNames.length && allSets.length > 1) {
+      allSets.sort(function (a, b) { return b.score - a.score; });
+      var fresh = null;
+      /* берём самый сочетаемый из полностью новых наборов: разница в пару
+         пунктов стиля не повод повторять прошлый образ */
+      var maxFresh = -1e9;
+      for (var t2 = 0; t2 < allSets.length; t2++) {
+        var cand0 = allSets[t2];
+        if (cand0.overlap === 0 && cand0.score > maxFresh) { maxFresh = cand0.score; fresh = cand0; }
+      }
+      if (fresh && fresh.score < bestScore - 60) fresh = null;
+      if (!fresh) {
+        var lowOverlap = allSets.filter(function (s2) { return s2.score >= bestScore - 8; })
+                                .sort(function (a, b) { return a.overlap - b.overlap || b.score - a.score; })[0];
+        if (lowOverlap && lowOverlap.overlap < (best ? best.filter(function (p) { return avoid[p.it[1]]; }).length : 99)) fresh = lowOverlap;
+      }
+      if (fresh) best = fresh.picked;
+    }
+
+    /* 4) материализуем результат */
+    var ORDER = ["O","T","D","B","S","G","H","Y","J","R","F","P","K","C"], items = [], chosen = {};
+    for (var m = 0; m < best.length; m++) chosen[best[m].code] = best[m].it;
+    for (var m2 = 0; m2 < ORDER.length; m2++) if (chosen[ORDER[m2]]) items.push(itemJson(chosen[ORDER[m2]]));
     var warns = [];
     for (var w1 = 0; w1 < items.length; w1++)
       for (var w2 = w1 + 1; w2 < items.length; w2++) {
-        if (pairPenalty(run.chosen[items[w1].cat], run.chosen[items[w2].cat]) <= -6)
+        if (pairPenalty(chosen[items[w1].cat], chosen[items[w2].cat]) <= -6)
           warns.push(items[w1].name + " \u00d7 " + items[w2].name);
       }
+    /* насколько образ «собран»: сумма сочетаемости по парам, для тестов и отладки */
+    var pairTotal = 0;
+    for (var p1 = 0; p1 < best.length; p1++)
+      for (var p2 = p1 + 1; p2 < best.length; p2++)
+        pairTotal += pairPenalty(best[p1].it, best[p2].it);
     return { style: styleId, gender: gender, season: season, items: items,
-             adapted: run.softUsed, borrowed: run.borrowed, warns: warns, log: run.log };
+             adapted: false, borrowed: [], warns: warns, log: [],
+             cohesion: Math.round(pairTotal * 10) / 10 };
   }
 
   function take(run, code, opts) {
@@ -1494,7 +1631,7 @@ window.CATALOG=CATALOG;
     styleFit: styleFit, isStyleOk: isStyleOk, STYLE_PROFILE: STYLE_PROFILE,
     resetProfiles: function () { PROFILES = {}; },
     _makeRun: makeRun, _pool: pool, _plan: planFor, _acc: accessoriesFor,
-    version: "v33.2"
+    version: "v33.3"
   };
 })(typeof window !== "undefined" ? window : this);
 
@@ -2194,13 +2331,43 @@ function renderFit(res, keepBase){
    берётся следующий вариант из ещё не показанных вещей того же качества. */
 function buildFit(reset){
   if(reset){
-    /* новый сид → другой набор лучших вещей */
+    /* новый образ: помним все ранее показанные вещи, чтобы «кинуть» их все */
     FIT.seed = (FIT.seed || 1) + 1;
-    renderFit(OutfitEngine.rebuild(FIT.style, FIT.gender, FIT.season, FIT.seed * 7919));
+    var tried = {}, key;
+    var avoid = [];
+    (FIT.history || []).forEach(function(set){
+      set.forEach(function(n){ if(!tried[n]) { tried[n] = 1; avoid.push(n); } });
+    });
+    /* несколько сидов: берём свежий набор с лучшей сочетаемостью */
+    var next = null, bestScore = -1e9;
+    for(var attempt = 0; attempt < 6; attempt++){
+      var cand = OutfitEngine.rebuild(FIT.style, FIT.gender, FIT.season,
+                                      (FIT.seed + attempt) * 7919, avoid);
+      if(!cand || !cand.items.length) continue;
+      key = cand.items.map(function(i){ return i.name; }).join('|');
+      var known = (FIT.historyKeys || {})[key];
+      var fresh = !known && cand.items.every(function(i){ return avoid.indexOf(i.name) < 0; });
+      var sc = (cand.cohesion != null ? cand.cohesion : 0) + (fresh ? 40 : 0) - (known ? 40 : 0);
+      if(sc > bestScore){ bestScore = sc; next = cand; }
+    }
+    FIT.history = FIT.history || [];
+    FIT.historyKeys = FIT.historyKeys || {};
+    if(next){
+      FIT.history.push(next.items.map(function(i){ return i.name; }));
+      FIT.historyKeys[next.items.map(function(i){ return i.name; }).join('|')] = 1;
+      if(FIT.history.length > 6) FIT.history.shift();
+    }
+    renderFit(next);
     return;
   }
   FIT.seed = 1;
-  renderFit(OutfitEngine.build(FIT.style, FIT.gender, FIT.season));
+  FIT.history = []; FIT.historyKeys = {};
+  var first = OutfitEngine.build(FIT.style, FIT.gender, FIT.season);
+  if(first && first.items.length){
+    FIT.history.push(first.items.map(function(i){ return i.name; }));
+    FIT.historyKeys[first.items.map(function(i){ return i.name; }).join('|')] = 1;
+  }
+  renderFit(first);
 }
 
 var FIT_STYLES = [
@@ -2239,15 +2406,15 @@ function initFitCard(){
   st.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
     FIT.style=t.getAttribute('data-v'); setOn(st, FIT.style);
-    updateFitHead(); buildFit();
+    resetHistory(); updateFitHead(); buildFit();
   });
   g.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
-    FIT.gender=t.getAttribute('data-v'); setOn(g, FIT.gender); buildFit();
+    FIT.gender=t.getAttribute('data-v'); setOn(g, FIT.gender); resetHistory(); buildFit();
   });
   s.addEventListener('click', function(e){
     var t=e.target.closest('button'); if(!t) return;
-    FIT.season=t.getAttribute('data-v'); setOn(s, FIT.season); buildFit();
+    FIT.season=t.getAttribute('data-v'); setOn(s, FIT.season); resetHistory(); buildFit();
   });
 
   // внешняя смена FIT.* (например, из окна результата) → синхронизируем UI
@@ -2256,6 +2423,8 @@ function initFitCard(){
     setOn(g, FIT.gender);
     setOn(s, FIT.season);
   };
+
+  function resetHistory(){ FIT.history = []; FIT.historyKeys = {}; FIT.seed = 1; }
 
   $('fitBuild').addEventListener('click', function(){
     buildFit(true);                       // true = следующий вариант, ручные замены не сохраняем
