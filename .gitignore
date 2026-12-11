@@ -12,7 +12,7 @@ Thumbs.db
 *.log
 
 # тесты и временные файлы
-test/
+/test/
 screenshots/
 *.bak
 /tmp/
@@ -21,4 +21,8 @@ screenshots/
 .env
 .env.*
 *.pem
+*.jks
+*.keystore
+app-native/build/
+app-native/keystore/
 *service*role*
