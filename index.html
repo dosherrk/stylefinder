@@ -376,7 +376,15 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
   html.i18n-swapping [data-i18n]{animation:none!important}
   .lang-fab .lang-pill{transition:none}
 }
+/* появление как у остального интерфейса */
+@keyframes langEnter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:.9;transform:none}
+}
+.lang-fab{animation:langEnter .9s cubic-bezier(.2,.7,.2,1) .26s both}
+.lang-fab:hover{animation:none}
 @media (max-width:640px){.lang-fab{left:12px;bottom:12px;font-size:10px;padding:3px}}
+@media (prefers-reduced-motion: reduce){.lang-fab{animation:none}}
 </style>
 <style id="apkbtn-css">
 /* ===== приложение (APK) ===== */
@@ -392,9 +400,16 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
   border-color:rgba(255,255,255,.16);outline:none}
 .apkbtn:hover svg,.apkbtn:focus-visible svg{fill:#e8e2d4}
 .apkbtn:active{transform:scale(.94)}
+/* появление как у остального интерфейса (.reveal: 0.9s, тот же easing) */
+@keyframes apkEnter{
+  from{opacity:0;transform:translateY(-14px) scale(.92)}
+  to{opacity:.5;transform:none}
+}
+.apkbtn{animation:apkEnter .9s cubic-bezier(.2,.7,.2,1) .12s both}
+.apkbtn:hover,.apkbtn:focus-visible{animation:none}
 @media(max-width:560px){.apkbtn{top:10px;left:10px;width:31px;height:31px;border-radius:10px}
   .apkbtn svg{width:15px;height:15px}}
-@media(prefers-reduced-motion:reduce){.apkbtn{transition:none}}
+@media(prefers-reduced-motion:reduce){.apkbtn{transition:none;animation:none}}
 </style>
 </head>
 <body>
