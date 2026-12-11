@@ -49,7 +49,7 @@ echo ">> pack"
 
 echo ">> zipalign + sign"
 $BT/zipalign -f -p 4 $BUILD/base.apk $BUILD/aligned.apk
-KS=${KS_PATH:-/home/user/app-android/keystore/stylefinder.jks}
+KS=${KS_PATH:-keystore/stylesense-release.jks}
 if [ ! -f "$KS" ]; then
   echo "!! signing keystore not found: $KS" >&2
   exit 1
