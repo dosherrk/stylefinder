@@ -36,6 +36,7 @@ final class StyleTab {
     private LinearLayout outfitBox;
     private LinearLayout photoSlot;
     private OutfitEngine.Outfit currentOutfit;
+    private TextView outfitFavoriteButton;
     private List<OutfitEngine.Item> catalog = new ArrayList<>();
 
     StyleTab(MainActivity a) {
@@ -53,6 +54,24 @@ final class StyleTab {
     }
 
     View view() { return scroll; }
+
+    static final class State {
+        final String styleId, season, gender;
+        State(String styleId, String season, String gender) {
+            this.styleId = styleId;
+            this.season = season;
+            this.gender = gender;
+        }
+    }
+
+    State saveState() { return new State(styleId, season, gender); }
+
+    void restoreState(State state) {
+        if (state == null) return;
+        if (state.styleId != null && !state.styleId.isEmpty()) styleId = state.styleId;
+        if (state.season != null && !state.season.isEmpty()) season = state.season;
+        if (state.gender != null && !state.gender.isEmpty()) gender = state.gender;
+    }
 
     void bind(List<OutfitEngine.Item> items) {
         catalog = items == null ? new ArrayList<>() : items;
@@ -119,9 +138,9 @@ final class StyleTab {
         root.addView(genders);
 
         TextView go = new TextView(a);
-        go.setText("Собрать образ  →");
+        go.setText(a.t("Собрать образ  →"));
         go.setTextSize(15);
-        go.setTextColor(0xFF0A0A0D);
+        go.setTextColor(MainActivity.ACCENT_INK);
         go.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         go.setGravity(Gravity.CENTER);
         go.setBackground(a.rounded(MainActivity.ACCENT, a.dp(18)));
@@ -252,14 +271,14 @@ final class StyleTab {
 
     private TextView chip(String text, boolean active) {
         TextView c = new TextView(a);
-        c.setText(text);
+        c.setText(a.t(text));
         c.setTextSize(12.5f);
-        c.setTextColor(active ? 0xFF0A0A0D : MainActivity.MUTED);
+        c.setTextColor(active ? MainActivity.ACCENT_INK : MainActivity.MUTED);
         c.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         c.setPadding(a.dp(14), a.dp(9), a.dp(14), a.dp(9));
         c.setBackground(active
                 ? a.rounded(MainActivity.ACCENT, a.dp(99))
-                : a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+                : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         c.setClickable(true);
         a.addPressEffect(c);
         return c;
@@ -297,7 +316,7 @@ final class StyleTab {
             top.setGravity(Gravity.CENTER_VERTICAL);
             TextView symbol = a.label("↑", 31, MainActivity.ACCENT);
             symbol.setGravity(Gravity.CENTER);
-            symbol.setBackground(a.rounded(0x1CFFFFFF, a.dp(16)));
+            symbol.setBackground(a.rounded(MainActivity.SOFT_FILL, a.dp(16)));
             LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(a.dp(48), a.dp(48));
             slp.rightMargin = a.dp(13);
             top.addView(symbol, slp);
@@ -329,7 +348,7 @@ final class StyleTab {
         ImageView preview = new ImageView(a);
         preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
         preview.setImageBitmap(bitmap);
-        preview.setBackground(a.rounded(0xFF0B0B0E, a.dp(14)));
+        preview.setBackground(a.rounded(MainActivity.IMAGE_BG, a.dp(14)));
         preview.setClipToOutline(true);
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(a.dp(66), a.dp(82));
         ilp.rightMargin = a.dp(12);
@@ -400,7 +419,7 @@ final class StyleTab {
     }
 
     private void addError(LinearLayout parent, String message) {
-        TextView error = a.label(message, 11.5f, 0xFFFFB4A2);
+        TextView error = a.label(message, 11.5f, MainActivity.ERROR);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = a.dp(9);
@@ -408,13 +427,13 @@ final class StyleTab {
     }
 
     private TextView button(String text, boolean primary, Runnable action) {
-        TextView b = a.label(text, 12.5f, primary ? 0xFF0A0A0D : MainActivity.INK);
+        TextView b = a.label(text, 12.5f, primary ? MainActivity.ACCENT_INK : MainActivity.INK);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setGravity(Gravity.CENTER);
         b.setPadding(a.dp(12), a.dp(11), a.dp(12), a.dp(11));
         b.setBackground(primary
                 ? a.rounded(MainActivity.ACCENT, a.dp(99))
-                : a.outlined(0x0AFFFFFF, MainActivity.STROKE, a.dp(99)));
+                : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE, a.dp(99)));
         b.setClickable(true);
         b.setOnClickListener(v -> action.run());
         a.addPressEffect(b);
@@ -451,14 +470,32 @@ final class StyleTab {
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         heading.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        outfitFavoriteButton = a.label("♡", 21, MainActivity.MUTED);
+        outfitFavoriteButton.setGravity(Gravity.CENTER);
+        outfitFavoriteButton.setBackground(a.outlined(MainActivity.SOFT_FILL,
+                MainActivity.STROKE_SOFT, a.dp(99)));
+        outfitFavoriteButton.setClickable(true);
+        outfitFavoriteButton.setFocusable(true);
+        outfitFavoriteButton.setOnClickListener(v -> {
+            if (currentOutfit == null || currentOutfit.items.isEmpty()) return;
+            LocalData.toggleFavoriteOutfit(a, styleId, currentStyleName(), currentOutfit.items);
+            renderFavoriteButton();
+            a.refreshFavoritesUi();
+        });
+        LinearLayout.LayoutParams favoriteLp = new LinearLayout.LayoutParams(a.dp(38), a.dp(38));
+        favoriteLp.rightMargin = a.dp(7);
+        heading.addView(outfitFavoriteButton, favoriteLp);
+        a.addPressEffect(outfitFavoriteButton);
+
         TextView rebuild = a.label("↻  Пересобрать", 11.5f, MainActivity.ACCENT);
         rebuild.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         rebuild.setPadding(a.dp(11), a.dp(8), a.dp(11), a.dp(8));
-        rebuild.setBackground(a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+        rebuild.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         rebuild.setClickable(true);
         rebuild.setOnClickListener(v -> buildOutfit(true));
         a.addPressEffect(rebuild);
         heading.addView(rebuild);
+        renderFavoriteButton();
         outfitBox.addView(heading);
 
         if (next.items.isEmpty()) {
@@ -483,6 +520,29 @@ final class StyleTab {
         outfitBox.animate().alpha(1f).setDuration(220).start();
     }
 
+    void refreshFavoriteButton() {
+        renderFavoriteButton();
+    }
+
+    private void renderFavoriteButton() {
+        if (outfitFavoriteButton == null) return;
+        boolean available = currentOutfit != null && !currentOutfit.items.isEmpty();
+        boolean saved = available && LocalData.isFavoriteOutfit(a, styleId, currentOutfit.items);
+        outfitFavoriteButton.setText(saved ? "♥" : "♡");
+        outfitFavoriteButton.setTextColor(saved ? MainActivity.ACCENT : MainActivity.MUTED);
+        outfitFavoriteButton.setContentDescription(a.t(saved
+                ? "Удалить образ из избранного" : "Сохранить образ"));
+        outfitFavoriteButton.setEnabled(available);
+        outfitFavoriteButton.setAlpha(available ? 1f : 0.45f);
+    }
+
+    private String currentStyleName() {
+        for (Store.Style style : Store.get().styles) {
+            if (styleId.equals(style.id)) return style.name;
+        }
+        return styleId;
+    }
+
     private View itemRow(OutfitEngine.Item item, String role) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -492,7 +552,7 @@ final class StyleTab {
 
         ImageView img = new ImageView(a);
         img.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        img.setBackground(a.rounded(0xFF0B0B0E, a.dp(14)));
+        img.setBackground(a.rounded(MainActivity.IMAGE_BG, a.dp(14)));
         img.setClipToOutline(true);
         Photos.load(img, item.pid);
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(a.dp(64), a.dp(82));
@@ -530,9 +590,9 @@ final class StyleTab {
         stores.setOrientation(LinearLayout.HORIZONTAL);
         stores.setPadding(0, a.dp(5), a.dp(5), 0);
         for (StoreLinks.Link link : StoreLinks.forItem(item)) {
-            TextView store = a.label(link.shortName, 9.5f, 0xFFCFCFD6);
+            TextView store = a.label(link.shortName, 9.5f, MainActivity.MUTED);
             store.setPadding(a.dp(8), a.dp(5), a.dp(8), a.dp(5));
-            store.setBackground(a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+            store.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
             store.setClickable(true);
             store.setOnClickListener(v -> a.openUrl(link.url(item)));
             a.addPressEffect(store);

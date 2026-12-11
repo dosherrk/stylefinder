@@ -4,6 +4,7 @@ import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
@@ -22,15 +23,16 @@ import java.util.Set;
 final class CatalogFilterSheet {
 
     interface Listener {
-        void onApply(String category, String season, String gender);
+        void onApply(String query, String category, String season, String gender);
     }
 
     private final MainActivity a;
     private final List<OutfitEngine.Item> items;
-    private final String query;
+    private String query;
     private final Listener listener;
     private final FrameLayout overlay;
     private final LinearLayout sheet;
+    private final EditText searchInput;
     private final LinearLayout categoriesBox;
     private final LinearLayout seasonsBox;
     private final LinearLayout gendersBox;
@@ -59,7 +61,7 @@ final class CatalogFilterSheet {
         for (OutfitEngine.Item item : this.items) categories.add(item.cat);
 
         overlay = new FrameLayout(a);
-        overlay.setBackgroundColor(0xCC000000);
+        overlay.setBackgroundColor(MainActivity.DIM);
         overlay.setClickable(true);
         overlay.setFocusableInTouchMode(true);
         overlay.setOnClickListener(v -> a.dismissModalOverlay(overlay));
@@ -84,6 +86,21 @@ final class CatalogFilterSheet {
         close.setOnClickListener(v -> a.dismissModalOverlay(overlay));
         a.addPressEffect(close);
         sheet.addView(header);
+
+        searchInput = new EditText(a);
+        searchInput.setHint(a.t("Поиск по названию или бренду"));
+        searchInput.setHintTextColor(MainActivity.MUTED2);
+        searchInput.setTextColor(MainActivity.INK);
+        searchInput.setTextSize(14);
+        searchInput.setSingleLine(true);
+        searchInput.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        searchInput.setBackground(a.outlined(MainActivity.CARD2, MainActivity.STROKE_SOFT, a.dp(15)));
+        searchInput.setPadding(a.dp(13), a.dp(10), a.dp(13), a.dp(10));
+        searchInput.setText(query);
+        LinearLayout.LayoutParams searchLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        searchLp.topMargin = a.dp(10);
+        sheet.addView(searchInput, searchLp);
 
         summary = a.label("", 11.5f, MainActivity.MUTED);
         summary.setSingleLine(true);
@@ -139,7 +156,8 @@ final class CatalogFilterSheet {
             this.category = "all";
             this.season = "all";
             this.gender = "any";
-            renderOptions();
+            if (searchInput.length() > 0) searchInput.setText("");
+            else renderOptions();
         });
         a.addPressEffect(reset);
 
@@ -149,8 +167,17 @@ final class CatalogFilterSheet {
         applyLp.leftMargin = a.dp(9);
         footer.addView(applyButton, applyLp);
         applyButton.setOnClickListener(v -> {
-            if (listener != null) listener.onApply(this.category, this.season, this.gender);
+            if (listener != null) listener.onApply(this.query, this.category, this.season, this.gender);
             a.dismissModalOverlay(overlay);
+        });
+
+        searchInput.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                CatalogFilterSheet.this.query = s.toString().trim().toLowerCase(Locale.ROOT);
+                renderOptions();
+            }
+            public void afterTextChanged(android.text.Editable s) {}
         });
 
         renderOptions();
@@ -206,13 +233,13 @@ final class CatalogFilterSheet {
                 ? a.rounded(MainActivity.ACCENT, a.dp(14))
                 : a.outlined(MainActivity.CARD2, MainActivity.STROKE_SOFT, a.dp(14)));
 
-        TextView label = a.label(name, 12.5f, selected ? 0xFF0A0A0D : MainActivity.INK);
+        TextView label = a.label(name, 12.5f, selected ? MainActivity.ACCENT_INK : MainActivity.INK);
         label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         row.addView(label, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         String countText = (selected ? "✓  " : "") + count;
         TextView quantity = a.label(countText, 11.5f,
-                selected ? 0xFF0A0A0D : MainActivity.MUTED);
+                selected ? MainActivity.ACCENT_INK : MainActivity.MUTED);
         quantity.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         row.addView(quantity);
 
@@ -288,8 +315,8 @@ final class CatalogFilterSheet {
     private void updateSummary() {
         int count = resultCount();
         String queryLabel = query.isEmpty() ? "" : " · «" + query + "»";
-        summary.setText("Найдено " + countText(count) + queryLabel);
-        applyButton.setText("Показать " + countText(count));
+        summary.setText(a.t("Найдено " + countText(count) + queryLabel));
+        applyButton.setText(a.t("Показать " + countText(count)));
     }
 
     private int resultCount() {
@@ -341,20 +368,20 @@ final class CatalogFilterSheet {
     }
 
     private TextView chip(String text, boolean active) {
-        TextView button = a.label(text, 11.5f, active ? 0xFF0A0A0D : MainActivity.MUTED);
+        TextView button = a.label(text, 11.5f, active ? MainActivity.ACCENT_INK : MainActivity.MUTED);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setGravity(Gravity.CENTER);
         button.setPadding(a.dp(12), a.dp(9), a.dp(12), a.dp(9));
         button.setBackground(active
                 ? a.rounded(MainActivity.ACCENT, a.dp(99))
-                : a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+                : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         button.setClickable(true);
         a.addPressEffect(button);
         return button;
     }
 
     private TextView actionButton(String text, boolean primary) {
-        TextView button = a.label(text, 11.5f, primary ? 0xFF0A0A0D : MainActivity.INK);
+        TextView button = a.label(text, 11.5f, primary ? MainActivity.ACCENT_INK : MainActivity.INK);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setGravity(Gravity.CENTER);
         button.setPadding(a.dp(14), a.dp(13), a.dp(14), a.dp(13));

@@ -22,9 +22,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
@@ -50,6 +52,7 @@ final class UpdateChecker {
 
     private volatile long downloadId = -1;
     private volatile boolean downloadActive;
+    private volatile boolean checking;
     private String pendingUrl;
     private String pendingVersion;
     private Uri pendingInstallUri;
@@ -62,6 +65,15 @@ final class UpdateChecker {
     private ProgressBar progressBar;
     private TextView progressPercent;
     private TextView progressStatus;
+    private View miniProgress;
+    private ProgressBar miniProgressBar;
+    private TextView miniProgressLabel;
+    private TextView miniProgressPercent;
+    private boolean progressIndeterminate = true;
+    private boolean progressFailed;
+    private int lastProgress;
+    private String lastProgressPercentText = "…";
+    private String lastProgressStatusText = "Подготавливаем загрузку…";
 
     UpdateChecker(MainActivity a) {
         this.a = a;
@@ -69,33 +81,80 @@ final class UpdateChecker {
     }
 
     void check() {
+        if (!LocalData.areAutomaticUpdatesEnabled(a)) return;
+        checkForUpdates(false);
+    }
+
+    void checkManual() {
+        checkForUpdates(true);
+    }
+
+    private void checkForUpdates(boolean manual) {
+        if (checking) {
+            if (manual) ui.post(() -> toast("Проверка обновлений уже выполняется."));
+            return;
+        }
+        checking = true;
+        if (manual) ui.post(() -> toast("Проверяем обновления…"));
         bg.execute(() -> {
             String apkUrl = null, verName = null;
             long verCode = -1;
+            boolean failed = false;
             try {
                 JSONObject j = new JSONObject(get(VERSION_URL + "?t=" + System.currentTimeMillis()));
                 apkUrl = j.optString("apkUrl", null);
                 verName = j.optString("versionName", null);
                 verCode = j.optLong("versionCode", -1);
             } catch (Exception ignored) {
+                failed = true;
             }
-            if (apkUrl == null || verCode <= installedCode()) return;
+            final String foundUrl = apkUrl;
+            final String foundName = verName;
+            final long foundCode = verCode;
+            final boolean requestFailed = failed;
+            final long currentCode = installedCode();
+            ui.post(() -> {
+                checking = false;
+                if (a.isFinishing() || a.isDestroyed()) return;
+                if (requestFailed) {
+                    if (manual) toast("Не удалось проверить обновления. Проверь интернет и попробуй ещё раз.");
+                    return;
+                }
+                if (!manual && !LocalData.areAutomaticUpdatesEnabled(a)) return;
+                if (foundUrl == null || foundCode <= currentCode) {
+                    if (manual) toast("Установлена последняя версия StyleSense.");
+                    return;
+                }
 
-            SharedPreferences p = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            String name = verName == null ? ("код " + verCode) : verName;
-            if (name.equals(p.getString(KEY_SKIP, ""))) return;
+                SharedPreferences p = a.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                String name = foundName == null ? ("код " + foundCode) : foundName;
+                if (!manual && name.equals(p.getString(KEY_SKIP, ""))) return;
 
-            final String fUrl = apkUrl.startsWith("/")
-                    ? "https://stylesense-eight.vercel.app" + apkUrl : apkUrl;
-            final String fName = name;
-            ui.post(() -> ask(fName, fUrl));
+                final String fUrl = foundUrl.startsWith("/")
+                        ? "https://stylesense-eight.vercel.app" + foundUrl : foundUrl;
+                ask(name, fUrl);
+            });
         });
+    }
+
+    private void toast(String message) {
+        Toast.makeText(a, a.t(message), Toast.LENGTH_SHORT).show();
     }
 
     void shutdown() {
         downloadActive = false;
+        hideMiniProgress();
         bg.shutdownNow();
         ui.removeCallbacksAndMessages(null);
+    }
+
+    void onAppearanceChanged() {
+        if (isUpdateDialogVisible()) return;
+        hideMiniProgress();
+        if (downloadActive || progressFailed) {
+            showMiniProgress();
+            renderProgressViews();
+        }
     }
 
     void resumeInstallIfAllowed() {
@@ -141,7 +200,7 @@ final class UpdateChecker {
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView icon = a.label("↻", 24, 0xFF101014);
+        TextView icon = a.label("↻", 24, MainActivity.ACCENT_INK);
         icon.setGravity(Gravity.CENTER);
         icon.setBackground(a.rounded(MainActivity.ACCENT, a.dp(14)));
         header.addView(icon, new LinearLayout.LayoutParams(a.dp(46), a.dp(46)));
@@ -168,7 +227,7 @@ final class UpdateChecker {
         version.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         version.setGravity(Gravity.CENTER);
         version.setPadding(a.dp(12), a.dp(8), a.dp(12), a.dp(8));
-        version.setBackground(a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+        version.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         vlp.topMargin = a.dp(18);
@@ -205,6 +264,8 @@ final class UpdateChecker {
         skip.setOnClickListener(v -> {
             a.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                     .edit().putString(KEY_SKIP, pendingVersion).apply();
+            progressFailed = false;
+            hideMiniProgress();
             dismissUpdateDialog();
         });
         a.addPressEffect(skip);
@@ -223,13 +284,19 @@ final class UpdateChecker {
 
         showDialog(dialog, card);
         updateDialog = dialog;
+        if (downloadActive) {
+            configureDownloadDialog();
+            renderProgressViews();
+        } else if (progressFailed) {
+            showDownloadFailure(lastProgressStatusText);
+        }
     }
 
     private LinearLayout makeProgressPanel() {
         LinearLayout panel = new LinearLayout(a);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(a.dp(14), a.dp(13), a.dp(14), a.dp(13));
-        panel.setBackground(a.outlined(0xFF0C0C11, MainActivity.STROKE_SOFT, a.dp(16)));
+        panel.setBackground(a.outlined(MainActivity.BG, MainActivity.STROKE_SOFT, a.dp(16)));
 
         LinearLayout top = new LinearLayout(a);
         top.setOrientation(LinearLayout.HORIZONTAL);
@@ -278,8 +345,8 @@ final class UpdateChecker {
             String safeVersion = pendingVersion == null ? "new"
                     : pendingVersion.replaceAll("[^A-Za-z0-9._-]", "_");
             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
-            request.setTitle("StyleSense · обновление " + pendingVersion);
-            request.setDescription("Скачивание APK-файла");
+            request.setTitle(a.t("StyleSense · обновление") + " " + pendingVersion);
+            request.setDescription(a.t("Скачивание APK-файла"));
             request.setMimeType("application/vnd.android.package-archive");
             request.setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
@@ -294,18 +361,38 @@ final class UpdateChecker {
     }
 
     private void showDownloadStarted() {
-        if (!isUpdateDialogVisible()) return;
-        if (downloadButton != null) downloadButton.setVisibility(View.GONE);
-        if (laterButton != null) laterButton.setText("Свернуть окно");
-        if (skipButton != null) skipButton.setVisibility(View.GONE);
-        if (progressPanel != null) progressPanel.setVisibility(View.VISIBLE);
-        if (progressBar != null) {
-            progressBar.setIndeterminate(true);
-            progressBar.setProgress(0);
+        progressFailed = false;
+        progressIndeterminate = true;
+        lastProgress = 0;
+        lastProgressPercentText = "…";
+        lastProgressStatusText = "Подготавливаем загрузку…";
+        if (!isUpdateDialogVisible()) {
+            showMiniProgress();
+            renderProgressViews();
+            return;
         }
-        if (progressPercent != null) progressPercent.setText("…");
-        if (progressStatus != null) progressStatus.setText("Подготавливаем загрузку…");
-        if (progressPanel != null) a.animateIn(progressPanel, 0);
+        configureDownloadDialog();
+        renderProgressViews();
+    }
+
+    private void configureDownloadDialog() {
+        if (downloadButton != null) downloadButton.setVisibility(View.GONE);
+        if (laterButton != null) laterButton.setText(a.t("Свернуть окно"));
+        if (skipButton != null) skipButton.setVisibility(View.GONE);
+        if (progressPanel != null) {
+            progressPanel.setVisibility(View.VISIBLE);
+            a.animateIn(progressPanel, 0);
+        }
+    }
+
+    private void renderProgressViews() {
+        if (progressBar != null) {
+            progressBar.setIndeterminate(progressIndeterminate);
+            progressBar.setProgress(lastProgress);
+        }
+        if (progressPercent != null) progressPercent.setText(a.t(lastProgressPercentText));
+        if (progressStatus != null) progressStatus.setText(a.t(lastProgressStatusText));
+        renderMiniProgress();
     }
 
     private void poll(final long id, final int attempt) {
@@ -332,7 +419,7 @@ final class UpdateChecker {
                         progressBar.setIndeterminate(false);
                         progressBar.setProgress(100);
                     }
-                    if (progressStatus != null) progressStatus.setText("Загрузка завершена · открываем установку…");
+                    if (progressStatus != null) progressStatus.setText(a.t("Загрузка завершена · открываем установку…"));
                     ui.postDelayed(() -> install(uri), 380);
                     return;
                 }
@@ -371,21 +458,19 @@ final class UpdateChecker {
     }
 
     private void updateProgress(DownloadSnapshot snapshot) {
-        if (!isUpdateDialogVisible() || progressBar == null) return;
         if (snapshot.total > 0) {
-            int percent = (int) Math.min(100, Math.max(0, snapshot.bytes * 100L / snapshot.total));
-            progressBar.setIndeterminate(false);
-            progressBar.setProgress(percent);
-            if (progressPercent != null) progressPercent.setText(percent + "%");
-            if (progressStatus != null) {
-                progressStatus.setText("Загружено " + sizeText(snapshot.bytes)
-                        + " из " + sizeText(snapshot.total));
-            }
+            lastProgress = (int) Math.min(100,
+                    Math.max(0, snapshot.bytes * 100L / snapshot.total));
+            progressIndeterminate = false;
+            lastProgressPercentText = lastProgress + "%";
+            lastProgressStatusText = "Загружено " + sizeText(snapshot.bytes)
+                    + " из " + sizeText(snapshot.total);
         } else {
-            progressBar.setIndeterminate(true);
-            if (progressPercent != null) progressPercent.setText("…");
-            if (progressStatus != null) progressStatus.setText("Скачиваем файл обновления…");
+            progressIndeterminate = true;
+            lastProgressPercentText = "…";
+            lastProgressStatusText = "Скачиваем файл обновления…";
         }
+        renderProgressViews();
     }
 
     private String sizeText(long bytes) {
@@ -395,26 +480,32 @@ final class UpdateChecker {
     }
 
     private void showDownloadFailure(String message) {
-        if (!isUpdateDialogVisible()) return;
-        if (progressPanel != null) progressPanel.setVisibility(View.VISIBLE);
-        if (progressBar != null) {
-            progressBar.setIndeterminate(false);
-            progressBar.setProgress(0);
+        progressFailed = true;
+        progressIndeterminate = false;
+        lastProgress = 0;
+        lastProgressPercentText = "—";
+        lastProgressStatusText = message;
+        if (!isUpdateDialogVisible()) {
+            showMiniProgress();
+            renderProgressViews();
+            return;
         }
-        if (progressPercent != null) progressPercent.setText("—");
-        if (progressStatus != null) progressStatus.setText(message);
+        if (progressPanel != null) progressPanel.setVisibility(View.VISIBLE);
         if (downloadButton instanceof TextView) {
             TextView button = (TextView) downloadButton;
-            button.setText("Попробовать ещё раз");
+            button.setText(a.t("Попробовать ещё раз"));
             button.setVisibility(View.VISIBLE);
             button.setOnClickListener(v -> download(pendingUrl));
         }
-        if (laterButton != null) laterButton.setText("Позже");
+        if (laterButton != null) laterButton.setText(a.t("Позже"));
         if (skipButton != null) skipButton.setVisibility(View.VISIBLE);
+        renderProgressViews();
     }
 
     private void install(Uri uri) {
         if (uri == null || a.isFinishing() || a.isDestroyed()) return;
+        hideMiniProgress();
+        progressFailed = false;
         try {
             if (Build.VERSION.SDK_INT >= 26 && !a.getPackageManager().canRequestPackageInstalls()) {
                 pendingInstallUri = uri;
@@ -491,13 +582,13 @@ final class UpdateChecker {
     }
 
     private TextView actionButton(String text, boolean primary) {
-        TextView button = a.label(text, 13, primary ? 0xFF0A0A0D : MainActivity.INK);
+        TextView button = a.label(text, 13, primary ? MainActivity.ACCENT_INK : MainActivity.INK);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setGravity(Gravity.CENTER);
         button.setPadding(a.dp(14), a.dp(13), a.dp(14), a.dp(13));
         button.setBackground(primary
                 ? a.rounded(MainActivity.ACCENT, a.dp(15))
-                : a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(15)));
+                : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(15)));
         button.setClickable(true);
         a.addPressEffect(button);
         return button;
@@ -509,7 +600,17 @@ final class UpdateChecker {
         dialog.setContentView(card);
         dialog.setOnDismissListener(d -> {
             a.unregisterModalDialog(dialog);
-            if (updateDialog == dialog) updateDialog = null;
+            if (updateDialog == dialog) {
+                updateDialog = null;
+                downloadButton = null;
+                laterButton = null;
+                skipButton = null;
+                progressPanel = null;
+                progressBar = null;
+                progressPercent = null;
+                progressStatus = null;
+                if (downloadActive || progressFailed) showMiniProgress();
+            }
         });
         dialog.show();
         Window window = dialog.getWindow();
@@ -529,6 +630,94 @@ final class UpdateChecker {
         card.setScaleY(0.96f);
         card.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(230)
                 .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).start();
+    }
+
+    private void showMiniProgress() {
+        if (!downloadActive && !progressFailed) return;
+        ViewGroup host = (ViewGroup) a.getWindow().getDecorView()
+                .findViewById(android.R.id.content);
+        if (host == null) return;
+        if (miniProgress != null && miniProgress.getParent() == host) {
+            renderMiniProgress();
+            return;
+        }
+
+        LinearLayout pill = new LinearLayout(a);
+        pill.setOrientation(LinearLayout.VERTICAL);
+        pill.setPadding(a.dp(10), a.dp(7), a.dp(10), a.dp(8));
+        pill.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(14)));
+        pill.setClickable(true);
+        pill.setFocusable(true);
+        if (Build.VERSION.SDK_INT >= 21) pill.setElevation(a.dp(8));
+
+        LinearLayout header = new LinearLayout(a);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        miniProgressLabel = a.label("ОБНОВЛЕНИЕ", 9, MainActivity.MUTED2);
+        miniProgressLabel.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        miniProgressLabel.setLetterSpacing(0.08f);
+        header.addView(miniProgressLabel, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        miniProgressPercent = a.label("…", 9.5f, MainActivity.ACCENT);
+        miniProgressPercent.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        header.addView(miniProgressPercent);
+        pill.addView(header);
+
+        miniProgressBar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal);
+        miniProgressBar.setMax(100);
+        miniProgressBar.setProgress(0);
+        if (Build.VERSION.SDK_INT >= 21) {
+            miniProgressBar.setProgressTintList(ColorStateList.valueOf(MainActivity.ACCENT));
+            miniProgressBar.setProgressBackgroundTintList(ColorStateList.valueOf(MainActivity.STROKE));
+            miniProgressBar.setIndeterminateTintList(ColorStateList.valueOf(MainActivity.ACCENT));
+        }
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, a.dp(3));
+        barLp.topMargin = a.dp(5);
+        pill.addView(miniProgressBar, barLp);
+        pill.setOnClickListener(v -> restoreProgressDialog());
+        a.addPressEffect(pill);
+
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                a.dp(158), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);
+        params.topMargin = a.dp(8);
+        params.rightMargin = a.dp(12);
+        host.addView(pill, params);
+        miniProgress = pill;
+        renderMiniProgress();
+        a.animateIn(pill, 0);
+    }
+
+    private void renderMiniProgress() {
+        if (miniProgress == null) return;
+        if (miniProgressLabel != null) {
+            miniProgressLabel.setText(a.t(progressFailed ? "ОШИБКА ЗАГРУЗКИ" : "ОБНОВЛЕНИЕ"));
+        }
+        if (miniProgressPercent != null) miniProgressPercent.setText(a.t(lastProgressPercentText));
+        if (miniProgressBar != null) {
+            miniProgressBar.setIndeterminate(progressIndeterminate && !progressFailed);
+            miniProgressBar.setProgress(lastProgress);
+        }
+    }
+
+    private void restoreProgressDialog() {
+        if (isUpdateDialogVisible()) return;
+        hideMiniProgress();
+        if (pendingVersion != null && pendingUrl != null && !a.isFinishing() && !a.isDestroyed()) {
+            ask(pendingVersion, pendingUrl);
+        }
+    }
+
+    private void hideMiniProgress() {
+        View mini = miniProgress;
+        miniProgress = null;
+        miniProgressBar = null;
+        miniProgressLabel = null;
+        miniProgressPercent = null;
+        if (mini == null) return;
+        if (mini.getParent() instanceof ViewGroup) {
+            ((ViewGroup) mini.getParent()).removeView(mini);
+        }
     }
 
     private boolean isUpdateDialogVisible() {

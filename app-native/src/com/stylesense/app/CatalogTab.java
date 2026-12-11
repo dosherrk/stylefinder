@@ -1,10 +1,17 @@
 package com.stylesense.app;
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -25,6 +32,7 @@ final class CatalogTab {
     private final List<OutfitEngine.Item> shown = new ArrayList<>();
     private GridLayout grid;
     private TextView counter;
+    private EditText searchInput;
     private TextView filterButton;
     private TextView moreButton;
 
@@ -50,6 +58,26 @@ final class CatalogTab {
     }
 
     View view() { return scroll; }
+
+    static final class State {
+        final String query, category, season, gender;
+        State(String query, String category, String season, String gender) {
+            this.query = query;
+            this.category = category;
+            this.season = season;
+            this.gender = gender;
+        }
+    }
+
+    State saveState() { return new State(query, cat, seasonFilter, genderFilter); }
+
+    void restoreState(State state) {
+        if (state == null) return;
+        query = state.query == null ? "" : state.query;
+        cat = state.category == null ? "all" : state.category;
+        seasonFilter = state.season == null ? "all" : state.season;
+        genderFilter = state.gender == null ? "any" : state.gender;
+    }
 
     void bind(List<OutfitEngine.Item> items) {
         all = items == null ? new ArrayList<>() : items;
@@ -79,19 +107,19 @@ final class CatalogTab {
         searchRowLp.topMargin = a.dp(13);
         root.addView(searchRow, searchRowLp);
 
-        EditText search = new EditText(a);
-        search.setHint("Поиск по названию или бренду");
-        search.setHintTextColor(MainActivity.MUTED2);
-        search.setTextColor(MainActivity.INK);
-        search.setTextSize(14);
-        search.setSingleLine(true);
-        search.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        search.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(17)));
-        search.setPadding(a.dp(15), a.dp(11), a.dp(15), a.dp(11));
-        search.setText(query);
-        searchRow.addView(search, new LinearLayout.LayoutParams(0,
+        searchInput = new EditText(a);
+        searchInput.setHint(a.t("Поиск по названию или бренду"));
+        searchInput.setHintTextColor(MainActivity.MUTED2);
+        searchInput.setTextColor(MainActivity.INK);
+        searchInput.setTextSize(14);
+        searchInput.setSingleLine(true);
+        searchInput.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        searchInput.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(17)));
+        searchInput.setPadding(a.dp(15), a.dp(11), a.dp(15), a.dp(11));
+        searchInput.setText(query);
+        searchRow.addView(searchInput, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        search.addTextChangedListener(new android.text.TextWatcher() {
+        searchInput.addTextChangedListener(new android.text.TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 query = s.toString().trim().toLowerCase(java.util.Locale.ROOT);
@@ -103,6 +131,10 @@ final class CatalogTab {
         filterButton = a.label("Фильтры", 11.5f, MainActivity.INK);
         filterButton.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         filterButton.setGravity(Gravity.CENTER);
+        filterButton.setCompoundDrawablesWithIntrinsicBounds(
+                new FilterIconDrawable(a.getResources().getDisplayMetrics().density, MainActivity.INK),
+                null, null, null);
+        filterButton.setCompoundDrawablePadding(a.dp(7));
         filterButton.setPadding(a.dp(12), a.dp(12), a.dp(12), a.dp(12));
         filterButton.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(17)));
         filterButton.setClickable(true);
@@ -152,7 +184,7 @@ final class CatalogTab {
         if (counter != null) {
             String caption = positionCount(shown.size());
             if (!query.isEmpty()) caption += " по запросу";
-            counter.setText(caption);
+            counter.setText(a.t(caption));
         }
         updateFilterButton();
         renderGrid();
@@ -180,16 +212,23 @@ final class CatalogTab {
         if (!"all".equals(cat)) active++;
         if (!"all".equals(seasonFilter)) active++;
         if (!"any".equals(genderFilter)) active++;
-        filterButton.setText(active == 0 ? "Фильтры" : "Фильтры · " + active);
+        filterButton.setText(a.t(active == 0 ? "Фильтры" : "Фильтры · " + active));
     }
 
     private void openFilterSheet() {
         CatalogFilterSheet.show(a, all, query, cat, seasonFilter, genderFilter,
-                (nextCategory, nextSeason, nextGender) -> {
+                (nextQuery, nextCategory, nextSeason, nextGender) -> {
+                    query = nextQuery == null ? ""
+                            : nextQuery.trim().toLowerCase(java.util.Locale.ROOT);
                     cat = nextCategory;
                     seasonFilter = nextSeason;
                     genderFilter = nextGender;
-                    applyFilters();
+                    if (searchInput != null && !searchInput.getText().toString().trim()
+                            .equalsIgnoreCase(query)) {
+                        searchInput.setText(query);
+                    } else {
+                        applyFilters();
+                    }
                 });
     }
 
@@ -220,7 +259,7 @@ final class CatalogTab {
         if (moreButton == null) return;
         boolean more = shown.size() > loaded;
         moreButton.setVisibility(more ? View.VISIBLE : View.GONE);
-        if (more) moreButton.setText("Показать ещё  " + Math.min(PAGE, shown.size() - loaded));
+        if (more) moreButton.setText(a.t("Показать ещё  " + Math.min(PAGE, shown.size() - loaded)));
     }
 
     private GridLayout.LayoutParams gridParams() {
@@ -244,13 +283,37 @@ final class CatalogTab {
         card.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(17)));
         card.setPadding(a.dp(7), a.dp(7), a.dp(7), a.dp(7));
 
+        FrameLayout imageFrame = new FrameLayout(a);
+        imageFrame.setBackground(a.rounded(MainActivity.IMAGE_BG, a.dp(14)));
+        imageFrame.setClipToOutline(true);
         ImageView image = new ImageView(a);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        image.setBackground(a.rounded(0xFF0B0B0E, a.dp(14)));
+        image.setBackground(a.rounded(MainActivity.IMAGE_BG, a.dp(14)));
         image.setClipToOutline(true);
         Photos.load(image, item.pid);
-        card.addView(image, new LinearLayout.LayoutParams(
+        imageFrame.addView(image, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        TextView favorite = a.label("♡", 22, MainActivity.INK);
+        favorite.setGravity(Gravity.CENTER);
+        favorite.setBackground(a.rounded(MainActivity.SOFT_FILL, a.dp(99)));
+        favorite.setContentDescription(a.t("Добавить в избранное"));
+        FrameLayout.LayoutParams favoriteLp = new FrameLayout.LayoutParams(a.dp(38), a.dp(38),
+                Gravity.TOP | Gravity.RIGHT);
+        favoriteLp.topMargin = a.dp(6);
+        favoriteLp.rightMargin = a.dp(6);
+        imageFrame.addView(favorite, favoriteLp);
+        updateFavoriteHeart(favorite, item);
+        favorite.setClickable(true);
+        favorite.setOnClickListener(v -> {
+            LocalData.toggleFavoriteItem(a, item);
+            updateFavoriteHeart(favorite, item);
+            a.refreshFavoritesUi();
+        });
+        a.addPressEffect(favorite);
+        card.addView(imageFrame, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, a.dp(imageHeightDp())));
+        card.setTag(item);
 
         TextView brand = a.label(item.brand, 9.5f, MainActivity.MUTED2);
         brand.setLetterSpacing(0.1f);
@@ -263,6 +326,7 @@ final class CatalogTab {
 
         TextView name = a.label(item.name, 12.5f, MainActivity.INK);
         name.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        name.setMinLines(2);
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         name.setLineSpacing(0, 1f);
@@ -276,6 +340,62 @@ final class CatalogTab {
         card.setOnClickListener(v -> ItemSheet.show(a, item));
         a.addPressEffect(card);
         return card;
+    }
+
+    void refreshFavoriteStates() {
+        if (grid == null) return;
+        for (int i = 0; i < grid.getChildCount(); i++) {
+            View card = grid.getChildAt(i);
+            Object tag = card.getTag();
+            if (!(tag instanceof OutfitEngine.Item) || !(card instanceof ViewGroup)) continue;
+            View imageFrame = ((ViewGroup) card).getChildAt(0);
+            if (!(imageFrame instanceof ViewGroup)) continue;
+            ViewGroup frame = (ViewGroup) imageFrame;
+            if (frame.getChildCount() < 2 || !(frame.getChildAt(1) instanceof TextView)) continue;
+            updateFavoriteHeart((TextView) frame.getChildAt(1), (OutfitEngine.Item) tag);
+        }
+    }
+
+    private void updateFavoriteHeart(TextView button, OutfitEngine.Item item) {
+        boolean saved = LocalData.isFavoriteItem(a, item.pid);
+        button.setText(saved ? "♥" : "♡");
+        button.setTextColor(saved ? MainActivity.ACCENT : MainActivity.INK);
+        button.setContentDescription(a.t(saved ? "Удалить из избранного" : "Добавить в избранное"));
+    }
+
+    private static final class FilterIconDrawable extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float density;
+        private final int color;
+
+        FilterIconDrawable(float density, int color) {
+            this.density = density;
+            this.color = color;
+        }
+
+        @Override public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            float left = b.left + 2.5f * density;
+            float right = b.right - 2.5f * density;
+            float[] ys = {b.top + 4f * density, b.centerY(), b.bottom - 4f * density};
+            float[] knobs = {left + 4f * density, left + 9f * density, left + 6f * density};
+            paint.setColor(color);
+            paint.setStrokeWidth(1.7f * density);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStyle(Paint.Style.STROKE);
+            for (int i = 0; i < ys.length; i++) {
+                canvas.drawLine(left, ys[i], right, ys[i], paint);
+                paint.setStyle(Paint.Style.FILL);
+                canvas.drawCircle(knobs[i], ys[i], 2f * density, paint);
+                paint.setStyle(Paint.Style.STROKE);
+            }
+        }
+
+        @Override public int getIntrinsicWidth() { return Math.round(18f * density); }
+        @Override public int getIntrinsicHeight() { return Math.round(18f * density); }
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); invalidateSelf(); }
+        @Override public void setColorFilter(ColorFilter filter) { paint.setColorFilter(filter); invalidateSelf(); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     private void showItem(OutfitEngine.Item item) {

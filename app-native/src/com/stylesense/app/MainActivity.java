@@ -43,20 +43,69 @@ import java.util.concurrent.Executors;
 /** StyleSense 2.2 — нативное приложение: Фото, Образ и Каталог. */
 public class MainActivity extends Activity implements Store.Ready {
 
-    static final int BG = 0xFF07070A;
-    static final int CARD = 0xFF111116;
-    static final int CARD2 = 0xFF17171E;
-    static final int INK = 0xFFF6F6F7;
-    static final int MUTED = 0xFFA5A5AD;
-    static final int MUTED2 = 0xFF74747E;
-    static final int ACCENT = 0xFFE8E2D4;
-    static final int STROKE = 0xFF26262E;
-    static final int STROKE_SOFT = 0xFF202027;
+    static int BG;
+    static int CARD;
+    static int CARD2;
+    static int INK;
+    static int MUTED;
+    static int MUTED2;
+    static int ACCENT;
+    static int ACCENT_INK;
+    static int STROKE;
+    static int STROKE_SOFT;
+    static int SOFT_FILL;
+    static int IMAGE_BG;
+    static int NAV_BG;
+    static int NAV_LINE;
+    static int DIM;
+    static int ERROR;
+    private static int SELECTED_TAB;
+
+    private static void applyPalette(boolean light) {
+        if (light) {
+            BG = 0xFFF6F4EF;
+            CARD = 0xFFFFFFFF;
+            CARD2 = 0xFFF0EDE6;
+            INK = 0xFF1C1D20;
+            MUTED = 0xFF62666D;
+            MUTED2 = 0xFF858990;
+            ACCENT = 0xFFD7C29A;
+            ACCENT_INK = 0xFF201D17;
+            STROKE = 0xFFD9D4CA;
+            STROKE_SOFT = 0xFFE7E2D9;
+            SOFT_FILL = 0xFFF7F4EE;
+            IMAGE_BG = 0xFFE9E5DD;
+            NAV_BG = 0xFFFBFAF7;
+            NAV_LINE = 0xFFE2DED5;
+            DIM = 0x99000000;
+            ERROR = 0xFFB3261E;
+            SELECTED_TAB = 0xFFEFEAE0;
+        } else {
+            BG = 0xFF07070A;
+            CARD = 0xFF111116;
+            CARD2 = 0xFF17171E;
+            INK = 0xFFF6F6F7;
+            MUTED = 0xFFA5A5AD;
+            MUTED2 = 0xFF74747E;
+            ACCENT = 0xFFE8E2D4;
+            ACCENT_INK = 0xFF0A0A0D;
+            STROKE = 0xFF26262E;
+            STROKE_SOFT = 0xFF202027;
+            SOFT_FILL = 0x0AFFFFFF;
+            IMAGE_BG = 0xFF0B0B0E;
+            NAV_BG = 0xFF0C0C10;
+            NAV_LINE = 0xFF1B1B22;
+            DIM = 0xCC000000;
+            ERROR = 0xFFFFB4A2;
+            SELECTED_TAB = 0x161F1F27;
+        }
+    }
 
     private static final int REQUEST_PHOTO = 4107;
     static final int TAB_PHOTO = 0;
     static final int TAB_STYLE = 1;
     static final int TAB_CATALOG = 2;
+    static final int TAB_PROFILE = 3;
 
     private FrameLayout content;
     private LinearLayout tabBar;
@@ -82,18 +131,51 @@ public class MainActivity extends Activity implements Store.Ready {
     StyleTab styleTab;
     CatalogTab catalogTab;
     PhotoTab photoTab;
+    ProfileTab profileTab;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyPalette(LocalData.isLightTheme(this));
+        analysisResult = LocalData.latestAnalysis(this);
+        buildInterface(TAB_PHOTO);
+
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            backCallback = Api33Back.register(this);
+        }
+
+        Store.get().load(this, this);
+        updateChecker = new UpdateChecker(this);
+        if (savedInstanceState == null && LocalData.areAutomaticUpdatesEnabled(this)) {
+            ui.postDelayed(() -> {
+                if (updateChecker != null && !isFinishing()) updateChecker.check();
+            }, 3000);
+        }
+    }
+
+    private void buildInterface(int selectedTab) {
+        buildInterface(selectedTab, null, null);
+    }
+
+    private void buildInterface(int selectedTab, StyleTab.State styleState,
+                                CatalogTab.State catalogState) {
+        tabButtons.clear();
+        tab = -1;
+        activeContent = null;
 
         Window w = getWindow();
-        w.setBackgroundDrawableResource(android.R.color.black);
+        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(BG));
         w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         w.setStatusBarColor(BG);
-        w.setNavigationBarColor(0xFF09090D);
-        if (android.os.Build.VERSION.SDK_INT >= 28) {
-            w.setNavigationBarDividerColor(STROKE_SOFT);
+        w.setNavigationBarColor(LocalData.isLightTheme(this)
+                && android.os.Build.VERSION.SDK_INT < 26 ? 0xFF16171A : NAV_BG);
+        if (android.os.Build.VERSION.SDK_INT >= 28) w.setNavigationBarDividerColor(NAV_LINE);
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            int flags = LocalData.isLightTheme(this) ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
+            if (android.os.Build.VERSION.SDK_INT >= 26 && LocalData.isLightTheme(this)) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            w.getDecorView().setSystemUiVisibility(flags);
         }
 
         LinearLayout root = new LinearLayout(this);
@@ -108,48 +190,40 @@ public class MainActivity extends Activity implements Store.Ready {
 
         LinearLayout navWrap = new LinearLayout(this);
         navWrap.setOrientation(LinearLayout.VERTICAL);
-        navWrap.setBackgroundColor(0xFF0C0C10);
+        navWrap.setBackgroundColor(NAV_BG);
         View line = new View(this);
-        line.setBackgroundColor(0xFF1B1B22);
+        line.setBackgroundColor(NAV_LINE);
         navWrap.addView(line, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
 
         tabBar = new LinearLayout(this);
         tabBar.setOrientation(LinearLayout.HORIZONTAL);
         tabBar.setGravity(Gravity.CENTER_VERTICAL);
-        tabBar.setPadding(dp(6), dp(3), dp(6), dp(3));
+        tabBar.setPadding(dp(4), dp(3), dp(4), dp(3));
         navWrap.addView(tabBar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
         root.addView(navWrap, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
         setContentView(root);
 
         styleTab = new StyleTab(this);
+        styleTab.restoreState(styleState);
         catalogTab = new CatalogTab(this);
+        catalogTab.restoreState(catalogState);
         photoTab = new PhotoTab(this);
+        profileTab = new ProfileTab(this);
 
-        addTab("Фото", NavIconView.PHOTO, TAB_PHOTO);
-        addTab("Образ", NavIconView.LOOK, TAB_STYLE);
-        addTab("Каталог", NavIconView.GRID, TAB_CATALOG);
+        addTab(t("Фото"), NavIconView.PHOTO, TAB_PHOTO);
+        addTab(t("Образ"), NavIconView.LOOK, TAB_STYLE);
+        addTab(t("Каталог"), NavIconView.GRID, TAB_CATALOG);
+        addTab(t("Профиль"), NavIconView.PROFILE, TAB_PROFILE);
 
-        // Фото — главный экран; каталог и анализ доступны сразу, не ожидая загрузки данных.
-        styleTab.bind(new ArrayList<>());
-        catalogTab.bind(new ArrayList<>());
+        List<OutfitEngine.Item> currentItems = new ArrayList<>(Store.get().items);
+        styleTab.bind(currentItems);
+        catalogTab.bind(currentItems);
         photoTab.bind();
-        selectTab(TAB_PHOTO);
-
-        if (android.os.Build.VERSION.SDK_INT >= 33) {
-            backCallback = Api33Back.register(this);
-        }
-
-        Store.get().load(this, this);
-        updateChecker = new UpdateChecker(this);
-        if (savedInstanceState == null) {
-            ui.postDelayed(() -> {
-                if (updateChecker != null && !isFinishing()) updateChecker.check();
-            }, 3000);
-        }
+        profileTab.refresh();
+        selectTab(selectedTab < TAB_PHOTO || selectedTab > TAB_PROFILE ? TAB_PHOTO : selectedTab);
     }
 
     // ---- нижняя навигация ------------------------------------------------
@@ -192,15 +266,16 @@ public class MainActivity extends Activity implements Store.Ready {
         tabButtons.add(new NavButton(box, icon, text));
     }
 
-    private void selectTab(int index) {
-        if (index < TAB_PHOTO || index > TAB_CATALOG) return;
+    void selectTab(int index) {
+        if (index < TAB_PHOTO || index > TAB_PROFILE) return;
         boolean alreadyVisible = index == tab && activeContent != null;
         tab = index;
         updateTabButtons();
         if (alreadyVisible) return;
 
         View next = index == TAB_PHOTO ? photoTab.view()
-                : index == TAB_STYLE ? styleTab.view() : catalogTab.view();
+                : index == TAB_STYLE ? styleTab.view()
+                : index == TAB_CATALOG ? catalogTab.view() : profileTab.view();
         ViewGroup parent = (ViewGroup) next.getParent();
         if (parent != null) parent.removeView(next);
 
@@ -240,7 +315,7 @@ public class MainActivity extends Activity implements Store.Ready {
             boolean selected = i == tab;
             b.icon.setSelectedState(selected);
             b.label.setTextColor(selected ? INK : MUTED2);
-            b.box.setBackground(rounded(selected ? 0x161F1F27 : 0x00000000, dp(14)));
+            b.box.setBackground(rounded(selected ? SELECTED_TAB : 0x00000000, dp(14)));
             b.box.animate().cancel();
             b.box.setScaleX(selected ? 1f : 0.98f);
             b.box.setScaleY(selected ? 1f : 0.98f);
@@ -250,7 +325,7 @@ public class MainActivity extends Activity implements Store.Ready {
 
     /** Лаконичные линейные иконки, нарисованные локально — без внешних ресурсов. */
     private static final class NavIconView extends View {
-        static final int LOOK = 0, GRID = 1, PHOTO = 2, UPLOAD = 3;
+        static final int LOOK = 0, GRID = 1, PHOTO = 2, UPLOAD = 3, PROFILE = 4;
         private final int type;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean selected;
@@ -309,6 +384,11 @@ public class MainActivity extends Activity implements Store.Ready {
                 canvas.drawCircle(cx, cy + 0.2f * d, 4.2f * d, paint);
                 paint.setStyle(Paint.Style.FILL);
                 canvas.drawCircle(cx + 6.3f * d, cy - 3.5f * d, 1f * d, paint);
+            } else if (type == PROFILE) {
+                canvas.drawCircle(cx, cy - 4.5f * d, 3.6f * d, paint);
+                RectF shoulders = new RectF(cx - 8.8f * d, cy + 1f * d,
+                        cx + 8.8f * d, cy + 10.5f * d);
+                canvas.drawArc(shoulders, 195f, 150f, false, paint);
             } else {
                 Path p = new Path();
                 p.moveTo(cx, cy + 7f * d); p.lineTo(cx, cy - 7f * d);
@@ -331,7 +411,7 @@ public class MainActivity extends Activity implements Store.Ready {
         } catch (Exception e) {
             Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
             pick.setType("image/*");
-            startActivityForResult(Intent.createChooser(pick, "Выбери фото"), REQUEST_PHOTO);
+            startActivityForResult(Intent.createChooser(pick, t("Выбери фото")), REQUEST_PHOTO);
         }
     }
 
@@ -399,7 +479,11 @@ public class MainActivity extends Activity implements Store.Ready {
                     analysisResult = result;
                     photoAnalyzing = false;
                     photoError = "";
+                    if (result != null && !result.optString("style", "").trim().isEmpty()) {
+                        LocalData.saveLatestAnalysis(this, result);
+                    }
                     refreshPhotoViews();
+                    if (profileTab != null) profileTab.refresh();
                 });
             } catch (PhotoAnalyzer.ApiException e) {
                 ui.post(() -> {
@@ -448,7 +532,78 @@ public class MainActivity extends Activity implements Store.Ready {
             catalogTab.bind(new ArrayList<>(Store.get().items));
             photoTab.bind();
             refreshPhotoViews();
+            if (profileTab != null) profileTab.refresh();
         });
+    }
+
+    String t(String text) {
+        return LocaleText.translate(text, LocalData.isEnglish(this));
+    }
+
+    TextView iconButton(String glyph, String description, Runnable action) {
+        TextView button = label(glyph, 19, INK);
+        button.setGravity(Gravity.CENTER);
+        button.setContentDescription(t(description));
+        button.setBackground(outlined(CARD2, STROKE_SOFT, dp(15)));
+        button.setClickable(true);
+        button.setFocusable(true);
+        button.setOnClickListener(v -> { if (action != null) action.run(); });
+        addPressEffect(button);
+        return button;
+    }
+
+    void manualUpdateCheck() {
+        if (updateChecker != null) updateChecker.checkManual();
+    }
+
+    String installedVersionName() {
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.versionName == null ? "—" : info.versionName;
+        } catch (Exception ignored) {
+            return "—";
+        }
+    }
+
+    void onAutoUpdatesChanged() {
+        if (photoTab != null) photoTab.refresh();
+        if (profileTab != null) profileTab.refresh();
+    }
+
+    void refreshAppearance(boolean reopenSettings) {
+        int selected = tab < TAB_PHOTO || tab > TAB_PROFILE ? TAB_PHOTO : tab;
+        StyleTab.State styleState = styleTab == null ? null : styleTab.saveState();
+        CatalogTab.State catalogState = catalogTab == null ? null : catalogTab.saveState();
+        for (View overlay : new ArrayList<>(modalOverlays)) {
+            if (overlay != null && overlay.getParent() instanceof ViewGroup) {
+                ((ViewGroup) overlay.getParent()).removeView(overlay);
+            }
+        }
+        modalOverlays.clear();
+        applyPalette(LocalData.isLightTheme(this));
+        buildInterface(selected, styleState, catalogState);
+        if (updateChecker != null) updateChecker.onAppearanceChanged();
+        if (reopenSettings) SettingsSheet.show(this);
+    }
+
+    void refreshFavoritesUi() {
+        if (profileTab != null) profileTab.refresh();
+        if (catalogTab != null) catalogTab.refreshFavoriteStates();
+        if (styleTab != null) styleTab.refreshFavoriteButton();
+    }
+
+    void openLatestAnalysis() {
+        JSONObject latest = LocalData.latestAnalysis(this);
+        if (latest == null) return;
+        photoGeneration++;
+        selectedPhoto = null;
+        selectedPhotoName = "";
+        photoLoading = false;
+        photoAnalyzing = false;
+        photoError = "";
+        analysisResult = latest;
+        selectTab(TAB_PHOTO);
+        refreshPhotoViews();
     }
 
     // ---- окна, системная кнопка «назад» и анимации -----------------------
@@ -612,7 +767,7 @@ public class MainActivity extends Activity implements Store.Ready {
 
     TextView label(String s, float size, int color) {
         TextView tv = new TextView(this);
-        tv.setText(s);
+        tv.setText(t(s));
         tv.setTextSize(size);
         tv.setTextColor(color);
         tv.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));

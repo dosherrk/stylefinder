@@ -22,7 +22,7 @@ final class ItemSheet {
         if (host == null) return;
 
         FrameLayout overlay = new FrameLayout(a);
-        overlay.setBackgroundColor(0xCC000000);
+        overlay.setBackgroundColor(MainActivity.DIM);
         overlay.setClickable(true);
         overlay.setFocusableInTouchMode(true);
         overlay.setOnClickListener(v -> a.dismissModalOverlay(overlay));
@@ -37,7 +37,7 @@ final class ItemSheet {
 
         ImageView image = new ImageView(a);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        image.setBackground(a.rounded(0xFF0A0A0D, a.dp(16)));
+        image.setBackground(a.rounded(MainActivity.ACCENT_INK, a.dp(16)));
         image.setClipToOutline(true);
         Photos.load(image, item.pid);
         box.addView(image, new LinearLayout.LayoutParams(
@@ -63,6 +63,32 @@ final class ItemSheet {
         blp.topMargin = a.dp(5);
         box.addView(brand, blp);
 
+        TextView favorite = a.label("", 12.5f, MainActivity.INK);
+        favorite.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        favorite.setGravity(Gravity.CENTER);
+        favorite.setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12));
+        favorite.setBackground(a.outlined(MainActivity.SOFT_FILL,
+                MainActivity.STROKE_SOFT, a.dp(99)));
+        favorite.setClickable(true);
+        Runnable updateFavorite = () -> {
+            boolean saved = LocalData.isFavoriteItem(a, item.pid);
+            favorite.setText((saved ? "♥  " : "♡  ")
+                    + a.t(saved ? "В избранном" : "Добавить в избранное"));
+            favorite.setTextColor(saved ? MainActivity.ACCENT : MainActivity.INK);
+            favorite.setContentDescription(a.t(saved ? "Удалить из избранного" : "Добавить в избранное"));
+        };
+        updateFavorite.run();
+        favorite.setOnClickListener(v -> {
+            LocalData.toggleFavoriteItem(a, item);
+            updateFavorite.run();
+            a.refreshFavoritesUi();
+        });
+        a.addPressEffect(favorite);
+        LinearLayout.LayoutParams favoriteLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        favoriteLp.topMargin = a.dp(13);
+        box.addView(favorite, favoriteLp);
+
         TextView where = a.label("НАЙТИ ПО НАЗВАНИЮ", 10, MainActivity.MUTED2);
         where.setLetterSpacing(0.18f);
         LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
@@ -75,7 +101,7 @@ final class ItemSheet {
             TextView button = a.label(link.name + "  →", 13, MainActivity.INK);
             button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             button.setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12));
-            button.setBackground(a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(13)));
+            button.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(13)));
             button.setClickable(true);
             button.setOnClickListener(v -> a.openUrl(link.url(item)));
             a.addPressEffect(button);

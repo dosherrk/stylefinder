@@ -27,6 +27,7 @@ final class PhotoTab {
     private LinearLayout uploadSlot;
     private LinearLayout resultSlot;
     private LinearLayout genderRow;
+    private LinearLayout headerActions;
 
     PhotoTab(MainActivity a) {
         this.a = a;
@@ -44,10 +45,22 @@ final class PhotoTab {
         root.setPadding(a.dp(18), a.dp(16), a.dp(18), a.dp(28));
         root.setClipToPadding(false);
 
+        LinearLayout titleRow = new LinearLayout(a);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = a.label("Фото", 29, MainActivity.INK);
         title.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         title.setLetterSpacing(-0.025f);
-        root.addView(title);
+        titleRow.addView(title, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        headerActions = new LinearLayout(a);
+        headerActions.setOrientation(LinearLayout.HORIZONTAL);
+        headerActions.setGravity(Gravity.CENTER_VERTICAL);
+        titleRow.addView(headerActions, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(titleRow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        renderHeaderActions();
 
         TextView sub = a.label("Загрузи фото в полный рост — нейросеть прочитает силуэт, палитру и детали образа.",
                 13, MainActivity.MUTED);
@@ -97,9 +110,19 @@ final class PhotoTab {
 
     void refresh() {
         if (root == null || uploadSlot == null || resultSlot == null) return;
+        renderHeaderActions();
         renderGender();
         renderUpload();
         renderResult();
+    }
+
+    private void renderHeaderActions() {
+        if (headerActions == null) return;
+        headerActions.removeAllViews();
+        if (!LocalData.areAutomaticUpdatesEnabled(a)) {
+            TextView update = a.iconButton("↻", "Проверить обновления", a::manualUpdateCheck);
+            headerActions.addView(update, new LinearLayout.LayoutParams(a.dp(42), a.dp(42)));
+        }
     }
 
     private View section(String text) {
@@ -150,11 +173,11 @@ final class PhotoTab {
         for (int i = 0; i < genderRow.getChildCount(); i++) {
             TextView chip = (TextView) genderRow.getChildAt(i);
             boolean selected = a.photoGender.equals(chip.getTag());
-            chip.setTextColor(selected ? 0xFF0A0A0D : MainActivity.MUTED);
+            chip.setTextColor(selected ? MainActivity.ACCENT_INK : MainActivity.MUTED);
             chip.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             chip.setBackground(selected
                     ? a.rounded(MainActivity.ACCENT, a.dp(99))
-                    : a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+                    : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         }
     }
 
@@ -185,7 +208,7 @@ final class PhotoTab {
             card.setGravity(Gravity.CENTER);
             TextView icon = a.label("↑", 32, MainActivity.MUTED2);
             icon.setGravity(Gravity.CENTER);
-            icon.setBackground(a.rounded(0x1CFFFFFF, a.dp(18)));
+            icon.setBackground(a.rounded(MainActivity.SOFT_FILL, a.dp(18)));
             card.addView(icon, new LinearLayout.LayoutParams(a.dp(56), a.dp(56)));
 
             TextView title = a.label("Выбери фото образа", 15, MainActivity.INK);
@@ -207,7 +230,7 @@ final class PhotoTab {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             clp.topMargin = a.dp(16);
             card.addView(choose, clp);
-            if (!a.photoError.isEmpty()) addText(card, a.photoError, 11.5f, 0xFFFFB4A2, a.dp(10));
+            if (!a.photoError.isEmpty()) addText(card, a.photoError, 11.5f, MainActivity.ERROR, a.dp(10));
             return;
         }
 
@@ -218,7 +241,7 @@ final class PhotoTab {
         card.addView(file);
 
         FrameLayout frame = new FrameLayout(a);
-        frame.setBackground(a.rounded(0xFF0A0A0D, a.dp(16)));
+        frame.setBackground(a.rounded(MainActivity.ACCENT_INK, a.dp(16)));
         frame.setClipToOutline(true);
         ImageView image = new ImageView(a);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -260,7 +283,7 @@ final class PhotoTab {
         al.topMargin = a.dp(12);
         card.addView(actions, al);
 
-        if (!a.photoError.isEmpty()) addText(card, a.photoError, 11.5f, 0xFFFFB4A2, a.dp(9));
+        if (!a.photoError.isEmpty()) addText(card, a.photoError, 11.5f, MainActivity.ERROR, a.dp(9));
     }
 
     private void renderResult() {
@@ -292,7 +315,7 @@ final class PhotoTab {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         int pct = confidence(result.optDouble("confidence", 0));
-        TextView score = a.label(pct + "%", 18, 0xFF0A0A0D);
+        TextView score = a.label(pct + "%", 18, MainActivity.ACCENT_INK);
         score.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         score.setGravity(Gravity.CENTER);
         score.setBackground(a.rounded(MainActivity.ACCENT, a.dp(99)));
@@ -328,7 +351,7 @@ final class PhotoTab {
                 int match = confidence(alt.optDouble("match", 0));
                 TextView chip = a.label(text + (match > 0 ? "  " + match + "%" : ""), 11, MainActivity.MUTED);
                 chip.setPadding(a.dp(11), a.dp(8), a.dp(11), a.dp(8));
-                chip.setBackground(a.outlined(0x0AFFFFFF, MainActivity.STROKE_SOFT, a.dp(99)));
+                chip.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
                 LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 cp.rightMargin = a.dp(6);
@@ -406,7 +429,7 @@ final class PhotoTab {
             swatch.setOrientation(LinearLayout.VERTICAL);
             View dot = new View(a);
             GradientDrawable shape = a.rounded(color, a.dp(12));
-            shape.setStroke(a.dp(1), 0x30FFFFFF);
+            shape.setStroke(a.dp(1), MainActivity.STROKE_SOFT);
             dot.setBackground(shape);
             swatch.addView(dot, new LinearLayout.LayoutParams(a.dp(38), a.dp(38)));
             TextView label = a.label(value, 8.5f, MainActivity.MUTED2);
@@ -437,13 +460,13 @@ final class PhotoTab {
     }
 
     private TextView button(String text, boolean primary, Runnable action) {
-        TextView b = a.label(text, 12.5f, primary ? 0xFF0A0A0D : MainActivity.INK);
+        TextView b = a.label(text, 12.5f, primary ? MainActivity.ACCENT_INK : MainActivity.INK);
         b.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         b.setGravity(Gravity.CENTER);
         b.setPadding(a.dp(13), a.dp(12), a.dp(13), a.dp(12));
         b.setBackground(primary
                 ? a.rounded(MainActivity.ACCENT, a.dp(99))
-                : a.outlined(0x0AFFFFFF, MainActivity.STROKE, a.dp(99)));
+                : a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE, a.dp(99)));
         b.setClickable(true);
         b.setOnClickListener(v -> action.run());
         a.addPressEffect(b);
