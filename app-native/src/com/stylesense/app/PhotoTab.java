@@ -28,12 +28,13 @@ final class PhotoTab {
     private LinearLayout resultSlot;
     private LinearLayout genderRow;
     private LinearLayout headerActions;
+    private TextView privacy;
 
     PhotoTab(MainActivity a) {
         this.a = a;
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(MainActivity.BG);
+        scroll.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         scroll.setClipToPadding(false);
     }
 
@@ -94,8 +95,7 @@ final class PhotoTab {
         rlp.topMargin = a.dp(14);
         root.addView(resultSlot, rlp);
 
-        TextView privacy = a.label("Каталог и фото вещей находятся в приложении. Фото пользователя отправляется в Supabase только при запуске анализа; нужен интернет.",
-                10.5f, MainActivity.MUTED2);
+        privacy = a.label(privacyCopy(), 10.5f, MainActivity.MUTED2);
         privacy.setLineSpacing(a.dp(2), 1f);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -110,10 +110,17 @@ final class PhotoTab {
 
     void refresh() {
         if (root == null || uploadSlot == null || resultSlot == null) return;
+        if (privacy != null) privacy.setText(a.t(privacyCopy()));
         renderHeaderActions();
         renderGender();
         renderUpload();
         renderResult();
+    }
+
+    private String privacyCopy() {
+        return ProviderConfig.BUILTIN.equals(ProviderConfig.provider(a))
+                ? "Каталог и фото вещей находятся в приложении. Фото пользователя отправляется в Supabase только при запуске анализа; нужен интернет."
+                : "Фото отправляется напрямую выбранному AI-провайдеру только при запуске анализа; API-ключ не проходит через StyleSense или Supabase.";
     }
 
     private void renderHeaderActions() {

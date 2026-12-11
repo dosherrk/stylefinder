@@ -63,41 +63,41 @@ public class MainActivity extends Activity implements Store.Ready {
 
     private static void applyPalette(boolean light) {
         if (light) {
-            BG = 0xFFF6F4EF;
-            CARD = 0xFFFFFFFF;
-            CARD2 = 0xFFF0EDE6;
-            INK = 0xFF1C1D20;
-            MUTED = 0xFF62666D;
-            MUTED2 = 0xFF858990;
-            ACCENT = 0xFFD7C29A;
-            ACCENT_INK = 0xFF201D17;
-            STROKE = 0xFFD9D4CA;
-            STROKE_SOFT = 0xFFE7E2D9;
-            SOFT_FILL = 0xFFF7F4EE;
-            IMAGE_BG = 0xFFE9E5DD;
-            NAV_BG = 0xFFFBFAF7;
-            NAV_LINE = 0xFFE2DED5;
+            BG = 0xFFF0F2F9;
+            CARD = 0xE8FBFCFF;
+            CARD2 = 0xD7E8EAF4;
+            INK = 0xFF20212A;
+            MUTED = 0xFF5C6170;
+            MUTED2 = 0xFF777C8C;
+            ACCENT = 0xFFE4D8FF;
+            ACCENT_INK = 0xFF31224C;
+            STROKE = 0xFFCBC7D8;
+            STROKE_SOFT = 0x70FFFFFF;
+            SOFT_FILL = 0x72FFFFFF;
+            IMAGE_BG = 0xFFE3E4EF;
+            NAV_BG = 0xF0F2F2FA;
+            NAV_LINE = 0x70FFFFFF;
             DIM = 0x99000000;
-            ERROR = 0xFFB3261E;
-            SELECTED_TAB = 0xFFEFEAE0;
+            ERROR = 0xFFB3264E;
+            SELECTED_TAB = 0x88FFFFFF;
         } else {
-            BG = 0xFF07070A;
-            CARD = 0xFF111116;
-            CARD2 = 0xFF17171E;
-            INK = 0xFFF6F6F7;
-            MUTED = 0xFFA5A5AD;
-            MUTED2 = 0xFF74747E;
-            ACCENT = 0xFFE8E2D4;
-            ACCENT_INK = 0xFF0A0A0D;
-            STROKE = 0xFF26262E;
-            STROKE_SOFT = 0xFF202027;
-            SOFT_FILL = 0x0AFFFFFF;
-            IMAGE_BG = 0xFF0B0B0E;
-            NAV_BG = 0xFF0C0C10;
-            NAV_LINE = 0xFF1B1B22;
+            BG = 0xFF090816;
+            CARD = 0xCF1A1829;
+            CARD2 = 0xB8201E31;
+            INK = 0xFFF7F5FF;
+            MUTED = 0xFFB6B1C9;
+            MUTED2 = 0xFF8D87A5;
+            ACCENT = 0xFFEAD6FF;
+            ACCENT_INK = 0xFF28153B;
+            STROKE = 0xFF544B6B;
+            STROKE_SOFT = 0x58FFFFFF;
+            SOFT_FILL = 0x18FFFFFF;
+            IMAGE_BG = 0xFF10101B;
+            NAV_BG = 0xED11101D;
+            NAV_LINE = 0x43FFFFFF;
             DIM = 0xCC000000;
-            ERROR = 0xFFFFB4A2;
-            SELECTED_TAB = 0x161F1F27;
+            ERROR = 0xFFFFAFC6;
+            SELECTED_TAB = 0x35C9B6FF;
         }
     }
 
@@ -178,14 +178,22 @@ public class MainActivity extends Activity implements Store.Ready {
             w.getDecorView().setSystemUiVisibility(flags);
         }
 
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
+        FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(BG);
+        AuroraBackdrop aurora = new AuroraBackdrop(this, LocalData.isLightTheme(this));
+        root.addView(aurora, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        LinearLayout appColumn = new LinearLayout(this);
+        appColumn.setOrientation(LinearLayout.VERTICAL);
+        appColumn.setBackgroundColor(Color.TRANSPARENT);
+        root.addView(appColumn, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         content = new FrameLayout(this);
         content.setClipChildren(false);
         content.setClipToPadding(false);
-        root.addView(content, new LinearLayout.LayoutParams(
+        appColumn.addView(content, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         LinearLayout navWrap = new LinearLayout(this);
@@ -202,7 +210,7 @@ public class MainActivity extends Activity implements Store.Ready {
         tabBar.setPadding(dp(4), dp(3), dp(4), dp(3));
         navWrap.addView(tabBar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(60)));
-        root.addView(navWrap, new LinearLayout.LayoutParams(
+        appColumn.addView(navWrap, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(root);
 
@@ -473,7 +481,7 @@ public class MainActivity extends Activity implements Store.Ready {
 
         photoWorker.execute(() -> {
             try {
-                JSONObject result = PhotoAnalyzer.analyze(image, gender, new JSONArray());
+                JSONObject result = PhotoAnalyzer.analyze(this, image, gender, new JSONArray());
                 ui.post(() -> {
                     if (generation != photoGeneration) return;
                     analysisResult = result;
@@ -489,25 +497,30 @@ public class MainActivity extends Activity implements Store.Ready {
                 ui.post(() -> {
                     if (generation != photoGeneration) return;
                     photoAnalyzing = false;
-                    photoError = readableError(e.status);
+                    photoError = readableError(e);
                     refreshPhotoViews();
                 });
             } catch (Exception e) {
                 ui.post(() -> {
                     if (generation != photoGeneration) return;
                     photoAnalyzing = false;
-                    photoError = "Не удалось подключиться к нейросети. Проверь интернет и попробуй ещё раз.";
+                    photoError = t("Не удалось подключиться к нейросети. Проверь интернет и попробуй ещё раз.");
                     refreshPhotoViews();
                 });
             }
         });
     }
 
-    private String readableError(int status) {
-        if (status == 429) return "Дневной лимит анализа исчерпан. Попробуй позже.";
-        if (status == 413) return "Фото слишком большое. Выбери другое изображение.";
-        if (status == 503) return "Нейросеть временно занята. Подожди немного и повтори.";
-        return "Не удалось получить ответ от нейросети. Проверь интернет и попробуй ещё раз.";
+    private String readableError(PhotoAnalyzer.ApiException error) {
+        int status = error == null ? -1 : error.status;
+        if (status == 0 && error.getMessage() != null) return t(error.getMessage());
+        if (status == 401 || status == 403) return t("API-ключ отклонён или у него нет доступа к этой модели.");
+        if (status == 400) return t("Провайдер отклонил запрос. Проверь модель и поддержку анализа изображений.");
+        if (status == 404) return t("Модель или endpoint не найдены. Проверь параметры AI-провайдера.");
+        if (status == 429) return t("Лимит запросов API исчерпан или слишком много запросов. Проверь тариф и попробуй позже.");
+        if (status == 413) return t("Фото слишком большое. Выбери другое изображение.");
+        if (status == 503) return t("Нейросеть временно занята. Подожди немного и повтори.");
+        return t("Не удалось получить ответ от нейросети. Проверь интернет и попробуй ещё раз.");
     }
 
     void refreshPhotoViews() {

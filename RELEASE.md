@@ -1,3 +1,18 @@
+# StyleSense Android 2.5.0 (versionCode 15)
+**2026-12-10 · APK `/apk/stylesense.apk` · target SDK 34**
+
+## Native 2.5.0
+
+- Glass-inspired translucent UI with a moving iridescent background in light and dark themes.
+- The existing built-in StyleSense photo analysis remains the default. Settings add Gemini, OpenAI, Claude, and a configurable OpenAI-compatible Chat Completions provider.
+- Model IDs are editable; the compatible provider also has a custom HTTPS base URL.
+- External provider requests go directly from the Android app to the selected provider. User API keys are encrypted with Android Keystore (AES-GCM), stored outside ordinary preferences, and excluded from Android backup/device transfer; they are never sent through Supabase or a StyleSense proxy.
+- APK build, package/version metadata and v1/v2/v3 signatures verified. Outfit engine tests 10/10; custom endpoint URL checks 3/3; English translation smoke checks 4/4.
+- Device-level UI/Keystore/live-provider checks remain unverified here (no Android emulator/ADB was available).
+- 2.4.0 users can update in place with the current signing identity. 2.3.0 and earlier may need uninstall/reinstall because 2.4.0 changed the signing key.
+
+---
+
 # Stylefinder — релиз v35.1 (Android-приложение)
 **2026-12-11 · каталог 2482 позиции · 20 стилей · https://stylefinder-eight.vercel.app**
 

@@ -43,7 +43,7 @@ final class StyleTab {
         this.a = a;
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
-        scroll.setBackgroundColor(MainActivity.BG);
+        scroll.setBackgroundColor(android.graphics.Color.TRANSPARENT);
         scroll.setClipToPadding(false);
         root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);

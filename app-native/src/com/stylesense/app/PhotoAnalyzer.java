@@ -17,14 +17,17 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URLEncoder;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Фото-анализ через тот же Supabase Edge Function, которым пользуется сайт. */
+/** Native photo analysis: keep the existing StyleSense route as the default, or call a selected provider directly. */
 final class PhotoAnalyzer {
 
     private static final String ENDPOINT =
             "https://sckvvierunssukuhmivv.supabase.co/functions/v1/analyze";
-    // Публичный publishable-ключ сайта. Это клиентский ключ, не секретный service-role key.
+    // Public client key used by the existing built-in StyleSense analysis. Never a user API key.
     private static final String PUBLIC_KEY =
             "sb_publishable_3cJQ-Pi_B5Pq9cA0QMEFUA_rHNlUzEb";
     private static final int MAX_SOURCE_SIDE = 1600;
@@ -70,7 +73,64 @@ final class PhotoAnalyzer {
         return decoded;
     }
 
-    static JSONObject analyze(Bitmap photo, String gender, JSONArray tags) throws Exception {
+    /** Routes to the old built-in analysis unless an external provider was explicitly saved. */
+    static JSONObject analyze(Context context, Bitmap photo, String gender, JSONArray tags) throws Exception {
+        String provider = ProviderConfig.provider(context);
+        if (!ProviderConfig.isExternal(provider)) return analyzeBuiltIn(photo, gender, tags);
+
+        final String apiKey;
+        try {
+            apiKey = ProviderConfig.apiKey(context, provider);
+        } catch (ProviderConfig.KeyStorageException e) {
+            throw new ApiException(0, e.getMessage(), null);
+        }
+        if (apiKey == null || apiKey.trim().isEmpty()) {
+            throw new ApiException(0, "Добавь API-ключ выбранного провайдера в настройках.", null);
+        }
+
+        String model = ProviderConfig.model(context, provider);
+        if (model == null || model.trim().isEmpty()) {
+            throw new ApiException(0, "Укажи модель для выбранного AI-провайдера в настройках.", null);
+        }
+        model = model.trim();
+
+        byte[] jpeg = toJpeg(photo);
+        String base64 = Base64.encodeToString(jpeg, Base64.NO_WRAP);
+        String dataUrl = "data:image/jpeg;base64," + base64;
+        String prompt = buildPrompt(context, gender, tags);
+        long started = System.currentTimeMillis();
+
+        JSONObject response;
+        if (ProviderConfig.GEMINI.equals(provider)) {
+            response = callGemini(model, apiKey, prompt, base64);
+        } else if (ProviderConfig.OPENAI.equals(provider)) {
+            response = callOpenAi("https://api.openai.com/v1/chat/completions",
+                    model, apiKey, prompt, dataUrl, false);
+        } else if (ProviderConfig.CLAUDE.equals(provider)) {
+            response = callClaude(model, apiKey, prompt, base64);
+        } else if (ProviderConfig.CUSTOM.equals(provider)) {
+            String endpoint;
+            try {
+                endpoint = ProviderConfig.customChatCompletionsUrl(
+                        ProviderConfig.endpoint(context, provider));
+            } catch (IllegalArgumentException e) {
+                throw new ApiException(0, e.getMessage(), null);
+            }
+            response = callOpenAi(endpoint, model, apiKey, prompt, dataUrl, true);
+        } else {
+            return analyzeBuiltIn(photo, gender, tags);
+        }
+
+        String answer = extractProviderText(response, provider);
+        if (answer == null || answer.trim().isEmpty()) {
+            throw new ApiException(200, "Провайдер вернул пустой ответ.", null);
+        }
+        long elapsed = System.currentTimeMillis() - started;
+        return normalizeAnalysis(context, answer, provider, model, elapsed);
+    }
+
+    /** The original StyleSense/Supabase request, unchanged as the built-in default. */
+    private static JSONObject analyzeBuiltIn(Bitmap photo, String gender, JSONArray tags) throws Exception {
         byte[] jpeg = toJpeg(photo);
         String dataUrl = "data:image/jpeg;base64," + Base64.encodeToString(jpeg, Base64.NO_WRAP);
 
@@ -119,6 +179,331 @@ final class PhotoAnalyzer {
         }
     }
 
+    private static JSONObject callGemini(String model, String apiKey, String prompt,
+                                         String base64Image) throws Exception {
+        JSONArray parts = new JSONArray();
+        parts.put(new JSONObject().put("text", prompt));
+        parts.put(new JSONObject().put("inline_data", new JSONObject()
+                .put("mime_type", "image/jpeg").put("data", base64Image)));
+        JSONArray contents = new JSONArray().put(new JSONObject().put("parts", parts));
+        JSONObject generation = new JSONObject()
+                .put("responseMimeType", "application/json")
+                .put("maxOutputTokens", 1200);
+        JSONObject body = new JSONObject().put("contents", contents)
+                .put("generationConfig", generation);
+        String encodedModel = URLEncoder.encode(model, "UTF-8").replace("+", "%20");
+        String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/"
+                + encodedModel + ":generateContent";
+        return postJson(endpoint, body, new String[][]{{"x-goog-api-key", apiKey}});
+    }
+
+    private static JSONObject callOpenAi(String endpoint, String model, String apiKey,
+                                         String prompt, String dataUrl, boolean compatible) throws Exception {
+        JSONArray content = new JSONArray();
+        content.put(new JSONObject().put("type", "text").put("text", prompt));
+        content.put(new JSONObject().put("type", "image_url").put("image_url",
+                new JSONObject().put("url", dataUrl).put("detail", "low")));
+        JSONObject message = new JSONObject().put("role", "user").put("content", content);
+        JSONObject body = new JSONObject().put("model", model)
+                .put("messages", new JSONArray().put(message));
+        // OpenAI's current field; most OpenAI-compatible servers still use max_tokens.
+        body.put(compatible ? "max_tokens" : "max_completion_tokens", 1200);
+        return postJson(endpoint, body, new String[][]{{"Authorization", "Bearer " + apiKey}});
+    }
+
+    private static JSONObject callClaude(String model, String apiKey, String prompt,
+                                         String base64Image) throws Exception {
+        JSONArray content = new JSONArray();
+        content.put(new JSONObject().put("type", "image").put("source", new JSONObject()
+                .put("type", "base64").put("media_type", "image/jpeg").put("data", base64Image)));
+        content.put(new JSONObject().put("type", "text")
+                .put("text", "Analyze this outfit image and follow the system instructions."));
+        JSONObject message = new JSONObject().put("role", "user").put("content", content);
+        JSONObject body = new JSONObject().put("model", model).put("max_tokens", 1200)
+                .put("system", prompt).put("messages", new JSONArray().put(message));
+        return postJson("https://api.anthropic.com/v1/messages", body,
+                new String[][]{{"x-api-key", apiKey}, {"anthropic-version", "2023-06-01"}});
+    }
+
+    private static JSONObject postJson(String endpoint, JSONObject body, String[][] headers) throws Exception {
+        byte[] payload = body.toString().getBytes("UTF-8");
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(endpoint).openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(25000);
+            connection.setReadTimeout(120000);
+            // Do not forward a user-supplied API key to a redirect target.
+            connection.setInstanceFollowRedirects(false);
+            connection.setUseCaches(false);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            for (String[] header : headers) connection.setRequestProperty(header[0], header[1]);
+            connection.setFixedLengthStreamingMode(payload.length);
+            try (OutputStream out = connection.getOutputStream()) {
+                out.write(payload);
+            }
+
+            int status = connection.getResponseCode();
+            InputStream responseStream = status >= 200 && status < 400
+                    ? connection.getInputStream() : connection.getErrorStream();
+            String responseText = readResponse(responseStream);
+            JSONObject response;
+            try {
+                response = new JSONObject(responseText);
+            } catch (Exception e) {
+                if (status < 200 || status >= 300) {
+                    throw new ApiException(status, "HTTP " + status, null);
+                }
+                throw new ApiException(status, "AI-провайдер вернул некорректный ответ.", null);
+            }
+            if (status < 200 || status >= 300 || response.has("error")) {
+                throw new ApiException(status, providerErrorMessage(response, status),
+                        response.optJSONArray("details"));
+            }
+            return response;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private static String providerErrorMessage(JSONObject response, int status) {
+        JSONObject error = response.optJSONObject("error");
+        if (error != null) {
+            String message = error.optString("message", "");
+            if (message != null && !message.trim().isEmpty()) return message.trim();
+        }
+        return "HTTP " + status;
+    }
+
+    private static String buildPrompt(Context context, String gender, JSONArray tags) throws Exception {
+        List<StyleOption> styles = readStyleOptions(context);
+        StringBuilder catalog = new StringBuilder();
+        for (StyleOption style : styles) {
+            if (catalog.length() > 0) catalog.append("; ");
+            catalog.append(style.id).append(" — ").append(style.name);
+        }
+        String language = LocalData.isEnglish(context) ? "English" : "Russian";
+        String requestedGender = gender == null || gender.trim().isEmpty() ? "any" : gender.trim();
+        StringBuilder prompt = new StringBuilder();
+        prompt.append("You are a careful fashion stylist. Analyze only visible clothing, colors, fit, silhouette, and accessories; do not identify the person or infer sensitive traits.\n")
+                .append("Write all descriptive text in ").append(language).append(".\n")
+                .append("Choose exactly one primary style from the catalog below. Use its exact display name for style and alternatives; do not invent a new taxonomy label.\n")
+                .append("Catalog: ").append(catalog).append(".\n")
+                .append("Requested gender filter: ").append(requestedGender)
+                .append(" (allowed output gender values: any, f, m).\n")
+                .append("Return ONLY one valid JSON object, with no markdown or prose outside it, using these fields: ")
+                .append("style (string), confidence (number from 0 to 1), summary (short string), ")
+                .append("alternatives (array of objects with style and match 0..1), observed (array of short strings), ")
+                .append("palette (array of 4 to 6 HEX colors such as #AABBCC), outfit (array of 3 to 5 practical outfit suggestions), ")
+                .append("gender (any, f, or m). Be concise and avoid fabric/color claims not supported by the image.");
+        if (tags != null && tags.length() > 0) prompt.append("\nAdditional user tags: ").append(tags.toString());
+        return prompt.toString();
+    }
+
+    private static List<StyleOption> readStyleOptions(Context context) throws Exception {
+        List<StyleOption> result = new ArrayList<>();
+        try (InputStream in = context.getAssets().open("styles.json");
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = in.read(buffer)) != -1) out.write(buffer, 0, count);
+            JSONArray values = new JSONArray(out.toString("UTF-8"));
+            for (int i = 0; i < values.length(); i++) {
+                JSONObject value = values.optJSONObject(i);
+                if (value == null) continue;
+                String id = value.optString("id", "").trim();
+                String name = value.optString("name", "").trim();
+                if (!id.isEmpty() && !name.isEmpty()) result.add(new StyleOption(id, name));
+            }
+        }
+        return result;
+    }
+
+    private static String extractProviderText(JSONObject response, String provider) {
+        if (ProviderConfig.GEMINI.equals(provider)) {
+            JSONArray candidates = response.optJSONArray("candidates");
+            JSONObject candidate = candidates == null ? null : candidates.optJSONObject(0);
+            JSONObject content = candidate == null ? null : candidate.optJSONObject("content");
+            return joinText(content == null ? null : content.optJSONArray("parts"));
+        }
+        if (ProviderConfig.CLAUDE.equals(provider)) return joinText(response.optJSONArray("content"));
+        JSONArray choices = response.optJSONArray("choices");
+        JSONObject choice = choices == null ? null : choices.optJSONObject(0);
+        JSONObject message = choice == null ? null : choice.optJSONObject("message");
+        if (message == null) return response.optString("output_text", "");
+        Object content = message.opt("content");
+        if (content instanceof String) return (String) content;
+        if (content instanceof JSONArray) return joinText((JSONArray) content);
+        return "";
+    }
+
+    private static String joinText(JSONArray parts) {
+        if (parts == null) return "";
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < parts.length(); i++) {
+            Object part = parts.opt(i);
+            if (part instanceof String) {
+                if (result.length() > 0) result.append('\n');
+                result.append((String) part);
+            } else if (part instanceof JSONObject) {
+                JSONObject object = (JSONObject) part;
+                String type = object.optString("type", "text");
+                if ("text".equals(type) || "output_text".equals(type)) {
+                    String text = object.optString("text", "");
+                    if (!text.isEmpty()) {
+                        if (result.length() > 0) result.append('\n');
+                        result.append(text);
+                    }
+                }
+            }
+        }
+        return result.toString();
+    }
+
+    private static JSONObject normalizeAnalysis(Context context, String answer, String provider,
+                                                String model, long elapsedMs) throws Exception {
+        String trimmed = answer.trim();
+        if (trimmed.startsWith("```")) {
+            int newline = trimmed.indexOf('\n');
+            if (newline >= 0) trimmed = trimmed.substring(newline + 1);
+            int close = trimmed.lastIndexOf("```");
+            if (close >= 0) trimmed = trimmed.substring(0, close);
+            trimmed = trimmed.trim();
+        }
+        int first = trimmed.indexOf('{');
+        int last = trimmed.lastIndexOf('}');
+        if (first < 0 || last <= first) {
+            throw new ApiException(200, "Не удалось разобрать структурированный ответ AI.", null);
+        }
+        JSONObject raw;
+        try {
+            raw = new JSONObject(trimmed.substring(first, last + 1));
+        } catch (Exception e) {
+            throw new ApiException(200, "AI вернул некорректный JSON. Попробуй ещё раз.", null);
+        }
+
+        String style = scalar(raw.opt("style"));
+        style = canonicalStyle(context, style);
+        if (style.isEmpty()) throw new ApiException(200, "AI не смог определить стиль по этому фото.", null);
+
+        JSONObject result = new JSONObject();
+        result.put("style", style);
+        double confidence = number(raw.opt("confidence"), 0.72d);
+        if (confidence > 1d) confidence /= 100d;
+        confidence = Math.max(0d, Math.min(1d, confidence));
+        result.put("confidence", confidence);
+        result.put("summary", scalar(raw.opt("summary")));
+        result.put("alternatives", normalizeAlternatives(context, raw.optJSONArray("alternatives")));
+        result.put("observed", normalizeArray(raw.opt("observed"), "text", "description", "label"));
+        result.put("palette", normalizeArray(raw.opt("palette"), "hex", "color", "name"));
+        result.put("outfit", normalizeArray(raw.opt("outfit"), "text", "suggestion", "item"));
+        String gender = scalar(raw.opt("gender")).toLowerCase(java.util.Locale.ROOT);
+        if (!("f".equals(gender) || "m".equals(gender))) gender = "any";
+        result.put("gender", gender);
+        String providerLabel = ProviderConfig.GEMINI.equals(provider) ? "Gemini"
+                : ProviderConfig.OPENAI.equals(provider) ? "OpenAI"
+                : ProviderConfig.CLAUDE.equals(provider) ? "Claude" : "OpenAI-compatible";
+        result.put("model", providerLabel + " · " + model);
+        result.put("provider", provider);
+        result.put("elapsedMs", elapsedMs);
+        return result;
+    }
+
+    private static JSONArray normalizeAlternatives(Context context, JSONArray values) throws Exception {
+        JSONArray result = new JSONArray();
+        if (values == null) return result;
+        for (int i = 0; i < values.length(); i++) {
+            Object item = values.opt(i);
+            String style;
+            double match = 0d;
+            if (item instanceof JSONObject) {
+                JSONObject object = (JSONObject) item;
+                style = scalar(object.opt("style"));
+                if (style.isEmpty()) style = scalar(object.opt("name"));
+                match = number(object.opt("match"), number(object.opt("confidence"), 0d));
+            } else {
+                style = scalar(item);
+            }
+            style = canonicalStyle(context, style);
+            if (style.isEmpty()) continue;
+            if (match > 1d) match /= 100d;
+            JSONObject normalized = new JSONObject();
+            normalized.put("style", style);
+            normalized.put("match", Math.max(0d, Math.min(1d, match)));
+            result.put(normalized);
+        }
+        return result;
+    }
+
+    private static JSONArray normalizeArray(Object source, String... objectKeys) throws Exception {
+        JSONArray result = new JSONArray();
+        if (source instanceof JSONArray) {
+            JSONArray values = (JSONArray) source;
+            for (int i = 0; i < values.length(); i++) {
+                Object item = values.opt(i);
+                String value = "";
+                if (item instanceof JSONObject) {
+                    JSONObject object = (JSONObject) item;
+                    for (String key : objectKeys) {
+                        value = scalar(object.opt(key));
+                        if (!value.isEmpty()) break;
+                    }
+                }
+                if (value.isEmpty()) value = scalar(item);
+                value = value.trim();
+                if (!value.isEmpty()) result.put(value);
+            }
+        } else if (source instanceof String) {
+            String[] pieces = ((String) source).split("\\r?\\n|[,;]");
+            for (String piece : pieces) if (!piece.trim().isEmpty()) result.put(piece.trim());
+        }
+        return result;
+    }
+
+    private static String canonicalStyle(Context context, String value) throws Exception {
+        String raw = value == null ? "" : value.trim();
+        if (raw.isEmpty()) return "";
+        String normalized = normalizeName(raw);
+        List<StyleOption> styles = readStyleOptions(context);
+        for (StyleOption style : styles) {
+            if (normalized.equals(normalizeName(style.id)) || normalized.equals(normalizeName(style.name))) {
+                return style.name;
+            }
+        }
+        for (StyleOption style : styles) {
+            if (normalizeName(style.name).startsWith(normalized)
+                    || normalized.startsWith(normalizeName(style.id))) return style.name;
+        }
+        return raw;
+    }
+
+    private static String normalizeName(String value) {
+        return value == null ? "" : value.toLowerCase(java.util.Locale.ROOT)
+                .replaceAll("[^a-z0-9а-я]+", "");
+    }
+
+    private static String scalar(Object value) {
+        if (value == null || value == JSONObject.NULL) return "";
+        if (value instanceof String || value instanceof Number) return String.valueOf(value).trim();
+        if (value instanceof JSONObject) {
+            JSONObject object = (JSONObject) value;
+            String text = object.optString("text", "");
+            if (text.isEmpty()) text = object.optString("name", "");
+            return text.trim();
+        }
+        return "";
+    }
+
+    private static double number(Object value, double fallback) {
+        if (value instanceof Number) return ((Number) value).doubleValue();
+        if (value instanceof String) {
+            try { return Double.parseDouble(((String) value).replace("%", "").trim()); }
+            catch (Exception ignored) {}
+        }
+        return fallback;
+    }
+
     private static byte[] toJpeg(Bitmap source) throws Exception {
         int side = Math.max(source.getWidth(), source.getHeight());
         float scale = side > MAX_API_SIDE ? (float) MAX_API_SIDE / (float) side : 1f;
@@ -152,6 +537,12 @@ final class PhotoAnalyzer {
             }
             return out.toString("UTF-8");
         }
+    }
+
+    private static final class StyleOption {
+        final String id;
+        final String name;
+        StyleOption(String id, String name) { this.id = id; this.name = name; }
     }
 
     static final class ApiException extends Exception {

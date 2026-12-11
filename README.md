@@ -102,7 +102,7 @@ python3 build_loader.py       # (устарело: загрузчики боль
 
 Чистый HTML + CSS + JavaScript без фреймворков и сборки. Вся страница — один файл.
 Каталог и движок сгенерированы Python-скриптами и вшиты в `<script>`.
-Анализ фото — Supabase Edge Function с Gemini Vision.
+Веб-анализ фото — Supabase Edge Function с Gemini Vision. В Android 2.5.0 встроенный анализ остаётся стандартным вариантом; Gemini, OpenAI, Claude и OpenAI-совместимый API вызываются напрямую из приложения, а пользовательские ключи шифруются Android Keystore.
 
 ## Лицензия
 
