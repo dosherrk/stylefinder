@@ -228,3 +228,66 @@ create_deployment
 - Формат цен в EN — «59,600 ₽», счётчик «/ 7 items», магазины «Avito».
 - Проверка: EN-режим — 0 кириллических текстов в DOM (кроме самих `<script>`),
   0 JS-ошибок, 0 битых запросов; RU-режим и движок не изменились (1879, образ 8/8).
+
+---
+
+## v30 — партия аксессуаров: шарфы, перчатки, галстуки, носки, очки, ремни, украшения, головные уборы + добор обуви
+
+**Каталог:** 1879 → **2110** вещей (+231 после отсева дублей и брака кадров).
+**Движок:** v29 → **v30** (веса категорий не менялись).
+
+### Что добавилось по категориям (итог в каталоге)
+
+| кат. | было | стало | что именно |
+|---|---|---|---|
+| F шарфы | 21 | 61 | Mango кашемир 13 999 ₽, Acne Studios, COS, Loro Piana, Massimo Dutti, 12 STOREEZ, Uniqlo, H&M, Zara, Befree |
+| P перчатки | 14 | 44 | Mango 1 599–2 499 ₽, Hestra Deerskin 8 290 ₽, 12 STOREEZ 19 000 ₽, Askent, Lichi, EKONIKA, Barbour, COS |
+| K галстуки | 6 | 28 | Hermès, Tom Ford, Charvet, Drakes, Paul Smith, Brooks Brothers, Boss, Massimo Dutti, Zara |
+| C носки/колготки | 9 | 34 | Calzedonia 449–1 299 ₽, Omsa, Tezenis, Nike, Jordan, Under Armour, Happy Socks, Falke, Pantherella |
+| Y очки | 13 | 76 | Ray-Ban Wayfarer/Clubmaster/Aviator 11 099–13 600 ₽, Oakley Sliver 9 800 ₽, Persol, Prada, Gucci, Gentle Monster, Meller |
+| R ремни | 26 (было 0 свободных) | 78 | Ralph Lauren, Calvin Klein, BOSS, Tommy Hilfiger, GANT, Carhartt WIP, Dickies, Massimo Dutti, Mango, Zara |
+| J украшения | ~60 | 103 | Vivienne Westwood Orb, Mejuri, Pandora, Swarovski, SOKOLOV, Titanium Silver (цепь/браслет бисмарк), Zara, Mango, Restyle |
+| H головные уборы | 68 | 108 | New Era 9FORTY/9TWENTY/940/шапки 1 990–4 590 ₽, Carhartt WIP, Nike, adidas, The North Face, Patagonia, Kangol, Stüssy, Palace |
+| S обувь | 262 | 274 | добор: Converse Chuck 70 11 460–14 190 ₽, New Balance 574 16 990 ₽ / 515 / 2002R, Vans, adidas Samba/Gazelle/Campus, Nike AF1/Dunk, Dr. Martens, Timberland, UGG, Birkenstock, Salomon, Asics |
+
+### Инструментарий (важно для следующих партий)
+
+- **Bing Images сломался**: RU-плечо отдаёт «Нет результатов» на любой запрос,
+  EN-плечо — подменённую выдачу (запрос про шарф → манго-фрукты, про Calzedonia → Mario).
+  `imgpipe.search_images` переписан на **Яндекс.Картинки** (`yandex.ru/images/search?isize=large`,
+  разбор `origUrl` + `snippet.title`, до трёх страниц выдачи).
+- Фильтры кадра усилены: отбраковка по заголовку (`модел`, `рубашк`, `коллаж`, `бандан`, `стопк`,
+  `lookbook`, `отзыв`, `размерная сетка`) плюс прежние skin/top-skin/лицо.
+- **Перцептивный дедуп** по 24×24 бинарному хешу (порог Хэмминга ≤14): в выдаче маркетплейсов
+  один и тот же ремень приходил под пятью брендами — такие пары вычищены (убрано 40 дублей).
+- Ручной просмотр контактных листов: убрано 26 кадров с людьми, журнальными обложками
+  и вещами не той категории (платок вместо шарфа, стопка перчаток, рубашка с галстуком).
+
+### i18n
+
+- Словарь расширен: +50 словоформ аксессуаров (`солнцезащитные` → пустая строка,
+  `объёмный` → Chunky, `клетчатый` → Checked, `бисмарк` → Bismarck, `овечья` → Sheepskin и т.д.)
+  и правило `DUP_FIX` для имён вида «Носки Calzedonia Носки» → `Socks Calzedonia`.
+- `I18N.N` перегенерирован: **2110/2110**, 0 кириллических символов в EN-значениях.
+- Счётчик «2110 реальных вещей из 10 магазинов» и «2110 позиций» обновлён во всех местах.
+
+### Проверки
+
+| проверка | результат |
+|---|---|
+| `node --check` всех 5 `<script>` | OK |
+| `test/local_full.js` | 2110, v30, образ 58 870 ₽ / 8 вещей, фото 8/8, 0 ошибок |
+| `test/i18n_check.js` | RU/EN ок, `leftovers: []`, FIT-EN «59,600 ₽ / 7 items», BACK-RU ок |
+| `test/ai_en.js` | EN-окно AI полностью EN, 0 кириллицы, 0 ошибок |
+| участие новинок в образах | 48 использований v30-вещей в 72 образах (8 стилей × 3 пола × 3 сезона) |
+| фото новинок | 40/40 первых карточек отдают 200 |
+| `test/prod_i18n.js` на проде | RU 2110/v30, EN чистый, FIT-EN ок, 0 JS-ошибок, 0 битых |
+| `test/prod_sense.js` на проде | образ 58 870 ₽ / 8 вещей, фото 8/8, после замены 57 870 ₽, 0 ошибок |
+
+### Деплой
+
+- Коммиты: `b0f0784` (index.html + каталог + i18n), `53e6cbf` (242 фото).
+- Прод-деплой: **dpl_BGjK4rWpcK4p2p1fjGNDqjsWvhZi** (sha 53e6cbf), алиас
+  https://stylesense-stylefinder-site.vercel.app
+- Отдельно: первый деплой `dpl_4zidvg5WwTSnVQXNEtNDdnLxeoSd` ушёл без фото —
+  проверка битых запросов это поймала, фото докоммичены и передеплоено.
