@@ -10,6 +10,7 @@
   const gate = $('sfAuthGate');
   const form = $('sfAuthForm');
   const status = $('sfAuthStatus');
+  const notice = $('sfAuthNotice');
   const accountBar = $('sfAccountBar');
   const authActions = $('sfAuthActions');
   let client = null;
@@ -19,6 +20,9 @@
   let busy = false;
   let recoveryPending = false;
   let authOpener = null;
+  let noticeReturnsToLogin = false;
+  let backgroundPausedForAuth = false;
+  let backgroundShouldResume = false;
 
   function tr(ru, en) {
     if (typeof window.t === 'function') {
@@ -32,6 +36,11 @@
     if (!status) return;
     status.textContent = message || '';
     status.dataset.kind = kind || 'info';
+  }
+
+  function clearPasswordField() {
+    const password = $('sfAuthPassword');
+    if (password) password.value = '';
   }
 
   function announceAuth() {
@@ -141,15 +150,35 @@
     });
   }
 
-  function openAuthModal(nextMode, message) {
+  function setBackgroundPausedForAuth(isOpen) {
+    const video = document.querySelector('.bgwrap video');
+    if (isOpen) {
+      if (backgroundPausedForAuth) return;
+      backgroundPausedForAuth = true;
+      backgroundShouldResume = Boolean(video && !video.paused && !video.ended);
+      if (backgroundShouldResume) video.pause();
+      return;
+    }
+    if (!backgroundPausedForAuth) return;
+    const shouldResume = backgroundShouldResume;
+    backgroundPausedForAuth = false;
+    backgroundShouldResume = false;
+    if (shouldResume && video) {
+      const playback = video.play();
+      if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+    }
+  }
+
+  function openAuthModal(nextMode, message, keepOpener) {
     if (!gate) return false;
-    if (gate.hidden) authOpener = document.activeElement;
+    if (gate.hidden && !keepOpener) authOpener = document.activeElement;
     if (recoveryPending) mode = 'recovery';
     else mode = nextMode === 'signup' ? 'signup' : nextMode === 'forgot' ? 'forgot' : 'login';
     setStatus(message || '', message ? 'error' : 'info');
     renderMode();
     gate.hidden = false;
     document.body.classList.add('sf-auth-open');
+    setBackgroundPausedForAuth(true);
     syncLanguageToggle();
     announceAuth();
     window.requestAnimationFrame(() => {
@@ -159,10 +188,44 @@
     return true;
   }
 
+  function showAuthNotice(titleText, messageText, returnToLogin) {
+    const title = $('sfAuthNoticeTitle');
+    const message = $('sfAuthNoticeText');
+    if (!notice || !title || !message) {
+      setStatus(messageText, 'success');
+      return;
+    }
+    title.textContent = titleText;
+    message.textContent = messageText;
+    clearPasswordField();
+    noticeReturnsToLogin = returnToLogin !== false;
+    if (gate) gate.hidden = true;
+    notice.hidden = false;
+    document.body.classList.add('sf-auth-open');
+    setBackgroundPausedForAuth(true);
+    setStatus('', 'info');
+    window.requestAnimationFrame(() => $('sfAuthNoticeClose')?.focus());
+  }
+
+  function dismissAuthNotice() {
+    if (!notice || notice.hidden) return;
+    notice.hidden = true;
+    if (noticeReturnsToLogin) {
+      noticeReturnsToLogin = false;
+      openAuthModal('login', '', true);
+      return;
+    }
+    document.body.classList.remove('sf-auth-open');
+    setBackgroundPausedForAuth(false);
+    if (authOpener && document.contains(authOpener)) authOpener.focus();
+    authOpener = null;
+  }
+
   function closeAuthModal(restoreFocus) {
     if (!gate || gate.hidden || recoveryPending || mode === 'recovery') return false;
     gate.hidden = true;
     document.body.classList.remove('sf-auth-open');
+    setBackgroundPausedForAuth(false);
     setStatus('', 'info');
     if (restoreFocus !== false && authOpener && document.contains(authOpener)) authOpener.focus();
     authOpener = null;
@@ -176,7 +239,10 @@
     currentSession = session;
     currentUser = user;
     if (gate) gate.hidden = true;
+    if (notice) notice.hidden = true;
+    noticeReturnsToLogin = false;
     document.body.classList.remove('sf-auth-open');
+    setBackgroundPausedForAuth(false);
     authOpener = null;
     syncAuthControls();
     setStatus('', 'info');
@@ -204,8 +270,28 @@
     } catch (_) { /* the auth boundary remains locked even if page cleanup fails */ }
   }
 
+  function authErrorText(error) {
+    return String([error && error.code, error && error.message, error && error.name].filter(Boolean).join(' ')).toLowerCase();
+  }
+
+  function isDuplicateSignupError(error) {
+    const raw = authErrorText(error);
+    return raw.includes('already registered') || raw.includes('user already exists') ||
+      raw.includes('email already exists') || raw.includes('email_exists') || raw.includes('user_already_exists');
+  }
+
+  function isUnconfirmedEmailError(error) {
+    const raw = authErrorText(error);
+    return raw.includes('email not confirmed') || raw.includes('email_not_confirmed') || raw.includes('email not verified');
+  }
+
+  function duplicateSignupMessage() {
+    return tr('Аккаунт с таким email уже существует. Войдите или восстановите пароль.',
+      'An account with this email already exists. Sign in or reset your password.');
+  }
+
   function friendlyError(error) {
-    const raw = String(error && error.message || '').toLowerCase();
+    const raw = authErrorText(error);
     if (raw.includes('invalid login') || raw.includes('invalid credentials')) {
       return tr('Неверный email или пароль.', 'Email or password is incorrect.');
     }
@@ -226,6 +312,36 @@
 
   function redirectUrl() {
     return window.location.origin + window.location.pathname;
+  }
+
+  async function checkExistingEmail(email) {
+    let controller = null;
+    let timeoutId = null;
+    try {
+      if (typeof AbortController === 'function') {
+        controller = new AbortController();
+        timeoutId = window.setTimeout(() => controller.abort(), 8000);
+      }
+      const options = {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+        },
+        cache: 'no-store',
+        body: JSON.stringify({ email }),
+      };
+      if (controller) options.signal = controller.signal;
+      const response = await window.fetch(SUPABASE_URL + '/functions/v1/auth-email-check', options);
+      let result = null;
+      try { result = await response.json(); } catch (_) { /* normalized below */ }
+      if (!response.ok || !result || typeof result.exists !== 'boolean') return null;
+      return result.exists;
+    } catch (_) {
+      return null;
+    } finally {
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    }
   }
 
   async function handleSubmit(event) {
@@ -251,14 +367,40 @@
         if (data && data.session && data.user) unlock(data.session, data.user);
         else setStatus(tr('Не удалось открыть сессию. Попробуйте войти ещё раз.', 'Could not start a session. Please sign in again.'), 'error');
       } else if (mode === 'signup') {
+        setStatus(tr('Проверяем email…', 'Checking email…'), 'info');
+        const emailExists = await checkExistingEmail(email);
+        if (emailExists === null) {
+          setStatus(tr('Не удалось проверить email. Попробуйте позже.', 'Could not check this email. Please try again later.'), 'error');
+          return;
+        }
+        if (emailExists) {
+          clearPasswordField();
+          setStatus(duplicateSignupMessage(), 'error');
+          return;
+        }
+        setStatus(tr('Выполняем запрос…', 'Working…'), 'info');
         const { data, error } = await client.auth.signUp({
           email,
           password,
           options: { emailRedirectTo: redirectUrl() },
         });
         if (error) throw error;
-        if (data && data.session && data.user) unlock(data.session, data.user);
-        else setStatus(tr('Аккаунт создан. Проверьте почту и подтвердите email, чтобы войти.', 'Account created. Check your email and confirm your address to sign in.'), 'success');
+        const createdUser = data && data.user;
+        const identities = createdUser && createdUser.identities;
+        if (Array.isArray(identities) && identities.length === 0) {
+          clearPasswordField();
+          setStatus(duplicateSignupMessage(), 'error');
+        } else if (data && data.session && createdUser) {
+          unlock(data.session, createdUser);
+        } else if (createdUser) {
+          showAuthNotice(
+            tr('Проверьте почту', 'Check your email'),
+            tr('Мы отправили письмо со ссылкой подтверждения. Подтвердите email, затем вернитесь ко входу.', 'We sent a confirmation link. Verify your email, then return to sign in.'),
+            true,
+          );
+        } else {
+          setStatus(tr('Не удалось создать аккаунт. Проверьте данные и попробуйте снова.', 'Could not create the account. Check your details and try again.'), 'error');
+        }
       } else if (mode === 'forgot') {
         if (!email) throw new Error('missing email');
         const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl() });
@@ -276,7 +418,18 @@
         }
       }
     } catch (error) {
-      setStatus(friendlyError(error), 'error');
+      if (mode === 'signup' && isDuplicateSignupError(error)) {
+        clearPasswordField();
+        setStatus(duplicateSignupMessage(), 'error');
+      } else if (mode === 'login' && isUnconfirmedEmailError(error)) {
+        showAuthNotice(
+          tr('Проверьте почту', 'Check your email'),
+          tr('Сначала подтвердите адрес электронной почты по ссылке из письма, затем войдите.', 'Confirm your email using the link we sent, then sign in.'),
+          true,
+        );
+      } else {
+        setStatus(friendlyError(error), 'error');
+      }
     } finally {
       setBusy(false);
       renderMode();
@@ -301,23 +454,32 @@
   $('sfAuthForgot')?.addEventListener('click', () => setMode('forgot'));
   $('sfAuthReturn')?.addEventListener('click', () => setMode('login'));
   $('sfAuthClose')?.addEventListener('click', () => closeAuthModal());
+  $('sfAuthNoticeClose')?.addEventListener('click', dismissAuthNotice);
   gate.addEventListener('click', (event) => {
     if (event.target === gate) closeAuthModal();
   });
+  notice?.addEventListener('click', (event) => {
+    if (event.target === notice) dismissAuthNotice();
+  });
   document.addEventListener('keydown', (event) => {
-    if (!gate || gate.hidden) return;
+    const activeDialog = notice && !notice.hidden ? notice : gate && !gate.hidden ? gate : null;
+    if (!activeDialog) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      closeAuthModal();
+      if (activeDialog === notice) dismissAuthNotice();
+      else closeAuthModal();
       return;
     }
     if (event.key === 'Tab') {
-      const focusable = Array.from(gate.querySelectorAll('button:not([disabled]), input:not([disabled])'))
+      const focusable = Array.from(activeDialog.querySelectorAll('button:not([disabled]), input:not([disabled])'))
         .filter((element) => !element.hidden && element.offsetParent !== null);
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      if (!activeDialog.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -347,6 +509,7 @@
       clearPrivatePageState();
       setMode('login');
       closeAuthModal(false);
+      setBackgroundPausedForAuth(false);
       syncAuthControls();
       setBusy(false);
     }

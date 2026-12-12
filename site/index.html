@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
 body.sf-auth-open{overflow:hidden}
-#sfAuthGate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 70% at 50% 0%,rgba(55,55,70,.38),transparent 70%),rgba(7,7,10,.76);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;overflow:auto;backdrop-filter:blur(7px)}
+#sfAuthGate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(7,7,10,.90);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s ease;overflow:auto}
 #sfAuthGate:not([hidden]){opacity:1;visibility:visible}
 #sfAuthGate[hidden]{display:none!important}
-.sf-auth-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(20,20,25,.98);box-shadow:0 28px 100px rgba(0,0,0,.6);backdrop-filter:blur(16px);opacity:0;transform:translateY(12px) scale(.985)}
-#sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .28s cubic-bezier(.2,.7,.2,1) both}
-@keyframes sfAuthCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.sf-auth-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);opacity:0;transform:translateY(7px)}
+#sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .18s ease-out both}
+@keyframes sfAuthCardIn{to{opacity:1;transform:translateY(0)}}
 .sf-auth-brand{font-size:11px;letter-spacing:.28em;color:#a9a4b2;text-transform:uppercase;white-space:nowrap}
 .sf-auth-brand b{color:#f4f1f6;font-weight:600}
 .sf-auth-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -41,22 +41,36 @@ body.sf-auth-open{overflow:hidden}
 #sfAuthForgot[hidden],#sfAuthReturn[hidden]{display:none!important}
 #sfAuthStatus{min-height:22px;margin:13px 0 0;font-size:12px;text-align:center;color:#c3bec9}
 #sfAuthStatus[data-kind="error"]{color:#ffaaa7}#sfAuthStatus[data-kind="success"]{color:#a8e3bf}
+.sf-auth-footer{display:flex;justify-content:flex-start;align-items:center;margin-top:12px}
+.sf-auth-notice{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(7,7,10,.94);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif}
+.sf-auth-notice[hidden]{display:none!important}
+.sf-auth-notice-card{width:min(100%,390px);padding:30px 28px 26px;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);text-align:center;opacity:0;transform:translateY(7px);animation:sfAuthCardIn .18s ease-out both}
+.sf-auth-notice-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 18px;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#e9e5ec}
+.sf-auth-notice-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sf-auth-notice-card h2{margin:0 0 9px;color:#f8f6fa;font-size:22px;line-height:1.2;letter-spacing:-.025em}
+.sf-auth-notice-card p{margin:0;color:#b7b2bf;font-size:13px;line-height:1.65}
+#sfAuthNoticeClose{width:100%;margin-top:22px;border:0;border-radius:11px;background:#eeeaf1;color:#17161a;padding:12px 16px;font:600 14px Inter,Arial,sans-serif;cursor:pointer;transition:transform .16s ease,background .16s ease}
+#sfAuthNoticeClose:hover{background:#fff;transform:translateY(-1px)}
+#sfAuthNoticeClose:active{transform:scale(.985)}
 .sf-auth-actions{position:fixed;right:14px;top:14px;z-index:120;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px)}
 .sf-auth-actions[hidden]{display:none!important}
-.sf-auth-action{border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(10,10,13,.78);color:#ebe8ef;padding:9px 14px;font:600 11px Inter,Arial,sans-serif;letter-spacing:.03em;backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.sf-auth-action{border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(10,10,13,.94);color:#ebe8ef;padding:9px 14px;font:600 11px Inter,Arial,sans-serif;letter-spacing:.03em;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
 .sf-auth-action:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.32);background:rgba(30,30,36,.92)}
 .sf-auth-action--primary{background:#eeeaf1;color:#16151a;border-color:transparent}
 .sf-auth-action--primary:hover{background:#fff;color:#111}
-#sfAccountBar{position:fixed;right:14px;top:14px;z-index:120;display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);padding:7px 9px 7px 12px;border:1px solid rgba(255,255,255,.13);border-radius:99px;background:rgba(10,10,13,.82);color:#e6e2ea;font:11px Inter,Arial,sans-serif;backdrop-filter:blur(10px)}
+#sfAccountBar{position:fixed;right:14px;top:14px;z-index:120;display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);padding:7px 9px 7px 12px;border:1px solid rgba(255,255,255,.13);border-radius:99px;background:rgba(10,10,13,.96);color:#e6e2ea;font:11px Inter,Arial,sans-serif}
 #sfAccountBar[hidden]{display:none!important}#sfAccountEmail{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#sfSignOutButton{border:1px solid rgba(255,255,255,.15);border-radius:99px;background:transparent;color:#d5d0da;padding:6px 9px;font:inherit;cursor:pointer}
+#sfSignOutButton{border:1px solid rgba(255,255,255,.15);border-radius:99px;background:transparent;color:#d5d0da;padding:6px 9px;font:inherit;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+#sfSignOutButton:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.34);color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.24)}
+#sfSignOutButton:active{transform:scale(.96)}
+#sfSignOutButton:focus-visible{outline:2px solid rgba(238,234,241,.72);outline-offset:2px}
 .tryon-select-btn[aria-pressed="true"]{border-color:#dcd5e3!important;background:rgba(230,224,237,.15)!important;color:#f3eff6!important}
 .tryon-select-btn:disabled{opacity:.45;cursor:not-allowed}
 #tryonGenerateBtn:not(:disabled){opacity:1!important;cursor:pointer!important}
 #tryonStatus[data-kind="error"]{color:#ffaaa7!important}#tryonStatus[data-kind="success"]{color:#a8e3bf!important}
 #tryonResultDownload:hover{color:#fff!important}
 @media(max-width:520px){.sf-auth-card{padding:23px 19px;border-radius:18px}.sf-auth-card h1{font-size:22px}.sf-auth-actions{right:10px;top:10px;gap:6px}.sf-auth-action{padding:8px 11px;font-size:10px}#sfAccountBar{right:10px;top:10px}.sf-auth-top{gap:8px}}
-@media(prefers-reduced-motion:reduce){#sfAuthGate,.sf-auth-lang-thumb,#sfAuthClose,.sf-auth-action,#sfAuthSubmit,.sf-auth-tabs button,.sf-auth-card{transition:none!important;animation:none!important}.sf-auth-card{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#sfAuthGate,.sf-auth-lang-thumb,#sfAuthClose,.sf-auth-action,#sfAuthSubmit,.sf-auth-tabs button,.sf-auth-card,.sf-auth-notice,.sf-auth-notice-card,#sfAuthNoticeClose,#sfSignOutButton{transition:none!important;animation:none!important}.sf-auth-card,.sf-auth-notice-card{opacity:1;transform:none}}
 </style>
 <title>StyleSense — определи свой стиль по фото</title>
 
@@ -443,11 +457,6 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
   <section class="sf-auth-card" role="dialog" aria-modal="true" aria-labelledby="sfAuthTitle">
     <div class="sf-auth-top">
       <div class="sf-auth-brand">STYLE<b>SENSE</b></div>
-      <div id="sfAuthLang" data-lang="ru" role="group" aria-label="Язык">
-        <span class="sf-auth-lang-thumb" aria-hidden="true"></span>
-        <button id="sfAuthLangRu" type="button" data-lang="ru" aria-pressed="true">RU</button>
-        <button id="sfAuthLangEn" type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
       <button id="sfAuthClose" type="button" aria-label="Закрыть" data-i18n-aria="Закрыть">×</button>
     </div>
     <h1 id="sfAuthTitle" data-i18n="Добро пожаловать в StyleSense">Добро пожаловать в StyleSense</h1>
@@ -468,6 +477,23 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
     <button id="sfAuthForgot" type="button" data-i18n="Забыли пароль?">Забыли пароль?</button>
     <button id="sfAuthReturn" type="button" hidden data-i18n="Вернуться ко входу">Вернуться ко входу</button>
     <p id="sfAuthStatus" role="status" aria-live="polite"></p>
+    <div class="sf-auth-footer">
+      <div id="sfAuthLang" data-lang="ru" role="group" aria-label="Язык">
+        <span class="sf-auth-lang-thumb" aria-hidden="true"></span>
+        <button id="sfAuthLangRu" type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button id="sfAuthLangEn" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="sfAuthNotice" class="sf-auth-notice" hidden>
+  <section class="sf-auth-notice-card" role="dialog" aria-modal="true" aria-labelledby="sfAuthNoticeTitle">
+    <div class="sf-auth-notice-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="14" rx="2.2"></rect><path d="m4.3 7 7.7 6 7.7-6"></path></svg>
+    </div>
+    <h2 id="sfAuthNoticeTitle">Проверьте почту</h2>
+    <p id="sfAuthNoticeText"></p>
+    <button id="sfAuthNoticeClose" type="button" data-i18n="Понятно">Понятно</button>
   </section>
 </div>
 <div id="sfAuthActions" class="sf-auth-actions">
@@ -583,6 +609,13 @@ I18N.S = Object.assign(I18N.S, {
   "Поза по умолчанию: полный рост, корпус слегка развёрнут, передняя стопа чуть впереди, руки расслаблены и не закрывают одежду.": "Default pose: full body, torso slightly turned, front foot a little forward, arms relaxed and kept clear of the clothes.",
   "Настройки пока не отправляют запрос: серверная примерка остаётся выключенной.": "These settings do not submit a request yet: server-side try-on remains disabled.",
   "Добро пожаловать в StyleSense": "Welcome to StyleSense",
+  "Проверьте почту": "Check your email",
+  "Мы отправили письмо со ссылкой подтверждения. Подтвердите email, затем вернитесь ко входу.": "We sent a confirmation link. Verify your email, then return to sign in.",
+  "Сначала подтвердите адрес электронной почты по ссылке из письма, затем войдите.": "Confirm your email using the link we sent, then sign in.",
+  "Аккаунт с таким email уже существует. Войдите или восстановите пароль.": "An account with this email already exists. Sign in or reset your password.",
+  "Проверяем email…": "Checking email…",
+  "Не удалось проверить email. Попробуйте позже.": "Could not check this email. Please try again later.",
+  "Понятно": "Got it",
   "Войти": "Sign in",
   "Регистрация": "Create account",
   "Email": "Email",
