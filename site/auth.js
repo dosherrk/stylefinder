@@ -11,12 +11,14 @@
   const form = $('sfAuthForm');
   const status = $('sfAuthStatus');
   const accountBar = $('sfAccountBar');
+  const authActions = $('sfAuthActions');
   let client = null;
   let currentSession = null;
   let currentUser = null;
   let mode = 'login';
   let busy = false;
   let recoveryPending = false;
+  let authOpener = null;
 
   function tr(ru, en) {
     if (typeof window.t === 'function') {
@@ -44,7 +46,7 @@
     if (submit) submit.disabled = value || !client;
     if ($('sfAuthEmail')) $('sfAuthEmail').disabled = value || mode === 'recovery';
     if ($('sfAuthPassword')) $('sfAuthPassword').disabled = value || mode === 'forgot';
-    document.querySelectorAll('#sfAuthTabs button, #sfAuthForgot, #sfAuthReturn, #sfAuthLang button')
+    document.querySelectorAll('#sfAuthTabs button, #sfAuthForgot, #sfAuthReturn, #sfAuthClose, #sfAuthLang button')
       .forEach((button) => { button.disabled = value; });
   }
 
@@ -59,9 +61,22 @@
     const returnButton = $('sfAuthReturn');
     const submit = $('sfAuthSubmit');
     const description = $('sfAuthDescription');
+    const title = $('sfAuthTitle');
+    const closeButton = $('sfAuthClose');
     const email = $('sfAuthEmail');
     const password = $('sfAuthPassword');
 
+    if (title) {
+      const copy = isRecovery
+        ? ['Новый пароль', 'New password']
+        : isForgot
+          ? ['Восстановить пароль', 'Reset your password']
+          : mode === 'signup'
+            ? ['Создайте аккаунт', 'Create your account']
+            : ['Войти в StyleSense', 'Sign in to StyleSense'];
+      title.textContent = tr(copy[0], copy[1]);
+    }
+    if (closeButton) closeButton.hidden = isRecovery;
     if (tabs) tabs.hidden = isRecovery || isForgot;
     if (emailWrap) emailWrap.hidden = isRecovery;
     if (passwordWrap) passwordWrap.hidden = isForgot;
@@ -104,11 +119,55 @@
     if (!busy) setBusy(false);
   }
 
-  function showGate() {
-    if (gate) gate.hidden = false;
-    if (accountBar) accountBar.hidden = true;
-    document.documentElement.classList.add('sf-auth-locked');
+  function syncAuthControls() {
+    const authenticated = Boolean(currentSession && currentUser);
+    if (authActions) authActions.hidden = authenticated;
+    if (accountBar) accountBar.hidden = !authenticated;
+    const email = $('sfAccountEmail');
+    if (email) email.textContent = authenticated
+      ? (currentUser.email || tr('Аккаунт', 'Account'))
+      : '';
     announceAuth();
+  }
+
+  function syncLanguageToggle() {
+    const control = $('sfAuthLang');
+    if (!control) return;
+    const language = document.documentElement.lang === 'en' ? 'en' : 'ru';
+    control.setAttribute('data-lang', language);
+    ['ru', 'en'].forEach((code) => {
+      const button = $('sfAuthLang' + (code === 'ru' ? 'Ru' : 'En'));
+      if (button) button.setAttribute('aria-pressed', String(code === language));
+    });
+  }
+
+  function openAuthModal(nextMode, message) {
+    if (!gate) return false;
+    if (gate.hidden) authOpener = document.activeElement;
+    if (recoveryPending) mode = 'recovery';
+    else mode = nextMode === 'signup' ? 'signup' : nextMode === 'forgot' ? 'forgot' : 'login';
+    setStatus(message || '', message ? 'error' : 'info');
+    renderMode();
+    gate.hidden = false;
+    document.body.classList.add('sf-auth-open');
+    syncLanguageToggle();
+    announceAuth();
+    window.requestAnimationFrame(() => {
+      const email = $('sfAuthEmail');
+      if (email && !email.disabled && !email.closest('[hidden]')) email.focus();
+    });
+    return true;
+  }
+
+  function closeAuthModal(restoreFocus) {
+    if (!gate || gate.hidden || recoveryPending || mode === 'recovery') return false;
+    gate.hidden = true;
+    document.body.classList.remove('sf-auth-open');
+    setStatus('', 'info');
+    if (restoreFocus !== false && authOpener && document.contains(authOpener)) authOpener.focus();
+    authOpener = null;
+    announceAuth();
+    return true;
   }
 
   function unlock(session, user) {
@@ -117,12 +176,10 @@
     currentSession = session;
     currentUser = user;
     if (gate) gate.hidden = true;
-    if (accountBar) accountBar.hidden = false;
-    const email = $('sfAccountEmail');
-    if (email) email.textContent = user.email || tr('Аккаунт', 'Account');
-    document.documentElement.classList.remove('sf-auth-locked');
+    document.body.classList.remove('sf-auth-open');
+    authOpener = null;
+    syncAuthControls();
     setStatus('', 'info');
-    announceAuth();
   }
 
   function clearPrivatePageState() {
@@ -233,18 +290,52 @@
     renderMode();
   }
 
-  if (!gate || !form) {
-    document.documentElement.classList.add('sf-auth-locked');
-    return;
-  }
+  if (!gate || !form) return;
 
-  showGate();
+  syncAuthControls();
+  syncLanguageToggle();
+  $('sfOpenLogin')?.addEventListener('click', () => openAuthModal('login'));
+  $('sfOpenSignup')?.addEventListener('click', () => openAuthModal('signup'));
   $('sfAuthLoginTab')?.addEventListener('click', () => setMode('login'));
   $('sfAuthSignupTab')?.addEventListener('click', () => setMode('signup'));
   $('sfAuthForgot')?.addEventListener('click', () => setMode('forgot'));
   $('sfAuthReturn')?.addEventListener('click', () => setMode('login'));
-  $('sfAuthLangRu')?.addEventListener('click', () => { if (typeof window.setLang === 'function') window.setLang('ru', false); renderMode(); });
-  $('sfAuthLangEn')?.addEventListener('click', () => { if (typeof window.setLang === 'function') window.setLang('en', false); renderMode(); });
+  $('sfAuthClose')?.addEventListener('click', () => closeAuthModal());
+  gate.addEventListener('click', (event) => {
+    if (event.target === gate) closeAuthModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!gate || gate.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeAuthModal();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusable = Array.from(gate.querySelectorAll('button:not([disabled]), input:not([disabled])'))
+        .filter((element) => !element.hidden && element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  window.addEventListener('stylesense-language-change', () => {
+    syncLanguageToggle();
+    renderMode();
+  });
+  $('sfAuthLangRu')?.addEventListener('click', () => {
+    if (typeof window.setLang === 'function') window.setLang('ru', true);
+  });
+  $('sfAuthLangEn')?.addEventListener('click', () => {
+    if (typeof window.setLang === 'function') window.setLang('en', true);
+  });
   $('sfSignOutButton')?.addEventListener('click', async () => {
     if (!client) return;
     setBusy(true);
@@ -255,7 +346,8 @@
       recoveryPending = false;
       clearPrivatePageState();
       setMode('login');
-      showGate();
+      closeAuthModal(false);
+      syncAuthControls();
       setBusy(false);
     }
   });
@@ -270,15 +362,21 @@
     getUserId: function () { return currentUser && currentUser.id || null; },
     isAuthenticated: function () { return Boolean(currentSession && currentUser); },
     getSupabaseConfig: function () { return { url: SUPABASE_URL, publishableKey: SUPABASE_PUBLISHABLE_KEY }; },
-    requireLogin: function (message) {
-      currentSession = null;
-      currentUser = null;
+    openLogin: function () { return openAuthModal('login'); },
+    openSignup: function () { return openAuthModal('signup'); },
+    requireLogin: function (message, nextMode) {
+      if (currentSession && currentUser && !message) return true;
+      const hadSession = Boolean(currentSession || currentUser);
+      if (hadSession) {
+        currentSession = null;
+        currentUser = null;
+        clearPrivatePageState();
+        syncAuthControls();
+      }
       recoveryPending = false;
-      clearPrivatePageState();
-      setMode('login');
-      showGate();
-      if (message) setStatus(message, 'error');
-      if (client) client.auth.signOut({ scope: 'local' }).catch(function () {});
+      openAuthModal(nextMode || (message || hadSession ? 'login' : 'signup'), message);
+      if (hadSession && client) client.auth.signOut({ scope: 'local' }).catch(function () {});
+      return false;
     },
   });
 
@@ -303,7 +401,7 @@
         currentSession = session;
         recoveryPending = true;
         mode = 'recovery';
-        showGate();
+        openAuthModal('recovery');
         renderMode();
         setStatus(tr('Задайте новый пароль для аккаунта.', 'Choose a new password for your account.'), 'info');
         return;
@@ -314,7 +412,7 @@
         recoveryPending = false;
         clearPrivatePageState();
         setMode('login');
-        showGate();
+        syncAuthControls();
         return;
       }
       if (session && session.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) {
@@ -328,7 +426,6 @@
   }
 
   (async function restoreSession() {
-    setStatus(tr('Проверяем сессию…', 'Checking session…'), 'info');
     try {
       const { data, error } = await client.auth.getSession();
       if (error) throw error;
@@ -337,6 +434,7 @@
         currentSession = null;
         currentUser = null;
         setMode('login');
+        syncAuthControls();
         return;
       }
       const { data: userData, error: userError } = await client.auth.getUser(session.access_token);
@@ -344,7 +442,10 @@
       const user = userData.user;
       if (!(user.email_confirmed_at || user.confirmed_at)) {
         await client.auth.signOut({ scope: 'local' });
-        setStatus(tr('Подтвердите email по ссылке из письма, затем войдите.', 'Confirm your email using the link we sent, then sign in.'), 'info');
+        currentSession = null;
+        currentUser = null;
+        setMode('login');
+        syncAuthControls();
         return;
       }
       unlock(session, user);
@@ -352,7 +453,7 @@
       currentSession = null;
       currentUser = null;
       setMode('login');
-      setStatus(tr('Не удалось проверить сессию. Войдите снова.', 'Could not verify the session. Please sign in again.'), 'error');
+      syncAuthControls();
     }
   })();
 })();

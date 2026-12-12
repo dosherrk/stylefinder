@@ -3,33 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>document.documentElement.classList.add('sf-auth-locked');</script>
 <style>
-html.sf-auth-locked,html.sf-auth-locked body{background:#08080b!important}
-html.sf-auth-locked body{overflow:hidden!important}
-html.sf-auth-locked body>:not(#sfAuthGate){visibility:hidden!important;pointer-events:none!important}
-#sfAuthGate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 70% at 50% 0%,rgba(55,55,70,.38),transparent 70%),rgba(7,7,10,.98);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif;visibility:visible!important;pointer-events:auto!important;overflow:auto}
+body.sf-auth-open{overflow:hidden}
+#sfAuthGate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(90% 70% at 50% 0%,rgba(55,55,70,.38),transparent 70%),rgba(7,7,10,.76);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;overflow:auto;backdrop-filter:blur(7px)}
+#sfAuthGate:not([hidden]){opacity:1;visibility:visible}
 #sfAuthGate[hidden]{display:none!important}
-.sf-auth-card{width:min(100%,440px);padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(20,20,25,.96);box-shadow:0 28px 100px rgba(0,0,0,.6);backdrop-filter:blur(16px)}
-.sf-auth-brand{font-size:11px;letter-spacing:.28em;color:#a9a4b2;text-transform:uppercase;margin-bottom:20px}
+.sf-auth-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(20,20,25,.98);box-shadow:0 28px 100px rgba(0,0,0,.6);backdrop-filter:blur(16px);opacity:0;transform:translateY(12px) scale(.985)}
+#sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sfAuthCardIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.sf-auth-brand{font-size:11px;letter-spacing:.28em;color:#a9a4b2;text-transform:uppercase;white-space:nowrap}
 .sf-auth-brand b{color:#f4f1f6;font-weight:600}
-.sf-auth-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#sfAuthLang{display:flex;gap:4px;padding:4px;border:1px solid rgba(255,255,255,.12);border-radius:99px}
-#sfAuthLang button,.sf-auth-tabs button{border:0;border-radius:99px;background:transparent;color:#a7a3ae;padding:7px 11px;font:inherit;cursor:pointer}
-#sfAuthLang button[aria-pressed="true"],.sf-auth-tabs button[aria-pressed="true"]{background:#e9e5ec;color:#151419}
-.sf-auth-card h1{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:22px 0 8px;color:#f8f6fa}
+.sf-auth-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+#sfAuthLang{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-width:98px;height:40px;padding:3px;border:1px solid rgba(255,255,255,.12);border-radius:99px;background:rgba(255,255,255,.025);overflow:hidden}
+.sf-auth-lang-thumb{position:absolute;z-index:0;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);border-radius:99px;background:#e9e5ec;transform:translateX(0);transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+#sfAuthLang[data-lang="en"] .sf-auth-lang-thumb{transform:translateX(100%)}
+#sfAuthLang button{position:relative;z-index:1;border:0;border-radius:99px;background:transparent;color:#a7a3ae;padding:7px 10px;font:inherit;cursor:pointer;transition:color .18s ease}
+#sfAuthLang button[aria-pressed="true"]{color:#151419}
+#sfAuthLang button:disabled{opacity:.6;cursor:wait}
+#sfAuthClose{flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:transparent;color:#d5d0da;font:20px/1 Arial,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+#sfAuthClose:hover{background:rgba(255,255,255,.1);color:#fff;transform:rotate(90deg)}
+#sfAuthClose[hidden]{display:none!important}
+.sf-auth-card h1{font-size:24px;line-height:1.2;letter-spacing:-.035em;margin:0 0 8px;color:#f8f6fa}
 .sf-auth-card p{color:#aaa6b1;margin:0 0 18px}
 .sf-auth-tabs{display:flex;gap:6px;padding:4px;border:1px solid rgba(255,255,255,.1);border-radius:99px;margin:16px 0 18px}
-.sf-auth-tabs button{flex:1}
+.sf-auth-tabs[hidden]{display:none!important}
+.sf-auth-tabs button{flex:1;border:0;border-radius:99px;background:transparent;color:#a7a3ae;padding:8px 11px;font:inherit;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.sf-auth-tabs button[aria-pressed="true"]{background:#e9e5ec;color:#151419}
+.sf-auth-tabs button:active{transform:scale(.98)}
 .sf-auth-field{display:grid;gap:7px;color:#c1bdc7;font-size:12px;margin:13px 0}
+.sf-auth-field[hidden]{display:none!important}
 .sf-auth-field input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.14);border-radius:11px;background:#101014;color:#f7f5f9;padding:13px 14px;font:14px Inter,Arial,sans-serif;outline:none}
 .sf-auth-field input:focus{border-color:#d8d1df;box-shadow:0 0 0 3px rgba(216,209,223,.1)}
-#sfAuthSubmit{width:100%;margin-top:8px;border:0;border-radius:11px;background:#f0edf3;color:#17161a;padding:13px 16px;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
-#sfAuthSubmit:disabled{opacity:.55;cursor:wait}
+#sfAuthSubmit{width:100%;margin-top:8px;border:0;border-radius:11px;background:#f0edf3;color:#17161a;padding:13px 16px;font:600 14px Inter,Arial,sans-serif;cursor:pointer;transition:transform .18s ease,background .18s ease}
+#sfAuthSubmit:hover{background:#fff;transform:translateY(-1px)}
+#sfAuthSubmit:disabled{opacity:.55;cursor:wait;transform:none}
 #sfAuthForgot,#sfAuthReturn{display:block;margin:13px auto 0;border:0;background:transparent;color:#d0cbd5;font:12px Inter,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sfAuthForgot[hidden],#sfAuthReturn[hidden]{display:none!important}
 #sfAuthStatus{min-height:22px;margin:13px 0 0;font-size:12px;text-align:center;color:#c3bec9}
 #sfAuthStatus[data-kind="error"]{color:#ffaaa7}#sfAuthStatus[data-kind="success"]{color:#a8e3bf}
-.sf-auth-foot{display:block;margin-top:18px;color:#77737e;font-size:10px;line-height:1.55;text-align:center}
+.sf-auth-actions{position:fixed;right:14px;top:14px;z-index:120;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px)}
+.sf-auth-actions[hidden]{display:none!important}
+.sf-auth-action{border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(10,10,13,.78);color:#ebe8ef;padding:9px 14px;font:600 11px Inter,Arial,sans-serif;letter-spacing:.03em;backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.sf-auth-action:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.32);background:rgba(30,30,36,.92)}
+.sf-auth-action--primary{background:#eeeaf1;color:#16151a;border-color:transparent}
+.sf-auth-action--primary:hover{background:#fff;color:#111}
 #sfAccountBar{position:fixed;right:14px;top:14px;z-index:120;display:flex;align-items:center;gap:9px;max-width:calc(100% - 28px);padding:7px 9px 7px 12px;border:1px solid rgba(255,255,255,.13);border-radius:99px;background:rgba(10,10,13,.82);color:#e6e2ea;font:11px Inter,Arial,sans-serif;backdrop-filter:blur(10px)}
 #sfAccountBar[hidden]{display:none!important}#sfAccountEmail{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sfSignOutButton{border:1px solid rgba(255,255,255,.15);border-radius:99px;background:transparent;color:#d5d0da;padding:6px 9px;font:inherit;cursor:pointer}
@@ -38,7 +55,8 @@ html.sf-auth-locked body>:not(#sfAuthGate){visibility:hidden!important;pointer-e
 #tryonGenerateBtn:not(:disabled){opacity:1!important;cursor:pointer!important}
 #tryonStatus[data-kind="error"]{color:#ffaaa7!important}#tryonStatus[data-kind="success"]{color:#a8e3bf!important}
 #tryonResultDownload:hover{color:#fff!important}
-@media(max-width:520px){.sf-auth-card{padding:23px 19px;border-radius:18px}.sf-auth-card h1{font-size:22px}#sfAccountBar{right:10px;top:10px}}
+@media(max-width:520px){.sf-auth-card{padding:23px 19px;border-radius:18px}.sf-auth-card h1{font-size:22px}.sf-auth-actions{right:10px;top:10px;gap:6px}.sf-auth-action{padding:8px 11px;font-size:10px}#sfAccountBar{right:10px;top:10px}.sf-auth-top{gap:8px}}
+@media(prefers-reduced-motion:reduce){#sfAuthGate,.sf-auth-lang-thumb,#sfAuthClose,.sf-auth-action,#sfAuthSubmit,.sf-auth-tabs button,.sf-auth-card{transition:none!important;animation:none!important}.sf-auth-card{opacity:1;transform:none}}
 </style>
 <title>StyleSense — определи свой стиль по фото</title>
 
@@ -421,14 +439,16 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
 <link rel="apple-touch-icon" href="/stylesense-icon.png">
 </head>
 <body>
-<div id="sfAuthGate" role="dialog" aria-modal="true" aria-labelledby="sfAuthTitle">
-  <div class="sf-auth-card">
+<div id="sfAuthGate" hidden>
+  <section class="sf-auth-card" role="dialog" aria-modal="true" aria-labelledby="sfAuthTitle">
     <div class="sf-auth-top">
-      <div class="sf-auth-brand">STYLE<b>FINDER</b></div>
-      <div id="sfAuthLang" role="group" aria-label="Language">
-        <button id="sfAuthLangRu" type="button" aria-pressed="true">RU</button>
-        <button id="sfAuthLangEn" type="button" aria-pressed="false">EN</button>
+      <div class="sf-auth-brand">STYLE<b>SENSE</b></div>
+      <div id="sfAuthLang" data-lang="ru" role="group" aria-label="Язык">
+        <span class="sf-auth-lang-thumb" aria-hidden="true"></span>
+        <button id="sfAuthLangRu" type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button id="sfAuthLangEn" type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button id="sfAuthClose" type="button" aria-label="Закрыть" data-i18n-aria="Закрыть">×</button>
     </div>
     <h1 id="sfAuthTitle" data-i18n="Добро пожаловать в StyleSense">Добро пожаловать в StyleSense</h1>
     <p id="sfAuthDescription">Войдите или зарегистрируйтесь, чтобы пользоваться сайтом.</p>
@@ -447,9 +467,12 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
     </form>
     <button id="sfAuthForgot" type="button" data-i18n="Забыли пароль?">Забыли пароль?</button>
     <button id="sfAuthReturn" type="button" hidden data-i18n="Вернуться ко входу">Вернуться ко входу</button>
-    <p id="sfAuthStatus" role="status" aria-live="polite" data-i18n="Проверяем сессию…">Проверяем сессию…</p>
-    <small class="sf-auth-foot" data-i18n="Используются email и пароль Supabase Auth. Не загружайте чужие фотографии.">Используются email и пароль Supabase Auth. Не загружайте чужие фотографии.</small>
-  </div>
+    <p id="sfAuthStatus" role="status" aria-live="polite"></p>
+  </section>
+</div>
+<div id="sfAuthActions" class="sf-auth-actions">
+  <button id="sfOpenLogin" class="sf-auth-action" type="button" data-i18n="Войти">Войти</button>
+  <button id="sfOpenSignup" class="sf-auth-action sf-auth-action--primary" type="button" data-i18n="Регистрация">Регистрация</button>
 </div>
 <div id="sfAccountBar" hidden>
   <span id="sfAccountEmail"></span>
@@ -568,7 +591,6 @@ I18N.S = Object.assign(I18N.S, {
   "Забыли пароль?": "Forgot password?",
   "Вернуться ко входу": "Back to sign in",
   "Проверяем сессию…": "Checking session…",
-  "Используются email и пароль Supabase Auth. Не загружайте чужие фотографии.": "Email and password are handled by Supabase Auth. Do not upload photos of other people.",
   "Выйти": "Sign out",
   "Создать аккаунт": "Create account",
   "Сохранить пароль": "Save password",
@@ -1781,7 +1803,7 @@ window.CATALOG=CATALOG;
   <header class="reveal">
     <div class="brandmark" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMzEzMTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA1MDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTUuMiIgcnk9IjExNS4yIiBmaWxsPSJ1cmwoI2cpIi8+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI1MTAiIGhlaWdodD0iNTEwIiByeD0iMTE1LjIiIHJ5PSIxMTUuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHRleHQgeD0iMCIgeT0iMzUyIiBmb250LWZhbWlseT0iJ0hlbHZldGljYSBOZXVlJyxJbnRlcixBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3MCIgZm9udC13ZWlnaHQ9IjIwMCIgZmlsbD0iI2Y2ZjZmNyI+PHRzcGFuIHg9IjcwIj5TPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjAiIHk9IjM1MiIgZm9udC1mYW1pbHk9IidIZWx2ZXRpY2EgTmV1ZScsSW50ZXIsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNzAiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmNmY2ZjciPjx0c3BhbiB4PSIyMzgiPnM8L3RzcGFuPjwvdGV4dD4KPGNpcmNsZSBjeD0iNDIzIiBjeT0iMTY2IiByPSIxNyIgZmlsbD0iI2U4ZTJkNCIvPgo8L3N2Zz4=" alt="" width="30" height="30" decoding="async"></div>
     <div class="eyebrow"><i></i><span data-i18n="MMXXVI · AI-стилист · 20 стилей">MMXXVI · AI-стилист · 20 стилей</span></div>
-    <h1 class="logo">Style<b>sense</b><span class="thin" data-i18n="определи свой стиль по фото">определи свой стиль по фото</span></h1>
+    <h1 class="logo">Style<b>Sense</b><span class="thin" data-i18n="определи свой стиль по фото">определи свой стиль по фото</span></h1>
     <p class="subtitle" data-i18n="Загрузи фото в полный рост — нейросеть прочитает силуэт, палитру и детали образа, выберет один лучший стиль из 20 и соберёт аутфит под твою внешность.">Загрузи фото в полный рост — нейросеть прочитает силуэт, палитру и детали образа, выберет один лучший стиль из 20 и соберёт аутфит под твою внешность.</p>
     <div class="howto">
       <div class="how"><b>01</b><span data-i18n="Загрузи фото в полный рост">Загрузи фото в полный рост</span></div>
@@ -2058,13 +2080,25 @@ $('genderSeg').addEventListener('click',e=>{
 
 /* ================= UI: ЗАГРУЗКА ================= */
 const dz=$('dropzone'), fileInput=$('fileInput');
-dz.addEventListener('click',()=>fileInput.click());
-dz.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fileInput.click(); } });
-fileInput.addEventListener('change',e=>{ if(e.target.files[0]) loadFile(e.target.files[0]); });
+function requireAccountForAction(){
+  const auth=window.StyleSenseAuth;
+  if(!auth || typeof auth.requireLogin!=='function') return false;
+  return auth.requireLogin();
+}
+function openPhotoPicker(){
+  if(!requireAccountForAction()) return;
+  fileInput.click();
+}
+dz.addEventListener('click',openPhotoPicker);
+dz.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPhotoPicker(); } });
+fileInput.addEventListener('change',e=>{
+  if(!requireAccountForAction()){ e.target.value=''; return; }
+  if(e.target.files[0]) loadFile(e.target.files[0]);
+});
 ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('drag'); }));
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.remove('drag'); }));
-dz.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) loadFile(f); });
-$('changePhotoBtn').addEventListener('click',()=>fileInput.click());
+dz.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f && requireAccountForAction()) loadFile(f); });
+$('changePhotoBtn').addEventListener('click',openPhotoPicker);
 
 function showError(msg){ const e=$('error'); e.textContent=msg; e.hidden=false; }
 function loadFile(file){
@@ -2122,7 +2156,7 @@ async function analyzeWithAI(){
   const headers={'Content-Type':'application/json'};
   const accessToken=window.StyleSenseAuth ? await window.StyleSenseAuth.getAccessToken() : null;
   if(!accessToken){
-    if(window.StyleSenseAuth && window.StyleSenseAuth.requireLogin) window.StyleSenseAuth.requireLogin();
+    if(window.StyleSenseAuth && window.StyleSenseAuth.requireLogin) window.StyleSenseAuth.requireLogin(t('Сессия входа истекла. Войдите снова, затем попробуйте продолжить.'), 'login');
     const authErr=new Error('auth_required'); authErr.status=401; throw authErr;
   }
   headers['Authorization']='Bearer '+accessToken;
@@ -2183,6 +2217,7 @@ function runScanAnimation(){
 }
 
 $('analyzeBtn').addEventListener('click', async ()=>{
+  if(!requireAccountForAction()) return;
   if(!imgEl) return;
   const anim=runScanAnimation();
   const t0=Date.now();
@@ -2388,6 +2423,14 @@ function applyStaticLang(){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===LANG));
     });
   }
+  var authLang=document.getElementById('sfAuthLang');
+  if(authLang){
+    authLang.setAttribute('data-lang', LANG);
+    authLang.querySelectorAll('button[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===LANG));
+    });
+  }
+  try{ window.dispatchEvent(new CustomEvent('stylesense-language-change', {detail:{lang:LANG}})); }catch(e){}
 }
 function rerenderDynamic(){
   // галерея стилей, окно конструктора и окно результата строятся из данных — перерисовываем
@@ -2653,6 +2696,7 @@ function openFitCard(styleId, genderHint){
 
 /* открыть окно конструктора; fromAI=true — пришли из окна результата */
 function openFitEntry(styleId, genderHint, fromAI){
+  if(!requireAccountForAction()) return;
   openSheet('fitSheet');
   // ширину слайдера надо пересчитать, когда окно уже в потоке
   setTimeout(function(){
@@ -2780,6 +2824,7 @@ function wireAIButtons(){
     var t = e.target.closest('button, a');
     if(!t) return;
     if(t.id === 'fitBtn'){
+      if(!requireAccountForAction()) return;
       var styleId = t.getAttribute('data-style') || (window.FIT && FIT.style) || 'casual';
       var gender  = t.getAttribute('data-gender') || 'any';
       goToSheet('aiSheet', 'fitSheet', function(){
