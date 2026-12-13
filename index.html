@@ -152,10 +152,11 @@ body{
   linear-gradient(180deg,rgba(7,7,10,.72) 0%,rgba(7,7,10,.35) 42%,rgba(7,7,10,.88) 100%)}
 
 .wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:64px 22px 56px}
-/* плавное появление интерфейса */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.bgwrap{transition:none}}
+/* Появление — progressive enhancement: без успешного JS контент остаётся видимым. */
+.reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.reveal-ready .reveal{opacity:0;transform:translateY(18px)}
+html.reveal-ready .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal,html.reveal-ready .reveal,html.reveal-ready .reveal.in{opacity:1;transform:none;transition:none}.bgwrap{transition:none}}
 
 /* ===== шапка ===== */
 /* знак в шапке */
@@ -639,7 +640,7 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
   function runReveal(){
     var items = [].slice.call(document.querySelectorAll('.reveal'));
     if (!items.length) return;
-    if (!('IntersectionObserver' in window)) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
       items.forEach(function(el){ el.classList.add('in'); });
       return;
     }
@@ -655,6 +656,7 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
       });
     }, {threshold:0.05, rootMargin:'0px 0px -4% 0px'});
     items.forEach(function(el){ io.observe(el); });
+    document.documentElement.classList.add('reveal-ready');
     // если наблюдатель почему-то не сработал за 2.5 с — показываем принудительно
     setTimeout(function(){
       items.forEach(function(el){ if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });

@@ -34,7 +34,8 @@
     if (!status) return;
     const text = String(message || '');
     if (status.textContent !== text) status.textContent = text;
-    status.hidden = !text;
+    const shouldHide = !text;
+    if (status.hidden !== shouldHide) status.hidden = shouldHide;
     if (status.dataset.kind !== kind) status.dataset.kind = kind;
   }
 
@@ -539,7 +540,11 @@
 
   window.addEventListener('stylesense-auth-change', syncUi);
   window.addEventListener('stylesense-language-change', refreshSceneSelects);
-  const observer = new MutationObserver(syncUi);
+  const status = $('tryonStatus');
+  const observer = new MutationObserver((mutations) => {
+    // Syncing the live status message must not trigger another full UI sync.
+    if (mutations.some((mutation) => mutation.target !== status)) syncUi();
+  });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'src'] });
   document.addEventListener('DOMContentLoaded', syncUi, { once: true });
   syncUi();
