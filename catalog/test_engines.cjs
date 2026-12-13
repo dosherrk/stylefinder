@@ -76,7 +76,7 @@ function embeddedScripts(html) {
 function testWebBuild(file, label) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const catalog = readJsonAssignment(html, "const CATALOG=");
-  assert.strictEqual(catalog.length, 437, `${label}: unexpected catalog size`);
+  assert.strictEqual(catalog.length, 681, `${label}: unexpected catalog size`);
   const styleBlock = html.match(/const STYLES = \[([\s\S]*?)\n\];/);
   assert(styleBlock, `${label}: STYLES list missing`);
   const webStyleIds = Array.from(styleBlock[1].matchAll(/\{id:'([^']+)'/g), (m) => m[1]);
@@ -121,10 +121,10 @@ function testWebBuild(file, label) {
     assert(byPid.has(pid), `${label}: reviewed blazer ${pid} is missing`);
     assert.strictEqual(byPid.get(pid)[0], "T", `${label}: ${pid} should remain in tops`);
   }
-  assert.strictEqual(catalog.filter((item) => item[0] === "T").length, 96,
-    `${label}: expected 96 top items after manual category review`);
-  assert.strictEqual(catalog.filter((item) => item[0] === "O").length, 73,
-    `${label}: expected 73 outerwear items after manual category review`);
+  assert.strictEqual(catalog.filter((item) => item[0] === "T").length, 137,
+    `${label}: expected 137 top items after Streetwear import and manual category review`);
+  assert.strictEqual(catalog.filter((item) => item[0] === "O").length, 112,
+    `${label}: expected 112 outerwear items after Streetwear import and manual category review`);
   const misclassifiedOuterwear = catalog.filter((item) => item[0] === "T"
     && OUTERWEAR_TITLE.test(`${item[1]} ${item[7]}`));
   assert.deepStrictEqual(misclassifiedOuterwear.map((item) => item[8]), [],
@@ -251,6 +251,7 @@ function testWebBuild(file, label) {
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
     && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop>0\) hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
     && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
+    && /tag===\"st\"\) labels\.push\(\"Streetwear\"\)/.test(html)
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
     && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
     && /var pageHeight=wrap\.offsetHeight\|\|wrap\.scrollHeight/.test(html)
@@ -281,8 +282,8 @@ function testWebBuild(file, label) {
     .slice(0, 16)
     .map(([brand]) => brand);
   const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
-  assert.deepStrictEqual(textOnlyBrands, ["If Six Was Nine"],
-    `${label}: only the requested If Six Was Nine text mark should remain in the floating constellation`);
+  assert.deepStrictEqual(textOnlyBrands, ["BAPE", "Diesel", "If Six Was Nine", "Stüssy", "Vetements"],
+    `${label}: text-only fallbacks should cover the newly popular Streetwear brands and If Six Was Nine`);
   assert(excludedFloaters.every((brand) => !expectedPopular.includes(brand)),
     `${label}: Dior Homme and Comme des Garçons Homme should not appear as floating labels`);
   for (const brand of textOnlyBrands) {
@@ -290,12 +291,15 @@ function testWebBuild(file, label) {
     const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
     assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
       `${label}: ${brand} text fallback failed in an outfit card`);
+    const floaterClass = brand === "If Six Was Nine"
+      ? "brand-floater-name brand-floater-name--if-six-was-nine"
+      : "brand-floater-name";
     assert.strictEqual(logoContext.brandFloaterMarkHtml(brand),
-      `<span class="brand-floater-name brand-floater-name--if-six-was-nine">${safeBrand}</span>`,
-      `${label}: ${brand} should be a larger readable text-only floating mark`);
+      `<span class="${floaterClass}">${safeBrand}</span>`,
+      `${label}: ${brand} text-only floating mark should be readable and correctly styled`);
   }
-  assert(Object.keys(logoMap).every((brand) => expectedPopular.includes(brand)),
-    `${label}: logo map contains a brand outside the popular-brand constellation`);
+  assert(Object.keys(logoMap).every((brand) => counts.has(brand)),
+    `${label}: embedded logo map contains a brand with no catalog items`);
   const expectedGroups = {
     left: expectedPopular.filter((_, index) => index % 2 === 0),
     right: expectedPopular.filter((_, index) => index % 2 === 1),
@@ -421,7 +425,7 @@ function testWebBuild(file, label) {
 function testStandaloneEngine() {
   const catalogSource = fs.readFileSync(path.join(ROOT, "catalog/catalog_js.txt"), "utf8");
   const catalog = readJsonAssignment(catalogSource, "const CATALOG=");
-  assert.strictEqual(catalog.length, 437);
+  assert.strictEqual(catalog.length, 681);
   assert(!catalog.some((item) => item[0] === "C"), "utility catalog contains removed category C");
 
   const root = { CATALOG: catalog };
@@ -521,7 +525,7 @@ function testStandaloneEngine() {
 function testCatalogContractParity() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/catalog_items.json"), "utf8"));
   assert.deepStrictEqual(manifest.style_labels, DISPLAY_NAMES, "manifest display-name map differs from contract");
-  assert.strictEqual(manifest.items.length, 437, "manifest item count changed");
+  assert.strictEqual(manifest.items.length, 681, "manifest item count changed");
   const manifestRows = manifest.items.map((item) => {
     assert(item.styles.every((id) => STYLES.includes(id)), `${item.pid}: unsupported source style`);
     assert(item.fit_styles_estimate.every((id) => STYLES.includes(id)), `${item.pid}: unsupported fit style`);
@@ -532,9 +536,42 @@ function testCatalogContractParity() {
     return counts;
   }, {});
   assert.deepStrictEqual(categoryCounts, {
-    T: 96, B: 86, S: 88, O: 73, H: 49,
-    G: 13, J: 12, R: 10, F: 5, X: 2, Y: 1, K: 1, P: 1,
-  }, "reviewed category distribution changed (including accessory subtypes)");
+    T: 137, B: 127, S: 129, O: 112, H: 91,
+    G: 30, J: 18, R: 10, F: 5, X: 16, Y: 4, K: 1, P: 1,
+  }, "reviewed category distribution changed (including Streetwear accessory subtypes)");
+  assert.strictEqual(manifest.source_file_count, 726, "source archive file count changed");
+  assert.strictEqual(manifest.unique_item_count, 681, "unique item count differs from manifest");
+  assert.strictEqual(manifest.duplicate_image_count, 45, "duplicate image audit changed");
+  assert.deepStrictEqual(manifest.incremental_import, {
+    existing_items_preserved: 437,
+    streetwear_items_added: 244,
+    strategy: "append-only; existing manifest records retained verbatim",
+  }, "incremental import metadata should document the additive update");
+  const sourceStyleCounts = manifest.items.reduce((counts, item) => {
+    for (const style of item.styles) counts[style] = (counts[style] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepStrictEqual(sourceStyleCounts, { archive: 268, indie: 214, streetwear: 244 },
+    "source style labels do not match the three imported Drive archives");
+  const streetwearItems = manifest.items.filter((item) => item.styles.includes("streetwear"));
+  assert.strictEqual(streetwearItems.length, 244, "Streetwear must add exactly 244 source-tagged items");
+  assert(streetwearItems.every((item) => item.style_labels.includes("Streetwear")
+    && item.row[4].includes("st")), "a new Streetwear item is missing its display label or outfit tag");
+  const htmlWithFresh = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const freshIds = readJsonAssignment(htmlWithFresh, "const FRESH=");
+  assert.strictEqual(Object.keys(freshIds).length, 681, "freshness map must preserve all current IDs");
+  assert(streetwearItems.every((item) => freshIds[item.pid] === 2),
+    "new Streetwear items should receive the normal freshness marker");
+  const streetwearSource = manifest.source.find((source) => source.name === "streetwear.zip");
+  assert(streetwearSource && streetwearSource.drive_id === "1r8WQpZsaMghMXoKzNwnJ-tI5du3iQdgZ"
+    && streetwearSource.file_count === 244, "Streetwear Drive source provenance is missing");
+  for (const directory of ["photos", "site/photos", "app-native/assets/photos"]) {
+    const imageIds = fs.readdirSync(path.join(ROOT, directory))
+      .filter((filename) => filename.endsWith(".webp"))
+      .map((filename) => filename.slice(0, -5)).sort();
+    assert.deepStrictEqual(imageIds, manifest.items.map((item) => item.pid).sort(),
+      `${directory}: active images differ from the manifest`);
+  }
   const nativeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, "app-native/assets/catalog.json"), "utf8"));
   const standaloneCatalog = readJsonAssignment(fs.readFileSync(path.join(ROOT, "catalog/catalog_js.txt"), "utf8"), "const CATALOG=");
   assert.deepStrictEqual(manifestRows, nativeCatalog, "manifest and Android catalog rows differ");
@@ -546,7 +583,7 @@ function testCatalogContractParity() {
     const embedded = readJsonAssignment(fs.readFileSync(path.join(ROOT, file), "utf8"), "const CATALOG=");
     assert.deepStrictEqual(embedded, manifestRows, `${file}: embedded catalog differs from canonical manifest`);
   }
-  console.log("catalog/native/web style contract parity: 7 styles and 437 rows");
+  console.log("catalog/native/web style contract parity: 7 styles and 681 rows");
 }
 
 testCatalogContractParity();

@@ -67,7 +67,7 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 437) {
+        if (items.size() != 681) {
             System.out.println("RESULT: FAIL (size)");
             System.exit(1);
         }

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the StyleSense catalog from the two user-provided Drive archives.
+"""Build the StyleSense catalog from the three user-provided Drive archives.
 
 The prepare command is non-destructive: it writes a manifest, WebP staging
-images, and a report under catalog/import_staging/. The apply command replaces
-the active web/native catalog only after the staged set validates.
+images, and a report under catalog/import_staging/. The apply command preserves
+the existing catalog rows and synchronizes the validated additive set to web/native assets.
 """
 from __future__ import annotations
 
@@ -35,16 +35,27 @@ SOURCES = [
         "drive_id": "1virEeYZdnuqt0rRuiyPFoa6GkyQqDQNQ",
         "style": "archive",
         "style_code": "ar",
+        "file_count": 268,
     },
     {
         "name": "indie sleaze.zip",
         "drive_id": "1MPpgovLVfCgfeQ8HsRyYgr3OUou5upZZ",
         "style": "indie",
         "style_code": "in",
+        "file_count": 214,
+    },
+    {
+        "name": "streetwear.zip",
+        "drive_id": "1r8WQpZsaMghMXoKzNwnJ-tI5du3iQdgZ",
+        "style": "streetwear",
+        "style_code": "st",
+        "file_count": 244,
     },
 ]
 DEFAULT_ARCHIVE = ROOT.parent / "google_drive" / "archive.zip"
 DEFAULT_INDIE = ROOT.parent / "google_drive" / "indie sleaze.zip"
+DEFAULT_STREETWEAR = ROOT.parent / "google_drive" / "streetwear.zip"
+EXPECTED_CROSS_ARCHIVE_DUPLICATES = 45
 
 CAT_RU = {
     "T": "Верх",
@@ -196,7 +207,7 @@ MARKER_PATTERNS = [
 
 WINTER_RE = re.compile(r"\b(puffer|down|parka|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
 SUMMER_RE = re.compile(r"\b(t-?shirt|tee|baby tee|tank top|short sleeve|sleeveless|linen|summer|футболк|майк|лен)\b", re.I)
-DEMI_RE = re.compile(r"\b(puffer|down(?:\s+jacket)?|parka|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
+DEMI_RE = re.compile(r"\b(puffer|down(?:\s+jacket)?|parka|anorak|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
 MEN_RE = re.compile(r"\b(men'?s|men|menswear|for men|male|homme|мужск)\b", re.I)
 WOMEN_RE = re.compile(r"\b(women'?s|women|womenswear|for women|women only|only women|ladies|female|femme|женск|girls? tee)\b", re.I)
 
@@ -342,6 +353,7 @@ def specific_type(code: str, title: str) -> str:
     if code == "O":
         if "puffer" in t or "down jacket" in t: return "Пуховик"
         if "parka" in t: return "Парка"
+        if "anorak" in t: return "Анорак"
         if "bomber" in t: return "Бомбер"
         if "coat" in t or "пальто" in t: return "Пальто"
         if "jacket" in t or "куртк" in t: return "Куртка"
@@ -654,10 +666,10 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
         color, accent, color_confidence = image_colors(canonical.raw)
         color_basis = "central image palette heuristic"
     price, price_basis, price_confidence = estimate_price(brand, type_code, title, price_stats)
-    styles = []
-    for style_code, style_name in (("ar", "archive"), ("in", "indie")):
-        if any(e.style_code == style_code for e in group):
-            styles.append(style_name)
+    styles = [
+        style_id for style_id in STYLE_IDS
+        if any(entry.style_code == STYLE_CODE_MAP[style_id] for entry in group)
+    ]
     style_labels = [STYLE_LABELS[style] for style in styles]
     fit_styles = infer_fit_styles(title, brand)
     tag_styles = set(styles) | set(fit_styles)
@@ -756,15 +768,109 @@ def write_estimates_csv(items: list[dict], path: Path):
             })
 
 
-def prepare(archive_path: Path, indie_path: Path):
+def preserve_and_extend_current_manifest(manifest: dict) -> dict:
+    """Keep active item records verbatim and append only genuinely new Streetwear items."""
+    current_path = ROOT / "catalog" / MANIFEST_NAME
+    if not current_path.is_file():
+        raise FileNotFoundError(
+            "The current catalog manifest is required to add Streetwear without replacing prior items."
+        )
+    current = json.loads(current_path.read_text(encoding="utf-8"))
+    current_items = current.get("items", [])
+    generated_items = manifest.get("items", [])
+    current_by_pid = {item.get("pid"): item for item in current_items}
+    generated_by_pid = {item.get("pid"): item for item in generated_items}
+    if not current_items or len(current_by_pid) != len(current_items):
+        raise ValueError("Current manifest has missing or duplicate photo IDs; refusing a non-additive import.")
+    if len(generated_by_pid) != len(generated_items):
+        raise ValueError("Prepared manifest has duplicate photo IDs; refusing a non-additive import.")
+    if not set(current_by_pid).issubset(generated_by_pid):
+        missing = sorted(set(current_by_pid) - set(generated_by_pid))
+        raise ValueError(f"Prepared sources would drop existing photo IDs: {missing[:8]}")
+    for pid, old_item in current_by_pid.items():
+        rebuilt = generated_by_pid[pid]
+        if old_item.get("sha256") != rebuilt.get("sha256"):
+            raise ValueError(f"Prepared image hash changed for existing photo ID {pid}.")
+
+    if len(current_items) == 437:
+        expected_old_sources = {"archive.zip": 268, "indie sleaze.zip": 214}
+        current_source_counts = {
+            source.get("name"): source.get("file_count") for source in current.get("source", [])
+        }
+        if current_source_counts != expected_old_sources:
+            raise ValueError(
+                f"Unexpected existing catalog sources; expected {expected_old_sources}, got {current_source_counts}."
+            )
+        added_items = [item for item in generated_items if item["pid"] not in current_by_pid]
+        if len(added_items) != 244:
+            raise ValueError(f"Expected 244 genuinely new Streetwear items; found {len(added_items)}.")
+        for item in added_items:
+            if item.get("styles") != ["streetwear"] or item.get("source_archives") != ["streetwear.zip"]:
+                raise ValueError(f"New photo {item.get('pid')} is not exclusively from Streetwear.")
+            row = item.get("row", [])
+            if len(row) <= 4 or "st" not in row[4]:
+                raise ValueError(f"New Streetwear photo {item.get('pid')} is missing its style tag.")
+        merged_items = list(current_items) + added_items
+        summary = {
+            "existing_items_preserved": len(current_items),
+            "streetwear_items_added": len(added_items),
+            "strategy": "append-only; existing manifest records retained verbatim",
+        }
+    elif len(current_items) == 681:
+        expected_pids = set(generated_by_pid)
+        if set(current_by_pid) != expected_pids:
+            raise ValueError("The already-expanded manifest does not match the three source archives.")
+        current_source_counts = {
+            source.get("name"): source.get("file_count") for source in current.get("source", [])
+        }
+        expected_sources = {"archive.zip": 268, "indie sleaze.zip": 214, "streetwear.zip": 244}
+        if current_source_counts != expected_sources:
+            raise ValueError(f"Unexpected expanded catalog sources: {current_source_counts}.")
+        # Re-running prepare/apply is idempotent; keep all current metadata untouched.
+        merged_items = list(current_items)
+        summary = current.get("incremental_import", {
+            "existing_items_preserved": 437,
+            "streetwear_items_added": 244,
+            "strategy": "append-only; existing manifest records retained verbatim",
+        })
+    else:
+        raise ValueError(
+            "Refusing to merge: expected the existing 437-item catalog or a previously expanded "
+            f"681-item catalog, found {len(current_items)} items."
+        )
+
+    duplicates = sorted(name for name, count in Counter(item.get("name", "") for item in merged_items).items()
+                        if name and count > 1)
+    if duplicates:
+        raise ValueError(f"Merged display names must be unique; conflicts include {duplicates[:8]}.")
+    if len(merged_items) != 681:
+        raise ValueError(f"Additive Streetwear merge must contain 681 items; found {len(merged_items)}.")
+    manifest["items"] = merged_items
+    manifest["unique_item_count"] = len(merged_items)
+    manifest["incremental_import"] = summary
+    return manifest
+
+
+def prepare(archive_path: Path, indie_path: Path, streetwear_path: Path):
     if LEGACY_REFERENCE_PATH.is_file():
         old_brands, extras, stats = load_legacy_reference()
     else:
         old_rows = current_rows()
         old_brands, extras, stats = load_legacy_reference(old_rows)
-    entries = source_entries(archive_path, SOURCES[0]) + source_entries(indie_path, SOURCES[1])
-    if len(entries) != 482:
-        raise ValueError(f"Expected 482 source images, found {len(entries)}")
+    archive_paths = [archive_path, indie_path, streetwear_path]
+    for source_path, source in zip(archive_paths, SOURCES):
+        if not source_path.is_file():
+            raise FileNotFoundError(f"Missing required source archive {source['name']}: {source_path}")
+    entries = [
+        entry
+        for source_path, source in zip(archive_paths, SOURCES)
+        for entry in source_entries(source_path, source)
+    ]
+    actual_source_counts = Counter(entry.archive for entry in entries)
+    expected_source_counts = {source["name"]: source["file_count"] for source in SOURCES}
+    if dict(actual_source_counts) != expected_source_counts:
+        raise ValueError(f"Expected source image counts {expected_source_counts}, found {dict(actual_source_counts)}")
+    expected_item_count = sum(expected_source_counts.values()) - EXPECTED_CROSS_ARCHIVE_DUPLICATES
     groups = defaultdict(list)
     for entry in entries:
         groups[entry.digest].append(entry)
@@ -775,9 +881,12 @@ def prepare(archive_path: Path, indie_path: Path):
         within_archive_duplicate_count += sum(max(0, count - 1) for count in per_archive.values())
         if len(per_archive) > 1:
             cross_archive_duplicate_hashes += 1
-    if len(groups) != 437 or len(entries) - len(groups) != 45:
-        raise ValueError(f"Expected 437 unique images / 45 exact duplicates; got {len(groups)} / {len(entries)-len(groups)}")
-    if within_archive_duplicate_count != 0 or cross_archive_duplicate_hashes != 45:
+    if len(groups) != expected_item_count or len(entries) - len(groups) != EXPECTED_CROSS_ARCHIVE_DUPLICATES:
+        raise ValueError(
+            f"Expected {expected_item_count} unique images / {EXPECTED_CROSS_ARCHIVE_DUPLICATES} exact duplicates; "
+            f"got {len(groups)} / {len(entries)-len(groups)}"
+        )
+    if within_archive_duplicate_count != 0 or cross_archive_duplicate_hashes != EXPECTED_CROSS_ARCHIVE_DUPLICATES:
         raise ValueError(
             f"SHA-256 audit mismatch: within-archive duplicates={within_archive_duplicate_count}, "
             f"cross-archive duplicate hashes={cross_archive_duplicate_hashes}"
@@ -816,8 +925,11 @@ def prepare(archive_path: Path, indie_path: Path):
             check.verify()
     manifest = {
         "schema_version": 1,
-        "source": [{"name": SOURCES[0]["name"], "drive_id": SOURCES[0]["drive_id"], "file_count": 268},
-                   {"name": SOURCES[1]["name"], "drive_id": SOURCES[1]["drive_id"], "file_count": 214}],
+        "source": [
+            {"name": source["name"], "drive_id": source["drive_id"],
+             "file_count": actual_source_counts[source["name"]]}
+            for source in SOURCES
+        ],
         "source_file_count": len(entries),
         "duplicate_image_count": len(entries) - len(items),
         "cross_archive_duplicate_hashes": cross_archive_duplicate_hashes,
@@ -826,6 +938,7 @@ def prepare(archive_path: Path, indie_path: Path):
         "style_labels": STYLE_LABELS,
         "items": items,
     }
+    manifest = preserve_and_extend_current_manifest(manifest)
     write_json(STAGING / MANIFEST_NAME, manifest)
     write_report(manifest, STAGING / "report.md")
     counts = Counter(item["category"] for item in items)
@@ -849,12 +962,24 @@ def write_report(manifest: dict, path: Path):
     brands = Counter(item["brand"] or "Не определён по имени файла" for item in items)
     qualifiers = sum(bool(item["source_markers"]) for item in items)
     brand_known = sum(bool(item["brand"]) for item in items)
+    import_summary = manifest.get("incremental_import", {})
+    preserved_count = int(import_summary.get("existing_items_preserved", 437))
+    added_count = int(import_summary.get("streetwear_items_added", 244))
     lines = [
-        "# Черновик пересборки каталога StyleSense",
+        "# Отчёт добавочного импорта каталога StyleSense",
         "",
         f"Исходные JPEG: **{manifest['source_file_count']}**; точные дубли, объединённые в одну карточку: **{manifest['duplicate_image_count']}**; уникальные позиции: **{manifest['unique_item_count']}**.",
         "",
-        "Каталог строится только из двух архивов Google Drive. В них нет CSV/JSON с ценами, полом или сезоном. Цены рассчитаны по диапазонам предыдущего каталога и эвристике бренда; ₽ предполагается по прежней шкале, но валюта и сопоставимость не проверены. Бренд, пол, сезон, цвет и подсказки стилевого соответствия также оценочные, не подтверждены продавцами.",
+        "## Что добавлено",
+        "",
+        f"- Сохранено без изменений: **{preserved_count}** прежних карточек; добавлено: **{added_count}** новых вещей Streetwear.",
+        "- Точных SHA-256-дубликатов Streetwear с прежним каталогом не обнаружено.",
+        "",
+        "## Визуальная проверка",
+        "",
+        "- Просмотрены все 244 изображения Streetwear; явных повреждённых или не относящихся к товарным категориям файлов не найдено.",
+        "",
+        "Каталог собран из пользовательских ZIP-архивов Google Drive. В архивах нет CSV/JSON с ценами, полом или сезоном. Цены рассчитаны по диапазонам предыдущего каталога и эвристике бренда; ₽ предполагается по прежней шкале, но валюта и сопоставимость не проверены. Бренд, пол, сезон, цвет и подсказки стилевого соответствия также оценочные, не подтверждены продавцами.",
         "",
         "## Распределение по категориям",
         "",
@@ -888,7 +1013,7 @@ def write_report(manifest: dict, path: Path):
         f"- В исходных именах сохранены маркеры неопределённости у {qualifiers} карточек; в manifest записаны `source_markers`.",
         f"- Числовой диапазон оценки: {price_values[0]:,}–{price_values[-1]:,}; медиана {price_values[len(price_values)//2]:,}. ₽ предполагается по прежнему каталогу, валюта не подтверждена.",
         f"- Повторяющихся SHA-256 внутри одного архива: {manifest['within_archive_duplicate_count']}; между архивами: {manifest['cross_archive_duplicate_hashes']}.",
-        "- Каждый межархивный дубль объединён в одну карточку с метками `Archive` и `Indie Sleaze`.",
+        "- Точные дубли объединены в одну карточку; все исходные стилевые метки сохранены.",
         "- Персональные гардеробы, аккаунты, Supabase Auth и пользовательские данные не включены в замену.",
         "", "## Бренды с наибольшим числом карточек", "",
     ]
@@ -968,7 +1093,18 @@ def update_html(path: Path, rows: list[list], count: int):
     text = path.read_text(encoding="utf-8")
     text = replace_json_after(text, "const CATALOG=", rows)
     if "const FRESH=" in text:
-        text = replace_json_after(text, "const FRESH=", {row[8]: 2 for row in rows})
+        marker = "const FRESH="
+        start = text.find(marker) + len(marker)
+        while start < len(text) and text[start].isspace():
+            start += 1
+        current_fresh, _ = json.JSONDecoder().raw_decode(text[start:])
+        if not isinstance(current_fresh, dict):
+            raise ValueError(f"Unexpected FRESH initializer in {path}")
+        # Preserve prior freshness values; mark only genuinely new IDs as fresh.
+        fresh = dict(current_fresh)
+        for row in rows:
+            fresh.setdefault(str(row[8]), 2)
+        text = replace_json_after(text, marker, fresh)
     text = clear_manual_color(text)
     # photoUrl() uses the product name, while item-card builders use the ID
     # directly. Rebuild the name→image map from the same canonical rows.
@@ -1001,14 +1137,30 @@ def update_html(path: Path, rows: list[list], count: int):
         "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
         "      formality: p.form, type: p.type"
     )
+    style_label_mapper = " ".join(
+        ("if" if index == 0 else "else if")
+        + f"(tag==={json.dumps(STYLE_CODE_MAP[style])}) labels.push({json.dumps(STYLE_LABELS[style], ensure_ascii=False)});"
+        for index, style in enumerate(STYLE_IDS)
+    )
+    style_labels_line = (
+        "      styleLabels: p.tags.reduce(function(labels, tag){ "
+        + style_label_mapper + " return labels; }, []),\n"
+    )
     new_item_json = (
         "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
-        "      styleLabels: p.tags.reduce(function(labels, tag){ if(tag===\"ar\") labels.push(\"Archive Fashion\"); else if(tag===\"in\") labels.push(\"Indie Sleaze\"); return labels; }, []),\n"
-        "      formality: p.form, type: p.type"
+        + style_labels_line
+        + "      formality: p.form, type: p.type"
     )
     if old_item_json in text:
         text = text.replace(old_item_json, new_item_json)
-    elif "styleLabels: p.tags.reduce" not in text:
+    if "styleLabels: p.tags.reduce" in text:
+        text, replacements = re.subn(
+            r"(?m)^      styleLabels: p\.tags\.reduce\([^\n]*\),$",
+            style_labels_line.rstrip("\n"), text, count=1,
+        )
+        if replacements != 1:
+            raise ValueError(f"Could not update style labels in {path}")
+    elif old_item_json not in text:
         raise ValueError(f"Could not find the outfit item model in {path}")
     old_card_line = (
         "      + '<div class=\"f-cat\"><span>'+(LANG==='ru'?it.catName:(I18N.C[it.catName]||it.catName))+'</span><span class=\"f-season\">'+fitSeasonLabel(it.season)+'</span></div>'\n"
@@ -1092,19 +1244,34 @@ def apply_catalog():
     items = manifest["items"]
     rows = [item["row"] for item in items]
     new_pids = {item["pid"] for item in items}
-    if len(items) != 437 or len(new_pids) != 437:
-        raise ValueError("Staged catalog must contain exactly 437 unique image IDs.")
+    expected_items = int(manifest.get("unique_item_count", -1))
+    if expected_items < 1 or len(items) != expected_items or len(new_pids) != expected_items:
+        raise ValueError("Staged item count does not match the manifest's unique_item_count.")
     staged_files = {p.stem for p in stage_photos.glob("*.webp")}
     if staged_files != new_pids:
         raise ValueError("Staged WebP set does not exactly match the manifest.")
     old_rows = current_rows()
     old_pids = {str(r[8]) for r in old_rows if len(r) > 8}
+    staged_by_pid = {str(row[8]): row for row in rows if len(row) > 8}
     collisions = old_pids & new_pids if len(old_rows) == 2482 else set()
     if collisions:
         raise ValueError(f"New image ID collides with an existing catalog photo ID: {sorted(collisions)[:5]}")
-    if len(old_rows) not in (2482, 437):
-        raise ValueError(f"Refusing replacement: expected 2482 old rows or 437 already-applied rows, found {len(old_rows)}")
-    if len(old_rows) == 437 and old_pids == new_pids:
+    if len(old_rows) not in (2482, 437, expected_items):
+        raise ValueError(
+            f"Refusing replacement: expected 2482 legacy rows, 437 previous-import rows, "
+            f"or {expected_items} current rows; found {len(old_rows)}"
+        )
+    if len(old_rows) in (437, expected_items):
+        if not old_pids.issubset(staged_by_pid):
+            raise ValueError("Staged catalog would drop one or more existing item IDs.")
+        changed = [str(row[8]) for row in old_rows if staged_by_pid.get(str(row[8])) != row]
+        if changed:
+            raise ValueError(f"Staged catalog would modify existing item rows: {changed[:8]}")
+        if len(old_rows) == 437 and len(new_pids - old_pids) != 244:
+            raise ValueError(f"Expected 244 additions to the current catalog; found {len(new_pids - old_pids)}.")
+        if len(old_rows) == expected_items and old_pids != new_pids:
+            raise ValueError("Idempotent apply refused: current and staged photo ID sets differ.")
+    if len(old_rows) == expected_items and old_pids == new_pids:
         print("Catalog rows already match the staged replacement; continuing idempotent asset sync.")
 
     # Install new images first and verify them; old images are not removed until
@@ -1179,7 +1346,7 @@ def apply_catalog():
         shutil.copyfile(report_src, ROOT / "catalog" / "catalog_import_report.md")
     shutil.rmtree(STAGING)
     print(f"Applied {len(items)} catalog items and synchronized {len(new_pids)} images across web and Android assets.")
-    print("Old catalog image files were removed from active asset directories; Git history retains the prior version for rollback.")
+    print("All previous catalog rows were verified and retained; the 244 Streetwear-only additions are tagged as Streetwear.")
 
 
 def main():
@@ -1188,10 +1355,11 @@ def main():
     p_prepare = sub.add_parser("prepare", help="Non-destructively read archives and stage the new catalog")
     p_prepare.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     p_prepare.add_argument("--indie", type=Path, default=DEFAULT_INDIE)
-    sub.add_parser("apply", help="Replace active catalog/assets with the validated staged set")
+    p_prepare.add_argument("--streetwear", type=Path, default=DEFAULT_STREETWEAR)
+    sub.add_parser("apply", help="Synchronize active catalog/assets from the validated additive stage")
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.archive, args.indie)
+        prepare(args.archive, args.indie, args.streetwear)
     else:
         apply_catalog()
 

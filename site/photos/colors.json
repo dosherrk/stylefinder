@@ -671,6 +671,293 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
+  "Верх — Black New York Horse Logo Polo": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верх — Green Milan Horse Logo Polo": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Aeropostale Blue Striped Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Black Racing Graphic Layered Long Sleeve": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Blue White Layered Ape Logo Long Sleeve": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Navy Tapout Layered Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Navy Washed Graphic Layered Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — White Black Raglan Horse Graphic Long Sleeve": {
+    "c": "белый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Grey Blue Stripe V-Neck Sweatshirt": {
+    "c": "серый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Grey Orange Rhino Logo Sweatshirt": {
+    "c": "серый",
+    "accent": "оранжевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Navy Faded Oval Logo Sweatshirt": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Navy Yellow Cold Culture Funnel Neck Sweatshirt": {
+    "c": "синий",
+    "accent": "жёлтый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Black Diesel Graphic T-Shirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Black Yellow Diesel Graphic T-Shirt": {
+    "c": "чёрный",
+    "accent": "жёлтый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Camo Graphic T-Shirt": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.307,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Футболка — Green Pixel Creeper Graphic T-Shirt": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Navy NY Logo T-Shirt": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Oasis Olive Logo T-Shirt": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Oasis White Logo T-Shirt": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Paul Frank Julius Green T-Shirt": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — White Camo Heart Graphic T-Shirt": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Black Graphic Sleeve Zip Hoodie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Blue BAPE Letter Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Blue DC Logo Zip Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Blue Grey Layered Graphic Hoodie": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Blue Purple Graphic Zip Hoodie": {
+    "c": "синий",
+    "accent": "фиолетовый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Blue Red Graphic Zip Hoodie": {
+    "c": "синий",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Bronte NY Blue Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Brown DC Logo Zip Hoodie": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Camo Shark Zip Hoodie": {
+    "c": "коричневый",
+    "accent": "чёрный",
+    "share": 0.503,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Худи — Green Pixel Creeper Full Zip Hoodie": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Grey Flag Horse Logo Hoodie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Grey GAP Logo Hoodie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Grey Union Jack Hood Zip Hoodie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Miami Soccer Zip Hoodie": {
+    "c": "белый",
+    "accent": "серый",
+    "share": 0.554,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Худи — Navy Navy Print Zip Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Navy NY Logo Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Navy Pullover Workwear Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Navy Side Stripe Zip Hoodie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Pink Graphic Zip Hoodie": {
+    "c": "розовый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Red Marines Graphic Zip Hoodie": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
   "Брюки — Batwing Raver pants": {
     "c": "чёрный",
     "accent": "серый",
@@ -1273,6 +1560,293 @@
     "confident": true,
     "estimated_from": "central image palette heuristic"
   },
+  "Брюки — Black Graffiti Print Baggy Pants": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Black Triple Stripe Wide Leg Pants": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Burgundy Plaid Lined Baggy Sweatpants": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Coolane Leopard Panel Parachute Pants": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.863,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Cream Calligraphy Print Wide Leg Pants": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey 07 Graphic Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Baggy Lightweight Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Baggy Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey New York Graphic Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Panelled Graphic Archive Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Racing Flag Graphic Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Side Stripe Baggy Sweatpants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Paul Frank x ROMWE Graphic Sweatpants": {
+    "c": "белый",
+    "accent": "серый",
+    "share": 0.431,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — ARC Logo Distressed Baggy Jeans": {
+    "c": "серый",
+    "accent": "синий",
+    "share": 0.587,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Black 23 Patchwork Denim Jorts": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Black Faded Triple Stripe Wide Leg Jeans": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Black Washed Denim Jorts": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Contrast Faded Baggy Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Faded Straight Leg Denim Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Graphic Embroidered Denim Jorts": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Union Jack Graphic Denim Pants": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Brown Faded Wide Leg Graphic Jeans": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Brown Plaid Graphic Denim Shorts": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Dark Blue Rhinestone Graphic Denim Pants": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Dark Graphic Cat Print Jeans": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.533,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Grey Faded Baggy Jeans": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Light Washed Baggy Denim Jeans": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.819,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Logo Light Wash Jeans": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.511,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Loverock I Love You Distressed Denim": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.581,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — White Wide Leg Denim Jeans": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Спортивные брюки — Black Side Stripe Track Pants": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Спортивные брюки — Coolane Red Black Colorblock Track Pants": {
+    "c": "красный",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Спортивные брюки — Grey Camo Side Stripe Track Pants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Спортивные брюки — Navy White Piping Track Pants": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шорты — Black Graphic Print Athletic Shorts": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шорты — Black Red Graphic Wide Leg Shorts": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шорты — Black Side Stripe Long Shorts": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шорты — Camo 07 Graphic Basketball Shorts": {
+    "c": "жёлтый",
+    "accent": "белый",
+    "share": 0.468,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шорты — Camo Baggy Cargo Shorts": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.571,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шорты — Navy Side Stripe Graphic Athletic Shorts": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шорты — Sacred Project Cement Graphic Shorts": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.984,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
   "Бомбер — Black Skull Sleeve Bomber Jacket": {
     "c": "чёрный",
     "accent": null,
@@ -1778,6 +2352,279 @@
     "estimated_from": "filename color words"
   },
   "Пуховик — White Hooded Zip Puffer Jacket": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Анорак — Napapijri Black Nylon Anorak": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Mowalola Graffiti Bomber": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.824,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Бомбер — Olive Bomber Grey Hood Jacket": {
+    "c": "оливковый",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Blue White Check Hooded Windbreaker": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Blue White Stripe Hooded Windbreaker": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Green Navy Colorblock Windbreaker": {
+    "c": "зелёный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Navy Cream Colorblock Windbreaker": {
+    "c": "синий",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Purple White Black Colorblock Windbreaker": {
+    "c": "фиолетовый",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верхняя одежда — Teal Navy White Colorblock Windbreaker": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Raglan Track Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black White Piping Hooded Jacket": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black White Piping Track Jacket": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Black Camo Quilted Hooded Jacket": {
+    "c": "синий",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Camo Supreme Graphic Hooded Jacket": {
+    "c": "коричневый",
+    "accent": "белый",
+    "share": 0.486,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Куртка — Navy Green Stripe Track Jacket": {
+    "c": "синий",
+    "accent": "зелёный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Navy White Frog Closure Track Jacket": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Navy White Graphic Zip Jacket": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — White Green Stripe Track Jacket": {
+    "c": "белый",
+    "accent": "зелёный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Grey White Faux Fur Graphic Coat": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Abuse Hooded Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Blue City Graphic Puffer": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Blue Statue Graphic Hooded Puffer": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Fur Hood Quilted Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Moncler Logo Glossy Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Pink Lined Glossy Puffer": {
+    "c": "чёрный",
+    "accent": "розовый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Plaid Lined Hood Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Red Lined V Logo Puffer": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Statue of Liberty Graphic Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black White Angel Graphic Puffer": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Black Yellow Banana Graphic Puffer": {
+    "c": "чёрный",
+    "accent": "жёлтый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Camo Printed Hooded Puffer": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.455,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пуховик — Charcoal Hooded Puffer": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Cream Abuse Hooded Puffer": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Green Black Hooded Puffer": {
+    "c": "зелёный",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Iridescent Black Puffer Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Olive Hooded Puffer Jacket": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Turquoise Graphic Fur Hood Puffer": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.711,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пуховик — White Black Logo Puffer": {
+    "c": "белый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — White Graphic Hooded Puffer": {
     "c": "белый",
     "accent": null,
     "share": 0.75,
@@ -2400,6 +3247,293 @@
     "confident": false,
     "estimated_from": "central image palette heuristic"
   },
+  "Кроссовки — Black Blue Mesh Running Sneakers": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Low Profile Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black White Graphic Chunky Sneakers": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black White Lace Low Profile Sneakers": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Blue Pink Chunky Skate Sneakers": {
+    "c": "синий",
+    "accent": "розовый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Blue White Chunky Running Sneakers": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Blue White Fat Lace Skate Sneakers": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown Grey Technical Trail Sneakers": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown Pink Fat Lace Skate Sneakers": {
+    "c": "коричневый",
+    "accent": "розовый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Green Brown Graphic Low Sneakers": {
+    "c": "зелёный",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey 550 Style Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Black N Logo Running Sneakers": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Burgundy Technical Running Sneakers": {
+    "c": "серый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Navy Chunky Running Sneakers": {
+    "c": "серый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Mint Furry Lace Running Sneakers": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.838,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кроссовки — Navy Green Suede Sneakers": {
+    "c": "синий",
+    "accent": "зелёный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Navy Gum Sole Skate Sneakers": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Navy Red Stripe Suede Sneakers": {
+    "c": "синий",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Navy White Low Skate Sneakers": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Orange White Graphic Stripe Sneakers": {
+    "c": "оранжевый",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Red Canvas High Top Sneakers": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Red White Low Suede Sneakers": {
+    "c": "красный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Sta Olive Star Sneakers": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Turquoise Silver Mesh Running Sneakers": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Black Swoosh High Top Sneakers": {
+    "c": "белый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Blue Chunky Sneakers": {
+    "c": "белый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Burgundy Low Sneakers": {
+    "c": "белый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Burgundy Star Low Sneakers": {
+    "c": "белый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Grey Chunky Skate Sneakers": {
+    "c": "белый",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Grey Rope Lace Chunky Sneakers": {
+    "c": "белый",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Gum Sole Low Sneakers": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Red High Top Sneakers": {
+    "c": "белый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Red Striped Low Sneakers": {
+    "c": "белый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Yellow Black Stripe Low Sneakers": {
+    "c": "жёлтый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Corsair Grey Burgundy": {
+    "c": "серый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Half Cab Burgundy": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Munchen Red Suede": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Navy White Fat Lace Skate Shoes": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — One Star Brown Canvas": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Samba Leopard Red": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Tokuten Black White": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
   "Головной убор — x True Religion Gore-Tex Trooper Denim FW22": {
     "c": "оранжевый",
     "accent": "коричневый",
@@ -2743,6 +3877,300 @@
     "confident": true,
     "estimated_from": "central image palette heuristic"
   },
+  "Кепка — Black Graphic Mesh Trucker Cap": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Black LA Embroidered Fitted Cap": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Black White NY Logo Fitted Cap": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Blue Grey USA Patch Baseball Cap": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Burgundy Tartan Embroidered Brim Cap": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Grey Stockholm Embroidered Baseball Cap": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Blue Gorillaz Logo Beanie": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Embroidered Face Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Green DC Logo Beanie": {
+    "c": "чёрный",
+    "accent": "зелёный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Grey Striped DC Logo Beanie": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Logo Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Oval Logo Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Patagonia Logo Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Red Flame Embroidered Beanie": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Script Logo Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Small Bird Logo Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black Star Graphic Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black White DC Logo Beanie": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black White NY Logo Beanie": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Black White Stussy Logo Beanie": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Blue Skeletal Bird Graphic Beanie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Brown Star Beanie": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Brown White Skull Beanie": {
+    "c": "коричневый",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Camo Orange NY Logo Beanie": {
+    "c": "оранжевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Cash Only Gear Cream Beanie": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Colorblock Red Symbol Knit Beanie": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Cream Arte Logo Beanie": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Cream Northeast Collegiate Patch Beanie": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Dark Grey Korn Logo Beanie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Green New England Embroidered Beanie": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Green NY Patch Beanie": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Grey Red Letter Logo Beanie": {
+    "c": "серый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Jumpcat Black Beanie": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Navy Blue Logo Ribbed Beanie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Navy Goggle Lens Knit Beanie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Navy Horse Logo Ribbed Beanie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Navy Red Flame Logo Beanie": {
+    "c": "синий",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Navy White Script Logo Beanie": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Orange Dragon Embroidered Knit Beanie": {
+    "c": "оранжевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Plain Green Slouch Beanie": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Teal Red Patagonia Logo Beanie": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Yellow Black Graphic Knit Beanie": {
+    "c": "жёлтый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
   "Сумка — 1980s Megaspike DJ Messenger Bag": {
     "c": "чёрный",
     "accent": "серый",
@@ -2834,12 +4262,152 @@
     "confident": true,
     "estimated_from": "central image palette heuristic"
   },
+  "Сумка — Black Beige Trefoil Crossbody Bag": {
+    "c": "чёрный",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Flap Messenger Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Folded Wallet": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Gothic Cross Messenger Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Monogram Small Crossbody Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black North Face Crossbody Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black North Face Duffle Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Orb Logo Patterned Wallet": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Oval D Logo Wallet": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Square Patch Crossbody Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Trefoil Logo Crossbody Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Burgundy Gold Orb Logo Wallet": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Cream Orange Waist Bag": {
+    "c": "бежевый",
+    "accent": "оранжевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Stussy Black Canvas Wallet": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Stussy Black Crossbody Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — White Trefoil Crossbody Bag": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — White Waist Bag": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
   "Очки — Gothic Spiked Wraparound Sunglasses": {
     "c": "чёрный",
     "accent": "серый",
     "share": 0.57,
     "confident": true,
     "estimated_from": "central image palette heuristic"
+  },
+  "Очки — Orange Lens Futuristic Wrap Sunglasses": {
+    "c": "оранжевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Очки — Silver Rectangular Clear Lens Glasses": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Очки — Translucent Green Rectangular Glasses": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
   },
   "Браслет — Double Chain Tag Bracelet": {
     "c": "серый",
@@ -2924,6 +4492,48 @@
     "share": 0.799,
     "confident": true,
     "estimated_from": "central image palette heuristic"
+  },
+  "Браслет — Silver Chain Bracelet": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Браслет — Silver Expandable Link Bracelet": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Браслет — Silver Oval Logo Chain Bracelet": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Колье — Silver Chain Mixed Charms Necklace": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Колье — Silver Dog Tag Chain Necklace": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кольцо — Silver Eight Ball Signet Ring": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
   },
   "Ремень — Balmain SS10 Bullet Belt": {
     "c": "чёрный",
@@ -3057,5 +4667,103 @@
     "share": 0.614,
     "confident": true,
     "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Black Casio Digital Watch": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Compact Crossbody Pouch": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Dior Logo Keychain": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Gold Orb Dial Wristwatch": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Jansport Style Backpack": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Marshall Over Ear Headphones": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Orb Logo Card Holder": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Star Patch Backpack": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Black Trefoil Backpack": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Gardner Black Backpack": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Navy Brown Base Backpack": {
+    "c": "синий",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Silver Bose Over Ear Headphones": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Silver Casio Digital Watch": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Silver Eight Ball Dice Charm Keychain": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
   }
 }

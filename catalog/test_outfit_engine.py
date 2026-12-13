@@ -103,9 +103,9 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
         by_pid = {item["pid"]: item for item in manifest["items"]}
         expected_counts = {
-            "T": 96, "B": 86, "S": 88, "O": 73, "H": 49,
-            "G": 13, "J": 12, "R": 10, "F": 5, "X": 2,
-            "Y": 1, "K": 1, "P": 1,
+            "T": 137, "B": 127, "S": 129, "O": 112, "H": 91,
+            "G": 30, "J": 18, "R": 10, "F": 5, "X": 16,
+            "Y": 4, "K": 1, "P": 1,
         }
         actual_counts = {}
         for item in manifest["items"]:
@@ -114,6 +114,27 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         self.assertEqual(actual_counts, expected_counts)
         for pid, expected_category in catalog_builder.MANUAL_CATEGORY_OVERRIDES.items():
             self.assertEqual(by_pid[pid]["category"], expected_category, pid)
+
+    def test_streetwear_archive_is_additive_and_each_new_item_is_tagged(self):
+        manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        source_counts = {source["name"]: source["file_count"] for source in manifest["source"]}
+        self.assertEqual(source_counts, {
+            "archive.zip": 268, "indie sleaze.zip": 214, "streetwear.zip": 244,
+        })
+        streetwear_items = [item for item in manifest["items"] if "streetwear" in item["styles"]]
+        self.assertEqual(len(streetwear_items), 244)
+        self.assertTrue(all(item["styles"] == ["streetwear"] for item in streetwear_items))
+        self.assertTrue(all("Streetwear" in item["style_labels"] and "st" in item["row"][4]
+                            for item in streetwear_items))
+        streetwear_names = {item["name"] for item in streetwear_items}
+        outfit = outfit_engine.build_outfit("streetwear", "any", "all", 60_000)
+        self.assertTrue(any(item["name"] in streetwear_names for item in outfit["items"]),
+                        "Streetwear outfit builder should be able to use the newly imported items")
+        self.assertEqual(manifest["source_file_count"], 726)
+        self.assertEqual(manifest["unique_item_count"], 681)
+        self.assertEqual(manifest["duplicate_image_count"], 45)
+        self.assertEqual(manifest["incremental_import"]["existing_items_preserved"], 437)
+        self.assertEqual(manifest["incremental_import"]["streetwear_items_added"], 244)
 
     def test_socks_are_removed_from_catalog_and_generator_classification(self):
         self.assertNotIn("C", catalog_data.CAT_NAMES)

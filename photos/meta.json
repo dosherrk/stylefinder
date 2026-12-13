@@ -2207,6 +2207,949 @@
     "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
+  "1be160d1d79d": {
+    "name": "Верх — Black New York Horse Logo Polo",
+    "q_name": "Верх — Black New York Horse Logo Polo",
+    "q_saved": "Black New York Horse Logo Polo",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/13 Black New York Horse Logo Polo.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c0c028e093d9": {
+    "name": "Верх — Green Milan Horse Logo Polo",
+    "q_name": "Верх — Green Milan Horse Logo Polo",
+    "q_saved": "Green Milan Horse Logo Polo",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/35 Green Milan Horse Logo Polo.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8417a4c72609": {
+    "name": "Лонгслив — Aeropostale Blue Striped Long Sleeve",
+    "q_name": "Лонгслив — Aeropostale Blue Striped Long Sleeve",
+    "q_saved": "Aeropostale Blue Striped Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/01 Aeropostale Blue Striped Long Sleeve — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "617f6139f4c8": {
+    "name": "Лонгслив — Black Racing Graphic Layered Long Sleeve",
+    "q_name": "Лонгслив — Black Racing Graphic Layered Long Sleeve",
+    "q_saved": "Black Racing Graphic Layered Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/37 Black Racing Graphic Layered Long Sleeve.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a4e8c97024d2": {
+    "name": "Лонгслив — Blue White Layered Ape Logo Long Sleeve",
+    "q_name": "Лонгслив — Blue White Layered Ape Logo Long Sleeve",
+    "q_saved": "Blue White Layered Ape Logo Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/24 Blue White Layered Ape Logo Long Sleeve.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c9aad64d45e7": {
+    "name": "Лонгслив — Navy Tapout Layered Long Sleeve",
+    "q_name": "Лонгслив — Navy Tapout Layered Long Sleeve",
+    "q_saved": "Navy Tapout Layered Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/36 Navy Tapout Layered Long Sleeve.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f9470b130104": {
+    "name": "Лонгслив — Navy Washed Graphic Layered Long Sleeve",
+    "q_name": "Лонгслив — Navy Washed Graphic Layered Long Sleeve",
+    "q_saved": "Navy Washed Graphic Layered Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/38 Navy Washed Graphic Layered Long Sleeve.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5b8c1300697e": {
+    "name": "Лонгслив — White Black Raglan Horse Graphic Long Sleeve",
+    "q_name": "Лонгслив — White Black Raglan Horse Graphic Long Sleeve",
+    "q_saved": "White Black Raglan Horse Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/08 White Black Raglan Horse Graphic Long Sleeve.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "64178d26a182": {
+    "name": "Свитшот — Grey Blue Stripe V-Neck Sweatshirt",
+    "q_name": "Свитшот — Grey Blue Stripe V-Neck Sweatshirt",
+    "q_saved": "Grey Blue Stripe V-Neck Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/39 Grey Blue Stripe V-Neck Sweatshirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "02d3c479337b": {
+    "name": "Свитшот — Grey Orange Rhino Logo Sweatshirt",
+    "q_name": "Свитшот — Grey Orange Rhino Logo Sweatshirt",
+    "q_saved": "Grey Orange Rhino Logo Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/18 Grey Orange Rhino Logo Sweatshirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f69a1cf15efd": {
+    "name": "Свитшот — Navy Faded Oval Logo Sweatshirt",
+    "q_name": "Свитшот — Navy Faded Oval Logo Sweatshirt",
+    "q_saved": "Navy Faded Oval Logo Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/19 Navy Faded Oval Logo Sweatshirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "deb29b7ae3ef": {
+    "name": "Свитшот — Navy Yellow Cold Culture Funnel Neck Sweatshirt",
+    "q_name": "Свитшот — Navy Yellow Cold Culture Funnel Neck Sweatshirt",
+    "q_saved": "Navy Yellow Cold Culture Funnel Neck Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/12 Navy Yellow Cold Culture Funnel Neck Sweatshirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "88317a89b3fb": {
+    "name": "Футболка — Black Diesel Graphic T-Shirt",
+    "q_name": "Футболка — Black Diesel Graphic T-Shirt",
+    "q_saved": "Black Diesel Graphic T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/34 Black Diesel Graphic T-Shirt — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b605a1011654": {
+    "name": "Футболка — Black Yellow Diesel Graphic T-Shirt",
+    "q_name": "Футболка — Black Yellow Diesel Graphic T-Shirt",
+    "q_saved": "Black Yellow Diesel Graphic T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/41 Black Yellow Diesel Graphic T-Shirt — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "03f283777895": {
+    "name": "Футболка — Camo Graphic T-Shirt",
+    "q_name": "Футболка — Camo Graphic T-Shirt",
+    "q_saved": "Corteiz Camo Graphic T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/06 Corteiz Camo Graphic T-Shirt — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1f2555133fee": {
+    "name": "Футболка — Green Pixel Creeper Graphic T-Shirt",
+    "q_name": "Футболка — Green Pixel Creeper Graphic T-Shirt",
+    "q_saved": "Green Pixel Creeper Graphic T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/40 Green Pixel Creeper Graphic T-Shirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "16da3f50d87e": {
+    "name": "Футболка — Navy NY Logo T-Shirt",
+    "q_name": "Футболка — Navy NY Logo T-Shirt",
+    "q_saved": "Navy NY Logo T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/02 Navy NY Logo T-Shirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5b65911cb124": {
+    "name": "Футболка — Oasis Olive Logo T-Shirt",
+    "q_name": "Футболка — Oasis Olive Logo T-Shirt",
+    "q_saved": "Oasis Olive Logo T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/10 Oasis Olive Logo T-Shirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d5f7c5e136fd": {
+    "name": "Футболка — Oasis White Logo T-Shirt",
+    "q_name": "Футболка — Oasis White Logo T-Shirt",
+    "q_saved": "Oasis White Logo T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/11 Oasis White Logo T-Shirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e3f39a38e312": {
+    "name": "Футболка — Paul Frank Julius Green T-Shirt",
+    "q_name": "Футболка — Paul Frank Julius Green T-Shirt",
+    "q_saved": "Paul Frank Julius Green T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/09 Paul Frank Julius Green T-Shirt — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7fdaecf3b0c5": {
+    "name": "Футболка — White Camo Heart Graphic T-Shirt",
+    "q_name": "Футболка — White Camo Heart Graphic T-Shirt",
+    "q_saved": "White Camo Heart Graphic T-Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/33 White Camo Heart Graphic T-Shirt.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9751335e49ed": {
+    "name": "Худи — Black Graphic Sleeve Zip Hoodie",
+    "q_name": "Худи — Black Graphic Sleeve Zip Hoodie",
+    "q_saved": "Black Graphic Sleeve Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/17 Black Graphic Sleeve Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9a1a5fe4187a": {
+    "name": "Худи — Blue BAPE Letter Hoodie",
+    "q_name": "Худи — Blue BAPE Letter Hoodie",
+    "q_saved": "Blue BAPE Letter Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/27 Blue BAPE Letter Hoodie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a2f1ce15f617": {
+    "name": "Худи — Blue DC Logo Zip Hoodie",
+    "q_name": "Худи — Blue DC Logo Zip Hoodie",
+    "q_saved": "Blue DC Logo Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/26 Blue DC Logo Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa0ec5a84acc": {
+    "name": "Худи — Blue Grey Layered Graphic Hoodie",
+    "q_name": "Худи — Blue Grey Layered Graphic Hoodie",
+    "q_saved": "Blue Grey Layered Graphic Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/16 Blue Grey Layered Graphic Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d49787e8d41b": {
+    "name": "Худи — Blue Purple Graphic Zip Hoodie",
+    "q_name": "Худи — Blue Purple Graphic Zip Hoodie",
+    "q_saved": "Blue Purple Graphic Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/30 Blue Purple Graphic Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "07c379d8d421": {
+    "name": "Худи — Blue Red Graphic Zip Hoodie",
+    "q_name": "Худи — Blue Red Graphic Zip Hoodie",
+    "q_saved": "Blue Red Graphic Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/29 Blue Red Graphic Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "88c593d8d669": {
+    "name": "Худи — Bronte NY Blue Hoodie",
+    "q_name": "Худи — Bronte NY Blue Hoodie",
+    "q_saved": "Bronte NY Blue Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/05 Bronte NY Blue Hoodie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "67450e507c90": {
+    "name": "Худи — Brown DC Logo Zip Hoodie",
+    "q_name": "Худи — Brown DC Logo Zip Hoodie",
+    "q_saved": "Brown DC Logo Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/25 Brown DC Logo Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "599cc5376e4e": {
+    "name": "Худи — Camo Shark Zip Hoodie",
+    "q_name": "Худи — Camo Shark Zip Hoodie",
+    "q_saved": "BAPE Camo Shark Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/04 BAPE Camo Shark Zip Hoodie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9c291afad5f1": {
+    "name": "Худи — Green Pixel Creeper Full Zip Hoodie",
+    "q_name": "Худи — Green Pixel Creeper Full Zip Hoodie",
+    "q_saved": "Green Pixel Creeper Full Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/07 Green Pixel Creeper Full Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "833f8f6d0773": {
+    "name": "Худи — Grey Flag Horse Logo Hoodie",
+    "q_name": "Худи — Grey Flag Horse Logo Hoodie",
+    "q_saved": "Grey Flag Horse Logo Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/14 Grey Flag Horse Logo Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f4a04a389c10": {
+    "name": "Худи — Grey GAP Logo Hoodie",
+    "q_name": "Худи — Grey GAP Logo Hoodie",
+    "q_saved": "Grey GAP Logo Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/22 Grey GAP Logo Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "74b85cb93306": {
+    "name": "Худи — Grey Union Jack Hood Zip Hoodie",
+    "q_name": "Худи — Grey Union Jack Hood Zip Hoodie",
+    "q_saved": "Grey Union Jack Hood Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/32 Grey Union Jack Hood Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ccd256c2592b": {
+    "name": "Худи — Miami Soccer Zip Hoodie",
+    "q_name": "Худи — Miami Soccer Zip Hoodie",
+    "q_saved": "Balenciaga Miami Soccer Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/03 Balenciaga Miami Soccer Zip Hoodie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "12e2e876a3b2": {
+    "name": "Худи — Navy Navy Print Zip Hoodie",
+    "q_name": "Худи — Navy Navy Print Zip Hoodie",
+    "q_saved": "Navy Navy Print Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/31 Navy Navy Print Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d9b1989c88db": {
+    "name": "Худи — Navy NY Logo Hoodie",
+    "q_name": "Худи — Navy NY Logo Hoodie",
+    "q_saved": "Navy NY Logo Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/23 Navy NY Logo Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a26f1eae35d3": {
+    "name": "Худи — Navy Pullover Workwear Hoodie",
+    "q_name": "Худи — Navy Pullover Workwear Hoodie",
+    "q_saved": "Navy Pullover Workwear Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/20 Navy Pullover Workwear Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b490bc0edebd": {
+    "name": "Худи — Navy Side Stripe Zip Hoodie",
+    "q_name": "Худи — Navy Side Stripe Zip Hoodie",
+    "q_saved": "Navy Side Stripe Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/21 Navy Side Stripe Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "01a1a5295c59": {
+    "name": "Худи — Pink Graphic Zip Hoodie",
+    "q_name": "Худи — Pink Graphic Zip Hoodie",
+    "q_saved": "Pink Graphic Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/28 Pink Graphic Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b37f724484e": {
+    "name": "Худи — Red Marines Graphic Zip Hoodie",
+    "q_name": "Худи — Red Marines Graphic Zip Hoodie",
+    "q_saved": "Red Marines Graphic Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верх/15 Red Marines Graphic Zip Hoodie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
   "06b004e04501": {
     "name": "Брюки — Batwing Raver pants",
     "q_name": "Брюки — Batwing Raver pants",
@@ -4185,6 +5128,949 @@
     "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
+  "f9e21f0a2ad7": {
+    "name": "Брюки — Black Graffiti Print Baggy Pants",
+    "q_name": "Брюки — Black Graffiti Print Baggy Pants",
+    "q_saved": "Black Graffiti Print Baggy Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/27 Black Graffiti Print Baggy Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d5aa4b76fdde": {
+    "name": "Брюки — Black Triple Stripe Wide Leg Pants",
+    "q_name": "Брюки — Black Triple Stripe Wide Leg Pants",
+    "q_saved": "Black Triple Stripe Wide Leg Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/28 Black Triple Stripe Wide Leg Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "168468d104da": {
+    "name": "Брюки — Burgundy Plaid Lined Baggy Sweatpants",
+    "q_name": "Брюки — Burgundy Plaid Lined Baggy Sweatpants",
+    "q_saved": "Burgundy Plaid Lined Baggy Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/12 Burgundy Plaid Lined Baggy Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ca0cbce59527": {
+    "name": "Брюки — Coolane Leopard Panel Parachute Pants",
+    "q_name": "Брюки — Coolane Leopard Panel Parachute Pants",
+    "q_saved": "Coolane Leopard Panel Parachute Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/03 Coolane Leopard Panel Parachute Pants — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5139f31f20ed": {
+    "name": "Брюки — Cream Calligraphy Print Wide Leg Pants",
+    "q_name": "Брюки — Cream Calligraphy Print Wide Leg Pants",
+    "q_saved": "Cream Calligraphy Print Wide Leg Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/25 Cream Calligraphy Print Wide Leg Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "de53265cf4de": {
+    "name": "Брюки — Grey 07 Graphic Sweatpants",
+    "q_name": "Брюки — Grey 07 Graphic Sweatpants",
+    "q_saved": "Grey 07 Graphic Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/10 Grey 07 Graphic Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6b86a5dfe62a": {
+    "name": "Брюки — Grey Baggy Lightweight Sweatpants",
+    "q_name": "Брюки — Grey Baggy Lightweight Sweatpants",
+    "q_saved": "Grey Baggy Lightweight Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/40 Grey Baggy Lightweight Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "79fedaeacee8": {
+    "name": "Брюки — Grey Baggy Sweatpants",
+    "q_name": "Брюки — Grey Baggy Sweatpants",
+    "q_saved": "Nike Grey Baggy Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/08 Nike Grey Baggy Sweatpants — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ab28fd616368": {
+    "name": "Брюки — Grey New York Graphic Sweatpants",
+    "q_name": "Брюки — Grey New York Graphic Sweatpants",
+    "q_saved": "Grey New York Graphic Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/21 Grey New York Graphic Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5eb70a3e553a": {
+    "name": "Брюки — Grey Panelled Graphic Archive Sweatpants",
+    "q_name": "Брюки — Grey Panelled Graphic Archive Sweatpants",
+    "q_saved": "Grey Panelled Graphic Archive Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/02 Grey Panelled Graphic Archive Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f73f78c5fb7f": {
+    "name": "Брюки — Grey Racing Flag Graphic Sweatpants",
+    "q_name": "Брюки — Grey Racing Flag Graphic Sweatpants",
+    "q_saved": "Grey Racing Flag Graphic Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/07 Grey Racing Flag Graphic Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "50c0ab806628": {
+    "name": "Брюки — Grey Side Stripe Baggy Sweatpants",
+    "q_name": "Брюки — Grey Side Stripe Baggy Sweatpants",
+    "q_saved": "Grey Side Stripe Baggy Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/39 Grey Side Stripe Baggy Sweatpants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a6731c94c14b": {
+    "name": "Брюки — Paul Frank x ROMWE Graphic Sweatpants",
+    "q_name": "Брюки — Paul Frank x ROMWE Graphic Sweatpants",
+    "q_saved": "Paul Frank x ROMWE Graphic Sweatpants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/06 Paul Frank x ROMWE Graphic Sweatpants — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "deaa0e915b00": {
+    "name": "Джинсы — ARC Logo Distressed Baggy Jeans",
+    "q_name": "Джинсы — ARC Logo Distressed Baggy Jeans",
+    "q_saved": "ARC Logo Distressed Baggy Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/23 ARC Logo Distressed Baggy Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ef7653e49ad3": {
+    "name": "Джинсы — Black 23 Patchwork Denim Jorts",
+    "q_name": "Джинсы — Black 23 Patchwork Denim Jorts",
+    "q_saved": "Black 23 Patchwork Denim Jorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/18 Black 23 Patchwork Denim Jorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b0dc10d1e4a7": {
+    "name": "Джинсы — Black Faded Triple Stripe Wide Leg Jeans",
+    "q_name": "Джинсы — Black Faded Triple Stripe Wide Leg Jeans",
+    "q_saved": "Black Faded Triple Stripe Wide Leg Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/29 Black Faded Triple Stripe Wide Leg Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "246fd28189b8": {
+    "name": "Джинсы — Black Washed Denim Jorts",
+    "q_name": "Джинсы — Black Washed Denim Jorts",
+    "q_saved": "Black Washed Denim Jorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/34 Black Washed Denim Jorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0d50069c1526": {
+    "name": "Джинсы — Blue Contrast Faded Baggy Jeans",
+    "q_name": "Джинсы — Blue Contrast Faded Baggy Jeans",
+    "q_saved": "Blue Contrast Faded Baggy Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/17 Blue Contrast Faded Baggy Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1282639806c9": {
+    "name": "Джинсы — Blue Faded Straight Leg Denim Jeans",
+    "q_name": "Джинсы — Blue Faded Straight Leg Denim Jeans",
+    "q_saved": "Blue Faded Straight Leg Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/41 Blue Faded Straight Leg Denim Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4954da27a213": {
+    "name": "Джинсы — Blue Graphic Embroidered Denim Jorts",
+    "q_name": "Джинсы — Blue Graphic Embroidered Denim Jorts",
+    "q_saved": "Blue Graphic Embroidered Denim Jorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/35 Blue Graphic Embroidered Denim Jorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "684a91f5a3d4": {
+    "name": "Джинсы — Blue Union Jack Graphic Denim Pants",
+    "q_name": "Джинсы — Blue Union Jack Graphic Denim Pants",
+    "q_saved": "Blue Union Jack Graphic Denim Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/37 Blue Union Jack Graphic Denim Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e0fd980ef4fc": {
+    "name": "Джинсы — Brown Faded Wide Leg Graphic Jeans",
+    "q_name": "Джинсы — Brown Faded Wide Leg Graphic Jeans",
+    "q_saved": "Brown Faded Wide Leg Graphic Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/24 Brown Faded Wide Leg Graphic Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b3a297b162a9": {
+    "name": "Джинсы — Brown Plaid Graphic Denim Shorts",
+    "q_name": "Джинсы — Brown Plaid Graphic Denim Shorts",
+    "q_saved": "Brown Plaid Graphic Denim Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/15 Brown Plaid Graphic Denim Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4eef9734c4dc": {
+    "name": "Джинсы — Dark Blue Rhinestone Graphic Denim Pants",
+    "q_name": "Джинсы — Dark Blue Rhinestone Graphic Denim Pants",
+    "q_saved": "Dark Blue Rhinestone Graphic Denim Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/36 Dark Blue Rhinestone Graphic Denim Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4098471f552e": {
+    "name": "Джинсы — Dark Graphic Cat Print Jeans",
+    "q_name": "Джинсы — Dark Graphic Cat Print Jeans",
+    "q_saved": "Dark Graphic Cat Print Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/26 Dark Graphic Cat Print Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "550171033625": {
+    "name": "Джинсы — Grey Faded Baggy Jeans",
+    "q_name": "Джинсы — Grey Faded Baggy Jeans",
+    "q_saved": "Grey Faded Baggy Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/33 Grey Faded Baggy Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ff13b01509ee": {
+    "name": "Джинсы — Light Washed Baggy Denim Jeans",
+    "q_name": "Джинсы — Light Washed Baggy Denim Jeans",
+    "q_saved": "Light Washed Baggy Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/16 Light Washed Baggy Denim Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5a875361f638": {
+    "name": "Джинсы — Logo Light Wash Jeans",
+    "q_name": "Джинсы — Logo Light Wash Jeans",
+    "q_saved": "Vetements Logo Light Wash Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/22 Vetements Logo Light Wash Jeans — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "08c94297d45d": {
+    "name": "Джинсы — Loverock I Love You Distressed Denim",
+    "q_name": "Джинсы — Loverock I Love You Distressed Denim",
+    "q_saved": "Loverock I Love You Distressed Denim",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/05 Loverock I Love You Distressed Denim — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "83fd2ad01112": {
+    "name": "Джинсы — White Wide Leg Denim Jeans",
+    "q_name": "Джинсы — White Wide Leg Denim Jeans",
+    "q_saved": "White Wide Leg Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/38 White Wide Leg Denim Jeans.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "76bed8efce6b": {
+    "name": "Спортивные брюки — Black Side Stripe Track Pants",
+    "q_name": "Спортивные брюки — Black Side Stripe Track Pants",
+    "q_saved": "Black Side Stripe Track Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/11 Black Side Stripe Track Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0faca9dbc6df": {
+    "name": "Спортивные брюки — Coolane Red Black Colorblock Track Pants",
+    "q_name": "Спортивные брюки — Coolane Red Black Colorblock Track Pants",
+    "q_saved": "Coolane Red Black Colorblock Track Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/04 Coolane Red Black Colorblock Track Pants — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "779107369622": {
+    "name": "Спортивные брюки — Grey Camo Side Stripe Track Pants",
+    "q_name": "Спортивные брюки — Grey Camo Side Stripe Track Pants",
+    "q_saved": "Grey Camo Side Stripe Track Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/13 Grey Camo Side Stripe Track Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "214c6ba04d96": {
+    "name": "Спортивные брюки — Navy White Piping Track Pants",
+    "q_name": "Спортивные брюки — Navy White Piping Track Pants",
+    "q_saved": "Navy White Piping Track Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/30 Navy White Piping Track Pants.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9a34b54eb156": {
+    "name": "Шорты — Black Graphic Print Athletic Shorts",
+    "q_name": "Шорты — Black Graphic Print Athletic Shorts",
+    "q_saved": "Black Graphic Print Athletic Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/14 Black Graphic Print Athletic Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c46e44d7d427": {
+    "name": "Шорты — Black Red Graphic Wide Leg Shorts",
+    "q_name": "Шорты — Black Red Graphic Wide Leg Shorts",
+    "q_saved": "Black Red Graphic Wide Leg Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/19 Black Red Graphic Wide Leg Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4323480c976e": {
+    "name": "Шорты — Black Side Stripe Long Shorts",
+    "q_name": "Шорты — Black Side Stripe Long Shorts",
+    "q_saved": "Black Side Stripe Long Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/32 Black Side Stripe Long Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "59d2bca4244c": {
+    "name": "Шорты — Camo 07 Graphic Basketball Shorts",
+    "q_name": "Шорты — Camo 07 Graphic Basketball Shorts",
+    "q_saved": "Camo 07 Graphic Basketball Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/20 Camo 07 Graphic Basketball Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4933c3ed9791": {
+    "name": "Шорты — Camo Baggy Cargo Shorts",
+    "q_name": "Шорты — Camo Baggy Cargo Shorts",
+    "q_saved": "Camo Baggy Cargo Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/09 Camo Baggy Cargo Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d4229ebd7d73": {
+    "name": "Шорты — Navy Side Stripe Graphic Athletic Shorts",
+    "q_name": "Шорты — Navy Side Stripe Graphic Athletic Shorts",
+    "q_saved": "Navy Side Stripe Graphic Athletic Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/31 Navy Side Stripe Graphic Athletic Shorts.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7e087a9d2355": {
+    "name": "Шорты — Sacred Project Cement Graphic Shorts",
+    "q_name": "Шорты — Sacred Project Cement Graphic Shorts",
+    "q_saved": "Sacred Project Cement Graphic Shorts",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Штанцы/01 Sacred Project Cement Graphic Shorts — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
   "a84bd837b78e": {
     "name": "Бомбер — Black Skull Sleeve Bomber Jacket",
     "q_name": "Бомбер — Black Skull Sleeve Bomber Jacket",
@@ -5858,6 +7744,903 @@
         "archive": "indie sleaze.zip",
         "path": "Новый самый верх/14 White Hooded Zip Puffer Jacket.jpg",
         "style": "indie"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ae135ccff1e0": {
+    "name": "Анорак — Napapijri Black Nylon Anorak",
+    "q_name": "Анорак — Napapijri Black Nylon Anorak",
+    "q_saved": "Napapijri Black Nylon Anorak",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/02 Napapijri Black Nylon Anorak — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c498d77e25d6": {
+    "name": "Бомбер — Mowalola Graffiti Bomber",
+    "q_name": "Бомбер — Mowalola Graffiti Bomber",
+    "q_saved": "Mowalola Graffiti Bomber",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/07 Mowalola Graffiti Bomber — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "275c41f648ae": {
+    "name": "Бомбер — Olive Bomber Grey Hood Jacket",
+    "q_name": "Бомбер — Olive Bomber Grey Hood Jacket",
+    "q_saved": "Olive Bomber Grey Hood Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/30 Olive Bomber Grey Hood Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2f30b74ef621": {
+    "name": "Верхняя одежда — Blue White Check Hooded Windbreaker",
+    "q_name": "Верхняя одежда — Blue White Check Hooded Windbreaker",
+    "q_saved": "Blue White Check Hooded Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/09 Blue White Check Hooded Windbreaker.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d2e02984e62e": {
+    "name": "Верхняя одежда — Blue White Stripe Hooded Windbreaker",
+    "q_name": "Верхняя одежда — Blue White Stripe Hooded Windbreaker",
+    "q_saved": "Blue White Stripe Hooded Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/14 Blue White Stripe Hooded Windbreaker.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "041e8cc6e43b": {
+    "name": "Верхняя одежда — Green Navy Colorblock Windbreaker",
+    "q_name": "Верхняя одежда — Green Navy Colorblock Windbreaker",
+    "q_saved": "Nike Green Navy Colorblock Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/08 Nike Green Navy Colorblock Windbreaker — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "78519609881b": {
+    "name": "Верхняя одежда — Navy Cream Colorblock Windbreaker",
+    "q_name": "Верхняя одежда — Navy Cream Colorblock Windbreaker",
+    "q_saved": "Navy Cream Colorblock Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/34 Navy Cream Colorblock Windbreaker.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c98caf652d03": {
+    "name": "Верхняя одежда — Purple White Black Colorblock Windbreaker",
+    "q_name": "Верхняя одежда — Purple White Black Colorblock Windbreaker",
+    "q_saved": "Purple White Black Colorblock Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/36 Purple White Black Colorblock Windbreaker.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b9962dfc443": {
+    "name": "Верхняя одежда — Teal Navy White Colorblock Windbreaker",
+    "q_name": "Верхняя одежда — Teal Navy White Colorblock Windbreaker",
+    "q_saved": "Teal Navy White Colorblock Windbreaker",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/35 Teal Navy White Colorblock Windbreaker.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6bfe76fd83f0": {
+    "name": "Куртка — Black Raglan Track Jacket",
+    "q_name": "Куртка — Black Raglan Track Jacket",
+    "q_saved": "Black Raglan Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/04 Black Raglan Track Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "302099c71a66": {
+    "name": "Куртка — Black White Piping Hooded Jacket",
+    "q_name": "Куртка — Black White Piping Hooded Jacket",
+    "q_saved": "Black White Piping Hooded Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/13 Black White Piping Hooded Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "302198c4c61c": {
+    "name": "Куртка — Black White Piping Track Jacket",
+    "q_name": "Куртка — Black White Piping Track Jacket",
+    "q_saved": "Black White Piping Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/11 Black White Piping Track Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "25fac9e7d845": {
+    "name": "Куртка — Blue Black Camo Quilted Hooded Jacket",
+    "q_name": "Куртка — Blue Black Camo Quilted Hooded Jacket",
+    "q_saved": "Blue Black Camo Quilted Hooded Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/06 Blue Black Camo Quilted Hooded Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "feb1a28f12dd": {
+    "name": "Куртка — Camo Supreme Graphic Hooded Jacket",
+    "q_name": "Куртка — Camo Supreme Graphic Hooded Jacket",
+    "q_saved": "Camo Supreme Graphic Hooded Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/21 Camo Supreme Graphic Hooded Jacket — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "050161664c41": {
+    "name": "Куртка — Navy Green Stripe Track Jacket",
+    "q_name": "Куртка — Navy Green Stripe Track Jacket",
+    "q_saved": "Navy Green Stripe Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/33 Navy Green Stripe Track Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c8ebcdd970c1": {
+    "name": "Куртка — Navy White Frog Closure Track Jacket",
+    "q_name": "Куртка — Navy White Frog Closure Track Jacket",
+    "q_saved": "Navy White Frog Closure Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/32 Navy White Frog Closure Track Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "40590ab41ad4": {
+    "name": "Куртка — Navy White Graphic Zip Jacket",
+    "q_name": "Куртка — Navy White Graphic Zip Jacket",
+    "q_saved": "Navy White Graphic Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/31 Navy White Graphic Zip Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "abb2815e5ca6": {
+    "name": "Куртка — White Green Stripe Track Jacket",
+    "q_name": "Куртка — White Green Stripe Track Jacket",
+    "q_saved": "White Green Stripe Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/12 White Green Stripe Track Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4b5988cd4372": {
+    "name": "Пальто — Grey White Faux Fur Graphic Coat",
+    "q_name": "Пальто — Grey White Faux Fur Graphic Coat",
+    "q_saved": "Grey White Faux Fur Graphic Coat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/26 Grey White Faux Fur Graphic Coat.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "35e0effd521e": {
+    "name": "Пуховик — Black Abuse Hooded Puffer",
+    "q_name": "Пуховик — Black Abuse Hooded Puffer",
+    "q_saved": "Black Abuse Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/39 Black Abuse Hooded Puffer — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "07b6979d1cff": {
+    "name": "Пуховик — Black Blue City Graphic Puffer",
+    "q_name": "Пуховик — Black Blue City Graphic Puffer",
+    "q_saved": "Black Blue City Graphic Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/29 Black Blue City Graphic Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "79a4032bc9d7": {
+    "name": "Пуховик — Black Blue Statue Graphic Hooded Puffer",
+    "q_name": "Пуховик — Black Blue Statue Graphic Hooded Puffer",
+    "q_saved": "Black Blue Statue Graphic Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/18 Black Blue Statue Graphic Hooded Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "09a1b70e809c": {
+    "name": "Пуховик — Black Fur Hood Quilted Puffer",
+    "q_name": "Пуховик — Black Fur Hood Quilted Puffer",
+    "q_saved": "Black Fur Hood Quilted Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/25 Black Fur Hood Quilted Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "39be535405ad": {
+    "name": "Пуховик — Black Moncler Logo Glossy Puffer",
+    "q_name": "Пуховик — Black Moncler Logo Glossy Puffer",
+    "q_saved": "Black Moncler Logo Glossy Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/24 Black Moncler Logo Glossy Puffer — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "12a1d7ee9c86": {
+    "name": "Пуховик — Black Pink Lined Glossy Puffer",
+    "q_name": "Пуховик — Black Pink Lined Glossy Puffer",
+    "q_saved": "Black Pink Lined Glossy Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/17 Black Pink Lined Glossy Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "235c046ed667": {
+    "name": "Пуховик — Black Plaid Lined Hood Puffer",
+    "q_name": "Пуховик — Black Plaid Lined Hood Puffer",
+    "q_saved": "Black Plaid Lined Hood Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/22 Black Plaid Lined Hood Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0b2955f6131b": {
+    "name": "Пуховик — Black Red Lined V Logo Puffer",
+    "q_name": "Пуховик — Black Red Lined V Logo Puffer",
+    "q_saved": "Black Red Lined V Logo Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/23 Black Red Lined V Logo Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa1fffd8a0e8": {
+    "name": "Пуховик — Black Statue of Liberty Graphic Puffer",
+    "q_name": "Пуховик — Black Statue of Liberty Graphic Puffer",
+    "q_saved": "Black Statue of Liberty Graphic Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/01 Black Statue of Liberty Graphic Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "349725a3a3b7": {
+    "name": "Пуховик — Black White Angel Graphic Puffer",
+    "q_name": "Пуховик — Black White Angel Graphic Puffer",
+    "q_saved": "Black White Angel Graphic Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/19 Black White Angel Graphic Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2e8a8ffe2f72": {
+    "name": "Пуховик — Black Yellow Banana Graphic Puffer",
+    "q_name": "Пуховик — Black Yellow Banana Graphic Puffer",
+    "q_saved": "Black Yellow Banana Graphic Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/03 Black Yellow Banana Graphic Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "516a724d0611": {
+    "name": "Пуховик — Camo Printed Hooded Puffer",
+    "q_name": "Пуховик — Camo Printed Hooded Puffer",
+    "q_saved": "Camo Printed Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/10 Camo Printed Hooded Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3bb4ee500046": {
+    "name": "Пуховик — Charcoal Hooded Puffer",
+    "q_name": "Пуховик — Charcoal Hooded Puffer",
+    "q_saved": "Charcoal Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/16 Charcoal Hooded Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4514f7e2433d": {
+    "name": "Пуховик — Cream Abuse Hooded Puffer",
+    "q_name": "Пуховик — Cream Abuse Hooded Puffer",
+    "q_saved": "Cream Abuse Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/38 Cream Abuse Hooded Puffer — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "28308a3239f7": {
+    "name": "Пуховик — Green Black Hooded Puffer",
+    "q_name": "Пуховик — Green Black Hooded Puffer",
+    "q_saved": "Green Black Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/15 Green Black Hooded Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "09319f71ae8d": {
+    "name": "Пуховик — Iridescent Black Puffer Jacket",
+    "q_name": "Пуховик — Iridescent Black Puffer Jacket",
+    "q_saved": "Iridescent Black Puffer Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/20 Iridescent Black Puffer Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e8be60e852b7": {
+    "name": "Пуховик — Olive Hooded Puffer Jacket",
+    "q_name": "Пуховик — Olive Hooded Puffer Jacket",
+    "q_saved": "Olive Hooded Puffer Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/28 Olive Hooded Puffer Jacket.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2c057e83a676": {
+    "name": "Пуховик — Turquoise Graphic Fur Hood Puffer",
+    "q_name": "Пуховик — Turquoise Graphic Fur Hood Puffer",
+    "q_saved": "Turquoise Graphic Fur Hood Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/27 Turquoise Graphic Fur Hood Puffer.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b90cfaeeb410": {
+    "name": "Пуховик — White Black Logo Puffer",
+    "q_name": "Пуховик — White Black Logo Puffer",
+    "q_saved": "Moncler White Black Logo Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/05 Moncler White Black Logo Puffer — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4ba9bab4744d": {
+    "name": "Пуховик — White Graphic Hooded Puffer",
+    "q_name": "Пуховик — White Graphic Hooded Puffer",
+    "q_saved": "White Graphic Hooded Puffer",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Верхняя одежда/37 White Graphic Hooded Puffer.jpg",
+        "style": "streetwear"
       }
     ],
     "price_estimated": true,
@@ -7888,6 +10671,949 @@
     "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
+  "c3e3cdf97809": {
+    "name": "Кроссовки — Black Blue Mesh Running Sneakers",
+    "q_name": "Кроссовки — Black Blue Mesh Running Sneakers",
+    "q_saved": "Black Blue Mesh Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/11 Black Blue Mesh Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4f0aa375d627": {
+    "name": "Кроссовки — Black Low Profile Sneakers",
+    "q_name": "Кроссовки — Black Low Profile Sneakers",
+    "q_saved": "Black Low Profile Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/21 Black Low Profile Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "acf5125b735c": {
+    "name": "Кроссовки — Black White Graphic Chunky Sneakers",
+    "q_name": "Кроссовки — Black White Graphic Chunky Sneakers",
+    "q_saved": "Black White Graphic Chunky Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/14 Black White Graphic Chunky Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "463e0c1db39c": {
+    "name": "Кроссовки — Black White Lace Low Profile Sneakers",
+    "q_name": "Кроссовки — Black White Lace Low Profile Sneakers",
+    "q_saved": "Black White Lace Low Profile Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/26 Black White Lace Low Profile Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d50b904c509e": {
+    "name": "Кроссовки — Blue Pink Chunky Skate Sneakers",
+    "q_name": "Кроссовки — Blue Pink Chunky Skate Sneakers",
+    "q_saved": "Blue Pink Chunky Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/18 Blue Pink Chunky Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "129b85ad4f75": {
+    "name": "Кроссовки — Blue White Chunky Running Sneakers",
+    "q_name": "Кроссовки — Blue White Chunky Running Sneakers",
+    "q_saved": "Blue White Chunky Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/12 Blue White Chunky Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "735a1e866c37": {
+    "name": "Кроссовки — Blue White Fat Lace Skate Sneakers",
+    "q_name": "Кроссовки — Blue White Fat Lace Skate Sneakers",
+    "q_saved": "Blue White Fat Lace Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/17 Blue White Fat Lace Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "83b6204fa361": {
+    "name": "Кроссовки — Brown Grey Technical Trail Sneakers",
+    "q_name": "Кроссовки — Brown Grey Technical Trail Sneakers",
+    "q_saved": "Brown Grey Technical Trail Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/38 Brown Grey Technical Trail Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "dba5d3a11262": {
+    "name": "Кроссовки — Brown Pink Fat Lace Skate Sneakers",
+    "q_name": "Кроссовки — Brown Pink Fat Lace Skate Sneakers",
+    "q_saved": "Brown Pink Fat Lace Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/28 Brown Pink Fat Lace Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5834b26524b6": {
+    "name": "Кроссовки — Green Brown Graphic Low Sneakers",
+    "q_name": "Кроссовки — Green Brown Graphic Low Sneakers",
+    "q_saved": "Green Brown Graphic Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/23 Green Brown Graphic Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "12cae0458f9f": {
+    "name": "Кроссовки — Grey 550 Style Sneakers",
+    "q_name": "Кроссовки — Grey 550 Style Sneakers",
+    "q_saved": "Grey 550 Style Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/34 Grey 550 Style Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c0636cf7ac3c": {
+    "name": "Кроссовки — Grey Black N Logo Running Sneakers",
+    "q_name": "Кроссовки — Grey Black N Logo Running Sneakers",
+    "q_saved": "Grey Black N Logo Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/36 Grey Black N Logo Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a61b56012d00": {
+    "name": "Кроссовки — Grey Burgundy Technical Running Sneakers",
+    "q_name": "Кроссовки — Grey Burgundy Technical Running Sneakers",
+    "q_saved": "Grey Burgundy Technical Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/37 Grey Burgundy Technical Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ec0bd1aea38d": {
+    "name": "Кроссовки — Grey Navy Chunky Running Sneakers",
+    "q_name": "Кроссовки — Grey Navy Chunky Running Sneakers",
+    "q_saved": "Grey Navy Chunky Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/35 Grey Navy Chunky Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3e2558679fc7": {
+    "name": "Кроссовки — Mint Furry Lace Running Sneakers",
+    "q_name": "Кроссовки — Mint Furry Lace Running Sneakers",
+    "q_saved": "Mint Furry Lace Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/19 Mint Furry Lace Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "495e3875b961": {
+    "name": "Кроссовки — Navy Green Suede Sneakers",
+    "q_name": "Кроссовки — Navy Green Suede Sneakers",
+    "q_saved": "Adidas Navy Green Suede Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/08 Adidas Navy Green Suede Sneakers — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "06fe78570771": {
+    "name": "Кроссовки — Navy Gum Sole Skate Sneakers",
+    "q_name": "Кроссовки — Navy Gum Sole Skate Sneakers",
+    "q_saved": "Navy Gum Sole Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/25 Navy Gum Sole Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c561c84b7ba1": {
+    "name": "Кроссовки — Navy Red Stripe Suede Sneakers",
+    "q_name": "Кроссовки — Navy Red Stripe Suede Sneakers",
+    "q_saved": "Adidas Navy Red Stripe Suede Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/10 Adidas Navy Red Stripe Suede Sneakers — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d24407308563": {
+    "name": "Кроссовки — Navy White Low Skate Sneakers",
+    "q_name": "Кроссовки — Navy White Low Skate Sneakers",
+    "q_saved": "Navy White Low Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/16 Navy White Low Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f35e9c620723": {
+    "name": "Кроссовки — Orange White Graphic Stripe Sneakers",
+    "q_name": "Кроссовки — Orange White Graphic Stripe Sneakers",
+    "q_saved": "Orange White Graphic Stripe Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/22 Orange White Graphic Stripe Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4d629cea5c98": {
+    "name": "Кроссовки — Red Canvas High Top Sneakers",
+    "q_name": "Кроссовки — Red Canvas High Top Sneakers",
+    "q_saved": "Red Canvas High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/24 Red Canvas High Top Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c5e540add71b": {
+    "name": "Кроссовки — Red White Low Suede Sneakers",
+    "q_name": "Кроссовки — Red White Low Suede Sneakers",
+    "q_saved": "Red White Low Suede Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/39 Red White Low Suede Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3e89240ac968": {
+    "name": "Кроссовки — Sta Olive Star Sneakers",
+    "q_name": "Кроссовки — Sta Olive Star Sneakers",
+    "q_saved": "Bape Sta Olive Star Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/05 Bape Sta Olive Star Sneakers — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0d9c35066b9b": {
+    "name": "Кроссовки — Turquoise Silver Mesh Running Sneakers",
+    "q_name": "Кроссовки — Turquoise Silver Mesh Running Sneakers",
+    "q_saved": "Turquoise Silver Mesh Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/20 Turquoise Silver Mesh Running Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f68174e551c2": {
+    "name": "Кроссовки — White Black Swoosh High Top Sneakers",
+    "q_name": "Кроссовки — White Black Swoosh High Top Sneakers",
+    "q_saved": "White Black Swoosh High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/27 White Black Swoosh High Top Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2fc291430c0b": {
+    "name": "Кроссовки — White Blue Chunky Sneakers",
+    "q_name": "Кроссовки — White Blue Chunky Sneakers",
+    "q_saved": "Aelfric Eden White Blue Chunky Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/03 Aelfric Eden White Blue Chunky Sneakers — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b57b4bb76dbd": {
+    "name": "Кроссовки — White Burgundy Low Sneakers",
+    "q_name": "Кроссовки — White Burgundy Low Sneakers",
+    "q_saved": "White Burgundy Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/30 White Burgundy Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bf3cc39ba790": {
+    "name": "Кроссовки — White Burgundy Star Low Sneakers",
+    "q_name": "Кроссовки — White Burgundy Star Low Sneakers",
+    "q_saved": "White Burgundy Star Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/32 White Burgundy Star Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "eadd01c133c1": {
+    "name": "Кроссовки — White Grey Chunky Skate Sneakers",
+    "q_name": "Кроссовки — White Grey Chunky Skate Sneakers",
+    "q_saved": "White Grey Chunky Skate Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/13 White Grey Chunky Skate Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2ac59f4799e7": {
+    "name": "Кроссовки — White Grey Rope Lace Chunky Sneakers",
+    "q_name": "Кроссовки — White Grey Rope Lace Chunky Sneakers",
+    "q_saved": "White Grey Rope Lace Chunky Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/40 White Grey Rope Lace Chunky Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f974e750c00a": {
+    "name": "Кроссовки — White Gum Sole Low Sneakers",
+    "q_name": "Кроссовки — White Gum Sole Low Sneakers",
+    "q_saved": "White Gum Sole Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/29 White Gum Sole Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ece9baa36ac4": {
+    "name": "Кроссовки — White Red High Top Sneakers",
+    "q_name": "Кроссовки — White Red High Top Sneakers",
+    "q_saved": "White Red High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/31 White Red High Top Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "168c0da143ed": {
+    "name": "Кроссовки — White Red Striped Low Sneakers",
+    "q_name": "Кроссовки — White Red Striped Low Sneakers",
+    "q_saved": "White Red Striped Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/33 White Red Striped Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "156e4274e644": {
+    "name": "Кроссовки — Yellow Black Stripe Low Sneakers",
+    "q_name": "Кроссовки — Yellow Black Stripe Low Sneakers",
+    "q_saved": "Yellow Black Stripe Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/07 Yellow Black Stripe Low Sneakers.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fc0dde211577": {
+    "name": "Обувь — Corsair Grey Burgundy",
+    "q_name": "Обувь — Corsair Grey Burgundy",
+    "q_saved": "Onitsuka Tiger Corsair Grey Burgundy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/04 Onitsuka Tiger Corsair Grey Burgundy — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2945d4d7e4e1": {
+    "name": "Обувь — Half Cab Burgundy",
+    "q_name": "Обувь — Half Cab Burgundy",
+    "q_saved": "Vans Half Cab Burgundy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/01 Vans Half Cab Burgundy — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9eee2aa96c48": {
+    "name": "Обувь — Munchen Red Suede",
+    "q_name": "Обувь — Munchen Red Suede",
+    "q_saved": "Adidas Munchen Red Suede",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/41 Adidas Munchen Red Suede — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "83a6a0c1b0a8": {
+    "name": "Обувь — Navy White Fat Lace Skate Shoes",
+    "q_name": "Обувь — Navy White Fat Lace Skate Shoes",
+    "q_saved": "Navy White Fat Lace Skate Shoes",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/15 Navy White Fat Lace Skate Shoes.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a2ca867b795b": {
+    "name": "Обувь — One Star Brown Canvas",
+    "q_name": "Обувь — One Star Brown Canvas",
+    "q_saved": "Converse One Star Brown Canvas",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/06 Converse One Star Brown Canvas — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "52316a77145a": {
+    "name": "Обувь — Samba Leopard Red",
+    "q_name": "Обувь — Samba Leopard Red",
+    "q_saved": "Adidas Samba Leopard Red",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/02 Adidas Samba Leopard Red — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b3e9b229dd0a": {
+    "name": "Обувь — Tokuten Black White",
+    "q_name": "Обувь — Tokuten Black White",
+    "q_saved": "Onitsuka Tiger Tokuten Black White",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Обувь/09 Onitsuka Tiger Tokuten Black White — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
   "a35aa1fb0a5c": {
     "name": "Головной убор — x True Religion Gore-Tex Trooper Denim FW22",
     "q_name": "Головной убор — x True Religion Gore-Tex Trooper Denim FW22",
@@ -9015,6 +12741,972 @@
     "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
+  "9af622ed24e3": {
+    "name": "Кепка — Black Graphic Mesh Trucker Cap",
+    "q_name": "Кепка — Black Graphic Mesh Trucker Cap",
+    "q_saved": "Black Graphic Mesh Trucker Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/38 Black Graphic Mesh Trucker Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6dd9ceae41b8": {
+    "name": "Кепка — Black LA Embroidered Fitted Cap",
+    "q_name": "Кепка — Black LA Embroidered Fitted Cap",
+    "q_saved": "Black LA Embroidered Fitted Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/40 Black LA Embroidered Fitted Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f61c2d2fac6e": {
+    "name": "Кепка — Black White NY Logo Fitted Cap",
+    "q_name": "Кепка — Black White NY Logo Fitted Cap",
+    "q_saved": "Black White NY Logo Fitted Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/39 Black White NY Logo Fitted Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "068d13aca9d1": {
+    "name": "Кепка — Blue Grey USA Patch Baseball Cap",
+    "q_name": "Кепка — Blue Grey USA Patch Baseball Cap",
+    "q_saved": "Blue Grey USA Patch Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/23 Blue Grey USA Patch Baseball Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "13416ef50428": {
+    "name": "Кепка — Burgundy Tartan Embroidered Brim Cap",
+    "q_name": "Кепка — Burgundy Tartan Embroidered Brim Cap",
+    "q_saved": "Burgundy Tartan Embroidered Brim Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/22 Burgundy Tartan Embroidered Brim Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1f36d1aa2817": {
+    "name": "Кепка — Grey Stockholm Embroidered Baseball Cap",
+    "q_name": "Кепка — Grey Stockholm Embroidered Baseball Cap",
+    "q_saved": "Grey Stockholm Embroidered Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/37 Grey Stockholm Embroidered Baseball Cap.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c3c42ebc7bce": {
+    "name": "Шапка — Black Blue Gorillaz Logo Beanie",
+    "q_name": "Шапка — Black Blue Gorillaz Logo Beanie",
+    "q_saved": "Black Blue Gorillaz Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/33 Black Blue Gorillaz Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "be19b3090fdc": {
+    "name": "Шапка — Black Embroidered Face Beanie",
+    "q_name": "Шапка — Black Embroidered Face Beanie",
+    "q_saved": "Black Embroidered Face Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/08 Black Embroidered Face Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8df3d8c12449": {
+    "name": "Шапка — Black Green DC Logo Beanie",
+    "q_name": "Шапка — Black Green DC Logo Beanie",
+    "q_saved": "Black Green DC Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/17 Black Green DC Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bb33a7f91d78": {
+    "name": "Шапка — Black Grey Striped DC Logo Beanie",
+    "q_name": "Шапка — Black Grey Striped DC Logo Beanie",
+    "q_saved": "Black Grey Striped DC Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/06 Black Grey Striped DC Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0dbecf0a1dfb": {
+    "name": "Шапка — Black Logo Beanie",
+    "q_name": "Шапка — Black Logo Beanie",
+    "q_saved": "Puma Black Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/13 Puma Black Logo Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cfc598bc37cf": {
+    "name": "Шапка — Black Oval Logo Beanie",
+    "q_name": "Шапка — Black Oval Logo Beanie",
+    "q_saved": "Black Oval Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/01 Black Oval Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "521aaa7a8788": {
+    "name": "Шапка — Black Patagonia Logo Beanie",
+    "q_name": "Шапка — Black Patagonia Logo Beanie",
+    "q_saved": "Black Patagonia Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/18 Black Patagonia Logo Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b8ced3652914": {
+    "name": "Шапка — Black Red Flame Embroidered Beanie",
+    "q_name": "Шапка — Black Red Flame Embroidered Beanie",
+    "q_saved": "Black Red Flame Embroidered Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/32 Black Red Flame Embroidered Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "39f8aecafba6": {
+    "name": "Шапка — Black Script Logo Beanie",
+    "q_name": "Шапка — Black Script Logo Beanie",
+    "q_saved": "Black Script Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/03 Black Script Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d09c41da6f20": {
+    "name": "Шапка — Black Small Bird Logo Beanie",
+    "q_name": "Шапка — Black Small Bird Logo Beanie",
+    "q_saved": "Black Small Bird Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/41 Black Small Bird Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0805aebd8151": {
+    "name": "Шапка — Black Star Graphic Beanie",
+    "q_name": "Шапка — Black Star Graphic Beanie",
+    "q_saved": "Black Star Graphic Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/07 Black Star Graphic Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0bc74faa5525": {
+    "name": "Шапка — Black White DC Logo Beanie",
+    "q_name": "Шапка — Black White DC Logo Beanie",
+    "q_saved": "Black White DC Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/30 Black White DC Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e11bcd0f34b3": {
+    "name": "Шапка — Black White NY Logo Beanie",
+    "q_name": "Шапка — Black White NY Logo Beanie",
+    "q_saved": "Black White NY Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/20 Black White NY Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "330b17c9bc1b": {
+    "name": "Шапка — Black White Stussy Logo Beanie",
+    "q_name": "Шапка — Black White Stussy Logo Beanie",
+    "q_saved": "Black White Stussy Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/36 Black White Stussy Logo Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90cf4ccb1a8c": {
+    "name": "Шапка — Blue Skeletal Bird Graphic Beanie",
+    "q_name": "Шапка — Blue Skeletal Bird Graphic Beanie",
+    "q_saved": "Blue Skeletal Bird Graphic Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/34 Blue Skeletal Bird Graphic Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4c709f0437fb": {
+    "name": "Шапка — Brown Star Beanie",
+    "q_name": "Шапка — Brown Star Beanie",
+    "q_saved": "Hollister Brown Star Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/11 Hollister Brown Star Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ef5fa46fa6f2": {
+    "name": "Шапка — Brown White Skull Beanie",
+    "q_name": "Шапка — Brown White Skull Beanie",
+    "q_saved": "Brown White Skull Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/28 Brown White Skull Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "61bd6fa8853d": {
+    "name": "Шапка — Camo Orange NY Logo Beanie",
+    "q_name": "Шапка — Camo Orange NY Logo Beanie",
+    "q_saved": "Camo Orange NY Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/04 Camo Orange NY Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b2e0c4c6f679": {
+    "name": "Шапка — Cash Only Gear Cream Beanie",
+    "q_name": "Шапка — Cash Only Gear Cream Beanie",
+    "q_saved": "Cash Only Gear Cream Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/05 Cash Only Gear Cream Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "60c2e37daa47": {
+    "name": "Шапка — Colorblock Red Symbol Knit Beanie",
+    "q_name": "Шапка — Colorblock Red Symbol Knit Beanie",
+    "q_saved": "Colorblock Red Symbol Knit Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/35 Colorblock Red Symbol Knit Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "00f2edb139f7": {
+    "name": "Шапка — Cream Arte Logo Beanie",
+    "q_name": "Шапка — Cream Arte Logo Beanie",
+    "q_saved": "Cream Arte Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/10 Cream Arte Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "62c9a36511a4": {
+    "name": "Шапка — Cream Northeast Collegiate Patch Beanie",
+    "q_name": "Шапка — Cream Northeast Collegiate Patch Beanie",
+    "q_saved": "Cream Northeast Collegiate Patch Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/25 Cream Northeast Collegiate Patch Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8a2315eb1ff7": {
+    "name": "Шапка — Dark Grey Korn Logo Beanie",
+    "q_name": "Шапка — Dark Grey Korn Logo Beanie",
+    "q_saved": "Dark Grey Korn Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/31 Dark Grey Korn Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6a50c3eb345b": {
+    "name": "Шапка — Green New England Embroidered Beanie",
+    "q_name": "Шапка — Green New England Embroidered Beanie",
+    "q_saved": "Green New England Embroidered Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/24 Green New England Embroidered Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a6e92361fc94": {
+    "name": "Шапка — Green NY Patch Beanie",
+    "q_name": "Шапка — Green NY Patch Beanie",
+    "q_saved": "Ralph Lauren Green NY Patch Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/12 Ralph Lauren Green NY Patch Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "27fe16f60070": {
+    "name": "Шапка — Grey Red Letter Logo Beanie",
+    "q_name": "Шапка — Grey Red Letter Logo Beanie",
+    "q_saved": "Grey Red Letter Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/26 Grey Red Letter Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3db32aaf4e0f": {
+    "name": "Шапка — Jumpcat Black Beanie",
+    "q_name": "Шапка — Jumpcat Black Beanie",
+    "q_saved": "Puma Jumpcat Black Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/09 Puma Jumpcat Black Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "542bfb783849": {
+    "name": "Шапка — Navy Blue Logo Ribbed Beanie",
+    "q_name": "Шапка — Navy Blue Logo Ribbed Beanie",
+    "q_saved": "Navy Blue Logo Ribbed Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/16 Navy Blue Logo Ribbed Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b335e589d2a8": {
+    "name": "Шапка — Navy Goggle Lens Knit Beanie",
+    "q_name": "Шапка — Navy Goggle Lens Knit Beanie",
+    "q_saved": "Navy Goggle Lens Knit Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/19 Navy Goggle Lens Knit Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2245bb210c85": {
+    "name": "Шапка — Navy Horse Logo Ribbed Beanie",
+    "q_name": "Шапка — Navy Horse Logo Ribbed Beanie",
+    "q_saved": "Navy Horse Logo Ribbed Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/02 Navy Horse Logo Ribbed Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "69ce341681c5": {
+    "name": "Шапка — Navy Red Flame Logo Beanie",
+    "q_name": "Шапка — Navy Red Flame Logo Beanie",
+    "q_saved": "Navy Red Flame Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/14 Navy Red Flame Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "87768a4162b7": {
+    "name": "Шапка — Navy White Script Logo Beanie",
+    "q_name": "Шапка — Navy White Script Logo Beanie",
+    "q_saved": "Navy White Script Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/21 Navy White Script Logo Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "578c0e530d5f": {
+    "name": "Шапка — Orange Dragon Embroidered Knit Beanie",
+    "q_name": "Шапка — Orange Dragon Embroidered Knit Beanie",
+    "q_saved": "Orange Dragon Embroidered Knit Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/42 Orange Dragon Embroidered Knit Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4bf3174ea3d0": {
+    "name": "Шапка — Plain Green Slouch Beanie",
+    "q_name": "Шапка — Plain Green Slouch Beanie",
+    "q_saved": "Plain Green Slouch Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/15 Plain Green Slouch Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "15532600def2": {
+    "name": "Шапка — Teal Red Patagonia Logo Beanie",
+    "q_name": "Шапка — Teal Red Patagonia Logo Beanie",
+    "q_saved": "Teal Red Patagonia Logo Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/29 Teal Red Patagonia Logo Beanie — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "884e57214c4b": {
+    "name": "Шапка — Yellow Black Graphic Knit Beanie",
+    "q_name": "Шапка — Yellow Black Graphic Knit Beanie",
+    "q_saved": "Yellow Black Graphic Knit Beanie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Головные уборы/27 Yellow Black Graphic Knit Beanie.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
   "d5589f9cec0e": {
     "name": "Сумка — 1980s Megaspike DJ Messenger Bag",
     "q_name": "Сумка — 1980s Megaspike DJ Messenger Bag",
@@ -9405,6 +14097,397 @@
     "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
+  "26436c97ed61": {
+    "name": "Сумка — Black Beige Trefoil Crossbody Bag",
+    "q_name": "Сумка — Black Beige Trefoil Crossbody Bag",
+    "q_saved": "Black Beige Trefoil Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/19 Black Beige Trefoil Crossbody Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2ef07ebfb605": {
+    "name": "Сумка — Black Flap Messenger Bag",
+    "q_name": "Сумка — Black Flap Messenger Bag",
+    "q_saved": "Black Flap Messenger Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/06 Black Flap Messenger Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90ddd9a226b3": {
+    "name": "Сумка — Black Folded Wallet",
+    "q_name": "Сумка — Black Folded Wallet",
+    "q_saved": "Black Folded Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/29 Black Folded Wallet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0becfeceffa4": {
+    "name": "Сумка — Black Gothic Cross Messenger Bag",
+    "q_name": "Сумка — Black Gothic Cross Messenger Bag",
+    "q_saved": "Black Gothic Cross Messenger Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/14 Black Gothic Cross Messenger Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c7894a049350": {
+    "name": "Сумка — Black Monogram Small Crossbody Bag",
+    "q_name": "Сумка — Black Monogram Small Crossbody Bag",
+    "q_saved": "Black Monogram Small Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/09 Black Monogram Small Crossbody Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cab6dc6f2ccf": {
+    "name": "Сумка — Black North Face Crossbody Bag",
+    "q_name": "Сумка — Black North Face Crossbody Bag",
+    "q_saved": "Black North Face Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/16 Black North Face Crossbody Bag — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2d64d5a796a0": {
+    "name": "Сумка — Black North Face Duffle Bag",
+    "q_name": "Сумка — Black North Face Duffle Bag",
+    "q_saved": "Black North Face Duffle Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/23 Black North Face Duffle Bag — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6a9c2e1d7eff": {
+    "name": "Сумка — Black Orb Logo Patterned Wallet",
+    "q_name": "Сумка — Black Orb Logo Patterned Wallet",
+    "q_saved": "Black Orb Logo Patterned Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/25 Black Orb Logo Patterned Wallet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8aaa297660d2": {
+    "name": "Сумка — Black Oval D Logo Wallet",
+    "q_name": "Сумка — Black Oval D Logo Wallet",
+    "q_saved": "Black Oval D Logo Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/30 Black Oval D Logo Wallet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0e57d2b549c9": {
+    "name": "Сумка — Black Square Patch Crossbody Bag",
+    "q_name": "Сумка — Black Square Patch Crossbody Bag",
+    "q_saved": "Black Square Patch Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/15 Black Square Patch Crossbody Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b96f52ebefc1": {
+    "name": "Сумка — Black Trefoil Logo Crossbody Bag",
+    "q_name": "Сумка — Black Trefoil Logo Crossbody Bag",
+    "q_saved": "Black Trefoil Logo Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/18 Black Trefoil Logo Crossbody Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b6d5f201d46e": {
+    "name": "Сумка — Burgundy Gold Orb Logo Wallet",
+    "q_name": "Сумка — Burgundy Gold Orb Logo Wallet",
+    "q_saved": "Burgundy Gold Orb Logo Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/28 Burgundy Gold Orb Logo Wallet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6b33d74b911f": {
+    "name": "Сумка — Cream Orange Waist Bag",
+    "q_name": "Сумка — Cream Orange Waist Bag",
+    "q_saved": "Cream Orange Waist Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/21 Cream Orange Waist Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aceca2f3bda8": {
+    "name": "Сумка — Stussy Black Canvas Wallet",
+    "q_name": "Сумка — Stussy Black Canvas Wallet",
+    "q_saved": "Stussy Black Canvas Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/08 Stussy Black Canvas Wallet — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "877844d6e944": {
+    "name": "Сумка — Stussy Black Crossbody Bag",
+    "q_name": "Сумка — Stussy Black Crossbody Bag",
+    "q_saved": "Stussy Black Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/10 Stussy Black Crossbody Bag — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "af537c4741ad": {
+    "name": "Сумка — White Trefoil Crossbody Bag",
+    "q_name": "Сумка — White Trefoil Crossbody Bag",
+    "q_saved": "White Trefoil Crossbody Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/20 White Trefoil Crossbody Bag.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "972aba60184b": {
+    "name": "Сумка — White Waist Bag",
+    "q_name": "Сумка — White Waist Bag",
+    "q_saved": "Adidas White Waist Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/01 Adidas White Waist Bag — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
   "5e78da4820c4": {
     "name": "Очки — Gothic Spiked Wraparound Sunglasses",
     "q_name": "Очки — Gothic Spiked Wraparound Sunglasses",
@@ -9429,6 +14512,75 @@
         "archive": "indie sleaze.zip",
         "path": "á¬ßÑßπáαδ/40 - Gothic Spiked Wraparound Sunglasses.jpg",
         "style": "indie"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8c2033c59bca": {
+    "name": "Очки — Orange Lens Futuristic Wrap Sunglasses",
+    "q_name": "Очки — Orange Lens Futuristic Wrap Sunglasses",
+    "q_saved": "Orange Lens Futuristic Wrap Sunglasses",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/32 Orange Lens Futuristic Wrap Sunglasses.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "734fc93b85c2": {
+    "name": "Очки — Silver Rectangular Clear Lens Glasses",
+    "q_name": "Очки — Silver Rectangular Clear Lens Glasses",
+    "q_saved": "Silver Rectangular Clear Lens Glasses",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/33 Silver Rectangular Clear Lens Glasses.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a99159c3f19f": {
+    "name": "Очки — Translucent Green Rectangular Glasses",
+    "q_name": "Очки — Translucent Green Rectangular Glasses",
+    "q_saved": "Translucent Green Rectangular Glasses",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/34 Translucent Green Rectangular Glasses.jpg",
+        "style": "streetwear"
       }
     ],
     "price_estimated": true,
@@ -9793,6 +14945,144 @@
     ],
     "price_estimated": true,
     "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1a32359a9ccd": {
+    "name": "Браслет — Silver Chain Bracelet",
+    "q_name": "Браслет — Silver Chain Bracelet",
+    "q_saved": "Diesel Silver Chain Bracelet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/02 Diesel Silver Chain Bracelet — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa6d0dc0aa10": {
+    "name": "Браслет — Silver Expandable Link Bracelet",
+    "q_name": "Браслет — Silver Expandable Link Bracelet",
+    "q_saved": "Silver Expandable Link Bracelet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/11 Silver Expandable Link Bracelet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1070f4c1c8b0": {
+    "name": "Браслет — Silver Oval Logo Chain Bracelet",
+    "q_name": "Браслет — Silver Oval Logo Chain Bracelet",
+    "q_saved": "Silver Oval Logo Chain Bracelet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/22 Silver Oval Logo Chain Bracelet.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "878d4bda4ce2": {
+    "name": "Колье — Silver Chain Mixed Charms Necklace",
+    "q_name": "Колье — Silver Chain Mixed Charms Necklace",
+    "q_saved": "Silver Chain Mixed Charms Necklace",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/07 Silver Chain Mixed Charms Necklace.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6cc4af83bd69": {
+    "name": "Колье — Silver Dog Tag Chain Necklace",
+    "q_name": "Колье — Silver Dog Tag Chain Necklace",
+    "q_saved": "Silver Dog Tag Chain Necklace",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/05 Silver Dog Tag Chain Necklace.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0108238b0816": {
+    "name": "Кольцо — Silver Eight Ball Signet Ring",
+    "q_name": "Кольцо — Silver Eight Ball Signet Ring",
+    "q_saved": "Silver Eight Ball Signet Ring",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/04 Silver Eight Ball Signet Ring.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   },
   "b1f5b601831a": {
@@ -10359,6 +15649,328 @@
         "archive": "indie sleaze.zip",
         "path": "á¬ßÑßπáαδ/41 - Bane Industries Spiked Collection Watch - »αÑñ»«½«ª¿ΓÑ½∞¡«.jpg",
         "style": "indie"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e174cf09f0d2": {
+    "name": "Аксессуары — Black Casio Digital Watch",
+    "q_name": "Аксессуары — Black Casio Digital Watch",
+    "q_saved": "Black Casio Digital Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/36 Black Casio Digital Watch — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cfcab4e778e2": {
+    "name": "Аксессуары — Black Compact Crossbody Pouch",
+    "q_name": "Аксессуары — Black Compact Crossbody Pouch",
+    "q_saved": "Black Compact Crossbody Pouch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/17 Black Compact Crossbody Pouch.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "533ea547113c": {
+    "name": "Аксессуары — Black Dior Logo Keychain",
+    "q_name": "Аксессуары — Black Dior Logo Keychain",
+    "q_saved": "Black Dior Logo Keychain",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/31 Black Dior Logo Keychain — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f7a8d4530d8f": {
+    "name": "Аксессуары — Black Gold Orb Dial Wristwatch",
+    "q_name": "Аксессуары — Black Gold Orb Dial Wristwatch",
+    "q_saved": "Black Gold Orb Dial Wristwatch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/27 Black Gold Orb Dial Wristwatch.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "625b66a4dc46": {
+    "name": "Аксессуары — Black Jansport Style Backpack",
+    "q_name": "Аксессуары — Black Jansport Style Backpack",
+    "q_saved": "Black Jansport Style Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/37 Black Jansport Style Backpack.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8b8c5ca1f5e9": {
+    "name": "Аксессуары — Black Marshall Over Ear Headphones",
+    "q_name": "Аксессуары — Black Marshall Over Ear Headphones",
+    "q_saved": "Black Marshall Over Ear Headphones",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/35 Black Marshall Over Ear Headphones — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fa52f339e0cf": {
+    "name": "Аксессуары — Black Orb Logo Card Holder",
+    "q_name": "Аксессуары — Black Orb Logo Card Holder",
+    "q_saved": "Black Orb Logo Card Holder",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/26 Black Orb Logo Card Holder.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5f0fa893770a": {
+    "name": "Аксессуары — Black Star Patch Backpack",
+    "q_name": "Аксессуары — Black Star Patch Backpack",
+    "q_saved": "Black Star Patch Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/38 Black Star Patch Backpack.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "070a4af4c1cd": {
+    "name": "Аксессуары — Black Trefoil Backpack",
+    "q_name": "Аксессуары — Black Trefoil Backpack",
+    "q_saved": "Black Trefoil Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/12 Black Trefoil Backpack.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "820446a6bd9f": {
+    "name": "Аксессуары — Gardner Black Backpack",
+    "q_name": "Аксессуары — Gardner Black Backpack",
+    "q_saved": "Carhartt WIP Gardner Black Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/03 Carhartt WIP Gardner Black Backpack — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7593c5327bd4": {
+    "name": "Аксессуары — Navy Brown Base Backpack",
+    "q_name": "Аксессуары — Navy Brown Base Backpack",
+    "q_saved": "Navy Brown Base Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/13 Navy Brown Base Backpack.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e7f9d28ca182": {
+    "name": "Аксессуары — Silver Bose Over Ear Headphones",
+    "q_name": "Аксессуары — Silver Bose Over Ear Headphones",
+    "q_saved": "Silver Bose Over Ear Headphones",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/40 Silver Bose Over Ear Headphones — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bad29635a3d9": {
+    "name": "Аксессуары — Silver Casio Digital Watch",
+    "q_name": "Аксессуары — Silver Casio Digital Watch",
+    "q_saved": "Silver Casio Digital Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/39 Silver Casio Digital Watch — возможный вариант.jpg",
+        "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4cd8c90c4dcc": {
+    "name": "Аксессуары — Silver Eight Ball Dice Charm Keychain",
+    "q_name": "Аксессуары — Silver Eight Ball Dice Charm Keychain",
+    "q_saved": "Silver Eight Ball Dice Charm Keychain",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "streetwear.zip"
+    ],
+    "style_labels": [
+      "Streetwear"
+    ],
+    "source_files": [
+      {
+        "archive": "streetwear.zip",
+        "path": "Аксессуары/24 Silver Eight Ball Dice Charm Keychain.jpg",
+        "style": "streetwear"
       }
     ],
     "price_estimated": true,

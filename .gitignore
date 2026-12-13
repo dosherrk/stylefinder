@@ -26,3 +26,6 @@ screenshots/
 app-native/build/
 app-native/keystore/
 *service*role*
+
+# Reproducible archive-import staging (never deploy or commit)
+catalog/import_staging/
