@@ -435,27 +435,28 @@ body.sheet-open{overflow:hidden}
 .brand-floater--right.is-visible{animation-name:brandFlyFromRight}
 @keyframes brandFlyFromLeft{0%{opacity:0;transform:translate3d(-110vw,0,0) rotate(-10deg) scale(.82)}70%{opacity:1;transform:translate3d(10px,0,0) rotate(2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
 @keyframes brandFlyFromRight{0%{opacity:0;transform:translate3d(110vw,0,0) rotate(10deg) scale(.82)}70%{opacity:1;transform:translate3d(-10px,0,0) rotate(-2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
-.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:38px;object-fit:contain;opacity:.92}
+.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:50px;object-fit:contain;opacity:.92}
 .brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
 .brand-floater .f-brand-logo--white{opacity:.86}
 .brand-floater .f-brand-logo--color{filter:none;opacity:1}
-.brand-floater-name{display:block;max-width:100%;font-size:10px;line-height:1.25;letter-spacing:.03em;color:#f4f1f6;text-align:center;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.brand-floater-name{display:block;max-width:100%;font-size:12px;line-height:1.2;letter-spacing:.03em;color:#f4f1f6;text-align:center;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .brand-floater-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:1359px){
   .brand-constellation{position:relative;top:auto;left:auto;width:calc(100% - 32px);height:auto;transform:none;max-width:1080px;margin:22px auto 4px}
-  .brand-constellation-list{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px}
-  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:min(100%,142px);min-height:36px;margin:0 auto;justify-self:center}
-  .brand-floater .f-brand-logo{max-height:32px}
+  .brand-constellation-list{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
+  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:min(100%,160px);min-height:42px;margin:0 auto;justify-self:center}
+  .brand-floater .f-brand-logo{max-height:40px}
 }
 @media(max-width:560px){
   .brand-constellation{width:calc(100% - 24px);margin:18px auto 4px}
   .brand-constellation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
-  .brand-floater{min-height:34px}
-  .brand-floater .f-brand-logo{max-height:28px}
-  .brand-floater-name{font-size:9px}
+  .brand-floater{min-height:38px}
+  .brand-floater .f-brand-logo{max-height:34px}
+  .brand-floater-name{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-floater,.brand-floater.is-visible{animation:none!important;visibility:visible;opacity:1;transform:none!important;will-change:auto}
+  .brand-floater,.brand-floater.is-visible{animation:none!important;transform:none!important;will-change:auto}
+  .brand-floater.is-visible{visibility:visible;opacity:1}
 }
 
 .f-name{font-size:13px;line-height:1.4;color:#f2f2f4;font-weight:400;margin-bottom:10px;flex:1}
@@ -2212,22 +2213,17 @@ window.CATALOG=CATALOG;
     var topInset=Math.max(150,Math.round(viewportHeight*.16));
     var bottomInset=Math.max(120,Math.round(viewportHeight*.13));
     var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
-    var baseWidth=Math.max(52,Math.min(142,Math.round(gutter*.44)));
-    var fractions=[.04,.70,.29,.88,.48,.96,.16,.59];
-    var sizes=[1,.9,1.08,.94,1.04,.88,1.06,.96];
+    var width=Math.max(64,Math.min(190,Math.round(gutter*.68)));
+    var edge=16;
     items.forEach(function(item,index){
-      var slot=Math.floor(index/2),fraction=fractions[slot%fractions.length];
-      var width=Math.max(48,Math.min(142,Math.round(baseWidth*sizes[slot%sizes.length])));
-      var edge=12,top=topInset+verticalSpace*((index+.5)/Math.max(1,items.length));
+      var top=topInset+verticalSpace*((index+.5)/Math.max(1,items.length));
       item.style.top=Math.round(top)+'px';
       item.style.width=width+'px';
       if(item.classList.contains('brand-floater--left')){
-        var maxLeft=Math.max(edge,leftGutter-width-edge);
-        item.style.left=Math.round(edge+Math.max(0,maxLeft-edge)*fraction)+'px';
+        item.style.left=edge+'px';
         item.style.right='auto';
       } else {
-        var maxRight=Math.max(edge,rightGutter-width-edge);
-        item.style.right=Math.round(edge+Math.max(0,maxRight-edge)*fraction)+'px';
+        item.style.right=edge+'px';
         item.style.left='auto';
       }
     });
@@ -2241,7 +2237,7 @@ window.CATALOG=CATALOG;
     list.innerHTML=brandFloaterListHtml(groups);
     var items=[].slice.call(list.querySelectorAll('.brand-floater'));
     brandFloaterLayout(items,wrap,layer);
-    var revealed=0,scheduled=false,layoutScheduled=false;
+    var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false;
     function revealThrough(count){
       var first=revealed;
       while(revealed<count){
@@ -2253,7 +2249,7 @@ window.CATALOG=CATALOG;
       }
     }
     function syncVisibility(){
-      if(scheduled) return;
+      if(!hasScrolled||scheduled) return;
       scheduled=true;
       window.requestAnimationFrame(function(){
         scheduled=false;
@@ -2264,6 +2260,12 @@ window.CATALOG=CATALOG;
         revealThrough(Math.max(revealed,count));
       });
     }
+    function handleScroll(){
+      var scrollTop=Number(window.scrollY||window.pageYOffset||0);
+      if(scrollTop<=0) return;
+      hasScrolled=true;
+      syncVisibility();
+    }
     function scheduleLayout(){
       if(layoutScheduled) return;
       layoutScheduled=true;
@@ -2273,13 +2275,12 @@ window.CATALOG=CATALOG;
         syncVisibility();
       });
     }
-    window.addEventListener('scroll',syncVisibility,{passive:true});
+    window.addEventListener('scroll',handleScroll,{passive:true});
     window.addEventListener('resize',scheduleLayout,{passive:true});
     if('ResizeObserver' in window){
       var observer=new ResizeObserver(scheduleLayout);
       observer.observe(wrap);
     }
-    syncVisibility();
   })();
   </script>
 

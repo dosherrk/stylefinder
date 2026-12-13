@@ -221,18 +221,28 @@ function testWebBuild(file, label) {
     && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
     && /@keyframes brandFlyFromLeft/.test(brandCssBlock[0])
     && /@keyframes brandFlyFromRight/.test(brandCssBlock[0])
-    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;visibility:visible;opacity:1/.test(brandCssBlock[0])
+    && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
     `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
-  assert(/addEventListener\('scroll',syncVisibility/.test(html)
+  const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
+  assert(/addEventListener\('scroll',handleScroll/.test(html)
+    && /var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
+    && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
+    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop<=0\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
+    && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
     && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
     && /var pageHeight=wrap\.offsetHeight\|\|wrap\.scrollHeight/.test(html)
+    && /var width=Math\.max\(64,Math\.min\(190,Math\.round\(gutter\*\.68\)\)\)/.test(html)
+    && /var edge=16;/.test(html)
+    && /item\.style\.left=edge\+'px'/.test(html)
+    && /item\.style\.right=edge\+'px'/.test(html)
     && /brandFloaterVisibleCount\(topPositions,line\)/.test(html)
     && /item\.getBoundingClientRect\(\)\.top/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: individual page-anchored marks are not progressively revealed as the visitor scrolls`);
+    `${label}: enlarged marks should align in straight side columns and reveal progressively only after scrolling starts`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
