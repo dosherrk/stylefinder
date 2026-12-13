@@ -234,13 +234,13 @@ function testWebBuild(file, label) {
     `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
   const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
   assert(/addEventListener\('scroll',handleScroll/.test(html)
-    && /var revealed=0,revealTarget=0,revealTimer=null,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
+    && /var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
     && /function revealPair\(\)\{\s*for\(var pairIndex=0;pairIndex<2&&revealed<items\.length;pairIndex\+\+\)\{\s*var item=items\[revealed\];[\s\S]*?item\.classList\.add\('is-visible'\);[\s\S]*?item\.setAttribute\('aria-hidden','false'\);[\s\S]*?revealed\+\+;\s*\}\s*\}/.test(html)
-    && /while\(revealed<revealTarget\) revealPair\(\)/.test(html)
-    && /function revealNext\(\)\{[\s\S]*?revealPair\(\);[\s\S]*?revealTimer=window\.setTimeout\(revealNext,850\)/.test(html)
-    && /revealThrough\(Math\.max\(revealed,count\),reduced\)/.test(html)
+    && /function revealThrough\(count\)\{\s*var target=Math\.max\(revealed,Math\.max\(0,Math\.min\(items\.length,Number\(count\)\|\|0\)\)\);\s*while\(revealed<target\) revealPair\(\);\s*\}/.test(html)
+    && !/revealTimer|scrollStartThreshold|setTimeout\(revealNext,850\)/.test(html)
+    && /var count=reduced\?items\.length:brandFloaterVisibleCount\(topPositions,line\);\s*revealThrough\(count\)/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
-    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*var scrollStartThreshold=Math\.max\(240,Math\.round\(\(window\.innerHeight\|\|720\)\*\.38\)\);\s*if\(scrollTop<scrollStartThreshold\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
+    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop<=0\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
     && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
     && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
@@ -259,7 +259,7 @@ function testWebBuild(file, label) {
     && /item\.getBoundingClientRect\(\)\.top/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: enlarged marks should be centered and spread across the shared side-gutter grid rows with delayed reveal`);
+    `${label}: paired marks should appear in sync with the user-scrolled rows across both side gutters`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
