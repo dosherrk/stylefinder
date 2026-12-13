@@ -1,35 +1,4462 @@
 {
- "Лонгслив COS Ribbed Slim": {
-  "ok": true,
-  "pid": "cc6d08f0a899",
-  "score": 9.7,
-  "title": "SLIM RIBBED COTTON LONG-SLEEVED HENLEY T-SHIRT - BROWN | COS US"
- },
- "Водолазка Uniqlo Soft Touch": {
-  "ok": true,
-  "pid": "7d67a7a025aa",
-  "score": 9.7,
-  "title": "Men's Soft Touch Turtleneck Long Sleeve T-Shirt | UNIQLO VN"
- },
- "Свитер Club Monaco Merino": {
-  "ok": false
- },
- "Брюки Uniqlo Smart Ankle": {
-  "ok": true,
-  "pid": "60523fb4ca05",
-  "score": 9.7,
-  "title": "Women's Smart Brushed Herringbone Ankle Length Trousers | UNIQLO PL"
- },
- "Брюки Massimo Dutti Slim Wool": {
-  "ok": true,
-  "pid": "f39710f60899",
-  "score": 8.17,
-  "title": "Men's Slim-fit trousers - Massimo Dutti"
- },
- "Лоферы G.H. Bass Larson": {
-  "ok": true,
-  "pid": "9791507ab714",
-  "score": 6.71,
-  "title": "Мужские лоферы G.H.Bass & Co. Larson Weejuns Penny Loafers Tan Brown Rubber Sole - the ..."
- }
+  "Верх — Black Asymmetric Button Blazer": {
+    "pid": "4c3e2d7919fc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Верх — No Religion Higher Than Truth CC graphic distressed raglan": {
+    "pid": "c6dde7b2aebd",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Dark grey portrait and text print long sleeve": {
+    "pid": "514a8ddadcbd",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Enfants Riches Deprimes Dog Fight long sleeve": {
+    "pid": "1b336601e356",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — face print sheer long sleeve": {
+    "pid": "faa57e4793fd",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Here There Union Jack red ribbon white long sleeve": {
+    "pid": "ba1d5c59a1a0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Papa mne tebya ne khvataet white long sleeve": {
+    "pid": "7ba93d2b2edb",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — photographic print raglan long sleeve": {
+    "pid": "596d60bdb561",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Post Soviet Nostalgia distressed mauve long sleeve": {
+    "pid": "3b535b6e0d37",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — rust print beige long sleeve": {
+    "pid": "92415ac4a153",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — split logo white long sleeve": {
+    "pid": "44100024e590",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Рубашка — Artisanal ink splatter white shirt": {
+    "pid": "166eefa496c7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Рубашка — lipstick kiss print white shirt": {
+    "pid": "46979ceeaca1",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Enfants Riches Deprimes ERD red graphic grey sweatshirt": {
+    "pid": "bb3efeef4a17",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Monsieur Sports red logo sweatshirt": {
+    "pid": "c51ce86234b5",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — number 18 logo black sweatshirt": {
+    "pid": "5b6dbd1bf494",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Sports cream navy logo sweatshirt": {
+    "pid": "09607accb3f4",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Blur yellow logo navy tee": {
+    "pid": "c9792ad82d46",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Convulsive Sever i Toska distressed burgundy tee": {
+    "pid": "ba62b4de93cc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Deftones White Pony graphic white tee": {
+    "pid": "1ab9b8a0aa52",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Enfants Riches Deprimes logo ringer tee": {
+    "pid": "f8bb57f85a0b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — green apple arrow black tee": {
+    "pid": "3f6b6e67b7dc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — LGB Le Grand Bleu fingerprint white tee": {
+    "pid": "49f71a8d1690",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — LGB Le Grand Bleu plaid back cross white tee": {
+    "pid": "57b6a91c66f3",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — logo grey tee": {
+    "pid": "0302dafeffbc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Lost in Translation reverse camo yellow promo style tee": {
+    "pid": "4636bc03998c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Molly blue arches graphic white tee": {
+    "pid": "92db68031fb8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — My Bloody Valentine graphic black tee": {
+    "pid": "b1cc3b16564b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — number 6 logo black tee": {
+    "pid": "91eb01a0479c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Play CDG logo white tee": {
+    "pid": "235180120ca5",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Sex Pistols God Save the Queen graphic tee": {
+    "pid": "a57ff6575023",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Smoking Harms Your Health black tee": {
+    "pid": "848f1b62b651",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Smoking Kills Marlboro graphic black tee": {
+    "pid": "4d5dc72f4ac7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Vuota Christmas Tragedy tee": {
+    "pid": "95aedbec29ef",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Walterix SBD Schastlivye Bednye Deti white tee": {
+    "pid": "5f636f41671f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Weallrot twin rabbits distressed beige tee": {
+    "pid": "c9a8f12e85a0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Anhedonia graphic grey hoodie": {
+    "pid": "341555671fac",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Army Veteran distressed grey zip hoodie": {
+    "pid": "bcd8178b186c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Black Fur Hooded Long Parka": {
+    "pid": "13b96e89cbb6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Black Grey Striped Fur Hood Hoodie": {
+    "pid": "00d8cb2bbed9",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Black Red Lining Fur Hooded Puffer": {
+    "pid": "41ca41e103b4",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Bloody Hills photo print black hoodie": {
+    "pid": "c9b59c14ecb5",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Convulsive Ploshchad distressed burgundy zip hoodie": {
+    "pid": "4c0c6732ba70",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Cream Fur Hooded Puffer": {
+    "pid": "690e848d20ec",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Dsquared2 Fur Hooded Puffer": {
+    "pid": "4a81ad167255",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Enfants Riches Deprimes logo distressed beige hoodie": {
+    "pid": "7e74ce8080aa",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — ERD graphic grey hoodie": {
+    "pid": "50741bc2eb87",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — football crest white zip hoodie": {
+    "pid": "518e9bb9a95f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Fur Hooded Parka": {
+    "pid": "24e01e2b45e0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Fur Hooded Puffer": {
+    "pid": "68b0047bf26b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Gallery Dept paint splatter grey hoodie": {
+    "pid": "2c33481c3899",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Gosha Rubchinskiy grey tartan panel zip hoodie": {
+    "pid": "90758c23abfe",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Grey USA Flag Lining Fur Hooded Puffer": {
+    "pid": "97c218a80088",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Hell System red cross grey zip hoodie": {
+    "pid": "6931e44401aa",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Midas Hooded Puffer": {
+    "pid": "ae94d59a35c2",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Mimood girl sign black hoodie": {
+    "pid": "373d0f02f4aa",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — MM6 Maison Margiela logo grey hoodie": {
+    "pid": "62e395e76ebf",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Ralph Lauren Balenciaga France 22 style zip hoodie": {
+    "pid": "478f2cef55a1",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Rated R Projects Vampire pullover red hoodie": {
+    "pid": "b21a0b316a2f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Red cross distressed grey pullover hoodie": {
+    "pid": "f984c0c28349",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Red Fur Trimmed Hooded Puffer": {
+    "pid": "69aeffd819e3",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Худи — S7 SS 2026 heavy zip hoodie black": {
+    "pid": "b56218369055",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Black Fur Hood Buckle Cropped Puffer": {
+    "pid": "3a66b5704e0f",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Black Gothic Asymmetric Lace Up Blazer": {
+    "pid": "7b56e34bed30",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Black Leather Structured Shoulder Blazer": {
+    "pid": "9b9b7908d340",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Black Tailored Gothic Chain Blazer": {
+    "pid": "03082153d032",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Jean Charles de Castelbajac FW2007 Fashion Is Totally Addictive": {
+    "pid": "6fd73c62221e",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Anna Sui White Logo Long Sleeve": {
+    "pid": "c119c14c4373",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Billionaire White Velour Logo Long Sleeve": {
+    "pid": "6b419a9e1d12",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Black Abstract Graphic Long Sleeve": {
+    "pid": "04d3bff20b22",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Black End Of The Era Graphic Long Sleeve": {
+    "pid": "70312121875f",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Black Red Graphic Raglan Long Sleeve": {
+    "pid": "2a85c9b37228",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Cream Distressed Asymmetric Draped Long Sleeve": {
+    "pid": "f119a94d8c25",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — FANTASTION Visual Kei Dragon Graphic Long Sleeve": {
+    "pid": "a48685b958db",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Grey Evil Script Long Sleeve": {
+    "pid": "4bae163988c5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Grey Long Sleeve Red Lips Graphic": {
+    "pid": "e7aa1fe135db",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Grey The Prayer Graphic Long Sleeve": {
+    "pid": "6556c3619237",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — HASLAN Long Sleeve": {
+    "pid": "6a02a995e288",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Hysteric Glamour Cream Graphic Long Sleeve": {
+    "pid": "36c2b3978172",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — IKKS Black Graphic Long Sleeve": {
+    "pid": "cdb5570f8add",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — White Distressed Lace Up Long Sleeve": {
+    "pid": "c3f0e32c7e8a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — White Ornamental Cross Graphic Long Sleeve": {
+    "pid": "e2b064f013c1",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — White Rhinestone Cross Long Sleeve": {
+    "pid": "5149a8393726",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — White Ribbed Button Long Sleeve": {
+    "pid": "a869487a4ad8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — White Script Graphic Long Sleeve": {
+    "pid": "e776b60e395b",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Beige Addiction Slogan Tee": {
+    "pid": "6dba7896d230",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Brutality Logo Tee": {
+    "pid": "41a0ba8eea48",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Orb Distressed Graphic Tee": {
+    "pid": "98be82c3f8b9",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Safety Pin Graphic Tee": {
+    "pid": "4f83d4f40f53",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Blue Washed Text Graphic Tee": {
+    "pid": "b92e8a281352",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Convulsive Psychic Graphic Tee": {
+    "pid": "fd2214357edd",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Cream Here I Am Slogan Tee": {
+    "pid": "30153fcb4381",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Distressed Skeleton Print Tee": {
+    "pid": "7ee5abc9aac8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Dsquared2 Grey Distressed Logo Tee": {
+    "pid": "1e965a6fb912",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Graphic Tee": {
+    "pid": "74f9d2a5080f",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Grey Washed Oversized Tee": {
+    "pid": "7f365baf894a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — H&M Dragon Tattoo American Swedish Flag Tee": {
+    "pid": "d1afe7ace69d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Harley Davidson Pyramid Stud Muscle Tee 96125-15VW": {
+    "pid": "6317530e9267",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Hedi Slimane Black Striped Tee": {
+    "pid": "0e42dc46a239",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Hysteric Glamour Graphic Girl Black Tee": {
+    "pid": "831de230c29f",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Millennium Distressed Graphic Baby Tee": {
+    "pid": "8513efd286d5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — This Is My Favorite T Shirt": {
+    "pid": "acf3913e4e7e",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — White Distressed Lace Trim Baby Tee": {
+    "pid": "b846a1bd0c0b",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — White Distressed Skull Print Tee": {
+    "pid": "9c89db7ef41b",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — White Guitar Player Graphic Tee": {
+    "pid": "f55bfb686fa4",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — White Ornamental Cross Graphic Tee": {
+    "pid": "c61af2a4d3d8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Batwing Raver pants": {
+    "pid": "06b004e04501",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Black grey layered reconstructed cargo pants": {
+    "pid": "6c0a6e0fd77f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Delay by Win and Sons crash reconstructed flared pants": {
+    "pid": "2fa8d61b7723",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — handmade deadstock black flared pants": {
+    "pid": "9c0c97ef6968",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Irinestar layered distressed flared pants": {
+    "pid": "91d9864e73b8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Ninfa Cyborg purple black patchwork faux fur pants": {
+    "pid": "529b218dea96",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — pale grey wide leg pants graphic": {
+    "pid": "80669235c599",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Truckerstar black ruched flared pants": {
+    "pid": "a94a92ffeeed",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black flared jeans with side drawstrings": {
+    "pid": "1b7f34301682",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black grey asymmetric waistband baggy jeans": {
+    "pid": "7b07bed2c3ce",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black reconstructed horizontal seam flared jeans": {
+    "pid": "8dc91c8ed248",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black red distressed layered jeans with zippers": {
+    "pid": "f73f7e765974",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black washed contrast stitched straight jeans": {
+    "pid": "c27fb8551645",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black washed flared jeans metallic paint": {
+    "pid": "63cac3c3c39a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — black waxed lace up flared jeans": {
+    "pid": "d87bacab00b1",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black white marbled distressed jeans": {
+    "pid": "1feeea032f3c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black wide leg jeans scattered white text": {
+    "pid": "904c66036223",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black wide leg jeans white text print": {
+    "pid": "cae0780b995e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue faded distressed bootcut jeans": {
+    "pid": "877f48b2d0cb",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue oversized curved seam baggy jeans": {
+    "pid": "f6a72c3be540",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue washed contrast stitching bootcut jeans": {
+    "pid": "fc9563cb0ce4",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Dragon Fire Embroidered Wide Leg Jeans": {
+    "pid": "209239af81b8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — flared denim 01": {
+    "pid": "bc6d965ecc92",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Gray Patchwork Distressed Wide Leg Jeans": {
+    "pid": "020f143916b8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey black cargo panel flared jeans": {
+    "pid": "5c0c547a06e5",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Distressed Wide Leg Jeans Y2K": {
+    "pid": "7e48580683bd",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey washed raw hem flared jeans": {
+    "pid": "d02134847a26",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey washed wide leg jeans": {
+    "pid": "dd01faccf43f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Handmade Rust Cadet Denim Antiguo wide leg jeans": {
+    "pid": "396e8e06a581",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — lace up flared denim": {
+    "pid": "a63b2a7f6124",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Levis style upcycled blue white bleach flared jeans": {
+    "pid": "f9841cd79499",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — NONE lace up painted flare denim": {
+    "pid": "6762294c72c9",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Olive denim with navy knee panels wide leg jeans": {
+    "pid": "7d086979d0cc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — red black flared pants": {
+    "pid": "7ed37be6c204",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Red black painted flared jeans": {
+    "pid": "c3b6bf50b86a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Red Eared straight stacked denim": {
+    "pid": "9c8cf13feb37",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Reveuse 01 Distressed Jeans 3.1": {
+    "pid": "d56388608196",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — silver glitter waxed bootcut jeans": {
+    "pid": "36f67fc03e53",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Stitches1of1 Smokestack denim distressed jeans": {
+    "pid": "2564ed5fb33f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — straight fit washed blue jeans": {
+    "pid": "fc578709fe29",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — The Korean Fashion Leopard Print Wide Leg Jeans": {
+    "pid": "5a39ed0e416e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Wide Leg Distressed Patchwork Jeans": {
+    "pid": "385afba15218",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Y2K washed baggy distressed jeans": {
+    "pid": "dafe6db43458",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Спортивные брюки — Black double waistband distressed striped track pants": {
+    "pid": "6c0832a4b91d",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Спортивные брюки — Black snap side track pants": {
+    "pid": "fa1b1f971bc0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Mud Max customized by slashed_blade": {
+    "pid": "02fc956f3fc6",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Ash Fade Raw Hem Flare Jeans": {
+    "pid": "eacd824909e9",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — AW06 Cummerbund Jeans": {
+    "pid": "bf604bb59fc2",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Beige Distressed Denim": {
+    "pid": "244966d4a0f0",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Contrast Stitch Flared Jeans": {
+    "pid": "d4ab8bb7b59a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Distressed Coated Slim Jeans": {
+    "pid": "f8f2cf5fcba2",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Distressed Denim": {
+    "pid": "f7a7b5838759",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Distressed Patchwork Straight Jeans": {
+    "pid": "ac3c290d2402",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Low Rise Wide Flare Jeans": {
+    "pid": "7c27a154313d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Slim Distressed Denim Jeans": {
+    "pid": "c65395c7d7d9",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Slim Faded Denim Jeans": {
+    "pid": "877c5141c502",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Washed Flare Denim": {
+    "pid": "52165e5e91d5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Waxed Glitter Pleated Straight Jeans": {
+    "pid": "5e35836620a4",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Dark Wash Wide Flare Jeans": {
+    "pid": "17adc8e25095",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Distressed Bootcut Jeans": {
+    "pid": "e4a3b0bc95f1",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Faded Low Rise Flare Jeans": {
+    "pid": "c59865c00f91",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Faded Low Rise Flared Denim Jeans": {
+    "pid": "d78ce96f190c",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Faded Straight Jeans": {
+    "pid": "2fc74063128f",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Grey Side Lace Flare Jeans": {
+    "pid": "bd2f751e6dc6",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Wash Low Rise Bootcut Jeans": {
+    "pid": "7ba58fb42817",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Washed Whisker Flare Jeans": {
+    "pid": "b886b4ec6222",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Whiskered Flare Denim": {
+    "pid": "8c930868f8e5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Distressed Blue Jeans": {
+    "pid": "ed7da1185c16",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Dust Grey Denim Jeans": {
+    "pid": "7544e4deadfe",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Clawmark Flare Jeans": {
+    "pid": "cbc88b052e62",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Washed Baggy Rope Jeans": {
+    "pid": "5792a379d12c",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Blue Low Rise Bootcut Jeans": {
+    "pid": "5418928d4412",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Blue Paneled Flared Denim Jeans": {
+    "pid": "3352a5b76a69",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Distressed Straight Leg Jeans": {
+    "pid": "e87593e0cafc",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Faded Bootcut Jeans": {
+    "pid": "21e6ce835961",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Hedi Slimane Black Distressed Denim": {
+    "pid": "ec06be5eb835",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Hedi Slimane Blue Waxed Denim": {
+    "pid": "b5ed567f1cc3",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Hedi Slimane Grey Distressed Denim": {
+    "pid": "9212cbae84b0",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Hysteric Glamour Black Distressed Flared Jeans": {
+    "pid": "b942f38bac3d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Hysteric Glamour Damage Distressed Flare Denim": {
+    "pid": "b4fc1cc43feb",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Light Blue Faded Bootcut Jeans": {
+    "pid": "9c72fe7d3e64",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Light Wash Distressed Flare Jeans": {
+    "pid": "6fac53eccc3d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Lizard Patch Bootcut Denim": {
+    "pid": "34a6389eaeff",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Low Rise Flare Jeans": {
+    "pid": "2c23eb4406e3",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Olmar and Mirta Black Denim": {
+    "pid": "326b31561782",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Pinstripe Lace Up Jeans": {
+    "pid": "f30ca6aeb737",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Skull Sleeve Bomber Jacket": {
+    "pid": "a84bd837b78e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — White Fur Hooded Bomber Jacket": {
+    "pid": "8254d69a9205",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — x Ys Faux Fur WINDSTOPPER Hooded Bomber Red": {
+    "pid": "8d0a2d83ddb8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Beige Distressed Crossbody Pocket Jacket": {
+    "pid": "7115c49d401d",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Buckle Military Jacket": {
+    "pid": "fd82146c0c7c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Fur Collar Zip Jacket": {
+    "pid": "6dc157fc4dc0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Fur Hooded Jacket": {
+    "pid": "9ca5bdc97362",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Fur Hooded Multi Pocket Jacket": {
+    "pid": "d534012cdd22",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Fur Hooded Zip Biker Jacket": {
+    "pid": "9fd0f4252e29",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Horn Hood Buckle Jacket": {
+    "pid": "2b5b89c6cc27",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Military Button Jacket": {
+    "pid": "707b9a18950d",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Patchwork Toggle Jacket": {
+    "pid": "94b42b9d89e8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Spiked Shoulder Utility Jacket": {
+    "pid": "46dea430584d",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Burgundy Faux Fur Collar Biker Jacket": {
+    "pid": "862f1b502067",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Cream Fur Hooded Zip Jacket": {
+    "pid": "55310835ba2e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Distressed Grey Jacket Red Cross": {
+    "pid": "15835d66c93e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Multi Pocket Hooded Jacket": {
+    "pid": "c52495ddd123",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Olive Fur Hooded Jacket": {
+    "pid": "936d15e38520",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Purple Embroidered Toggle Jacket": {
+    "pid": "da7369c2975a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Red Label Hooded Jacket": {
+    "pid": "a7a4b970b246",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Red Multi Zip Hooded Jacket": {
+    "pid": "585662a68769",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Rivithead Gothic Cross Hardware Jacket": {
+    "pid": "ec6c1ed529e6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Security Multi Pocket Brown Fur Jacket": {
+    "pid": "b84043029d71",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Silver Hooded Jacket Burgundy Lining": {
+    "pid": "18aede2c07cf",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Takahiro Miyashita The Soloist AW21 Bondage Jacket": {
+    "pid": "319ccc1c0783",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Пальто — Mihara Yasuhiro AW03 Deconstructed Velvet Coat": {
+    "pid": "23366ad69fd7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Пуховик — Black Fur Hood Puffer Bomber": {
+    "pid": "ae175d70535b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Пуховик — Fur Hooded Puffer Bomber": {
+    "pid": "078b633b0dfc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Fur Hood Cropped Bomber Jacket": {
+    "pid": "d5b8e8224030",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Fur Hood Oversized Bomber Jacket": {
+    "pid": "b16977f3b70a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Hooded Cropped Bomber Jacket": {
+    "pid": "d84a9aa00fce",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Vintage Leather Bomber Jacket": {
+    "pid": "7a893a0d0bbb",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — VIRA Divine Structure Bomber Jacket": {
+    "pid": "62b2d90fc7af",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — 14th Addiction Cross Zip Leather Jacket": {
+    "pid": "457f2e5957e5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Balmain SS11 Black Leather Jacket": {
+    "pid": "f69ef776fc89",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Distressed Biker Zip Leather Jacket": {
+    "pid": "d0c2f93c9626",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Distressed Double Breasted Jacket": {
+    "pid": "3c275af69dda",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Distressed Leather Zip Jacket": {
+    "pid": "885d7dc68a5a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Gothic Buckle Strap Jacket": {
+    "pid": "a43bbe80bfc8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Gothic Lace Up Leather Jacket": {
+    "pid": "7d7a3c65f5b1",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Gothic Military Double Breasted Jacket": {
+    "pid": "073dd38564f4",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black High Collar Leather Biker Jacket": {
+    "pid": "d61784c67ec1",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black High Neck Button Cropped Jacket": {
+    "pid": "184fc2451863",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Hooded Cropped Leather Jacket": {
+    "pid": "cdf8ce519b7a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Leather Moto Pocket Jacket": {
+    "pid": "f8744f8215dc",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Military Braided Cropped Jacket": {
+    "pid": "8e63ae0e2604",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Military Double Breasted Cropped Jacket": {
+    "pid": "476df7752236",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Military Fitted Zip Jacket": {
+    "pid": "aa85cbcc9372",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Minimalist Leather Zip Jacket": {
+    "pid": "e5842deed2c6",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Contrast Sleeve Denim Jacket": {
+    "pid": "581572deabfd",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — DOLOR V2 Sheepskin Jacket — название исходника": {
+    "pid": "21966b51c906",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Ethereal Exist Schattenriss Jacket Crystal": {
+    "pid": "b1be405dd960",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Ethereal Exist Schattenriss Jacket Onyx": {
+    "pid": "d92a7197ffa4",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Grey Distressed Leather Zip Jacket — расстегнутая": {
+    "pid": "2b680f8ef74c",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Grey Distressed Leather Zip Jacket — спереди": {
+    "pid": "23048b138694",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — White Fur Hood Cropped Jacket": {
+    "pid": "3b538905baea",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — White Gothic Military Double Breasted Jacket": {
+    "pid": "8b8314421327",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Yasuyuki Ishii Hooded Jacket": {
+    "pid": "d4d608bcaa4d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Пальто — Black Double Breasted Hooded Coat": {
+    "pid": "0e98eaf68b45",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Пальто — Black Hooded Toggle Gothic Coat": {
+    "pid": "53382f1810f1",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Пуховик — Black Cropped Oversized Collar Puffer Jacket": {
+    "pid": "98aad6fa01e5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Пуховик — Black Fur Hood Buckle Puffer Jacket": {
+    "pid": "2bd26fb45ed8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Пуховик — White Hooded Zip Puffer Jacket": {
+    "pid": "bcf442ac3d15",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Alaska Low Padded Boots Black": {
+    "pid": "37d5d7c74723",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black boots red silhouette": {
+    "pid": "804f4a310bf0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black lace-up ankle boots": {
+    "pid": "278870117ae8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black lace-up boots cross detail": {
+    "pid": "da0a9c848aca",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black leather lace-up ankle boots": {
+    "pid": "d888ab449895",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — brown fur boots": {
+    "pid": "8cc374c26703",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Etherealexist Hellsteppa boots": {
+    "pid": "ae6c3775f98a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — x New Rock 75mm Ponyhair Platform Boots": {
+    "pid": "6a65424cac76",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — x New Rock leather platform boots": {
+    "pid": "27ac57696949",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Beige wedge sneakers": {
+    "pid": "3540d384f455",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black high-top sneakers cross detail": {
+    "pid": "ba8a810d982e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black leather high-top sneakers": {
+    "pid": "8cc1ed8700e3",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black leather low-top sneakers": {
+    "pid": "96cbc611b6e0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black padded high-top sneakers": {
+    "pid": "8e22202b0df6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — black red sneakers": {
+    "pid": "abea3c8986f6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — black skate sneakers": {
+    "pid": "eda9cfb11b33",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — black wedge sneakers": {
+    "pid": "11d641afa97c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black white chunky skate sneakers": {
+    "pid": "f5eb46e9f2a7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Distressed low-top sneakers": {
+    "pid": "46367ba3911c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Giuseppe Zanotti red high-top sneakers": {
+    "pid": "a24ea3a405f2",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Giuseppe Zanotti red strap high-top sneakers": {
+    "pid": "6f831b0f04d0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — grey skate sneakers": {
+    "pid": "cb1c033fb342",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Jack Purcell 6S900 sneakers": {
+    "pid": "1456ad7506da",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — low-top sneakers · Archive · 6f5e": {
+    "pid": "6f5e5a062afd",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — low-top sneakers · Archive · 7117": {
+    "pid": "71177f25d180",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Maison Martin Margiela Evolution white leather trainers": {
+    "pid": "b2932b9f5478",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Maison Mihara Yasuhiro black low-top sneakers": {
+    "pid": "225ec4606fd0",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Metallic green high-top sneakers": {
+    "pid": "bf11fe80a734",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Osiris black skate sneakers": {
+    "pid": "2e37ba87c67a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Paris denim sneakers": {
+    "pid": "5e86f9069fca",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Philipp Plein beige wedge sneakers": {
+    "pid": "90412a1e9daf",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Philipp Plein grey wedge sneakers": {
+    "pid": "5a4ad878aae4",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Philipp Plein shark high-top sneakers": {
+    "pid": "f24d99f5f46b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Replica paint splatter sneakers": {
+    "pid": "42e76303c4b5",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Track low trainers": {
+    "pid": "b730a368fbd9",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — White and black slip-on sneakers": {
+    "pid": "d6a53fd93f48",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — white leather high-top sneakers": {
+    "pid": "4c6a22ae7fff",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — White low-top sneakers": {
+    "pid": "5d9145c5cbb4",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — White zip high-top sneakers · Archive · 7032": {
+    "pid": "70327a92a906",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — White zip high-top sneakers · Archive · d559": {
+    "pid": "d5590c485fd6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — x Chrome Hearts high-top sneakers": {
+    "pid": "374461358397",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Zoo York black skate sneakers": {
+    "pid": "caf48d1abdbc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — black clogs with star laces": {
+    "pid": "7bbb83cbdcf2",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — DRKSHDW Pentagram Ramones": {
+    "pid": "bff91c878813",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — FW21 Gethsemane Carnelian Ramones": {
+    "pid": "b2116e50c1be",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — Megalace Geobasket": {
+    "pid": "077c144862e2",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — x Jeremy Scott ObyO JS Gorilla": {
+    "pid": "6f29fcfb5e39",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — 14th Addiction Black Ankle Boots": {
+    "pid": "9f8d3cbc47cd",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Back Zip Platform Ankle Boots": {
+    "pid": "fa7b0d37cc14",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Buckle Motorcycle Boots": {
+    "pid": "90d5e5be91fb",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Buckle Strap Tall Boots": {
+    "pid": "a65120baee30",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Chunky Lace Up Platform Boots": {
+    "pid": "85407b29d2d8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Chunky Multi Buckle Biker Boots": {
+    "pid": "8bd61a70e06a",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Distressed Layered Ankle Boots": {
+    "pid": "9425af4d6ac5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Double Buckle Slouch Boots": {
+    "pid": "5ce8ec3eb9f4",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Lace Up Leather Block Heel Boots": {
+    "pid": "0616cd21867c",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Lace Up Ring Detail Ankle Boots": {
+    "pid": "2f07ce45d168",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Lace Up Scrunched Ankle Boots": {
+    "pid": "260e4d7c0a4e",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Metal Heel Harness Boots": {
+    "pid": "380aec5a3942",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Metal Toe Chelsea Boots": {
+    "pid": "ffcb284fba3e",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Platform Buckle Biker Boots": {
+    "pid": "fe60ad1967d7",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Pointed Lace Up Slouch Boots": {
+    "pid": "e5f78d537a48",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Studded Motorcycle Boots": {
+    "pid": "efca3b0e18a7",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Studded Western Buckle Boots": {
+    "pid": "75acb101a583",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Technical Ruffle Ankle Boots": {
+    "pid": "ae21c8f97448",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Black Triple Buckle Motorcycle Boots": {
+    "pid": "98fde0d23508",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Brown Distressed Multi Strap Boots": {
+    "pid": "f1a64264a2b6",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Bulldozer Boots": {
+    "pid": "0e7a6280427e",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Custom Avant Garde Distressed Boots": {
+    "pid": "83b4d2a466ae",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Custom Post Apocalyptic Distressed Tall Boots": {
+    "pid": "3c5fa95c1337",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Dirk Bikkembergs Chain Harness Boots": {
+    "pid": "86b2cccc5d98",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Guidi 788Z Backzip Boots — название исходника, не подтверждено": {
+    "pid": "38f7914317a8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Koji Kuga Lace Up Ankle Boots": {
+    "pid": "1d1545caf161",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Mini Robin Black Boots": {
+    "pid": "5e8cd05e89c3",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Taupe Studded Cuff Motorcycle Boots": {
+    "pid": "4e0f359dfecb",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ботинки — Yasuyuki Ishii SS10 Combat Boots": {
+    "pid": "f7477ee25e8b",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — 2007 Multi Eyelet Sneakers": {
+    "pid": "a76b9cee7886",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — ASH Virgin Buckled High Top Sneakers": {
+    "pid": "bf9d7533a1b8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black Studded Buckle High Top Sneakers": {
+    "pid": "c69b915c0fbf",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Black Zip Up Low Top Sneakers": {
+    "pid": "359e0a409385",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Kris Van Assche Black Multi Lace High Top Sneakers": {
+    "pid": "e259ffe444ef",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кроссовки — Turbo Trainer Hoof Dunk": {
+    "pid": "679668cac7c9",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — Black Lace Up Derby Lug Sole Shoes": {
+    "pid": "555395bd9f6b",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — Black Studded Metal Toe Low Shoes": {
+    "pid": "ecf3f29fb590",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — Jeffrey Campbell Buckle Pointed Shoes": {
+    "pid": "dd9aa77171b3",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — The Viridi-anne Guidi Leather Derby": {
+    "pid": "9b183afe173d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — x Diesel Studded Forum Mid · Indie Sleaze · 5673": {
+    "pid": "5673560178a8",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Обувь — x Diesel Studded Forum Mid · Indie Sleaze · 9df1": {
+    "pid": "9df1c7781b8d",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — 1980s Megaspike DJ Messenger Bag": {
+    "pid": "d5589f9cec0e",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Baker Lips Tote Black White": {
+    "pid": "a102bb91ec8b",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Black Market Tote": {
+    "pid": "3c2a0746c8f5",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Blue Large Mouth Tote": {
+    "pid": "60d4c115df92",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Bullet Strap Bag": {
+    "pid": "a892a2e44ba7",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Cross Body Cross Shaped Padded Bag": {
+    "pid": "ed21d5c3f851",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Cross Wallet": {
+    "pid": "1468aaf469d7",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Distressed Multi Pocket Shoulder Bag": {
+    "pid": "bf493954a11e",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Double Buckle Military Messenger Bag": {
+    "pid": "b902df6a5e4f",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Gothic Cross Distressed Shoulder Bag": {
+    "pid": "943726080915",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Leather Bowling Bag": {
+    "pid": "6150d39c960b",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Monster Teeth Shoulder Bag": {
+    "pid": "811e33148c8c",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Multi Pocket Utility Crossbody Vest Bag": {
+    "pid": "34ef6876a072",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Головной убор — x True Religion Gore-Tex Trooper Denim FW22": {
+    "pid": "a35aa1fb0a5c",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Distressed Logo Cap": {
+    "pid": "aa976ae33a2f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Distressed Patchwork Studded Baseball Cap": {
+    "pid": "1e3132052598",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Iron Cross 2025 Distressed Baseball Cap": {
+    "pid": "9e35871f7568",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Major Head Trauma Distressed Cap": {
+    "pid": "d92db02ff2c7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — P4D4LIC4 Distressed Spike Cap": {
+    "pid": "9093de6473ea",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — PCCVISION 333 Embroidery Plush Cap": {
+    "pid": "3827750282a7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Black and White Photo Print Beanie": {
+    "pid": "5679bacc62de",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Black Distressed Studded Beanie": {
+    "pid": "a741f83cf1d6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Black White Logo Cuffed Knit Beanie": {
+    "pid": "9e572466863a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Blue Skull Collage Graphic Beanie": {
+    "pid": "bc417f0e373b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Building Graphic Print Beanie": {
+    "pid": "f36cdcf47bc8",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Chai No Noise Beanie": {
+    "pid": "cf457d1fe03f",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Distressed Cross Patch Beanie": {
+    "pid": "afb20b133b6a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Gosha Rubchinskiy Logo Beanie": {
+    "pid": "947d90bf9469",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Haveyoudiedbefore Crown of Thorns Beanie SS23 - вид 1 предположительно": {
+    "pid": "5d8be8e88771",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Haveyoudiedbefore Crown of Thorns Beanie SS23 - вид 2 предположительно": {
+    "pid": "d927828ea4ba",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Leather Cross Silver Buckle Beanie": {
+    "pid": "1bac54a17691",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Live Fast Graphic Beanie": {
+    "pid": "bf5508a0b06e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Logo Black Beanie": {
+    "pid": "81503d516041",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — MMA Elite Cross Black Beanie": {
+    "pid": "02cbb511b62b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Silver Skull Graphic Black Beanie": {
+    "pid": "1c9ae7097f39",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Stitched Smile Graphic Beanie": {
+    "pid": "d6efc4c91a68",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Union Jack Spiked Beanie": {
+    "pid": "35419b2993ac",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Vintage Military Label Knit Beanie": {
+    "pid": "fb2fec2ff803",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — West Coast Choppers Iron Cross Red Beanie": {
+    "pid": "e81de6809bec",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — White Cross Patch Knit Beanie": {
+    "pid": "cad6579d8707",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — White Embroidered Charm Beanie": {
+    "pid": "aa6ca9e915f3",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Wicked Glimmer Graphic Beanie": {
+    "pid": "01ce5aa7f8d6",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Wicked Glimmer Sanguine Beanie": {
+    "pid": "2cea536633d1",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — x Yohji Yamamoto Beanie Black FW22": {
+    "pid": "68e61c96ef99",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — x Yohji Yamamoto Beanie Olive FW22": {
+    "pid": "4559f5444e04",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шапка — Y2K Winged Skull Reversible Beanie": {
+    "pid": "1caf5cce51fc",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Black Fur Trapper Hat": {
+    "pid": "3f7c16e5e78a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Black Fur Trapper Hat with Double C Patch": {
+    "pid": "5a9c80658e4e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Brown Fur Trapper Hat": {
+    "pid": "58e5874ab04e",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Camouflage Fur Trapper Hat": {
+    "pid": "ab760cc7687b",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Camouflage Studded Fur Trapper Hat": {
+    "pid": "b7b22e1acaec",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Chad Cherry Clothing Alice Cooper Studded Trucker Hat": {
+    "pid": "6d95ead21a44",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Chad Cherry Clothing Evil Eyes Distressed Trucker Hat": {
+    "pid": "f65fc210634a",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Evil Pierced Furry Trapper Hat": {
+    "pid": "4717df4f55c7",
+    "source_archives": [
+      "archive.zip"
+    ],
+    "style_labels": [
+      "Archive"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Biker Newsboy Cap with Buckle": {
+    "pid": "89c889dcce48",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Chain Detail Sailor Cap": {
+    "pid": "5af5653ded39",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Iron Cross Chain Newsboy Cap": {
+    "pid": "b8dbaaccee84",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Rhinestone Skull Military Cap": {
+    "pid": "ad26b01d2270",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Star Studded Biker Cap — похожий вариант Temu": {
+    "pid": "43c3adea16a0",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Tartan Studded Chain Punk Cap": {
+    "pid": "fbf5153132ec",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Worldwide Leopard Detail Newsboy Cap — название по исходнику": {
+    "pid": "7dd59c1c5fb5",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Worldwide Studded Leather Look Newsboy Cap — название по исходнику": {
+    "pid": "d45eff4cac42",
+    "source_archives": [
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Очки — Gothic Spiked Wraparound Sunglasses": {
+    "pid": "5e78da4820c4",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — Double Chain Tag Bracelet": {
+    "pid": "8aca8d0f8ac2",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — Hysteric Glamour Logo Chain Bracelet": {
+    "pid": "9b208b7b8c11",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — MM6 Maison Margiela Numbers Chain Bracelet": {
+    "pid": "1d47a8008bdf",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — Red Split Button Bracelet": {
+    "pid": "4c0c87b553dc",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — Skeleton Hand Studded Leather Cuff": {
+    "pid": "9ca4e175d4c3",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Gothic Yohji Yamamoto Silver950 Blood Red Ring": {
+    "pid": "d8203fc8a80d",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Hysteric Glamour Skull Ring": {
+    "pid": "7f4a06fa023b",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Logo Engraved Ring": {
+    "pid": "653ecc79709e",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Razor Blade Ring": {
+    "pid": "f6028a3299c7",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Silver Bones Ring": {
+    "pid": "9d29f6a2f397",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Twin Skull Double Ring": {
+    "pid": "0a49baf9ed8a",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Украшение — адресная пластина цепь": {
+    "pid": "2536c62a40ba",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Balmain SS10 Bullet Belt": {
+    "pid": "b1f5b601831a",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Bull Skull Buckle Brown Leather Belt": {
+    "pid": "9e7b076afa51",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Distressed Multi Eyelet Leather Belt": {
+    "pid": "94bea6658d79",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Engraved Floral Buckle Leather Belt": {
+    "pid": "eb8b88fbd52d",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Iron Cross Belt": {
+    "pid": "6408a3774631",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Ornate Floral Cross Buckle Belt": {
+    "pid": "8490987bee8c",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Rhinestone Tongue Buckle Leather Belt": {
+    "pid": "71f8db068603",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Studded Leather Belt": {
+    "pid": "cf3f0bb26f50",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Versace Medusa Buckle Leather Belt": {
+    "pid": "ddbae7f09b41",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — x Rolling Stones Lip and Tongue Belt Buckle": {
+    "pid": "9284b7151ae3",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Шарф — Black Gauze Fringed Scarf": {
+    "pid": "5bfe4b381f73",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Шарф — Graffiti Print Wool Scarf": {
+    "pid": "c9c8c86599c7",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Шарф — Orb Embroidered Scarf": {
+    "pid": "b88cedacf739",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Шарф — SS06 T Studded Afghan Scarf": {
+    "pid": "622f44e54eb4",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Шарф — Veda Logo Check Scarf - grey": {
+    "pid": "a705f4e00952",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Галстук с крестами": {
+    "pid": "f996009450a2",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Перчатки — X-Ray Gloves": {
+    "pid": "f83a38b5584d",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Alabaster Industries Watch": {
+    "pid": "1fe842f6cb63",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Spiked Collection Watch": {
+    "pid": "421a78bca0bd",
+    "source_archives": [
+      "archive.zip",
+      "indie sleaze.zip"
+    ],
+    "style_labels": [
+      "Archive",
+      "Indie Sleaze"
+    ],
+    "price_estimated": true
+  }
 }

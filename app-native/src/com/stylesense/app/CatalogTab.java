@@ -100,6 +100,15 @@ final class CatalogTab {
         clp.topMargin = a.dp(4);
         root.addView(counter, clp);
 
+        TextView estimateNote = a.label(
+                "Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по фото/имени файлов. Подсказки стилевого соответствия также эвристические; сведения не проверены по объявлениям продавцов.",
+                11.5f, MainActivity.MUTED2);
+        estimateNote.setLineSpacing(a.dp(2), 1f);
+        LinearLayout.LayoutParams estimateLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        estimateLp.topMargin = a.dp(7);
+        root.addView(estimateNote, estimateLp);
+
         LinearLayout searchRow = new LinearLayout(a);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
         searchRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -339,11 +348,36 @@ final class CatalogTab {
         nlp.topMargin = a.dp(2);
         card.addView(name, nlp);
 
+        String styleLabels = styleLabelText(item.tags);
+        if (!styleLabels.isEmpty()) {
+            TextView styleText = a.label(styleLabels, 9.5f, MainActivity.ACCENT_INK);
+            styleText.setSingleLine(true);
+            styleText.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams styleLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            styleLp.topMargin = a.dp(4);
+            card.addView(styleText, styleLp);
+        }
+
         card.setClickable(true);
         card.setFocusable(true);
         card.setOnClickListener(v -> ItemSheet.show(a, item));
         a.addPressEffect(card);
         return card;
+    }
+
+    private static String styleLabelText(String tags) {
+        if (tags == null || tags.isEmpty()) return "";
+        StringBuilder labels = new StringBuilder();
+        for (int i = 0; i + 1 < tags.length(); i += 2) {
+            String tag = tags.substring(i, i + 2);
+            String label = "ar".equals(tag) ? "Archive" : "in".equals(tag) ? "Indie Sleaze" : null;
+            if (label != null) {
+                if (labels.length() > 0) labels.append(" · ");
+                labels.append(label);
+            }
+        }
+        return labels.toString();
     }
 
     void refreshFavoriteStates() {

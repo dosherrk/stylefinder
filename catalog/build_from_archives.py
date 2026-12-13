@@ -1,0 +1,1148 @@
+#!/usr/bin/env python3
+"""Build the StyleSense catalog from the two user-provided Drive archives.
+
+The prepare command is non-destructive: it writes a manifest, WebP staging
+images, and a report under catalog/import_staging/. The apply command replaces
+the active web/native catalog only after the staged set validates.
+"""
+from __future__ import annotations
+
+import argparse
+import colorsys
+import csv
+import hashlib
+import json
+import re
+import shutil
+import statistics
+import unicodedata
+import zipfile
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from io import BytesIO
+from pathlib import Path, PurePosixPath
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGING = ROOT / "catalog" / "import_staging"
+MANIFEST_NAME = "catalog_items.json"
+LEGACY_REFERENCE_PATH = ROOT / "catalog" / "legacy_price_reference.json"
+
+SOURCES = [
+    {
+        "name": "archive.zip",
+        "drive_id": "1virEeYZdnuqt0rRuiyPFoa6GkyQqDQNQ",
+        "style": "archive",
+        "style_code": "ar",
+    },
+    {
+        "name": "indie sleaze.zip",
+        "drive_id": "1MPpgovLVfCgfeQ8HsRyYgr3OUou5upZZ",
+        "style": "indie",
+        "style_code": "in",
+    },
+]
+DEFAULT_ARCHIVE = ROOT.parent / "google_drive" / "archive.zip"
+DEFAULT_INDIE = ROOT.parent / "google_drive" / "indie sleaze.zip"
+
+CAT_RU = {
+    "T": "Верх",
+    "B": "Низ",
+    "D": "Платья",
+    "S": "Обувь",
+    "O": "Верхняя одежда",
+    "G": "Сумки",
+    "H": "Головные уборы",
+    "Y": "Очки",
+    "J": "Украшения",
+    "R": "Ремни",
+    "F": "Шарфы",
+    "K": "Галстуки",
+    "C": "Носки",
+    "P": "Перчатки",
+    "X": "Аксессуары",
+    "Q": "Купальники",
+}
+CAT_ORDER = ["T", "B", "D", "O", "S", "G", "H", "Y", "J", "R", "F", "K", "C", "P", "X", "Q"]
+FOLDER_CAT = {
+    "штанцы": "B",
+    "новые штанцы": "B",
+    "футболки и кофты": "T",
+    "новый верх": "T",
+    "обувь": "S",
+    "новая обувь": "S",
+    "самый вверх": "O",
+    "новый самый верх": "O",
+    "головные уборы": "H",
+    "новые головные уборы": "H",
+    "аксессуары": "X",
+    # The second ZIP has a mojibake folder name; its contents are the same
+    # accessories as the first ZIP, verified by byte hashes.
+    "á¬ßñßπáαδ": "X",
+}
+
+COLOR_TERMS = {
+    "black": ["black", "noir", "черный", "чёрный", "черная", "чёрная", "черное", "чёрное"],
+    "white": ["white", "ivory", "chalk", "белый", "белая", "белое", "серебряный", "silver"],
+    "grey": ["grey", "gray", "charcoal", "ash", "серый", "серая", "серое", "графит"],
+    "blue": ["blue", "navy", "indigo", "синий", "синяя", "синее", "голубой", "голубая"],
+    "brown": ["brown", "chocolate", "cognac", "коричневый", "коричневая", "коричневое", "шоколадный"],
+    "beige": ["beige", "cream", "tan", "oat", "stone", "бежевый", "бежевая", "кремовый"],
+    "green": ["green", "зеленый", "зелёный", "зеленая", "зелёная", "зеленое", "зелёное"],
+    "olive": ["olive", "khaki", "sage", "оливковый", "хаки", "салатовый"],
+    "red": ["red", "burgundy", "maroon", "wine", "crimson", "красный", "красная", "бордовый", "винный"],
+    "yellow": ["yellow", "mustard", "горчичный", "желтый", "жёлтый", "желтая", "жёлтая"],
+    "pink": ["pink", "rose", "magenta", "розовый", "розовая", "фуксия"],
+    "orange": ["orange", "rust", "оранжевый", "рыжий", "терракотовый"],
+    "violet": ["purple", "violet", "lilac", "лавандовый", "фиолетовый", "сиреневый"],
+}
+COLOR_RU = {
+    "black": "чёрный", "white": "белый", "grey": "серый", "blue": "синий",
+    "brown": "коричневый", "beige": "бежевый", "green": "зелёный", "olive": "оливковый",
+    "red": "красный", "yellow": "жёлтый", "pink": "розовый", "orange": "оранжевый",
+    "violet": "фиолетовый",
+}
+
+# Explicit brand spellings present in the source filenames but not always in
+# the prior catalog's brand list. These are still marked as inferred metadata.
+EXTRA_BRANDS = [
+    "7 For All Mankind", "Alexander McQueen", "Bane Industries", "Black Rivet",
+    "Born Twins", "BWD Studios", "Charles Jeffrey Loverboy", "Comme des Garcons Homme",
+    "Craig Morrison", "Crash00ut Denim", "Christian Dior", "DETWONLINE", "Dior Homme",
+    "Dolce Gabbana", "Ethernal ROOT", "Fashion Nova", "If Six Was Nine",
+    "Isamu Katayama Backlash", "John Galliano", "KMRii", "no E mosen",
+    "Punkman2000", "Racer Worldwide", "Rambo Bags", "READYMADE", "Share Spirit",
+    "Shine Luxury Studios", "Society De Nobodies", "SRPHM", "Tornado Mart",
+    "Vanson Leathers", "Vavell", "Ve_tements", "Wild Party", "Wildfox", "Xfrm",
+    "Yves Saint Laurent",
+]
+BRAND_CANONICAL = {
+    "dolce gabbana": "Dolce & Gabbana",
+    "levis": "Levi's",
+    "comme des garcons": "Comme des Garçons",
+    "comme des garcons homme": "Comme des Garçons Homme",
+    "christian dior": "Dior",
+    "dior homme": "Dior Homme",
+    "yves saint laurent": "Saint Laurent",
+    "ve tements": "Vetements",
+}
+STYLE_LABELS = {"archive": "Archive", "indie": "Indie Sleaze"}
+STYLE_CODE_MAP = {
+    "casual": "ca", "smart": "sm", "streetwear": "st", "archive": "ar", "vintage": "vi",
+    "grunge": "gr", "punk": "pu", "indie": "in", "y2k": "y2", "goth": "go", "alt": "al",
+    "preppy": "pr", "oldmoney": "om", "classic": "cl", "boho": "bo", "coquette": "co",
+    "balletcore": "ba", "cottagecore": "cc", "sport": "sp", "avantgarde": "av",
+}
+FIT_STYLE_ORDER = list(STYLE_CODE_MAP)
+
+FIT_RULES = {
+    "casual": re.compile(r"\b(t-?shirt|tee|jeans|denim|hoodie|sweatshirt|sweater|sneaker|trainer|jogger|cargo|basic|cotton|everyday)\b", re.I),
+    "streetwear": re.compile(r"\b(oversize|oversized|wide\s+leg|baggy|cargo|skate|sneaker|trainer|hoodie|logo|graphic|jersey|track|distressed|ripped|platform|varsity|streetwear|raver)\b", re.I),
+    "vintage": re.compile(r"\b(vintage|retro|washed|faded|deadstock|upcycled|patchwork|old\s+school|reworked|pre.?owned)\b", re.I),
+    "grunge": re.compile(r"\b(grunge|distressed|ripped|washed|faded|flannel|plaid|tartan|band|raw\s+hem|worn|paint\s+splatter|marlboro|nirvana|deconstructed)\b", re.I),
+    "punk": re.compile(r"\b(stud(?:ded)?|spike(?:d)?|cross|leather|biker|motorcycle|chain|hardware|skull|harness|combat|lace\s+up|safety\s+pin|razor|punk|rivet|buckle|buckles|metal\s+toe)\b", re.I),
+    "y2k": re.compile(r"\b(low\s+rise|flare|bootcut|rhinestone|glitter|velour|y2k|2000s|platform|faux\s+fur|star\s+laces|shiny|metallic|baggy|patchwork)\b", re.I),
+    "goth": re.compile(r"\b(goth|gothic|dark|lace|cross|skull|leather|spike|velvet|chain|raven|blood|witch|vampire|occult|hardware)\b", re.I),
+    "alt": re.compile(r"\b(graphic|band|skull|cross|punk|goth|metal|stud|spike|visual\s+kei|raver|safety\s+pin|patchwork|distressed|dark|chain|piercing)\b", re.I),
+    "boho": re.compile(r"\b(fringe|embroider(?:ed|y)?|patchwork|crochet|raffia|western|bead(?:s|ed)?|paisley|tassel|raver|boho|hippie)\b", re.I),
+    "coquette": re.compile(r"\b(lace(?![-\s]+up)|sheer|satin|bow|bows|heart|pearl|ruffle|tulle|ribbon|mary\s+jane|ballet|coquette)\b", re.I),
+    "balletcore": re.compile(r"\b(ballet|mary\s+jane|leg\s+warmer|tulle|ribbon|bow|bows|satin|ballet\s+flat|soft\s+pink|pointe)\b", re.I),
+    "cottagecore": re.compile(r"\b(floral|fair\s+isle|embroider(?:ed|y)?|patchwork|linen|crochet|cottage|prairie|gingham|pinafore|smock|handmade)\b", re.I),
+    "sport": re.compile(r"\b(sport|sportswear|jersey|track|skate|running|trainer|sneaker|athletic|tech|football|team|windbreaker|gore.?tex|basketball|soccer)\b", re.I),
+    "avantgarde": re.compile(r"\b(asymmetric|asymmetry|deconstruct(?:ed|ion)?|reconstruct(?:ed|ion)?|sculptural|structured|draped|experimental|post\s+apocalyptic|custom|avant.?garde|artisanal|conceptual|architectural)\b", re.I),
+    "smart": re.compile(r"\b(button(?:\s+down)?|blazer|tailored|trouser|slacks|coat|wool|cashmere|derby|loafer|oxford|shirt|cardigan|sweater|leather|minimal|plain)\b", re.I),
+    "classic": re.compile(r"\b(button(?:\s+down)?|blazer|tailored|trouser|slacks|coat|wool|cashmere|derby|loafer|oxford|shirt|cardigan|plain|classic|tweed)\b", re.I),
+    "preppy": re.compile(r"\b(polo|oxford|plaid|tartan|crest|varsity|argyle|cardigan|sweater|striped|chino|loafer|derby|rugby)\b", re.I),
+    "oldmoney": re.compile(r"\b(cashmere|wool|tailored|tweed|oxford|derby|loafer|plain|minimal|suede|coat|blazer)\b", re.I),
+}
+FIT_BRANDS = {
+    "avantgarde": {"rick owens", "maison margiela", "yohji yamamoto", "raf simons", "junya watanabe", "issey miyake", "helmut lang", "jean paul gaultier", "isamu katayama backlash", "yasuyuki ishii", "koji kuga", "undercover", "comme des garcons"},
+    "streetwear": {"balenciaga", "vetements", "supreme", "stussy", "carhartt wip", "racer worldwide", "dickies", "dc shoes", "vans", "adidas", "nike", "osiris", "zoo york"},
+    "preppy": {"ralph lauren", "polo ralph lauren", "lacoste", "tommy hilfiger", "fred perry", "gant", "brooks brothers"},
+    "oldmoney": {"loro piana", "the row", "ralph lauren", "polo ralph lauren", "toteme", "saint laurent", "dior", "dior homme"},
+    "sport": {"nike", "adidas", "puma", "reebok", "new balance", "asics", "under armour", "dc shoes", "vans", "osiris", "zoo york", "crocs"},
+}
+
+
+def infer_fit_styles(title: str, brand: str) -> list[str]:
+    """Heuristic style-fit hints for outfit matching; never verified product attributes."""
+    text = f" {title} {brand} "
+    found = {style for style, pattern in FIT_RULES.items() if pattern.search(text)}
+    brand_key = re.sub(r"[^a-z0-9]+", " ", brand.casefold()).strip()
+    if brand_key:
+        for style, brands in FIT_BRANDS.items():
+            if any(re.sub(r"[^a-z0-9]+", " ", name.casefold()).strip() in brand_key for name in brands):
+                found.add(style)
+    return sorted(found, key=FIT_STYLE_ORDER.index)
+
+
+MARKER_PATTERNS = [
+    ("предположительно", re.compile(r"предположительно", re.I)),
+    ("возможный вариант", re.compile(r"возможн(?:ый|ая|ое)?\s+вариант", re.I)),
+    ("похожий вариант", re.compile(r"похож(?:ий|ая|ее)?\s+вариант", re.I)),
+    ("возможно", re.compile(r"возможно", re.I)),
+    ("possible variant", re.compile(r"possible\s+(?:alternative|variant)", re.I)),
+    ("likely/assumed", re.compile(r"\b(?:likely|assumed|presumed|tentative)\b", re.I)),
+    ("brand and model unknown", re.compile(r"brand\s+and\s+model\s+unknown", re.I)),
+    ("brand unknown", re.compile(r"\bbrand\s+unknown\b", re.I)),
+    ("maker unknown", re.compile(r"\bmaker\s+unknown\b", re.I)),
+    ("model unknown", re.compile(r"\bmodel\s+unknown\b", re.I)),
+    ("brand unverified", re.compile(r"\bbrand\s+unverified\b", re.I)),
+    ("maker unverified", re.compile(r"\bmaker\s+unverified\b", re.I)),
+    ("model unverified", re.compile(r"\bmodel\s+unverified\b", re.I)),
+    ("attribution unverified", re.compile(r"\battribution\s+unverified\b", re.I)),
+]
+
+WINTER_RE = re.compile(r"\b(puffer|down|parka|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
+SUMMER_RE = re.compile(r"\b(t-?shirt|tee|baby tee|tank top|short sleeve|sleeveless|linen|summer|футболк|майк|лен)\b", re.I)
+DEMI_RE = re.compile(r"\b(jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух)\b", re.I)
+MEN_RE = re.compile(r"\b(men'?s|men|menswear|for men|male|homme|мужск)\b", re.I)
+WOMEN_RE = re.compile(r"\b(women'?s|women|womenswear|for women|women only|only women|ladies|female|femme|женск|girls? tee)\b", re.I)
+
+@dataclass
+class SourceEntry:
+    archive: str
+    style: str
+    style_code: str
+    path: str
+    folder: str
+    raw: bytes
+    digest: str
+
+
+def fold(text: str) -> str:
+    text = unicodedata.normalize("NFKD", str(text)).casefold()
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("ё", "е")
+    return re.sub(r"[^a-z0-9а-я]+", " ", text).strip()
+
+
+def median(values):
+    return int(round(statistics.median(values))) if values else None
+
+
+def source_entries(zip_path: Path, source: dict) -> list[SourceEntry]:
+    if not zipfile.is_zipfile(zip_path):
+        raise ValueError(f"Not a ZIP archive: {zip_path}")
+    out = []
+    with zipfile.ZipFile(zip_path) as archive:
+        bad = archive.testzip()
+        if bad:
+            raise ValueError(f"ZIP integrity check failed at {bad!r}: {zip_path.name}")
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            p = PurePosixPath(info.filename)
+            if p.is_absolute() or ".." in p.parts:
+                raise ValueError(f"Unsafe archive path: {info.filename!r}")
+            if info.file_size > 10_000_000:
+                raise ValueError(f"Unexpectedly large image {info.filename!r}: {info.file_size} bytes")
+            raw = archive.read(info)
+            if len(raw) != info.file_size:
+                raise ValueError(f"Truncated archive entry: {info.filename!r}")
+            with Image.open(BytesIO(raw)) as image:
+                image.verify()
+            out.append(SourceEntry(
+                archive=source["name"], style=source["style"], style_code=source["style_code"],
+                path=info.filename, folder=p.parent.name, raw=raw, digest=hashlib.sha256(raw).hexdigest(),
+            ))
+    return out
+
+
+def clean_title(filename: str) -> tuple[str, list[str]]:
+    original = Path(filename).stem
+    title = re.sub(r"^\s*\d+\s*[-–—.)]?\s*", "", original)
+    markers = [label for label, pattern in MARKER_PATTERNS if pattern.search(title)]
+    # Remove confidence/attribution notes from display and search text. The
+    # original ZIP path remains preserved verbatim in source_files.
+    title = re.sub(
+        r"\s*[—–-]\s*(?:предположительно|возможн(?:ый|ая|ое)?\s+вариант|похож(?:ий|ая|ее)?\s+вариант|возможно|possible\s+(?:alternative|variant)|likely|assumed|presumed|tentative)(?:\s+\d+)?\s*$",
+        "", title, flags=re.I,
+    )
+    title = re.sub(
+        r"\s*[—–-]\s*(?:brand\s+and\s+model\s+unknown|brand\s+unknown|maker\s+unknown|model\s+unknown|brand\s+unverified|maker\s+unverified|model\s+unverified|attribution\s+unverified)(?:\s+.*)?$",
+        "", title, flags=re.I,
+    )
+    # Demographic notes are metadata, not part of a product/model name.
+    title = re.sub(r"\s*[—–-]?\s*(?:only\s+women|women\s+only|only\s+men|men\s+only)\s*$", "", title, flags=re.I)
+    title = re.sub(r"\s+", " ", title).strip(" -–—")
+    return title or original, markers
+
+
+def classify_accessory(title: str) -> str:
+    text = fold(title)
+    if any(x in text.split() for x in ("sunglasses", "glasses", "spectacles", "sunglass")) or "очки" in text.split():
+        return "Y"
+    if "gloves" in text.split() or "перчатки" in text.split():
+        return "P"
+    if "scarf" in text.split() or "scarves" in text.split() or "шарф" in text.split():
+        return "F"
+    if "tie" in text.split() or "cummerbund" in text.split() or "галстук" in text.split():
+        return "K"
+    if "belt" in text.split() or "ремень" in text.split() or "пояс" in text.split():
+        return "R"
+    if any(x in text.split() for x in ("bag", "tote", "wallet", "purse", "messenger", "сумка", "кошелек", "кошелёк")):
+        return "G"
+    if any(x in text.split() for x in ("ring", "bracelet", "necklace", "earring", "jewelry", "jewellery", "cuff", "chain", "кольцо", "браслет", "цепь")):
+        return "J"
+    return "X"
+
+
+def classify_category(folder: str, title: str) -> tuple[str, str]:
+    f = fold(folder)
+    # The garbled accessory folder in indie sleaze.zip has the same images as
+    # the explicit accessories folder in archive.zip.
+    if f in {"аксессуары", "a ss n p a"} or folder == "á¬ßÑßπáαδ":
+        code = classify_accessory(title)
+        return code, "filename accessory subtype" if code != "X" else "folder"
+    if f in FOLDER_CAT:
+        return FOLDER_CAT[f], "folder"
+    if "штан" in f or "bottom" in f:
+        return "B", "folder"
+    if "обув" in f or "shoe" in f:
+        return "S", "folder"
+    if "голов" in f or "headwear" in f:
+        return "H", "folder"
+    if "верх" in f or "top" in f:
+        return ("O" if DEMI_RE.search(title) else "T"), "folder/filename"
+    return classify_accessory(title), "filename fallback"
+
+
+def specific_type(code: str, title: str) -> str:
+    t = fold(title)
+    words = set(t.split())
+    if code == "T":
+        if "hoodie" in words or "hooded" in words or "худи" in words: return "Худи"
+        if "sweatshirt" in words or "sweat" in words and "shirt" in words or "свитшот" in words: return "Свитшот"
+        if "sweater" in words or "jumper" in words or "knit" in words or "свитер" in words: return "Свитер"
+        if "cardigan" in words or "кардиган" in words: return "Кардиган"
+        if "longsleeve" in words or "лонгслив" in words or "long" in words and "sleeve" in words: return "Лонгслив"
+        if "tee" in words or "tshirt" in words or ("t" in words and "shirt" in words) or "футболка" in words: return "Футболка"
+        if "shirt" in words or "рубашка" in words: return "Рубашка"
+        return "Верх"
+    if code == "B":
+        if "jeans" in t or "denim" in t or "джинс" in t: return "Джинсы"
+        if "shorts" in t or "шорты" in t: return "Шорты"
+        if "skirt" in t or "юбка" in t: return "Юбка"
+        if "track pants" in t or "trackpant" in t: return "Спортивные брюки"
+        return "Брюки"
+    if code == "O":
+        if "puffer" in t or "down jacket" in t: return "Пуховик"
+        if "parka" in t: return "Парка"
+        if "bomber" in t: return "Бомбер"
+        if "coat" in t or "пальто" in t: return "Пальто"
+        if "jacket" in t or "куртк" in t: return "Куртка"
+        return "Верхняя одежда"
+    if code == "S":
+        if "boot" in t or "ботин" in t: return "Ботинки"
+        if "sneaker" in t or "trainer" in t or "кроссов" in t: return "Кроссовки"
+        if "loafer" in t or "лофер" in t: return "Лоферы"
+        if "shoe" in t or "shoes" in t: return "Обувь"
+        return "Обувь"
+    if code == "H":
+        if "beanie" in t or "шапк" in t: return "Шапка"
+        if "cap" in t or "кепк" in t: return "Кепка"
+        if "hat" in t or "шляп" in t: return "Шляпа"
+        return "Головной убор"
+    if code == "G": return "Сумка"
+    if code == "R": return "Ремень"
+    if code == "F": return "Шарф"
+    if code == "K": return "Галстук"
+    if code == "J":
+        if "ring" in t or "кольцо" in t: return "Кольцо"
+        if "bracelet" in t or "cuff" in t or "браслет" in t: return "Браслет"
+        if "necklace" in t or "колье" in t: return "Колье"
+        if "earring" in t or "серьг" in t: return "Серьги"
+        return "Украшение"
+    if code == "Y": return "Очки"
+    if code == "P": return "Перчатки"
+    if code == "C": return "Носки"
+    return CAT_RU.get(code, "Аксессуар")
+
+
+def brand_candidates(old_rows: list[list]) -> tuple[list[str], list[str]]:
+    old = sorted({str(r[2]).strip() for r in old_rows if len(r) > 2 and r[2]}, key=len, reverse=True)
+    extra = sorted(set(EXTRA_BRANDS), key=len, reverse=True)
+    return old, extra
+
+
+def find_brand(title: str, old_brands: list[str], extras: list[str], raw_title: str = "") -> tuple[str, str, str]:
+    raw = raw_title or title
+    if re.search(r"\battribution\s+unverified\b", raw, re.I):
+        return "", "source filename says attribution is unverified", "unknown"
+    if re.search(r"\b(?:brand|maker)\s+(?:and\s+model\s+)?(?:unknown|unverified)\b", raw, re.I):
+        return "", "source filename says brand or maker is unknown/unverified", "unknown"
+
+    hay = f" {fold(title)} "
+    matches = []
+    seen = set()
+    for origin, candidates in (("matched previous catalog", old_brands), ("explicit in filename", extras)):
+        for candidate in candidates:
+            n = fold(candidate)
+            if not n or n in seen or n in {"vintage", "archive", "indie sleaze"}:
+                continue
+            seen.add(n)
+            needle = f" {n} "
+            pos = hay.find(needle)
+            if pos < 0:
+                continue
+            # Short common names such as Only and On must be explicitly
+            # capitalized in the source, not incidental words like "only women"
+            # or the suffix in "slip-on".
+            if n in {"only", "on"} and not re.search(r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", raw):
+                continue
+            matches.append((pos, -len(n), 0 if origin == "matched previous catalog" else 1,
+                            BRAND_CANONICAL.get(n, candidate), origin))
+    if not matches:
+        return "", "not identified from filename", "unknown"
+    pos, neg_len, _, brand, origin = min(matches)
+    confidence = "high" if origin == "matched previous catalog" else "medium"
+    return brand, origin, confidence
+
+
+def color_family(rgb: tuple[int, int, int]) -> str:
+    r, g, b = [v / 255.0 for v in rgb]
+    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    if v < 0.19: return "black"
+    if s < 0.15:
+        return "white" if v > 0.82 else "grey"
+    deg = h * 360
+    if 15 <= deg < 48 and v < 0.64: return "brown"
+    if 35 <= deg < 62 and v > 0.68 and s < 0.5: return "beige"
+    if deg < 14 or deg >= 350: return "red"
+    if deg < 35: return "orange"
+    if deg < 68: return "yellow"
+    if deg < 160: return "green"
+    if deg < 205: return "blue"
+    if deg < 260: return "blue"
+    if deg < 295: return "violet"
+    if deg < 330: return "pink"
+    return "red"
+
+
+def image_colors(raw: bytes) -> tuple[str, str, float]:
+    with Image.open(BytesIO(raw)) as source:
+        image = ImageOps.exif_transpose(source).convert("RGB")
+        w, h = image.size
+        crop = image.crop((int(w * 0.12), int(h * 0.10), max(int(w * 0.88), 1), max(int(h * 0.90), 1)))
+        crop.thumbnail((64, 64))
+        pixels = list(crop.getdata())
+        if not pixels:
+            return "", "", 0.0
+        cw, ch = crop.size
+        edge = []
+        for y in range(ch):
+            for x in range(cw):
+                if x < 3 or y < 3 or x >= cw - 3 or y >= ch - 3:
+                    edge.append(crop.getpixel((x, y)))
+        if edge:
+            bg = tuple(sorted(p[c] for p in edge)[len(edge) // 2] for c in range(3))
+            foreground = [p for p in pixels if sum((p[c] - bg[c]) ** 2 for c in range(3)) > 38 ** 2]
+        else:
+            foreground = pixels
+        if len(foreground) < max(20, int(len(pixels) * 0.12)):
+            foreground = pixels
+        counts = Counter(color_family(p) for p in foreground)
+        total = max(1, sum(counts.values()))
+        top = counts.most_common(2)
+        main = top[0][0] if top else ""
+        accent = top[1][0] if len(top) > 1 and top[1][1] / total >= 0.18 and top[1][0] != main else ""
+        return main, accent, top[0][1] / total if top else 0.0
+
+
+def filename_colors(title: str) -> tuple[str, str]:
+    n = fold(title)
+    matches = []
+    for family, terms in COLOR_TERMS.items():
+        for term in terms:
+            t = fold(term)
+            if t and f" {t} " in f" {n} ":
+                matches.append((f" {n} ".find(f" {t} "), family))
+    matches.sort()
+    unique = []
+    for _, family in matches:
+        if family not in unique:
+            unique.append(family)
+    return (unique[0] if unique else "", unique[1] if len(unique) > 1 else "")
+
+
+def infer_gender(title: str) -> tuple[str, str]:
+    if MEN_RE.search(title):
+        return "m", "explicit menswear wording"
+    if WOMEN_RE.search(title):
+        return "f", "explicit womenswear wording"
+    if re.search(r"\b(baby tee|cropped tee)\b", title, re.I):
+        return "f", "garment convention"
+    return "u", "unisex default; archive has no gender field"
+
+
+def infer_season(code: str, title: str) -> tuple[str, str]:
+    if WINTER_RE.search(title):
+        return "winter", "winter/material keywords"
+    if SUMMER_RE.search(title):
+        return "summer", "lightweight/short-sleeve keywords"
+    if code == "O" and DEMI_RE.search(title):
+        return "demi", "outerwear type"
+    return "all", "all-season default; archive has no season field"
+
+
+def price_reference(old_rows: list[list]) -> tuple[dict, dict, dict]:
+    by_cat = defaultdict(list)
+    by_brand = defaultdict(list)
+    by_brand_cat = defaultdict(list)
+    for row in old_rows:
+        if len(row) < 4 or not isinstance(row[3], (int, float)):
+            continue
+        cat, brand, price = str(row[0]), fold(row[2]), int(row[3])
+        if price <= 0:
+            continue
+        by_cat[cat].append(price)
+        if brand:
+            by_brand[brand].append(price)
+            by_brand_cat[(brand, cat)].append(price)
+    return (
+        {k: median(v) for k, v in by_cat.items()},
+        {k: median(v) for k, v in by_brand.items()},
+        {k: median(v) for k, v in by_brand_cat.items()},
+    )
+
+
+def load_legacy_reference(old_rows: list[list] | None = None) -> tuple[list[str], list[str], tuple[dict, dict, dict]]:
+    if LEGACY_REFERENCE_PATH.is_file():
+        ref = json.loads(LEGACY_REFERENCE_PATH.read_text(encoding="utf-8"))
+        brands = sorted(set(ref["brand_names"]), key=len, reverse=True)
+        extras = sorted(set(EXTRA_BRANDS), key=len, reverse=True)
+        cat = ref["category_price_medians"]
+        brand = ref["brand_price_medians"]
+        brand_cat = {}
+        for key, value in ref["brand_category_price_medians"].items():
+            brand_name, category = key.rsplit("|", 1)
+            brand_cat[(brand_name, category)] = value
+        return brands, extras, (cat, brand, brand_cat)
+    if old_rows is None or len(old_rows) != 2482:
+        raise ValueError(
+            "Price-reference snapshot is missing. Create catalog/legacy_price_reference.json "
+            "from the pre-import catalog before preparing again."
+        )
+    brands, extras = brand_candidates(old_rows)
+    cat, brand, brand_cat = price_reference(old_rows)
+    reference = {
+        "purpose": "Aggregate estimator reference only; no legacy item rows are stored here.",
+        "currency_note": "The previous catalog numeric scale is presumed RUB for estimates; currency and comparability were not independently verified.",
+        "brand_names": sorted({str(row[2]).strip() for row in old_rows if len(row) > 2 and row[2]}, key=str.casefold),
+        "category_price_medians": cat,
+        "brand_price_medians": brand,
+        "brand_category_price_medians": {f"{b}|{c}": value for (b, c), value in brand_cat.items()},
+    }
+    write_json(LEGACY_REFERENCE_PATH, reference)
+    return brands, extras, (cat, brand, brand_cat)
+
+
+def price_tier(brand: str) -> float:
+    n = fold(brand)
+    luxury = (
+        "dior", "balenciaga", "chrome hearts", "rick owens", "gucci", "prada",
+        "saint laurent", "louis vuitton", "versace", "alexander mcqueen", "maison margiela",
+        "ann demeulemeester", "yohji yamamoto", "junya watanabe", "vivienne westwood",
+        "loewe", "the row", "raf simons", "undercover", "comme des garcons",
+    )
+    premium = ("acne studios", "diesel", "hysteric glamour", "isabel marant", "john galliano", "dior homme")
+    if any(fold(x) in n for x in luxury): return 2.2
+    if any(fold(x) in n for x in premium): return 1.6
+    return 1.0
+
+
+def estimate_price(brand: str, code: str, title: str, stats: tuple[dict, dict, dict]) -> tuple[int, str, str]:
+    cat_prices, brand_prices, brand_cat_prices = stats
+    brand_key = fold(brand)
+    # Use a brand/category median only when the previous catalog has that
+    # combination. A brand-wide median can distort a T-shirt estimate with a
+    # coat or bag price, so otherwise fall back to the category reference.
+    matched_brand_key = brand_key if brand_key in brand_prices else ""
+    if not matched_brand_key and brand_key:
+        choices = [k for k in brand_prices if k and (brand_key.startswith(k + " ") or k.startswith(brand_key + " "))]
+        if choices:
+            matched_brand_key = max(choices, key=len)
+    if matched_brand_key and (matched_brand_key, code) in brand_cat_prices:
+        base = brand_cat_prices[(matched_brand_key, code)]
+        basis = "previous-catalog brand/category median (heuristic)"
+        confidence = "low"
+    else:
+        base = cat_prices.get(code, 7000) or 7000
+        base *= price_tier(brand) if brand else 1.0
+        basis = "previous-catalog category median plus brand-tier heuristic"
+        confidence = "low"
+    text = fold(title)
+    if not matched_brand_key and any(x in text.split() for x in ("leather", "fur", "cashmere", "shearling", "silver", "wool")):
+        base *= 1.12
+    if not matched_brand_key and any(x in text.split() for x in ("handmade", "customized", "custom", "deadstock", "limited")):
+        base *= 1.08
+    step = 1000 if base >= 20000 else 500
+    value = max(1000, int(round(base / step) * step))
+    return value, basis, confidence
+
+
+def remove_brand_prefix(title: str, brand: str) -> str:
+    if not brand:
+        return title.strip()
+    escaped = re.escape(brand)
+    result = re.sub(r"^\s*" + escaped + r"\b\s*(?:[-–—:|]\s*)?", "", title, flags=re.I)
+    # Common source spellings differ from the display brand.
+    if result == title:
+        aliases = {
+            "Comme des Garçons": "Comme des Garcons", "Comme des Garçons Homme": "Comme des Garcons Homme",
+            "Levi's": "Levis", "Dolce & Gabbana": "Dolce Gabbana",
+            "Saint Laurent": "Yves Saint Laurent", "Dior": "Christian Dior",
+            "Vetements": "Ve_tements",
+        }
+        alt = aliases.get(brand)
+        if alt:
+            result = re.sub(r"^\s*" + re.escape(alt) + r"\b\s*(?:[-–—:|]\s*)?", "", title, flags=re.I)
+    return result.strip(" -–—:|") or title.strip()
+
+
+def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str], price_stats: tuple[dict, dict, dict]):
+    # Prefer the readable archive.zip filename when duplicated; it carries the
+    # clean qualifier text rather than the second ZIP's mojibake copy.
+    group = sorted(group, key=lambda e: (e.archive != "archive.zip", e.path.casefold()))
+    canonical = group[0]
+    raw_title = Path(canonical.path).stem
+    title, markers = clean_title(canonical.path)
+    brand, brand_basis, brand_confidence = find_brand(title, old_brands, extras, raw_title)
+    if any(m in markers for m in ("предположительно", "возможный вариант", "похожий вариант", "возможно", "possible variant", "likely/assumed")) and brand_confidence == "high":
+        brand_confidence = "medium; source filename carries an uncertainty marker"
+    code, category_basis = classify_category(canonical.folder, title)
+    type_ru = specific_type(code, title)
+    short_title = remove_brand_prefix(title, brand)
+    if re.search(r"[А-Яа-яЁё]", short_title):
+        name = short_title
+        if not re.match(r"^(?:футболк|брюк|джинс|куртк|пальто|ботин|кроссов|сумк|ремень|шарф|галстук|кольц|браслет|серьг|очки|шапк|кепк|перчатк|часы|свитшот|свитер|худи|лонгслив)\b", name, re.I):
+            name = f"{type_ru} — {name}"
+    else:
+        name = f"{type_ru} — {short_title}"
+    query = re.sub(r"\s+", " ", title).strip()
+    if brand and fold(brand) not in fold(query):
+        query = f"{brand} {query}".strip()
+    gender, gender_basis = infer_gender(raw_title)
+    season, season_basis = infer_season(code, raw_title)
+    color, accent = filename_colors(title)
+    color_basis = "filename color words" if color else ""
+    color_confidence = 0.75 if color else 0.0
+    if not color:
+        color, accent, color_confidence = image_colors(canonical.raw)
+        color_basis = "central image palette heuristic"
+    price, price_basis, price_confidence = estimate_price(brand, code, title, price_stats)
+    styles = []
+    for style_code, style_name in (("ar", "archive"), ("in", "indie")):
+        if any(e.style_code == style_code for e in group):
+            styles.append(style_name)
+    style_labels = [STYLE_LABELS[style] for style in styles]
+    fit_styles = infer_fit_styles(title, brand)
+    tag_styles = set(styles) | set(fit_styles)
+    tags = "".join(
+        STYLE_CODE_MAP[style] for style in FIT_STYLE_ORDER if style in tag_styles
+    )
+    sha = canonical.digest
+    pid = sha[:12]
+    return {
+        "pid": pid,
+        "sha256": sha,
+        "name": name,
+        "source_title": title,
+        "brand": brand,
+        "category": code,
+        "category_name": CAT_RU.get(code, "Аксессуары"),
+        "specific_type": type_ru,
+        "price_rub": price,
+        "price_currency_estimate": "RUB (assumed from previous catalog; not verified)",
+        "price_is_estimate": True,
+        "price_basis": price_basis,
+        "price_confidence": price_confidence,
+        "styles": styles,
+        "style_labels": style_labels,
+        "fit_styles_estimate": fit_styles,
+        "fit_styles_basis": "heuristic from filename wording and recognized brand; not verified product facts",
+        "tags": tags,
+        "gender": gender,
+        "gender_basis": gender_basis,
+        "season": season,
+        "season_basis": season_basis,
+        "query": query,
+        "color": color,
+        "color_accent": accent,
+        "color_name_ru": COLOR_RU.get(color, ""),
+        "color_accent_ru": COLOR_RU.get(accent, ""),
+        "color_basis": color_basis,
+        "color_confidence": round(color_confidence, 3),
+        "brand_basis": brand_basis,
+        "brand_confidence": brand_confidence,
+        "category_basis": category_basis,
+        "source_markers": markers,
+        "source_archives": sorted({e.archive for e in group}),
+        "source_files": [{"archive": e.archive, "path": e.path, "style": e.style} for e in group],
+        "source_sha256": sha,
+    }
+
+
+def row_for(item: dict) -> list:
+    return [
+        item["category"], item["name"], item["brand"], item["price_rub"], item["tags"],
+        item["gender"], item["season"], item["query"], item["pid"], item["color"], item["color_accent"],
+    ]
+
+
+def current_rows() -> list[list]:
+    path = ROOT / "app-native" / "assets" / "catalog.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data, compact: bool = False):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":") if compact else None, indent=None if compact else 2)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def write_estimates_csv(items: list[dict], path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fields = [
+        "photo_id", "name", "source_title", "brand_estimate", "category", "category_name",
+        "style_labels", "price_rub_estimate", "price_currency_assumption", "price_basis", "price_confidence",
+        "gender_estimate", "gender_basis", "season_estimate", "season_basis",
+        "color_estimate", "accent_color_estimate", "color_basis", "fit_styles_estimate", "fit_styles_basis",
+        "source_markers", "source_files",
+    ]
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for item in items:
+            writer.writerow({
+                "photo_id": item["pid"], "name": item["name"], "source_title": item["source_title"],
+                "brand_estimate": item["brand"], "category": item["category"], "category_name": item["category_name"],
+                "style_labels": " | ".join(item["style_labels"]), "price_rub_estimate": item["price_rub"],
+                "price_currency_assumption": item["price_currency_estimate"],
+                "price_basis": item["price_basis"], "price_confidence": item["price_confidence"],
+                "gender_estimate": item["gender"], "gender_basis": item["gender_basis"],
+                "season_estimate": item["season"], "season_basis": item["season_basis"],
+                "color_estimate": item["color_name_ru"], "accent_color_estimate": item["color_accent_ru"],
+                "color_basis": item["color_basis"],
+                "fit_styles_estimate": " | ".join(item["fit_styles_estimate"]),
+                "fit_styles_basis": item["fit_styles_basis"],
+                "source_markers": " | ".join(item["source_markers"]),
+                "source_files": json.dumps(item["source_files"], ensure_ascii=False, separators=(",", ":")),
+            })
+
+
+def prepare(archive_path: Path, indie_path: Path):
+    if LEGACY_REFERENCE_PATH.is_file():
+        old_brands, extras, stats = load_legacy_reference()
+    else:
+        old_rows = current_rows()
+        old_brands, extras, stats = load_legacy_reference(old_rows)
+    entries = source_entries(archive_path, SOURCES[0]) + source_entries(indie_path, SOURCES[1])
+    if len(entries) != 482:
+        raise ValueError(f"Expected 482 source images, found {len(entries)}")
+    groups = defaultdict(list)
+    for entry in entries:
+        groups[entry.digest].append(entry)
+    within_archive_duplicate_count = 0
+    cross_archive_duplicate_hashes = 0
+    for group in groups.values():
+        per_archive = Counter(entry.archive for entry in group)
+        within_archive_duplicate_count += sum(max(0, count - 1) for count in per_archive.values())
+        if len(per_archive) > 1:
+            cross_archive_duplicate_hashes += 1
+    if len(groups) != 437 or len(entries) - len(groups) != 45:
+        raise ValueError(f"Expected 437 unique images / 45 exact duplicates; got {len(groups)} / {len(entries)-len(groups)}")
+    if within_archive_duplicate_count != 0 or cross_archive_duplicate_hashes != 45:
+        raise ValueError(
+            f"SHA-256 audit mismatch: within-archive duplicates={within_archive_duplicate_count}, "
+            f"cross-archive duplicate hashes={cross_archive_duplicate_hashes}"
+        )
+    items = [build_item(group, old_brands, extras, stats) for group in groups.values()]
+    # Make display names unique without losing the original source names.
+    counts = Counter(item["name"] for item in items)
+    for item in items:
+        if counts[item["name"]] > 1:
+            source_label = "+".join("Archive" if s == "archive" else "Indie Sleaze" for s in item["styles"])
+            item["name"] = f"{item['name']} · {source_label} · {item['pid'][:4]}"
+    items.sort(key=lambda x: (CAT_ORDER.index(x["category"]) if x["category"] in CAT_ORDER else 99, x["styles"], x["name"].casefold()))
+    pids = [item["pid"] for item in items]
+    if len(set(pids)) != len(pids):
+        raise ValueError("12-character image ID collision detected")
+    for item in items:
+        item["row"] = row_for(item)
+    STAGING.mkdir(parents=True, exist_ok=True)
+    stage_photos = STAGING / "photos"
+    if stage_photos.exists():
+        shutil.rmtree(stage_photos)
+    stage_photos.mkdir(parents=True)
+    # One encoded WebP per unique image. Decode through Pillow and normalize EXIF.
+    entry_by_digest = {entry.digest: entry for entry in entries}
+    for item in items:
+        raw = entry_by_digest[item["sha256"]].raw
+        dest = stage_photos / f"{item['pid']}.webp"
+        with Image.open(BytesIO(raw)) as source:
+            image = ImageOps.exif_transpose(source).convert("RGB")
+            image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            image.save(dest, "WEBP", quality=84, method=6)
+            item["image_width"], item["image_height"] = image.size
+        item["webp_bytes"] = dest.stat().st_size
+        with Image.open(dest) as check:
+            check.verify()
+    manifest = {
+        "schema_version": 1,
+        "source": [{"name": SOURCES[0]["name"], "drive_id": SOURCES[0]["drive_id"], "file_count": 268},
+                   {"name": SOURCES[1]["name"], "drive_id": SOURCES[1]["drive_id"], "file_count": 214}],
+        "source_file_count": len(entries),
+        "duplicate_image_count": len(entries) - len(items),
+        "cross_archive_duplicate_hashes": cross_archive_duplicate_hashes,
+        "within_archive_duplicate_count": within_archive_duplicate_count,
+        "unique_item_count": len(items),
+        "style_labels": STYLE_LABELS,
+        "estimate_notice": "Prices use previous-catalog category/brand ranges and a brand-tier heuristic; RUB is assumed from the previous catalog but currency and comparability are not verified. Brand/gender/season/color and outfit-style fit hints are inferred from filenames, catalog names, brand matches or image pixels; these are not verified seller facts.",
+        "items": items,
+    }
+    write_json(STAGING / MANIFEST_NAME, manifest)
+    write_report(manifest, STAGING / "report.md")
+    counts = Counter(item["category"] for item in items)
+    brands = Counter(item["brand"] or "(not identified)" for item in items)
+    print(f"Prepared {len(items)} unique items from {len(entries)} JPG files ({len(entries)-len(items)} exact duplicates merged).")
+    print("Categories:", dict(sorted(counts.items())))
+    print("Styles:", dict(Counter(label for item in items for label in item["style_labels"])))
+    print("SHA-256 repeats within either archive:", within_archive_duplicate_count)
+    print("Brand identified:", sum(bool(item["brand"]) for item in items), "/", len(items))
+    print("Price estimates:", min(item["price_rub"] for item in items), "to", max(item["price_rub"] for item in items), "RUB")
+    print("Staging manifest:", STAGING / MANIFEST_NAME)
+    print("Staging WebPs:", len(list(stage_photos.glob("*.webp"))), "total bytes:", sum(p.stat().st_size for p in stage_photos.glob("*.webp")))
+
+
+def write_report(manifest: dict, path: Path):
+    items = manifest["items"]
+    by_cat = Counter(item["category_name"] for item in items)
+    by_style = Counter(label for item in items for label in item["style_labels"])
+    by_fit_style = Counter(style for item in items for style in item["fit_styles_estimate"])
+    price_values = sorted(item["price_rub"] for item in items)
+    brands = Counter(item["brand"] or "Не определён по имени файла" for item in items)
+    qualifiers = sum(bool(item["source_markers"]) for item in items)
+    brand_known = sum(bool(item["brand"]) for item in items)
+    lines = [
+        "# Черновик пересборки каталога StyleSense",
+        "",
+        f"Исходные JPEG: **{manifest['source_file_count']}**; точные дубли, объединённые в одну карточку: **{manifest['duplicate_image_count']}**; уникальные позиции: **{manifest['unique_item_count']}**.",
+        "",
+        "Каталог строится только из двух архивов Google Drive. В них нет CSV/JSON с ценами, полом или сезоном. Цены рассчитаны по диапазонам предыдущего каталога и эвристике бренда; ₽ предполагается по прежней шкале, но валюта и сопоставимость не проверены. Бренд, пол, сезон, цвет и подсказки стилевого соответствия также оценочные, не подтверждены продавцами.",
+        "",
+        "## Распределение по категориям",
+        "",
+    ]
+    lines.extend(f"- {name}: {count}" for name, count in sorted(by_cat.items()))
+    lines += ["", "## Стилевые метки", ""]
+    lines.extend(f"- {name}: {count} карточек" for name, count in sorted(by_style.items()))
+    lines += ["", "## Эвристические подсказки для подбора образа", "",
+              "Число карточек с каждой подсказкой; это внутренний скоринг рекомендаций, а не подтверждённая продавцом стилевая атрибуция."]
+    lines.extend(f"- {name}: {count}" for name, count in sorted(by_fit_style.items()))
+    lines += [
+        "", "## Проверки и оценки", "",
+        f"- Бренд определён по имени файла/словарю: {brand_known}/{len(items)}.",
+        f"- В исходных именах сохранены маркеры неопределённости у {qualifiers} карточек; в manifest записаны `source_markers`.",
+        f"- Числовой диапазон оценки: {price_values[0]:,}–{price_values[-1]:,}; медиана {price_values[len(price_values)//2]:,}. ₽ предполагается по прежнему каталогу, валюта не подтверждена.",
+        f"- Повторяющихся SHA-256 внутри одного архива: {manifest['within_archive_duplicate_count']}; между архивами: {manifest['cross_archive_duplicate_hashes']}.",
+        "- Каждый межархивный дубль объединён в одну карточку с метками `Archive` и `Indie Sleaze`.",
+        "- Персональные гардеробы, аккаунты, Supabase Auth и пользовательские данные не включены в замену.",
+        "", "## Бренды с наибольшим числом карточек", "",
+    ]
+    lines.extend(f"- {name}: {count}" for name, count in brands.most_common(20))
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def replace_json_after(text: str, marker: str, value) -> str:
+    pos = text.find(marker)
+    if pos < 0:
+        raise ValueError(f"Marker not found: {marker}")
+    start = pos + len(marker)
+    while start < len(text) and text[start].isspace():
+        start += 1
+    _, end = json.JSONDecoder().raw_decode(text[start:])
+    encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return text[:start] + encoded + text[start + end:]
+
+
+def clear_manual_color(text: str) -> str:
+    match = re.search(r"var\s+MANUAL_COLOR\s*=\s*", text)
+    if not match:
+        return text
+    start = match.end()
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start >= len(text) or text[start] != "{":
+        raise ValueError("Unexpected MANUAL_COLOR initializer")
+    # The map is a flat object of string-to-string entries.
+    end = text.find("};", start)
+    if end < 0:
+        raise ValueError("MANUAL_COLOR terminator not found")
+    return text[:start] + "{}" + text[end + 1:]
+
+
+CATALOG_NOTE_RU = "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото. Подсказки стилевого соответствия также эвристические; ничего из этого не подтверждено объявлениями продавцов."
+CATALOG_NOTE_EN = "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos. Style-fit hints are heuristic too; none of these details are confirmed by seller listings."
+
+
+def update_html(path: Path, rows: list[list], count: int):
+    text = path.read_text(encoding="utf-8")
+    text = replace_json_after(text, "const CATALOG=", rows)
+    if "const FRESH=" in text:
+        text = replace_json_after(text, "const FRESH=", {row[8]: 2 for row in rows})
+    text = clear_manual_color(text)
+    # photoUrl() uses the product name, while item-card builders use the ID
+    # directly. Rebuild the name→image map from the same canonical rows.
+    if "var PHOTO_IDS" not in text:
+        marker = "const CATALOG="
+        start = text.find(marker) + len(marker)
+        while start < len(text) and text[start].isspace():
+            start += 1
+        _, end = json.JSONDecoder().raw_decode(text[start:])
+        after_json = start + end
+        if after_json < len(text) and text[after_json] == ";":
+            after_json += 1
+        photo_map = "\nvar PHOTO_IDS=(function(rows){var map={};for(var i=0;i<rows.length;i++)map[rows[i][1]]=rows[i][8];return map;})(CATALOG);\n"
+        text = text[:after_json] + photo_map + text[after_json:]
+    text = text.replace(
+        "// фото вещей: id = короткий sha1 нормализованного названия (считается заранее, photos/meta.json)",
+        "// Фото привязаны по SHA-256 исходного изображения; ниже строится карта имя→ID.",
+    )
+    text = text.replace(
+        "https://cdn.jsdelivr.net/gh/dosherrk/stylefinder/photos/",
+        "https://cdn.jsdelivr.net/gh/dosherrk/stylefinder@feature/genapi-gpt-image-2-6-tryon/photos/",
+    )
+    text = text.replace(
+        "https://raw.githubusercontent.com/dosherrk/stylefinder/main/photos/",
+        "https://raw.githubusercontent.com/dosherrk/stylefinder/feature/genapi-gpt-image-2-6-tryon/photos/",
+    )
+    old_ru_lines = (
+        "2482 реальные вещи из 10 магазинов — собери образ под свой стиль, пол и сезон.",
+        "2110 реальных вещей из 10 магазинов — собери образ под свой стиль, пол и сезон.",
+        "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены, бренд, пол, сезон и цвет оценены по фото и именам файлов, а не подтверждены объявлениями продавцов.",
+        "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото и не проверены по объявлениям продавцов.",
+    )
+    old_en_notes = (
+        "437 unique items from the Archive and Indie Sleaze archives. Prices, brands, gender, season and color are inferred from photos and filenames, not verified seller listings.",
+        "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos, not checked against seller listings.",
+    )
+    for old in old_ru_lines:
+        text = text.replace(old, CATALOG_NOTE_RU)
+    for old in old_en_notes:
+        text = text.replace(old, CATALOG_NOTE_EN)
+    text = re.sub(
+        r"[0-9,]+ real items from 10 stores — build an outfit for your style, gender, season and budget\.",
+        CATALOG_NOTE_EN,
+        text,
+    )
+    text = re.sub(r"(КАТАЛОГ ВЕЩЕЙ\s*\()\d+\s+позиций\)", rf"\g<1>{count} позиций)", text)
+    old_item_json = (
+        "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
+        "      formality: p.form, type: p.type"
+    )
+    new_item_json = (
+        "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
+        "      styleLabels: p.tags.reduce(function(labels, tag){ if(tag===\"ar\") labels.push(\"Archive\"); else if(tag===\"in\") labels.push(\"Indie Sleaze\"); return labels; }, []),\n"
+        "      formality: p.form, type: p.type"
+    )
+    if old_item_json in text:
+        text = text.replace(old_item_json, new_item_json)
+    elif "styleLabels: p.tags.reduce" not in text:
+        raise ValueError(f"Could not find the outfit item model in {path}")
+    old_card_line = (
+        "      + '<div class=\"f-cat\"><span>'+(LANG==='ru'?it.catName:(I18N.C[it.catName]||it.catName))+'</span><span class=\"f-season\">'+fitSeasonLabel(it.season)+'</span></div>'\n"
+        "      + '<div class=\"f-brand\">'+it.brand+'</div>'"
+    )
+    new_card_line = (
+        "      + '<div class=\"f-cat\"><span>'+(LANG==='ru'?it.catName:(I18N.C[it.catName]||it.catName))+'</span><span class=\"f-season\">'+fitSeasonLabel(it.season)+'</span></div>'\n"
+        "      + (it.styleLabels.length ? '<div class=\"f-style-tags\" style=\"margin-top:3px;color:#c5bfd0;font-size:10px;letter-spacing:.06em\">'+it.styleLabels.join(' · ')+'</div>' : '')\n"
+        "      + '<div class=\"f-brand\">'+it.brand+'</div>'"
+    )
+    if old_card_line in text:
+        text = text.replace(old_card_line, new_card_line)
+    elif "f-style-tags" not in text:
+        raise ValueError(f"Could not find the outfit card template in {path}")
+    note_old = "note.textContent=t('Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля.');"
+    note_new = "note.textContent=t('Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля.')+' '+t('" + CATALOG_NOTE_RU + "');"
+    if note_old in text:
+        text = text.replace(note_old, note_new)
+    elif note_new not in text:
+        raise ValueError(f"Could not find the fit-note disclaimer point in {path}")
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def generated_catalog_data_py() -> str:
+    return '''# -*- coding: utf-8 -*-
+"""Compatibility adapter over catalog/catalog_items.json (the active catalog)."""
+import json
+from pathlib import Path
+
+_DATA = json.loads((Path(__file__).with_name("catalog_items.json")).read_text(encoding="utf-8"))
+CAT_NAMES = {
+    "T": "Верх", "B": "Низ", "D": "Платья", "S": "Обувь", "O": "Верхняя одежда",
+    "G": "Сумки", "H": "Головные уборы", "Y": "Очки", "J": "Украшения", "R": "Ремни",
+    "F": "Шарфы", "K": "Галстуки", "C": "Носки", "P": "Перчатки", "X": "Аксессуары", "Q": "Купальники",
+}
+STYLE_CODE = {
+    "ca": "casual", "sm": "smart", "st": "streetwear", "ar": "archive", "vi": "vintage",
+    "gr": "grunge", "pu": "punk", "in": "indie", "y2": "y2k", "go": "goth", "al": "alt",
+    "pr": "preppy", "om": "oldmoney", "cl": "classic", "bo": "boho", "co": "coquette",
+    "ba": "balletcore", "cc": "cottagecore", "sp": "sport", "av": "avantgarde",
+}
+# Marketplace search bases retained for the offline outfit-engine utility.
+BRANDS_RU = {
+    "avito": "https://www.avito.ru/rossiya?q=",
+    "lamoda": "https://www.lamoda.ru/catalogsearch/result/?q=",
+    "wb": "https://www.wildberries.ru/catalog/0/search.aspx?search=",
+    "ozon": "https://www.ozon.ru/search/?text=",
+    "poizon": "https://poizon.ru/search?keyword=",
+    "asos": "https://www.asos.com/search/?q=",
+    "farfetch": "https://www.farfetch.com/ru/shopping/search/items.aspx?q=",
+    "ssense": "https://www.ssense.com/en-us/search?q=",
+    "uniqlo": "https://www.uniqlo.com/ru/ru/search?q=",
+    "end": "https://www.endclothing.com/gb/search?q=",
+    "zalando": "https://www.zalando.ru/catalog/?q=",
+}
+_ALL = [
+    (CAT_NAMES[item["category"]], item["name"], item["brand"], item["price_rub"],
+     tuple(dict.fromkeys(item["styles"] + item.get("fit_styles_estimate", []))),
+     item["gender"], item["season"], item["query"])
+    for item in _DATA["items"]
+]
+'''
+
+
+def generated_export_js_py() -> str:
+    return '''# -*- coding: utf-8 -*-
+"""Export the canonical archive-derived catalog to the compact JS data file."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DATA = json.loads((ROOT / "catalog_items.json").read_text(encoding="utf-8"))
+ROWS = [item["row"] for item in DATA["items"]]
+JS = "const CATALOG=" + json.dumps(ROWS, ensure_ascii=False, separators=(",", ":")) + ";"
+(ROOT / "catalog_js.txt").write_text(JS, encoding="utf-8")
+print("вещей:", len(ROWS))
+print("размер JS:", len(JS.encode("utf-8")) / 1024, "КБ")
+'''
+
+
+def apply_catalog():
+    manifest_path = STAGING / MANIFEST_NAME
+    stage_photos = STAGING / "photos"
+    if not manifest_path.is_file() or not stage_photos.is_dir():
+        raise FileNotFoundError("Run the non-destructive 'prepare' command first.")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    items = manifest["items"]
+    rows = [item["row"] for item in items]
+    new_pids = {item["pid"] for item in items}
+    if len(items) != 437 or len(new_pids) != 437:
+        raise ValueError("Staged catalog must contain exactly 437 unique image IDs.")
+    staged_files = {p.stem for p in stage_photos.glob("*.webp")}
+    if staged_files != new_pids:
+        raise ValueError("Staged WebP set does not exactly match the manifest.")
+    old_rows = current_rows()
+    old_pids = {str(r[8]) for r in old_rows if len(r) > 8}
+    collisions = old_pids & new_pids if len(old_rows) == 2482 else set()
+    if collisions:
+        raise ValueError(f"New image ID collides with an existing catalog photo ID: {sorted(collisions)[:5]}")
+    if len(old_rows) not in (2482, 437):
+        raise ValueError(f"Refusing replacement: expected 2482 old rows or 437 already-applied rows, found {len(old_rows)}")
+    if len(old_rows) == 437 and old_pids == new_pids:
+        print("Catalog rows already match the staged replacement; continuing idempotent asset sync.")
+
+    # Install new images first and verify them; old images are not removed until
+    # all new assets and data files have been written successfully.
+    image_dirs = [ROOT / "photos", ROOT / "site" / "photos", ROOT / "app-native" / "assets" / "photos"]
+    for directory in image_dirs:
+        directory.mkdir(parents=True, exist_ok=True)
+        for source in stage_photos.glob("*.webp"):
+            shutil.copyfile(source, directory / source.name)
+        installed = {p.stem for p in directory.glob("*.webp") if p.stem in new_pids}
+        if installed != new_pids:
+            raise ValueError(f"Incomplete WebP install in {directory}: {len(installed)}/{len(new_pids)}")
+
+    write_json(ROOT / "catalog" / MANIFEST_NAME, manifest)
+    write_estimates_csv(items, ROOT / "catalog" / "catalog_estimates.csv")
+    write_json(ROOT / "app-native" / "assets" / "catalog.json", rows, compact=True)
+    styles_path = ROOT / "app-native" / "assets" / "styles.json"
+    styles = json.loads(styles_path.read_text(encoding="utf-8"))
+    for style in styles:
+        if style.get("id") in STYLE_LABELS:
+            style["name"] = STYLE_LABELS[style["id"]]
+    write_json(styles_path, styles, compact=True)
+    write_json(ROOT / "photos" / "meta.json", {
+        item["pid"]: {
+            "name": item["name"], "q_name": item["name"], "q_saved": item["query"],
+            "ok": True, "source": "user-provided Google Drive archive", "source_archives": item["source_archives"],
+            "style_labels": item["style_labels"], "source_files": item["source_files"],
+            "price_estimated": True, "price_estimate_basis": item["price_basis"],
+            "price_currency_assumption": item["price_currency_estimate"],
+        } for item in items
+    })
+    write_json(ROOT / "photos" / "colors.json", {
+        item["name"]: {
+            "c": item["color_name_ru"], "accent": item["color_accent_ru"] or None,
+            "share": item["color_confidence"], "confident": item["color_confidence"] >= 0.55,
+            "estimated_from": item["color_basis"],
+        } for item in items
+    })
+    write_json(ROOT / "photos" / "new_items.json", {
+        item["name"]: {
+            "pid": item["pid"], "source_archives": item["source_archives"],
+            "style_labels": item["style_labels"], "price_estimated": True,
+        }
+        for item in items
+    })
+    for filename in ("meta.json", "colors.json", "new_items.json"):
+        shutil.copyfile(ROOT / "photos" / filename, ROOT / "site" / "photos" / filename)
+
+    update_html(ROOT / "index.html", rows, len(items))
+    update_html(ROOT / "site" / "index.html", rows, len(items))
+    js = "const CATALOG=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";"
+    (ROOT / "catalog" / "catalog_js.txt").write_text(js, encoding="utf-8")
+    (ROOT / "catalog" / "catalog_data.py").write_text(generated_catalog_data_py(), encoding="utf-8")
+    (ROOT / "catalog" / "export_js.py").write_text(generated_export_js_py(), encoding="utf-8")
+
+    # Remove all old item images from the active asset folders, but only after
+    # the replacement catalog and all new images have passed the checks above.
+    for directory in image_dirs:
+        for photo in directory.glob("*.webp"):
+            if photo.stem not in new_pids:
+                photo.unlink()
+        final = {p.stem for p in directory.glob("*.webp")}
+        if final != new_pids:
+            raise ValueError(f"Post-replacement image set mismatch in {directory}: {len(final)}")
+
+    report_src = STAGING / "report.md"
+    if report_src.exists():
+        shutil.copyfile(report_src, ROOT / "catalog" / "catalog_import_report.md")
+    shutil.rmtree(STAGING)
+    print(f"Applied {len(items)} catalog items and synchronized {len(new_pids)} images across web and Android assets.")
+    print("Old catalog image files were removed from active asset directories; Git history retains the prior version for rollback.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_prepare = sub.add_parser("prepare", help="Non-destructively read archives and stage the new catalog")
+    p_prepare.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
+    p_prepare.add_argument("--indie", type=Path, default=DEFAULT_INDIE)
+    sub.add_parser("apply", help="Replace active catalog/assets with the validated staged set")
+    args = parser.parse_args()
+    if args.command == "prepare":
+        prepare(args.archive, args.indie)
+    else:
+        apply_catalog()
+
+
+if __name__ == "__main__":
+    main()

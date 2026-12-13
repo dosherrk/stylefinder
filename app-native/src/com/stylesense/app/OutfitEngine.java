@@ -117,9 +117,17 @@ public final class OutfitEngine {
         return "u".equals(g) || "any".equals(want) || want.equals(g);
     }
 
+    private static boolean hasTag(String itemTags, String target) {
+        if (itemTags == null || target == null || target.length() != 2) return false;
+        for (int i = 0; i + 1 < itemTags.length(); i += 2) {
+            if (target.equals(itemTags.substring(i, i + 2))) return true;
+        }
+        return false;
+    }
+
     private static int score(Item it, List<String> tags, String gender, String season) {
         int inter = 0;
-        for (String t : tags) if (it.tags.contains(t)) inter++;
+        for (String t : tags) if (hasTag(it.tags, t)) inter++;
         if (inter == 0) return 0;
         int s = inter * 12;
         if (gender.equals(it.gender)) s += 5;
@@ -274,10 +282,10 @@ public final class OutfitEngine {
             int sc = score(it, useTags, gender, season);
             if (sc <= 0) continue;
 
-            if (strict && GARMENT.contains(it.cat) && !it.tags.contains(tag)) {
+            if (strict && GARMENT.contains(it.cat) && !hasTag(it.tags, tag)) {
                 boolean ok = false;
                 if (softMode) {
-                    for (String s : soft) if (it.tags.contains(s)) { ok = true; break; }
+                    for (String s : soft) if (hasTag(it.tags, s)) { ok = true; break; }
                 }
                 if (!ok) continue;
             }

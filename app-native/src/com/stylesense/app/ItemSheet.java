@@ -17,6 +17,20 @@ final class ItemSheet {
 
     private ItemSheet() {}
 
+    private static String styleLabelText(String tags) {
+        if (tags == null || tags.isEmpty()) return "";
+        StringBuilder labels = new StringBuilder();
+        for (int i = 0; i + 1 < tags.length(); i += 2) {
+            String tag = tags.substring(i, i + 2);
+            String label = "ar".equals(tag) ? "Archive" : "in".equals(tag) ? "Indie Sleaze" : null;
+            if (label != null) {
+                if (labels.length() > 0) labels.append(" · ");
+                labels.append(label);
+            }
+        }
+        return labels.toString();
+    }
+
     static void show(MainActivity a, OutfitEngine.Item item) {
         ViewGroup host = (ViewGroup) a.getWindow().getDecorView().findViewById(android.R.id.content);
         if (host == null) return;
@@ -84,6 +98,15 @@ final class ItemSheet {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         blp.topMargin = a.dp(5);
         box.addView(brand, blp);
+
+        String styleLabels = styleLabelText(item.tags);
+        if (!styleLabels.isEmpty()) {
+            TextView styles = a.label(styleLabels, 11.5f, MainActivity.ACCENT_INK);
+            LinearLayout.LayoutParams stylesLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            stylesLp.topMargin = a.dp(6);
+            box.addView(styles, stylesLp);
+        }
 
         TextView favorite = a.label("", 12.5f, MainActivity.INK);
         favorite.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));

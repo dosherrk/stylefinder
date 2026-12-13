@@ -35,7 +35,7 @@ STYLE_MAP = {
 STYLE_NAMES = {
     "casual": "Casual", "smart": "Smart Casual", "streetwear": "Streetwear",
     "archive": "Archive", "vintage": "Vintage", "grunge": "Grunge",
-    "punk": "Punk", "indie": "Indie", "y2k": "Y2K", "goth": "Goth",
+    "punk": "Punk", "indie": "Indie Sleaze", "y2k": "Y2K", "goth": "Goth",
     "alt": "Alt", "preppy": "Preppy", "oldmoney": "Old Money",
     "classic": "Classic", "boho": "Boho", "coquette": "Coquette",
     "balletcore": "Balletcore", "cottagecore": "Cottagecore",
@@ -377,12 +377,13 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
                     break
                 rest = total() - cur[3]
                 used2 = {v[1] for c, v in chosen.items() if c != cat}
-                base_sc = score(cur, tags, gender, season)
+                fit_tags = tags + soft_tags if soft_used else tags
+                base_sc = score(cur, fit_tags, gender, season)
                 ups = [i for i in pool([cat]) if i[1] not in used2 and gok(i) and sok(i)
                        and i[3] > cur[3] and rest + i[3] <= budget * 0.95
-                       and score(i, tags, gender, season) >= base_sc - 3]
+                       and score(i, fit_tags, gender, season) >= max(base_sc - 3, 1)]
                 if ups:
-                    ups.sort(key=lambda i: (-score(i, tags, gender, season), i[3]))
+                    ups.sort(key=lambda i: (-score(i, fit_tags, gender, season), i[3]))
                     chosen[cat] = ups[0]
                     changed = True
             if not changed:
