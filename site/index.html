@@ -2210,16 +2210,17 @@ window.CATALOG=CATALOG;
     var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
     layer.style.height=pageHeight+'px';
-    var topInset=Math.max(150,Math.round(viewportHeight*1.12));
+    var topInset=Math.max(150,Math.round(viewportHeight*.82));
     var bottomInset=Math.max(120,Math.round(viewportHeight*.13));
     var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
     var width=Math.max(64,Math.min(190,Math.round(gutter*.68)));
     var rowCount=Math.max(1,Math.ceil(items.length/2));
+    var rowSpan=Math.max(1,rowCount-1);
     var leftX=Math.max(0,Math.round((leftGutter-width)/2));
     var rightX=Math.max(0,Math.round((rightGutter-width)/2));
     items.forEach(function(item,index){
       var row=Math.floor(index/2);
-      var top=topInset+verticalSpace*((row+.5)/rowCount);
+      var top=topInset+verticalSpace*(row/rowSpan);
       item.style.top=Math.round(top)+'px';
       item.style.width=width+'px';
       if(item.classList.contains('brand-floater--left')){
