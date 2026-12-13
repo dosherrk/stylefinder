@@ -221,7 +221,10 @@ function testWebBuild(file, label) {
     && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
     && /@keyframes brandFlyFromLeft/.test(brandCssBlock[0])
     && /@keyframes brandFlyFromRight/.test(brandCssBlock[0])
+    && /\.brand-floater\{[^}]*min-height:50px/.test(brandCssBlock[0])
     && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
+    && /\.brand-floater\.is-visible\{visibility:visible;animation:brandFlyFromLeft 1\.15s cubic-bezier\(\.2,\.7,\.2,1\) both;/.test(brandCssBlock[0])
+    && /@keyframes brandFlyFromLeft\{0%\{opacity:0;transform:translate3d\(-115vw,0,0\) scale\(\.96\)\}72%\{opacity:1;transform:translate3d\(8px,0,0\) scale\(1\.015\)\}/.test(brandCssBlock[0])
     && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
     `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
@@ -229,12 +232,16 @@ function testWebBuild(file, label) {
   assert(/addEventListener\('scroll',handleScroll/.test(html)
     && /var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
-    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop<=0\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
+    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*var scrollStartThreshold=Math\.max\(240,Math\.round\(\(window\.innerHeight\|\|720\)\*\.38\)\);\s*if\(scrollTop<scrollStartThreshold\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
     && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
     && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
     && /var pageHeight=wrap\.offsetHeight\|\|wrap\.scrollHeight/.test(html)
+    && /var topInset=Math\.max\(150,Math\.round\(viewportHeight\*1\.12\)\)/.test(html)
     && /var width=Math\.max\(64,Math\.min\(190,Math\.round\(gutter\*\.68\)\)\)/.test(html)
+    && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
+    && /var row=Math\.floor\(index\/2\)/.test(html)
+    && /var top=topInset\+verticalSpace\*\(\(row\+\.5\)\/rowCount\)/.test(html)
     && /var edge=16;/.test(html)
     && /item\.style\.left=edge\+'px'/.test(html)
     && /item\.style\.right=edge\+'px'/.test(html)
@@ -242,7 +249,7 @@ function testWebBuild(file, label) {
     && /item\.getBoundingClientRect\(\)\.top/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: enlarged marks should align in straight side columns and reveal progressively only after scrolling starts`);
+    `${label}: enlarged marks should align in shared grid rows and begin a soft reveal after a couple of scrolls`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
@@ -289,7 +296,8 @@ function testWebBuild(file, label) {
     logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 20),
     logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 100),
     logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 200),
-  ], [1, 2, 3, 4], `${label}: marks should reveal in page-position order as they approach the viewport`);
+    logoContext.brandFloaterVisibleCount([80, 80, 170, 170], 80),
+  ], [1, 2, 3, 4, 2], `${label}: marks should reveal in aligned page-position rows as they approach the viewport`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),

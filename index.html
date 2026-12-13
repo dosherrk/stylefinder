@@ -428,13 +428,13 @@ body.sheet-open{overflow:hidden}
 .brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none}
 .brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .brand-constellation-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
-.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-110vw,0,0) rotate(-10deg) scale(.82)}
+.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;min-height:50px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.96)}
 .brand-floater--left{left:var(--brand-x,12px)}
-.brand-floater--right{right:var(--brand-x,12px);transform:translate3d(110vw,0,0) rotate(10deg) scale(.82)}
-.brand-floater.is-visible{visibility:visible;animation:brandFlyFromLeft .86s cubic-bezier(.16,.8,.2,1) both;animation-delay:var(--brand-delay,0ms);will-change:transform,opacity}
+.brand-floater--right{right:var(--brand-x,12px);transform:translate3d(115vw,0,0) scale(.96)}
+.brand-floater.is-visible{visibility:visible;animation:brandFlyFromLeft 1.15s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--brand-delay,0ms);will-change:transform,opacity}
 .brand-floater--right.is-visible{animation-name:brandFlyFromRight}
-@keyframes brandFlyFromLeft{0%{opacity:0;transform:translate3d(-110vw,0,0) rotate(-10deg) scale(.82)}70%{opacity:1;transform:translate3d(10px,0,0) rotate(2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
-@keyframes brandFlyFromRight{0%{opacity:0;transform:translate3d(110vw,0,0) rotate(10deg) scale(.82)}70%{opacity:1;transform:translate3d(-10px,0,0) rotate(-2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes brandFlyFromLeft{0%{opacity:0;transform:translate3d(-115vw,0,0) scale(.96)}72%{opacity:1;transform:translate3d(8px,0,0) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes brandFlyFromRight{0%{opacity:0;transform:translate3d(115vw,0,0) scale(.96)}72%{opacity:1;transform:translate3d(-8px,0,0) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 .brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:50px;object-fit:contain;opacity:.92}
 .brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
 .brand-floater .f-brand-logo--white{opacity:.86}
@@ -2500,13 +2500,15 @@ window.CATALOG=CATALOG;
     var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
     layer.style.height=pageHeight+'px';
-    var topInset=Math.max(150,Math.round(viewportHeight*.16));
+    var topInset=Math.max(150,Math.round(viewportHeight*1.12));
     var bottomInset=Math.max(120,Math.round(viewportHeight*.13));
     var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
     var width=Math.max(64,Math.min(190,Math.round(gutter*.68)));
+    var rowCount=Math.max(1,Math.ceil(items.length/2));
     var edge=16;
     items.forEach(function(item,index){
-      var top=topInset+verticalSpace*((index+.5)/Math.max(1,items.length));
+      var row=Math.floor(index/2);
+      var top=topInset+verticalSpace*((row+.5)/rowCount);
       item.style.top=Math.round(top)+'px';
       item.style.width=width+'px';
       if(item.classList.contains('brand-floater--left')){
@@ -2552,7 +2554,8 @@ window.CATALOG=CATALOG;
     }
     function handleScroll(){
       var scrollTop=Number(window.scrollY||window.pageYOffset||0);
-      if(scrollTop<=0) return;
+      var scrollStartThreshold=Math.max(240,Math.round((window.innerHeight||720)*.38));
+      if(scrollTop<scrollStartThreshold) return;
       hasScrolled=true;
       syncVisibility();
     }
