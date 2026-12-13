@@ -146,17 +146,20 @@ function testWebBuild(file, label) {
     `${label}: account-bar enter animation rule/keyframes missing`);
   assert(/prefers-reduced-motion:\s*reduce[^}]*#sfAccountBar[^}]*animation:none!important/.test(styles[1]),
     `${label}: account-bar animation ignores reduced-motion preference`);
-  const logoMapBlock = html.match(/var BRAND_LOGOS = (\{[\s\S]*?\});\s*function brandLabelHtml/);
-  assert(logoMapBlock && /brandLabelHtml\(it\.brand\)/.test(html)
-    && /f-brand-name/.test(html) && /aria-hidden/.test(html),
-    `${label}: brand name and decorative logo are not both rendered in outfit cards`);
+  const logoMapBlock = html.match(/var BRAND_LOGOS = (\{[\s\S]*?\});\s*function brandNameHtml/);
+  assert(logoMapBlock && /brandNameHtml\(it\.brand\)/.test(html)
+    && !/brandLabelHtml\(it\.brand\)/.test(html),
+    `${label}: outfit cards should show brand names without adjacent logo images`);
   assert(/\.f-brand\{[^}]*display:flex[^}]*gap:6px/.test(html),
-    `${label}: brand name/logo spacing is missing`);
+    `${label}: brand name spacing is missing`);
   const logoMap = JSON.parse(logoMapBlock[1]);
+  const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
   const labelFunctionBlock = html.match(/function brandLabelHtml\(brand\)\{[\s\S]*?\n\}/);
-  assert(labelFunctionBlock, `${label}: brand label renderer is missing`);
+  const groupsFunctionBlock = html.match(/function brandRailGroups\(rows\)\{[\s\S]*?\n  \}/);
+  assert(nameFunctionBlock && labelFunctionBlock && groupsFunctionBlock,
+    `${label}: brand rail/name renderers are missing`);
   const logoContext = {};
-  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${labelFunctionBlock[0]}`, logoContext);
+  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${nameFunctionBlock[0]}\n${labelFunctionBlock[0]}\n${groupsFunctionBlock[0]}`, logoContext);
   const logoAssets = {
     "Rick Owens": ["rick-owens.svg", "f-brand-logo--mono"],
     "Undercover": ["undercover.svg", "f-brand-logo--mono"],
@@ -170,15 +173,47 @@ function testWebBuild(file, label) {
       `${label}: ${brand} embedded logo differs from the vetted SVG`);
     assert.strictEqual(logoMap[brand].className, className, `${label}: ${brand} logo treatment changed`);
     const safeBrand = brand.replace(/&/g, "&amp;");
-    const rendered = logoContext.brandLabelHtml(brand);
-    assert(rendered.startsWith(`<span class="f-brand-name">${safeBrand}</span><img`),
-      `${label}: ${brand} must show the text label beside its logo`);
-    assert(rendered.includes(`src="${logoMap[brand].src}"`) && rendered.includes('alt="" aria-hidden="true"'),
+    const cardLabel = logoContext.brandNameHtml(brand);
+    const railLabel = logoContext.brandLabelHtml(brand);
+    assert.strictEqual(cardLabel, `<span class="f-brand-name">${safeBrand}</span>`,
+      `${label}: ${brand} card label should be text only`);
+    assert(railLabel.startsWith(`<span class="f-brand-name">${safeBrand}</span><img`),
+      `${label}: ${brand} rail should show its verified logo beside its name`);
+    assert(railLabel.includes(`src="${logoMap[brand].src}"`) && railLabel.includes('alt="" aria-hidden="true"'),
       `${label}: ${brand} logo markup is not accessible/complete`);
   }
-  assert.strictEqual(logoContext.brandLabelHtml(`<script>"&'`),
-    '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>',
-    `${label}: unknown brand label is not HTML-escaped`);
+  const escapedName = '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>';
+  assert.strictEqual(logoContext.brandNameHtml(`<script>"&'`), escapedName,
+    `${label}: card brand name is not HTML-escaped`);
+  assert.strictEqual(logoContext.brandLabelHtml(`<script>"&'`), escapedName,
+    `${label}: rail fallback name is not HTML-escaped`);
+
+  const railBlock = html.match(/<div class="brand-rails" id="brandRails">([\s\S]*?)<\/div>\s*<script>/);
+  assert(railBlock && /id="brandRailLeft"/.test(railBlock[1]) && /id="brandRailRight"/.test(railBlock[1]),
+    `${label}: left/right brand rails are missing`);
+  assert(/\.brand-rail--left\{left:calc\(/.test(html) && /\.brand-rail--right\{right:calc\(/.test(html),
+    `${label}: desktop brand rails are not anchored to opposite sides`);
+  assert(/addEventListener\('scroll',syncVisibility/.test(html)
+    && /brandRailGroups\(window\.CATALOG\)/.test(html)
+    && /classList\.toggle\('is-visible'/.test(html),
+    `${label}: brand rails are not populated from catalog data and revealed on scroll`);
+  const counts = new Map();
+  for (const item of catalog) {
+    const brand = String(item[2] || "").trim();
+    if (brand) counts.set(brand, (counts.get(brand) || 0) + 1);
+  }
+  const expectedPopular = Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
+    .slice(0, 16)
+    .map(([brand]) => brand);
+  const expectedGroups = {
+    left: expectedPopular.filter((_, index) => index % 2 === 0),
+    right: expectedPopular.filter((_, index) => index % 2 === 1),
+  };
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandRailGroups(catalog))), expectedGroups,
+    `${label}: side rails should split the 16 most common catalog brands 8 per side`);
+  assert.strictEqual(expectedGroups.left.length, 8, `${label}: left rail should have 8 brands`);
+  assert.strictEqual(expectedGroups.right.length, 8, `${label}: right rail should have 8 brands`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),
