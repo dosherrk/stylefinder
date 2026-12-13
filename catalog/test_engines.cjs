@@ -12,6 +12,20 @@ const STYLES = [
   "balletcore", "cottagecore", "sport", "avantgarde",
 ];
 const ACCESSORY_TYPES = new Set(["G", "Y", "J", "R", "F", "K", "P", "W", "X"]);
+const REVIEWED_OUTERWEAR = {
+  "13b96e89cbb6": "Парка",
+  "41ca41e103b4": "Пуховик",
+  "690e848d20ec": "Пуховик",
+  "4a81ad167255": "Пуховик",
+  "24e01e2b45e0": "Парка",
+  "68b0047bf26b": "Пуховик",
+  "97c218a80088": "Пуховик",
+  "ae94d59a35c2": "Пуховик",
+  "69aeffd819e3": "Пуховик",
+  "3a66b5704e0f": "Пуховик",
+};
+const BLAZERS_RETAINED_IN_TOP = ["4c3e2d7919fc", "7b56e34bed30", "9b9b7908d340", "03082153d032"];
+const OUTERWEAR_TITLE = /куртк|косух|бомбер|пальто|жилет|плащ|пуховик|ветровк|тренч|парка|(?:^|[^a-z])(?:puffer|parka|jacket|coat|bomber|windbreaker|trench|anorak|overcoat)(?:$|[^a-z])/i;
 const REMOVED_COPY = [
   "дешевле всего:",
   "ориентир по рынку",
@@ -60,6 +74,25 @@ function testWebBuild(file, label) {
   const catalog = readJsonAssignment(html, "const CATALOG=");
   assert.strictEqual(catalog.length, 437, `${label}: unexpected catalog size`);
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
+  const byPid = new Map(catalog.map((item) => [item[8], item]));
+  for (const [pid, type] of Object.entries(REVIEWED_OUTERWEAR)) {
+    const item = byPid.get(pid);
+    assert(item, `${label}: reviewed outerwear ${pid} is missing`);
+    assert.strictEqual(item[0], "O", `${label}: ${pid} should be in outerwear`);
+    assert(item[1].startsWith(`${type} — `), `${label}: ${pid} display title should say ${type}`);
+  }
+  for (const pid of BLAZERS_RETAINED_IN_TOP) {
+    assert(byPid.has(pid), `${label}: reviewed blazer ${pid} is missing`);
+    assert.strictEqual(byPid.get(pid)[0], "T", `${label}: ${pid} should remain in tops`);
+  }
+  assert.strictEqual(catalog.filter((item) => item[0] === "T").length, 96,
+    `${label}: expected 96 top items after manual category review`);
+  assert.strictEqual(catalog.filter((item) => item[0] === "O").length, 73,
+    `${label}: expected 73 outerwear items after manual category review`);
+  const misclassifiedOuterwear = catalog.filter((item) => item[0] === "T"
+    && OUTERWEAR_TITLE.test(`${item[1]} ${item[7]}`));
+  assert.deepStrictEqual(misclassifiedOuterwear.map((item) => item[8]), [],
+    `${label}: puffer/parka/jacket remains in the top category`);
 
   for (const phrase of REMOVED_COPY) assert(!html.includes(phrase), `${label}: stale copy ${phrase}`);
   assert(!/https?:\/\/[^\s"'<>]*lamoda(?:\.ru)?/i.test(html), `${label}: Lamoda search URL remains`);
@@ -104,6 +137,11 @@ function testWebBuild(file, label) {
           ? outfitEngine.build(style, gender, season)
           : outfitEngine.rebuild(style, gender, season, 20261210 + cases, []);
         const items = result.items || [];
+        assert(!items.some((item) => {
+          if (item.cat !== "T") return false;
+          const source = byPid.get(item.pid);
+          return source && OUTERWEAR_TITLE.test(`${item.name} ${source[7]}`);
+        }), `${label} ${style}/${season}/${mode}: outerwear leaked into the top slot`);
         const accessories = items.filter((item) => item.cat === "X");
         const headwear = items.filter((item) => item.cat === "H");
         assert(accessories.length >= 1 && accessories.length <= 3,
@@ -128,7 +166,24 @@ function testWebBuild(file, label) {
       }
     }
   }
-  console.log(`${label}: ${cases} build/rebuild cases; accessories 1–3; headwear separate; auth animation present`);
+  for (const mode of ["build", "rebuild"]) {
+    const result = mode === "build"
+      ? outfitEngine.build("archive", "any", "all")
+      : outfitEngine.rebuild("archive", "any", "all", 20261210, []);
+    const coldGarment = (result.items || []).some((item) => ["O", "T", "D"].includes(item.cat)
+      && ["winter", "demi"].includes(item.season));
+    if (coldGarment) assert((result.items || []).some((item) => item.cat === "H"),
+      `${label} archive/all/${mode}: cold garment should add separate headwear`);
+  }
+  for (const mode of ["build", "rebuild"]) {
+    const result = mode === "build"
+      ? outfitEngine.build("archive", "any", "winter")
+      : outfitEngine.rebuild("archive", "any", "winter", 20261211, []);
+    assert((result.items || []).some((item) => item.cat === "H"),
+      `${label} archive/winter/${mode}: separate headwear missing`);
+  }
+
+  console.log(`${label}: ${cases} build/rebuild cases; reviewed categories; cold-outfit headwear; auth animation present`);
 }
 
 function testStandaloneEngine() {
