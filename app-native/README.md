@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-Version 2.6.2 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.6.2.md` for the catalog and cold-layer headwear changes, signature compatibility note, and validation details.
+Version 2.6.3 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.6.3.md` for the seven-style catalog update, signature compatibility note, and validation details.

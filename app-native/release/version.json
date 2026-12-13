@@ -1,5 +1,7 @@
 {
-  "versionCode": 21,
-  "versionName": "2.6.2",
-  "apkUrl": "https://raw.githubusercontent.com/dosherrk/stylefinder/feature/genapi-gpt-image-2-6-tryon/apk/stylesense.apk"
+  "versionCode": 22,
+  "versionName": "2.6.3",
+  "apkUrl": "https://raw.githubusercontent.com/dosherrk/stylefinder/feature/genapi-gpt-image-2-6-tryon/apk/stylesense.apk",
+  "apkSha256": "3e1ca401079fb74a010986741ae144db36b68efea32d35cd48014f243200a21f",
+  "signingCertificateSha256": "9e5ddef0f01be3677a75c4c649d3756b572bb5cfb9e05126614afbc4e9bf8b6d"
 }
