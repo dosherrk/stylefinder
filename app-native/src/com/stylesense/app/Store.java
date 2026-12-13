@@ -10,7 +10,9 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -77,10 +79,12 @@ public final class Store {
 
                 JSONArray sa = new JSONArray(sty);
                 List<Style> st = new ArrayList<>();
+                Set<String> seenStyleIds = new HashSet<>();
                 for (int i = 0; i < sa.length(); i++) {
                     JSONObject o = sa.getJSONObject(i);
                     Style s = new Style();
                     s.id = o.getString("id");
+                    if (!OutfitEngine.STYLE_TAGS.containsKey(s.id) || !seenStyleIds.add(s.id)) continue;
                     s.name = o.getString("name");
                     s.tag = o.optString("tag", "");
                     s.desc = o.optString("desc", "");
@@ -95,6 +99,10 @@ public final class Store {
                         for (int k = 0; k < of.length(); k++) s.outfit[k] = of.getString(k);
                     }
                     st.add(s);
+                }
+
+                if (!seenStyleIds.equals(OutfitEngine.STYLE_TAGS.keySet())) {
+                    throw new IllegalStateException("styles.json must contain every allowed style ID exactly once");
                 }
 
                 items.clear();

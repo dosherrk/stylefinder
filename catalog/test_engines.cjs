@@ -6,11 +6,15 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const STYLES = [
-  "casual", "smart", "streetwear", "archive", "vintage", "grunge", "punk", "indie",
-  "y2k", "goth", "alt", "preppy", "oldmoney", "classic", "boho", "coquette",
-  "balletcore", "cottagecore", "sport", "avantgarde",
-];
+const STYLE_CONTRACT = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/style_contract.json"), "utf8"));
+const STYLES = STYLE_CONTRACT.allowed_ids;
+const DISPLAY_NAMES = STYLE_CONTRACT.display_names;
+const TAG_CODES = STYLE_CONTRACT.tag_codes;
+const EXPECTED_TAGS = Object.fromEntries(STYLES.map((id) => [id, TAG_CODES[id]]));
+const EXPECTED_NEIGHBOURS = Object.fromEntries(STYLES.map((id) => [
+  TAG_CODES[id], STYLE_CONTRACT.neighbors[id].map((neighbor) => TAG_CODES[neighbor]),
+]));
+const TAG_CODE_SET = new Set(Object.values(TAG_CODES));
 const ACCESSORY_TYPES = new Set(["G", "Y", "J", "R", "F", "K", "P", "W", "X"]);
 const REVIEWED_OUTERWEAR = {
   "13b96e89cbb6": "Парка",
@@ -73,8 +77,38 @@ function testWebBuild(file, label) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const catalog = readJsonAssignment(html, "const CATALOG=");
   assert.strictEqual(catalog.length, 437, `${label}: unexpected catalog size`);
+  const styleBlock = html.match(/const STYLES = \[([\s\S]*?)\n\];/);
+  assert(styleBlock, `${label}: STYLES list missing`);
+  const webStyleIds = Array.from(styleBlock[1].matchAll(/\{id:'([^']+)'/g), (m) => m[1]);
+  const webStyleNames = Array.from(styleBlock[1].matchAll(/\{id:'([^']+)', name:'([^']+)'/g), (m) => [m[1], m[2]]);
+  assert.deepStrictEqual(webStyleIds, STYLES, `${label}: visible styles differ from contract`);
+  assert.deepStrictEqual(Object.fromEntries(webStyleNames), DISPLAY_NAMES,
+    `${label}: visible display names differ from contract`);
+  const fitBlock = html.match(/var FIT_STYLES = \[([\s\S]*?)\n\];/);
+  assert(fitBlock, `${label}: FIT_STYLES list missing`);
+  const fitEntries = Array.from(fitBlock[1].matchAll(/\['([^']+)','([^']+)'\]/g), (m) => [m[1], m[2]]);
+  assert.deepStrictEqual(fitEntries, STYLES.map((id) => [id, DISPLAY_NAMES[id]]),
+    `${label}: outfit builder styles differ from contract`);
+  const topBlock = html.match(/const TOP5 = \[([\s\S]*?)\n\];/);
+  assert(topBlock, `${label}: TOP5 list missing`);
+  const topIds = Array.from(topBlock[1].matchAll(/id:'([^']+)'/g), (m) => m[1]);
+  assert.strictEqual(topIds.length, 5, `${label}: editorial gallery must retain five cards`);
+  assert.strictEqual(new Set(topIds).size, topIds.length, `${label}: duplicate top style`);
+  assert(topIds.every((id) => STYLES.includes(id)), `${label}: TOP5 includes a disallowed style`);
+  const i18n = readJsonAssignment(html, "I18N=");
+  assert.deepStrictEqual(Object.keys(i18n.ST).sort(), [...STYLES].sort(),
+    `${label}: style translations include a stale style ID`);
+  assert(!/20 styles|15 styles|20 стилей|15 стилей|out of 20|из 20/.test(html),
+    `${label}: old 20-style copy remains`);
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
   const byPid = new Map(catalog.map((item) => [item[8], item]));
+  for (const item of catalog) {
+    assert.strictEqual(item[4].length % 2, 0, `${label}: odd-length style tag string for ${item[8]}`);
+    for (let i = 0; i < item[4].length; i += 2) {
+      assert(TAG_CODE_SET.has(item[4].slice(i, i + 2)),
+        `${label}: unapproved style tag ${item[4].slice(i, i + 2)} on ${item[8]}`);
+    }
+  }
   for (const [pid, type] of Object.entries(REVIEWED_OUTERWEAR)) {
     const item = byPid.get(pid);
     assert(item, `${label}: reviewed outerwear ${pid} is missing`);
@@ -105,6 +139,44 @@ function testWebBuild(file, label) {
   assert(styles, `${label}: auth stylesheet not found`);
   assert(/#sfAuthActions:not\(\[hidden\]\)\s+\.sf-auth-action\s*\{[^}]*animation:\s*sfAuthActionIn/.test(styles[1]),
     `${label}: top sign-in/sign-up animation rule missing`);
+  assert(/#sfAccountBar:not\(\[hidden\]\)\s*\{[^}]*animation:\s*sfAccountBarIn/.test(styles[1])
+    && /@keyframes\s+sfAccountBarIn/.test(styles[1]),
+    `${label}: account-bar enter animation rule/keyframes missing`);
+  assert(/prefers-reduced-motion:\s*reduce[^}]*#sfAccountBar[^}]*animation:none!important/.test(styles[1]),
+    `${label}: account-bar animation ignores reduced-motion preference`);
+  const logoMapBlock = html.match(/var BRAND_LOGOS = (\{[\s\S]*?\});\s*function brandLabelHtml/);
+  assert(logoMapBlock && /brandLabelHtml\(it\.brand\)/.test(html)
+    && /f-brand-name/.test(html) && /aria-hidden/.test(html),
+    `${label}: brand name and decorative logo are not both rendered in outfit cards`);
+  assert(/\.f-brand\{[^}]*display:flex[^}]*gap:6px/.test(html),
+    `${label}: brand name/logo spacing is missing`);
+  const logoMap = JSON.parse(logoMapBlock[1]);
+  const labelFunctionBlock = html.match(/function brandLabelHtml\(brand\)\{[\s\S]*?\n\}/);
+  assert(labelFunctionBlock, `${label}: brand label renderer is missing`);
+  const logoContext = {};
+  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${labelFunctionBlock[0]}`, logoContext);
+  const logoAssets = {
+    "Rick Owens": ["rick-owens.svg", "f-brand-logo--mono"],
+    "Undercover": ["undercover.svg", "f-brand-logo--mono"],
+    "Dolce & Gabbana": ["dolce-gabbana.svg", "f-brand-logo--white"],
+  };
+  assert.deepStrictEqual(Object.keys(logoMap).sort(), Object.keys(logoAssets).sort(),
+    `${label}: unexpected verified logo set`);
+  for (const [brand, [file, className]] of Object.entries(logoAssets)) {
+    const source = fs.readFileSync(path.join(ROOT, "brand-logos", file)).toString("base64");
+    assert.strictEqual(logoMap[brand].src, `data:image/svg+xml;base64,${source}`,
+      `${label}: ${brand} embedded logo differs from the vetted SVG`);
+    assert.strictEqual(logoMap[brand].className, className, `${label}: ${brand} logo treatment changed`);
+    const safeBrand = brand.replace(/&/g, "&amp;");
+    const rendered = logoContext.brandLabelHtml(brand);
+    assert(rendered.startsWith(`<span class="f-brand-name">${safeBrand}</span><img`),
+      `${label}: ${brand} must show the text label beside its logo`);
+    assert(rendered.includes(`src="${logoMap[brand].src}"`) && rendered.includes('alt="" aria-hidden="true"'),
+      `${label}: ${brand} logo markup is not accessible/complete`);
+  }
+  assert.strictEqual(logoContext.brandLabelHtml(`<script>"&'`),
+    '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>',
+    `${label}: unknown brand label is not HTML-escaped`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),
@@ -123,6 +195,12 @@ function testWebBuild(file, label) {
   vm.runInContext(engine, context, { timeout: 5000 });
   const outfitEngine = context.OutfitEngine;
   assert(outfitEngine && typeof outfitEngine.build === "function", `${label}: engine did not initialize`);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(outfitEngine.STYLE_TAGS)), EXPECTED_TAGS,
+    `${label}: embedded engine style map differs from contract`);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(outfitEngine.NEIGHBOURS)), EXPECTED_NEIGHBOURS,
+    `${label}: embedded engine neighbors differ from contract`);
+  assert.throws(() => outfitEngine.build("goth", "any", "all"), /Unsupported style ID/,
+    `${label}: embedded engine accepted a retired style ID`);
   for (const type of ACCESSORY_TYPES) {
     assert.strictEqual(outfitEngine.CAT_NAME[type], "Аксессуары", `${label}: ${type} not grouped as accessories`);
   }
@@ -198,6 +276,15 @@ function testStandaloneEngine() {
   const source = fs.readFileSync(path.join(ROOT, "catalog/js_engine.js"), "utf8");
   vm.runInContext(source, context, { timeout: 5000 });
   const engine = root.OutfitEngine;
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(engine.STYLE_TAGS)), EXPECTED_TAGS,
+    "standalone: style map differs from contract");
+  const standaloneNeighbours = Object.fromEntries(STYLES.map((id) => [
+    TAG_CODES[id], STYLE_CONTRACT.neighbors[id].map((neighbor) => TAG_CODES[neighbor]).join(""),
+  ]));
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(engine.NEIGHBOURS)), standaloneNeighbours,
+    "standalone: neighbors differ from contract");
+  assert.throws(() => engine.build("goth", "any", "all", 0, catalog), /Unsupported style ID/,
+    "standalone: accepted a retired style ID");
   for (const type of ACCESSORY_TYPES) {
     assert.strictEqual(engine.CAT_NAME[type], "Аксессуары", `standalone: ${type} not grouped as accessories`);
   }
@@ -277,6 +364,38 @@ function testStandaloneEngine() {
   console.log(`catalog/js_engine.js: ${cases} budget cases (${tooLowCases} explicitly too-low); ${replacements} capped accessory replacements`);
 }
 
+function testCatalogContractParity() {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/catalog_items.json"), "utf8"));
+  assert.deepStrictEqual(manifest.style_labels, DISPLAY_NAMES, "manifest display-name map differs from contract");
+  assert.strictEqual(manifest.items.length, 437, "manifest item count changed");
+  const manifestRows = manifest.items.map((item) => {
+    assert(item.styles.every((id) => STYLES.includes(id)), `${item.pid}: unsupported source style`);
+    assert(item.fit_styles_estimate.every((id) => STYLES.includes(id)), `${item.pid}: unsupported fit style`);
+    return item.row;
+  });
+  const categoryCounts = manifestRows.reduce((counts, row) => {
+    counts[row[0]] = (counts[row[0]] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepStrictEqual(categoryCounts, {
+    T: 96, B: 86, S: 88, O: 73, H: 49,
+    G: 13, J: 12, R: 10, F: 5, X: 2, Y: 1, K: 1, P: 1,
+  }, "reviewed category distribution changed (including accessory subtypes)");
+  const nativeCatalog = JSON.parse(fs.readFileSync(path.join(ROOT, "app-native/assets/catalog.json"), "utf8"));
+  const standaloneCatalog = readJsonAssignment(fs.readFileSync(path.join(ROOT, "catalog/catalog_js.txt"), "utf8"), "const CATALOG=");
+  assert.deepStrictEqual(manifestRows, nativeCatalog, "manifest and Android catalog rows differ");
+  assert.deepStrictEqual(manifestRows, standaloneCatalog, "manifest and standalone JS catalog rows differ");
+  const nativeStyles = JSON.parse(fs.readFileSync(path.join(ROOT, "app-native/assets/styles.json"), "utf8"));
+  assert.deepStrictEqual(nativeStyles.map((style) => [style.id, style.name]),
+    STYLES.map((id) => [id, DISPLAY_NAMES[id]]), "Android style data differs from contract");
+  for (const file of ["index.html", "site/index.html"]) {
+    const embedded = readJsonAssignment(fs.readFileSync(path.join(ROOT, file), "utf8"), "const CATALOG=");
+    assert.deepStrictEqual(embedded, manifestRows, `${file}: embedded catalog differs from canonical manifest`);
+  }
+  console.log("catalog/native/web style contract parity: 7 styles and 437 rows");
+}
+
+testCatalogContractParity();
 testWebBuild("index.html", "root web build");
 testWebBuild("site/index.html", "site web build");
 testStandaloneEngine();

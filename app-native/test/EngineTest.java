@@ -4,7 +4,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -84,6 +89,21 @@ public class EngineTest {
             System.out.println("RESULT: FAIL (category mapping)");
             System.exit(1);
         }
+        String[][] contractStyles = {
+                {"archive", "ar"}, {"indie", "in"}, {"casual", "ca"},
+                {"oldmoney", "om"}, {"vintage", "vi"}, {"y2k", "y2"}, {"streetwear", "st"},
+        };
+        Map<String, String> expectedStyles = new HashMap<>();
+        for (String[] style : contractStyles) expectedStyles.put(style[0], style[1]);
+        if (!expectedStyles.equals(OutfitEngine.STYLE_TAGS)) {
+            System.out.println("RESULT: FAIL (seven-style map)");
+            System.exit(1);
+        }
+        OutfitEngine.Outfit retiredStyle = OutfitEngine.build("goth", "any", "all", 0, items);
+        if (!retiredStyle.items.isEmpty()) {
+            System.out.println("RESULT: FAIL (retired style silently accepted)");
+            System.exit(1);
+        }
 
         OutfitEngine.Outfit coldLayerProbe = OutfitEngine.build("casual", "any", "all", 0,
                 headwearProbeCatalog("winter", "winter"));
@@ -100,16 +120,13 @@ public class EngineTest {
         }
 
         String[][] cases = {
+                {"archive", "any", "all", "0"},
+                {"indie", "f", "summer", "30000"},
                 {"casual", "any", "all", "0"},
-                {"smart", "f", "summer", "30000"},
-                {"streetwear", "m", "winter", "0"},
-                {"oldmoney", "any", "all", "150000"},
-                {"goth", "f", "winter", "60000"},
-                {"coquette", "f", "summer", "60000"},
-                {"classic", "m", "all", "0"},
+                {"oldmoney", "m", "all", "60000"},
+                {"vintage", "f", "summer", "0"},
                 {"y2k", "f", "all", "30000"},
-                {"boho", "f", "summer", "0"},
-                {"avantgarde", "any", "all", "200000"},
+                {"streetwear", "m", "winter", "0"},
         };
 
         int ok = 0;
@@ -138,18 +155,16 @@ public class EngineTest {
                     c[0], c[1], c[2], budget, o.items.size(), accessoryCount, o.total(),
                     good ? "ok" : "BAD", ids));
         }
-        OutfitEngine.Outfit lowBudget = OutfitEngine.build("coquette", "f", "summer", 15000, items);
+        OutfitEngine.Outfit lowBudget = OutfitEngine.build("oldmoney", "f", "summer", 15000, items);
         int lowBudgetAccessories = 0;
         for (String role : lowBudget.roles) if ("Аксессуары".equals(role)) lowBudgetAccessories++;
         boolean lowBudgetOk = lowBudget.budgetTooLow
                 && lowBudget.minimumCost > 15000
                 && lowBudgetAccessories >= 1 && lowBudgetAccessories <= 3;
-        System.out.println(String.format("coquette budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
+        System.out.println(String.format("oldmoney budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
                 15000, lowBudget.total(), lowBudget.minimumCost, lowBudgetAccessories,
                 lowBudget.budgetTooLow, lowBudgetOk ? "ok" : "BAD"));
-        String[] matrixStyles = {"casual", "smart", "streetwear", "archive", "vintage", "grunge",
-                "punk", "indie", "y2k", "goth", "alt", "preppy", "oldmoney", "classic",
-                "boho", "coquette", "balletcore", "cottagecore", "sport", "avantgarde"};
+        String[] matrixStyles = {"archive", "indie", "casual", "oldmoney", "vintage", "y2k", "streetwear"};
         String[] genders = {"any", "m", "f"};
         String[] seasons = {"all", "summer", "winter", "demi"};
         int[] budgets = {0, 10000, 15000, 20000, 30000, 50000, 60000};

@@ -265,23 +265,9 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Худи — Black Fur Hooded Long Parka": {
-    "c": "чёрный",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
   "Худи — Black Grey Striped Fur Hood Hoodie": {
     "c": "чёрный",
     "accent": "серый",
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Худи — Black Red Lining Fur Hooded Puffer": {
-    "c": "чёрный",
-    "accent": "красный",
     "share": 0.75,
     "confident": true,
     "estimated_from": "filename color words"
@@ -299,20 +285,6 @@
     "share": 0.75,
     "confident": true,
     "estimated_from": "filename color words"
-  },
-  "Худи — Cream Fur Hooded Puffer": {
-    "c": "бежевый",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Худи — Dsquared2 Fur Hooded Puffer": {
-    "c": "чёрный",
-    "accent": null,
-    "share": 0.553,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
   },
   "Худи — Enfants Riches Deprimes logo distressed beige hoodie": {
     "c": "бежевый",
@@ -335,20 +307,6 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Худи — Fur Hooded Parka": {
-    "c": "серый",
-    "accent": null,
-    "share": 0.643,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Худи — Fur Hooded Puffer": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.325,
-    "confident": false,
-    "estimated_from": "central image palette heuristic"
-  },
   "Худи — Gallery Dept paint splatter grey hoodie": {
     "c": "серый",
     "accent": null,
@@ -363,26 +321,12 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Худи — Grey USA Flag Lining Fur Hooded Puffer": {
-    "c": "серый",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
   "Худи — Hell System red cross grey zip hoodie": {
     "c": "красный",
     "accent": "серый",
     "share": 0.75,
     "confident": true,
     "estimated_from": "filename color words"
-  },
-  "Худи — Midas Hooded Puffer": {
-    "c": "серый",
-    "accent": null,
-    "share": 0.818,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
   },
   "Худи — Mimood girl sign black hoodie": {
     "c": "чёрный",
@@ -419,21 +363,7 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Худи — Red Fur Trimmed Hooded Puffer": {
-    "c": "красный",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
   "Худи — S7 SS 2026 heavy zip hoodie black": {
-    "c": "чёрный",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Верх — Black Fur Hood Buckle Cropped Puffer": {
     "c": "чёрный",
     "accent": null,
     "share": 0.75,
@@ -1525,6 +1455,20 @@
     "confident": false,
     "estimated_from": "central image palette heuristic"
   },
+  "Парка — Black Fur Hooded Long Parka": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Парка — Fur Hooded Parka": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.643,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
   "Пуховик — Black Fur Hood Puffer Bomber": {
     "c": "чёрный",
     "accent": null,
@@ -1532,8 +1476,57 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
+  "Пуховик — Black Red Lining Fur Hooded Puffer": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Cream Fur Hooded Puffer": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Dsquared2 Fur Hooded Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.553,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пуховик — Fur Hooded Puffer": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.325,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
   "Пуховик — Fur Hooded Puffer Bomber": {
     "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Grey USA Flag Lining Fur Hooded Puffer": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пуховик — Midas Hooded Puffer": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.818,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пуховик — Red Fur Trimmed Hooded Puffer": {
+    "c": "красный",
     "accent": null,
     "share": 0.75,
     "confident": true,
@@ -1770,6 +1763,13 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
+  "Пуховик — Black Fur Hood Buckle Cropped Puffer": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
   "Пуховик — Black Fur Hood Buckle Puffer Jacket": {
     "c": "чёрный",
     "accent": null,
@@ -1945,14 +1945,14 @@
     "confident": false,
     "estimated_from": "central image palette heuristic"
   },
-  "Кроссовки — low-top sneakers · Archive · 6f5e": {
+  "Кроссовки — low-top sneakers · Archive Fashion · 6f5e": {
     "c": "серый",
     "accent": "белый",
     "share": 0.708,
     "confident": true,
     "estimated_from": "central image palette heuristic"
   },
-  "Кроссовки — low-top sneakers · Archive · 7117": {
+  "Кроссовки — low-top sneakers · Archive Fashion · 7117": {
     "c": "белый",
     "accent": "коричневый",
     "share": 0.356,
@@ -2050,14 +2050,14 @@
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Кроссовки — White zip high-top sneakers · Archive · 7032": {
+  "Кроссовки — White zip high-top sneakers · Archive Fashion · 7032": {
     "c": "белый",
     "accent": null,
     "share": 0.75,
     "confident": true,
     "estimated_from": "filename color words"
   },
-  "Кроссовки — White zip high-top sneakers · Archive · d559": {
+  "Кроссовки — White zip high-top sneakers · Archive Fashion · d559": {
     "c": "белый",
     "accent": null,
     "share": 0.75,
@@ -2400,97 +2400,6 @@
     "confident": false,
     "estimated_from": "central image palette heuristic"
   },
-  "Сумка — 1980s Megaspike DJ Messenger Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.607,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Baker Lips Tote Black White": {
-    "c": "чёрный",
-    "accent": "белый",
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Сумка — Black Market Tote": {
-    "c": "чёрный",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Сумка — Blue Large Mouth Tote": {
-    "c": "синий",
-    "accent": null,
-    "share": 0.75,
-    "confident": true,
-    "estimated_from": "filename color words"
-  },
-  "Сумка — Bullet Strap Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.516,
-    "confident": false,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Cross Body Cross Shaped Padded Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.573,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Cross Wallet": {
-    "c": "чёрный",
-    "accent": null,
-    "share": 0.815,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Distressed Multi Pocket Shoulder Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.539,
-    "confident": false,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Double Buckle Military Messenger Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.61,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Gothic Cross Distressed Shoulder Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.447,
-    "confident": false,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Leather Bowling Bag": {
-    "c": "серый",
-    "accent": "синий",
-    "share": 0.642,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Monster Teeth Shoulder Bag": {
-    "c": "чёрный",
-    "accent": "серый",
-    "share": 0.469,
-    "confident": false,
-    "estimated_from": "central image palette heuristic"
-  },
-  "Сумка — Multi Pocket Utility Crossbody Vest Bag": {
-    "c": "серый",
-    "accent": "коричневый",
-    "share": 0.571,
-    "confident": true,
-    "estimated_from": "central image palette heuristic"
-  },
   "Головной убор — x True Religion Gore-Tex Trooper Denim FW22": {
     "c": "оранжевый",
     "accent": "коричневый",
@@ -2831,6 +2740,97 @@
     "c": "серый",
     "accent": "чёрный",
     "share": 0.62,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — 1980s Megaspike DJ Messenger Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.607,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Baker Lips Tote Black White": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Market Tote": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Blue Large Mouth Tote": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Bullet Strap Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.516,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Cross Body Cross Shaped Padded Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.573,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Cross Wallet": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.815,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Distressed Multi Pocket Shoulder Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.539,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Double Buckle Military Messenger Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.61,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Gothic Cross Distressed Shoulder Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.447,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Leather Bowling Bag": {
+    "c": "серый",
+    "accent": "синий",
+    "share": 0.642,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Monster Teeth Shoulder Bag": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.469,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Multi Pocket Utility Crossbody Vest Bag": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.571,
     "confident": true,
     "estimated_from": "central image palette heuristic"
   },

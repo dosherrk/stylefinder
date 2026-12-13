@@ -64,8 +64,23 @@ CAT_RU = {
     "X": "Аксессуары",
     "Q": "Купальники",
 }
-# Active category codes. Accessory subtypes share X; headwear remains H.
-CAT_ORDER = ["T", "B", "D", "O", "S", "H", "X", "Q"]
+# Accessory subtypes keep the active catalog's G/Y/J/R/F/K/P/W/X codes;
+# the engines group them under the display category "Аксессуары". Headwear stays H.
+CAT_ORDER = ["T", "B", "D", "O", "S", "H", "G", "Y", "J", "R", "F", "K", "P", "W", "X", "Q"]
+ACCESSORY_SUBTYPE_NAMES = {
+    "G": "Сумки", "Y": "Очки", "J": "Украшения", "R": "Ремни",
+    "F": "Шарфы", "K": "Галстуки", "P": "Перчатки", "W": "Аксессуары", "X": "Аксессуары",
+}
+MANUAL_CATEGORY_OVERRIDES = {
+    # Visual review on 2026-12-10: retain the previously reviewed coats/parkas
+    # as outerwear, but leave these four reviewed blazers in tops.
+    "13b96e89cbb6": "O", "41ca41e103b4": "O", "690e848d20ec": "O",
+    "4a81ad167255": "O", "24e01e2b45e0": "O", "68b0047bf26b": "O",
+    "97c218a80088": "O", "ae94d59a35c2": "O", "69aeffd819e3": "O",
+    "3a66b5704e0f": "O",
+    "4c3e2d7919fc": "T", "7b56e34bed30": "T",
+    "9b9b7908d340": "T", "03082153d032": "T",
+}
 FOLDER_CAT = {
     "штанцы": "B",
     "новые штанцы": "B",
@@ -128,43 +143,27 @@ BRAND_CANONICAL = {
     "yves saint laurent": "Saint Laurent",
     "ve tements": "Vetements",
 }
-STYLE_LABELS = {"archive": "Archive", "indie": "Indie Sleaze"}
-STYLE_CODE_MAP = {
-    "casual": "ca", "smart": "sm", "streetwear": "st", "archive": "ar", "vintage": "vi",
-    "grunge": "gr", "punk": "pu", "indie": "in", "y2k": "y2", "goth": "go", "alt": "al",
-    "preppy": "pr", "oldmoney": "om", "classic": "cl", "boho": "bo", "coquette": "co",
-    "balletcore": "ba", "cottagecore": "cc", "sport": "sp", "avantgarde": "av",
-}
-FIT_STYLE_ORDER = list(STYLE_CODE_MAP)
+STYLE_CONTRACT = json.loads((ROOT / "catalog" / "style_contract.json").read_text(encoding="utf-8"))
+STYLE_IDS = tuple(STYLE_CONTRACT["allowed_ids"])
+STYLE_LABELS = dict(STYLE_CONTRACT["display_names"])
+STYLE_CODE_MAP = {style_id: STYLE_CONTRACT["tag_codes"][style_id] for style_id in STYLE_IDS}
+FIT_STYLE_ORDER = list(STYLE_IDS)
 
 FIT_RULES = {
+    "archive": re.compile(r"\b(archive|archival|archive\s+collection|archival\s+collection|designer\s+archive)\b", re.I),
+    "indie": re.compile(r"\b(indie\s+sleaze|skinny|leather\s+jacket|graphic\s+tee|band\s+tee|late.?2000s|tumblr)\b", re.I),
     "casual": re.compile(r"\b(t-?shirt|tee|jeans|denim|hoodie|sweatshirt|sweater|sneaker|trainer|jogger|cargo|basic|cotton|everyday)\b", re.I),
     "streetwear": re.compile(r"\b(oversize|oversized|wide\s+leg|baggy|cargo|skate|sneaker|trainer|hoodie|logo|graphic|jersey|track|distressed|ripped|platform|varsity|streetwear|raver)\b", re.I),
     "vintage": re.compile(r"\b(vintage|retro|washed|faded|deadstock|upcycled|patchwork|old\s+school|reworked|pre.?owned)\b", re.I),
-    "grunge": re.compile(r"\b(grunge|distressed|ripped|washed|faded|flannel|plaid|tartan|band|raw\s+hem|worn|paint\s+splatter|marlboro|nirvana|deconstructed)\b", re.I),
-    "punk": re.compile(r"\b(stud(?:ded)?|spike(?:d)?|cross|leather|biker|motorcycle|chain|hardware|skull|harness|combat|lace\s+up|safety\s+pin|razor|punk|rivet|buckle|buckles|metal\s+toe)\b", re.I),
     "y2k": re.compile(r"\b(low\s+rise|flare|bootcut|rhinestone|glitter|velour|y2k|2000s|platform|faux\s+fur|star\s+laces|shiny|metallic|baggy|patchwork)\b", re.I),
-    "goth": re.compile(r"\b(goth|gothic|dark|lace|cross|skull|leather|spike|velvet|chain|raven|blood|witch|vampire|occult|hardware)\b", re.I),
-    "alt": re.compile(r"\b(graphic|band|skull|cross|punk|goth|metal|stud|spike|visual\s+kei|raver|safety\s+pin|patchwork|distressed|dark|chain|piercing)\b", re.I),
-    "boho": re.compile(r"\b(fringe|embroider(?:ed|y)?|patchwork|crochet|raffia|western|bead(?:s|ed)?|paisley|tassel|raver|boho|hippie)\b", re.I),
-    "coquette": re.compile(r"\b(lace(?![-\s]+up)|sheer|satin|bow|bows|heart|pearl|ruffle|tulle|ribbon|mary\s+jane|ballet|coquette)\b", re.I),
-    "balletcore": re.compile(r"\b(ballet|mary\s+jane|leg\s+warmer|tulle|ribbon|bow|bows|satin|ballet\s+flat|soft\s+pink|pointe)\b", re.I),
-    "cottagecore": re.compile(r"\b(floral|fair\s+isle|embroider(?:ed|y)?|patchwork|linen|crochet|cottage|prairie|gingham|pinafore|smock|handmade)\b", re.I),
-    "sport": re.compile(r"\b(sport|sportswear|jersey|track|skate|running|trainer|sneaker|athletic|tech|football|team|windbreaker|gore.?tex|basketball|soccer)\b", re.I),
-    "avantgarde": re.compile(r"\b(asymmetric|asymmetry|deconstruct(?:ed|ion)?|reconstruct(?:ed|ion)?|sculptural|structured|draped|experimental|post\s+apocalyptic|custom|avant.?garde|artisanal|conceptual|architectural)\b", re.I),
-    "smart": re.compile(r"\b(button(?:\s+down)?|blazer|tailored|trouser|slacks|coat|wool|cashmere|derby|loafer|oxford|shirt|cardigan|sweater|leather|minimal|plain)\b", re.I),
-    "classic": re.compile(r"\b(button(?:\s+down)?|blazer|tailored|trouser|slacks|coat|wool|cashmere|derby|loafer|oxford|shirt|cardigan|plain|classic|tweed)\b", re.I),
-    "preppy": re.compile(r"\b(polo|oxford|plaid|tartan|crest|varsity|argyle|cardigan|sweater|striped|chino|loafer|derby|rugby)\b", re.I),
-    "oldmoney": re.compile(r"\b(cashmere|wool|tailored|tweed|oxford|derby|loafer|plain|minimal|suede|coat|blazer)\b", re.I),
+    "oldmoney": re.compile(r"\b(cashmere|wool|tailored|tweed|oxford|derby|loafer|plain|minimal|suede|coat|blazer|quiet\s+luxury|old\s+money)\b", re.I),
 }
 FIT_BRANDS = {
-    "avantgarde": {"rick owens", "maison margiela", "yohji yamamoto", "raf simons", "junya watanabe", "issey miyake", "helmut lang", "jean paul gaultier", "isamu katayama backlash", "yasuyuki ishii", "koji kuga", "undercover", "comme des garcons"},
+    "archive": {"rick owens", "maison margiela", "yohji yamamoto", "raf simons", "junya watanabe", "issey miyake", "helmut lang", "jean paul gaultier", "isamu katayama backlash", "yasuyuki ishii", "koji kuga", "undercover", "comme des garcons"},
+    "indie": {"dr. martens", "converse", "vans", "schott nyc", "diesel", "baracuta", "zadig & voltaire"},
     "streetwear": {"balenciaga", "vetements", "supreme", "stussy", "carhartt wip", "racer worldwide", "dickies", "dc shoes", "vans", "adidas", "nike", "osiris", "zoo york"},
-    "preppy": {"ralph lauren", "polo ralph lauren", "lacoste", "tommy hilfiger", "fred perry", "gant", "brooks brothers"},
     "oldmoney": {"loro piana", "the row", "ralph lauren", "polo ralph lauren", "toteme", "saint laurent", "dior", "dior homme"},
-    "sport": {"nike", "adidas", "puma", "reebok", "new balance", "asics", "under armour", "dc shoes", "vans", "osiris", "zoo york", "crocs"},
 }
-
 
 def infer_fit_styles(title: str, brand: str) -> list[str]:
     """Heuristic style-fit hints for outfit matching; never verified product attributes."""
@@ -197,7 +196,7 @@ MARKER_PATTERNS = [
 
 WINTER_RE = re.compile(r"\b(puffer|down|parka|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
 SUMMER_RE = re.compile(r"\b(t-?shirt|tee|baby tee|tank top|short sleeve|sleeveless|linen|summer|футболк|майк|лен)\b", re.I)
-DEMI_RE = re.compile(r"\b(jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух)\b", re.I)
+DEMI_RE = re.compile(r"\b(puffer|down(?:\s+jacket)?|parka|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
 MEN_RE = re.compile(r"\b(men'?s|men|menswear|for men|male|homme|мужск)\b", re.I)
 WOMEN_RE = re.compile(r"\b(women'?s|women|womenswear|for women|women only|only women|ladies|female|femme|женск|girls? tee)\b", re.I)
 
@@ -273,19 +272,23 @@ def clean_title(filename: str) -> tuple[str, list[str]]:
 
 def classify_accessory(title: str) -> str:
     text = fold(title)
-    if any(x in text.split() for x in ("sunglasses", "glasses", "spectacles", "sunglass")) or "очки" in text.split():
+    words = set(text.split())
+    if words & {"sunglasses", "glasses", "spectacles", "sunglass", "eyeglasses", "очки"}:
         return "Y"
-    if "gloves" in text.split() or "перчатки" in text.split():
+    if words & {"glove", "gloves"} or any(word.startswith("перчат") for word in words):
         return "P"
-    if "scarf" in text.split() or "scarves" in text.split() or "шарф" in text.split():
+    if words & {"scarf", "scarves"} or any(word.startswith("шарф") for word in words):
         return "F"
-    if "tie" in text.split() or "cummerbund" in text.split() or "галстук" in text.split():
+    if words & {"tie", "ties", "cummerbund"} or any(word.startswith("галстук") for word in words):
         return "K"
-    if "belt" in text.split() or "ремень" in text.split() or "пояс" in text.split():
+    if words & {"belt", "belts"} or any(word.startswith(("ремень", "пояс")) for word in words):
         return "R"
-    if any(x in text.split() for x in ("bag", "tote", "wallet", "purse", "messenger", "сумка", "кошелек", "кошелёк")):
+    if words & {"bag", "bags", "tote", "totes", "wallet", "wallets", "purse", "purses", "messenger"} \
+            or any(word.startswith(("сумк", "кошел", "портмоне")) for word in words):
         return "G"
-    if any(x in text.split() for x in ("ring", "bracelet", "necklace", "earring", "jewelry", "jewellery", "cuff", "chain", "кольцо", "браслет", "цепь")):
+    if words & {"ring", "rings", "bracelet", "bracelets", "necklace", "necklaces",
+                "earring", "earrings", "jewelry", "jewellery", "cuff", "cuffs", "chain", "chains"} \
+            or any(word.startswith(("кольц", "браслет", "цеп", "колье", "серьг", "украш")) for word in words):
         return "J"
     return "X"
 
@@ -300,10 +303,11 @@ def classify_category(folder: str, title: str) -> tuple[str | None, str]:
     )
     if sock_terms.search(f) or sock_terms.search(fold(title)):
         return None, "excluded hosiery"
-    # Both archives' Accessories folders share one catalog/filter category.
+    # The folders are shared, but preserve the reviewed bag/eyewear/jewelry/
+    # belt/scarf/tie/glove subtype codes used by the active catalog.
     # Headwear remains H because it comes from a separate source folder.
     if f in {"аксессуары", "a ss n p a"} or f == fold("á¬ßÑßπáαδ"):
-        return "X", "folder"
+        return classify_accessory(title), "folder/filename subtype"
     if f in FOLDER_CAT:
         return FOLDER_CAT[f], "folder"
     if "штан" in f or "bottom" in f:
@@ -620,11 +624,16 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
     if any(m in markers for m in ("предположительно", "возможный вариант", "похожий вариант", "возможно", "possible variant", "likely/assumed")) and brand_confidence == "high":
         brand_confidence = "medium; source filename carries an uncertainty marker"
     code, category_basis = classify_category(canonical.folder, title)
+    pid = canonical.digest[:12]
+    manual_category = MANUAL_CATEGORY_OVERRIDES.get(pid)
+    if manual_category:
+        code = manual_category
+        category_basis = "manual visual audit (source folder label overridden)"
     if code is None:
         return None
-    # The category is unified as X, but use the detected subtype for the
-    # human-readable item label and subtype-specific estimates.
-    type_code = classify_accessory(title) if code == "X" else code
+    # Accessory subtypes keep their category code while sharing the same
+    # user-facing filter label in the native and web engines.
+    type_code = classify_accessory(title) if code in {"G", "Y", "J", "R", "F", "K", "P", "W", "X"} else code
     type_ru = specific_type(type_code, title)
     short_title = remove_brand_prefix(title, brand)
     if re.search(r"[А-Яа-яЁё]", short_title):
@@ -779,7 +788,7 @@ def prepare(archive_path: Path, indie_path: Path):
     counts = Counter(item["name"] for item in items)
     for item in items:
         if counts[item["name"]] > 1:
-            source_label = "+".join("Archive" if s == "archive" else "Indie Sleaze" for s in item["styles"])
+            source_label = "+".join(STYLE_LABELS[s] for s in item["styles"])
             item["name"] = f"{item['name']} · {source_label} · {item['pid'][:4]}"
     items.sort(key=lambda x: (CAT_ORDER.index(x["category"]) if x["category"] in CAT_ORDER else 99, x["styles"], x["name"].casefold()))
     pids = [item["pid"] for item in items]
@@ -851,6 +860,23 @@ def write_report(manifest: dict, path: Path):
         "",
     ]
     lines.extend(f"- {name}: {count}" for name, count in sorted(by_cat.items()))
+    accessory_counts = Counter(item["category"] for item in items
+                               if item["category"] in ACCESSORY_SUBTYPE_NAMES)
+    if accessory_counts:
+        lines += ["", "### Разбивка аксессуаров по кодам", ""]
+        lines.extend(
+            f"- {ACCESSORY_SUBTYPE_NAMES[code]} (`{code}`): {count}"
+            for code, count in sorted(accessory_counts.items())
+        )
+    manual_outerwear = [pid for pid, code in MANUAL_CATEGORY_OVERRIDES.items() if code == "O"]
+    manual_tops = [pid for pid, code in MANUAL_CATEGORY_OVERRIDES.items() if code == "T"]
+    lines += [
+        "", "## Ручная проверка категорий", "",
+        "- 10 визуально проверенных пуховиков/парок сохранены в `O` (Верхняя одежда): "
+        + ", ".join(f"`{pid}`" for pid in manual_outerwear) + ".",
+        "- 4 отдельно проверенных блейзера оставлены в `T` (Верх): "
+        + ", ".join(f"`{pid}`" for pid in manual_tops) + ".",
+    ]
     lines += ["", "## Стилевые метки", ""]
     lines.extend(f"- {name}: {count} карточек" for name, count in sorted(by_style.items()))
     lines += ["", "## Эвристические подсказки для подбора образа", "",
@@ -977,7 +1003,7 @@ def update_html(path: Path, rows: list[list], count: int):
     )
     new_item_json = (
         "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
-        "      styleLabels: p.tags.reduce(function(labels, tag){ if(tag===\"ar\") labels.push(\"Archive\"); else if(tag===\"in\") labels.push(\"Indie Sleaze\"); return labels; }, []),\n"
+        "      styleLabels: p.tags.reduce(function(labels, tag){ if(tag===\"ar\") labels.push(\"Archive Fashion\"); else if(tag===\"in\") labels.push(\"Indie Sleaze\"); return labels; }, []),\n"
         "      formality: p.form, type: p.type"
     )
     if old_item_json in text:
@@ -1015,12 +1041,9 @@ CAT_NAMES = {
     "F": "Аксессуары", "K": "Аксессуары", "P": "Аксессуары", "W": "Аксессуары",
     "X": "Аксессуары", "Q": "Купальники",
 }
-STYLE_CODE = {
-    "ca": "casual", "sm": "smart", "st": "streetwear", "ar": "archive", "vi": "vintage",
-    "gr": "grunge", "pu": "punk", "in": "indie", "y2": "y2k", "go": "goth", "al": "alt",
-    "pr": "preppy", "om": "oldmoney", "cl": "classic", "bo": "boho", "co": "coquette",
-    "ba": "balletcore", "cc": "cottagecore", "sp": "sport", "av": "avantgarde",
-}
+_STYLE_CONTRACT = json.loads((Path(__file__).with_name("style_contract.json")).read_text(encoding="utf-8"))
+STYLE_IDS = tuple(_STYLE_CONTRACT["allowed_ids"])
+STYLE_CODE = {tag: style_id for style_id, tag in _STYLE_CONTRACT["tag_codes"].items()}
 # Marketplace search bases retained for the offline outfit-engine utility.
 BRANDS_RU = {
     "avito": "https://www.avito.ru/rossiya?q=",
@@ -1036,7 +1059,8 @@ BRANDS_RU = {
 }
 _ALL = [
     (CAT_NAMES[item["category"]], item["name"], item["brand"], item["price_rub"],
-     tuple(dict.fromkeys(item["styles"] + item.get("fit_styles_estimate", []))),
+     tuple(dict.fromkeys(style for style in item["styles"] + item.get("fit_styles_estimate", [])
+                         if style in STYLE_IDS)),
      item["gender"], item["season"], item["query"])
     for item in _DATA["items"]
 ]
@@ -1099,9 +1123,13 @@ def apply_catalog():
     write_json(ROOT / "app-native" / "assets" / "catalog.json", rows, compact=True)
     styles_path = ROOT / "app-native" / "assets" / "styles.json"
     styles = json.loads(styles_path.read_text(encoding="utf-8"))
+    styles = [style for style in styles if style.get("id") in STYLE_IDS]
+    styles_by_id = {style.get("id"): style for style in styles}
+    if set(styles_by_id) != set(STYLE_IDS):
+        raise ValueError("styles.json must contain exactly the seven allowed style IDs before catalog install")
     for style in styles:
-        if style.get("id") in STYLE_LABELS:
-            style["name"] = STYLE_LABELS[style["id"]]
+        style["name"] = STYLE_LABELS[style["id"]]
+    styles = [styles_by_id[style_id] for style_id in STYLE_IDS]
     write_json(styles_path, styles, compact=True)
     write_json(ROOT / "photos" / "meta.json", {
         item["pid"]: {

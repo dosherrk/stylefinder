@@ -288,7 +288,7 @@ final class PhotoAnalyzer {
         StringBuilder prompt = new StringBuilder();
         prompt.append("You are a careful fashion stylist. Analyze only visible clothing, colors, fit, silhouette, and accessories; do not identify the person or infer sensitive traits.\n")
                 .append("Write all descriptive text in ").append(language).append(".\n")
-                .append("Choose exactly one primary style from the catalog below. Use its exact display name for style and alternatives; do not invent a new taxonomy label.\n")
+                .append("Choose exactly one primary style from the seven-style catalog below. Use only an ID/name listed there for style and alternatives; never return, mention, or invent any other style label.\n")
                 .append("Catalog: ").append(catalog).append(".\n")
                 .append("Requested gender filter: ").append(requestedGender)
                 .append(" (allowed output gender values: any, f, m).\n")
@@ -314,7 +314,9 @@ final class PhotoAnalyzer {
                 if (value == null) continue;
                 String id = value.optString("id", "").trim();
                 String name = value.optString("name", "").trim();
-                if (!id.isEmpty() && !name.isEmpty()) result.add(new StyleOption(id, name));
+                if (!id.isEmpty() && !name.isEmpty() && OutfitEngine.STYLE_TAGS.containsKey(id)) {
+                    result.add(new StyleOption(id, name));
+                }
             }
         }
         return result;
@@ -475,7 +477,7 @@ final class PhotoAnalyzer {
             if (normalizeName(style.name).startsWith(normalized)
                     || normalized.startsWith(normalizeName(style.id))) return style.name;
         }
-        return raw;
+        return "";
     }
 
     private static String normalizeName(String value) {

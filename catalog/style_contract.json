@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "allowed_ids": [
+    "archive",
+    "indie",
+    "casual",
+    "oldmoney",
+    "vintage",
+    "y2k",
+    "streetwear"
+  ],
+  "display_names": {
+    "archive": "Archive Fashion",
+    "indie": "Indie Sleaze",
+    "casual": "Casual",
+    "oldmoney": "Old Money",
+    "vintage": "Vintage",
+    "y2k": "Y2K",
+    "streetwear": "Streetwear"
+  },
+  "tag_codes": {
+    "archive": "ar",
+    "indie": "in",
+    "casual": "ca",
+    "oldmoney": "om",
+    "vintage": "vi",
+    "y2k": "y2",
+    "streetwear": "st"
+  },
+  "neighbors": {
+    "archive": [
+      "indie",
+      "streetwear"
+    ],
+    "indie": [
+      "vintage"
+    ],
+    "casual": [
+      "streetwear"
+    ],
+    "oldmoney": [],
+    "vintage": [
+      "casual"
+    ],
+    "y2k": [
+      "streetwear",
+      "vintage"
+    ],
+    "streetwear": [
+      "casual",
+      "y2k"
+    ]
+  }
+}

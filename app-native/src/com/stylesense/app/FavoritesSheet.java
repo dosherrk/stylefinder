@@ -169,8 +169,7 @@ final class FavoritesSheet {
             LinearLayout header = new LinearLayout(a);
             header.setOrientation(LinearLayout.HORIZONTAL);
             header.setGravity(Gravity.CENTER_VERTICAL);
-            TextView style = a.label(outfit.styleName.isEmpty() ? outfit.styleId : outfit.styleName,
-                    14, MainActivity.INK);
+            TextView style = a.label(canonicalStyleName(outfit), 14, MainActivity.INK);
             style.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             style.setMaxLines(2);
             style.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -223,6 +222,27 @@ final class FavoritesSheet {
                 card.addView(itemRow, itemLp);
             }
         }
+    }
+
+    private String canonicalStyleName(LocalData.FavoriteOutfit outfit) {
+        List<Store.Style> styles = Store.get().styles;
+        if (outfit != null) {
+            for (Store.Style style : styles) {
+                if (style.id.equals(outfit.styleId)) return a.t(style.name);
+            }
+            String savedName = normalizeStyleName(outfit.styleName);
+            if (!savedName.isEmpty()) {
+                for (Store.Style style : styles) {
+                    if (savedName.equals(normalizeStyleName(style.name))) return a.t(style.name);
+                }
+            }
+        }
+        for (Store.Style style : styles) if ("casual".equals(style.id)) return a.t(style.name);
+        return a.t("Casual");
+    }
+
+    private static String normalizeStyleName(String value) {
+        return value == null ? "" : value.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9а-я]+", "");
     }
 
     private void addEmpty(String text) {

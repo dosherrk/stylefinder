@@ -68,7 +68,11 @@ final class StyleTab {
 
     void restoreState(State state) {
         if (state == null) return;
-        if (state.styleId != null && !state.styleId.isEmpty()) styleId = state.styleId;
+        if (state.styleId != null && OutfitEngine.STYLE_TAGS.containsKey(state.styleId)) {
+            styleId = state.styleId;
+        } else {
+            styleId = "casual";
+        }
         if (state.season != null && !state.season.isEmpty()) season = state.season;
         if (state.gender != null && !state.gender.isEmpty()) gender = state.gender;
     }

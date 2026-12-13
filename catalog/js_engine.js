@@ -10,18 +10,19 @@
   };
 
   var STYLE_TAGS = {
-    casual: "ca", smart: "sm", streetwear: "st", archive: "ar", vintage: "vi",
-    grunge: "gr", punk: "pu", indie: "in", y2k: "y2", goth: "go", alt: "al",
-    preppy: "pr", oldmoney: "om", classic: "cl", boho: "bo", coquette: "co",
-    balletcore: "ba", cottagecore: "cc", sport: "sp", avantgarde: "av"
+    archive: "ar", indie: "in", casual: "ca", oldmoney: "om",
+    vintage: "vi", y2k: "y2", streetwear: "st"
   };
 
   var NEIGHBOURS = {
-    ba: "coccsm", co: "bay2cc", cc: "bovico", bo: "ccviin", go: "alpuav",
-    pu: "gogoal", gr: "puvica", al: "gopugr", ar: "avin", av: "argosm",
-    y2: "stcov", in: "smvico", pr: "clomsp", om: "omclpr", cl: "promsm",
-    sm: "clcasm", ca: "smstsp", st: "caca2", sp: "spcasca", vi: "cagrbo"
+    ar: "inst", in: "vi", ca: "st", om: "", vi: "ca", y2: "stvi", st: "cay2"
   };
+
+  function assertAllowedStyle(styleId) {
+    if (!Object.prototype.hasOwnProperty.call(STYLE_TAGS, styleId)) {
+      throw new Error("Unsupported style ID: " + styleId);
+    }
+  }
 
   var STORES = {
     avito: ["Авито", "https://www.avito.ru/rossiya?q="],
@@ -85,8 +86,9 @@
   }
 
   function build(styleId, gender, season, budget, catalog) {
+    assertAllowedStyle(styleId);
     catalog = catalog || root.CATALOG || [];
-    var tag = STYLE_TAGS[styleId] || "ca";
+    var tag = STYLE_TAGS[styleId];
     var tags = [tag];
     var soft = NEIGHBOURS[tag] ? NEIGHBOURS[tag].match(/.{2}/g) : [];
     soft = soft.filter(function (t) { return t !== tag; });
@@ -182,18 +184,20 @@
       if (!isAccessoryCode(minAcc[0]) || !genderOk(minAcc[5], gender) || !seasonOk(minAcc[6], season)) continue;
       if (minAcc[3] < minAccessoryCost) minAccessoryCost = minAcc[3];
     }
+    // Keep the cheapest available base slots plus one accessory in the minimum
+    // even if a gender/season slot is missing. This avoids under-reporting the
+    // budget needed by an incomplete outfit as though it were a full minimum.
     var minCost = minBaseCost;
-    if (minItems.length === plan.length && minBaseCost != null && isFinite(minAccessoryCost)) {
+    if (minBaseCost != null && isFinite(minAccessoryCost)) {
       minCost = minBaseCost + minAccessoryCost;
     }
     var tooLow = !!(budget && minCost && minCost > budget);
     var weights = { O: 30, T: 20, D: 25, B: 15, S: 25 };
-    var expressive = { archive: 1, grunge: 1, punk: 1, indie: 1, y2k: 1,
-      goth: 1, alt: 1, avantgarde: 1, boho: 1, balletcore: 1, coquette: 1 };
+    var expressive = { archive: 1, indie: 1, y2k: 1 };
     var accessoryCount = Math.min(3, 1 + ((season === "winter" || season === "demi") ? 1 : 0) + (expressive[styleId] ? 1 : 0));
 
     function needsHeadwear() {
-      if (season === "winter" || season === "demi" || styleId === "balletcore" || styleId === "coquette") return true;
+      if (season === "winter" || season === "demi") return true;
       return ["O", "T", "D"].some(function (code) {
         var garment = chosen[code];
         return garment && (garment[6] === "winter" || garment[6] === "demi");
@@ -408,8 +412,9 @@
   }
 
   function replaceItem(styleId, gender, season, budget, current, catCode, currentName) {
+    assertAllowedStyle(styleId);
     current = current || [];
-    var tag = STYLE_TAGS[styleId] || "ca";
+    var tag = STYLE_TAGS[styleId];
     var tags = [tag];
     var wantsAccessory = isAccessoryCode(catCode) || catCode === "X";
     var curName = currentName || null;
@@ -453,5 +458,5 @@
     return pick ? itemJson(pick) : null;
   }
 
-  root.OutfitEngine = { build: build, replace: replaceItem, CAT_NAME: CAT_NAME, STORES: STORES };
+  root.OutfitEngine = { build: build, replace: replaceItem, CAT_NAME: CAT_NAME, STORES: STORES, STYLE_TAGS: STYLE_TAGS, NEIGHBOURS: NEIGHBOURS };
 })(typeof window !== "undefined" ? window : this);

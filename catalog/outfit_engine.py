@@ -5,42 +5,17 @@ StyleSense — движок подбора аутфита из реальных 
 Собирает законченный образ: верх + низ (или платье) + обувь + аксессуары,
 проверяет бюджет, пол, сезон, избегает повторов брендов, умеет заменять вещь.
 """
+import json
 import urllib.parse
 import random
+from pathlib import Path
 import catalog_data as C
 
-STYLE_MAP = {
-    "casual":       ["casual"],
-    "smart":        ["smart"],
-    "streetwear":   ["streetwear", "skate"],
-    "archive":      ["archive"],
-    "vintage":      ["vintage"],
-    "grunge":       ["grunge"],
-    "punk":         ["punk"],
-    "indie":        ["indie"],
-    "y2k":          ["y2k"],
-    "goth":         ["goth"],
-    "alt":          ["alt", "punk", "goth"],
-    "preppy":       ["preppy"],
-    "oldmoney":     ["oldmoney", "quietluxury"],
-    "classic":      ["classic"],
-    "boho":         ["boho"],
-    "coquette":     ["coquette"],
-    "balletcore":   ["balletcore"],
-    "cottagecore":  ["cottagecore"],
-    "sport":        ["sport", "athleisure"],
-    "avantgarde":   ["avantgarde"],
-}
-
-STYLE_NAMES = {
-    "casual": "Casual", "smart": "Smart Casual", "streetwear": "Streetwear",
-    "archive": "Archive", "vintage": "Vintage", "grunge": "Grunge",
-    "punk": "Punk", "indie": "Indie Sleaze", "y2k": "Y2K", "goth": "Goth",
-    "alt": "Alt", "preppy": "Preppy", "oldmoney": "Old Money",
-    "classic": "Classic", "boho": "Boho", "coquette": "Coquette",
-    "balletcore": "Balletcore", "cottagecore": "Cottagecore",
-    "sport": "Sport", "avantgarde": "Avant-garde",
-}
+_STYLE_CONTRACT = json.loads((Path(__file__).with_name("style_contract.json")).read_text(encoding="utf-8"))
+STYLE_IDS = tuple(_STYLE_CONTRACT["allowed_ids"])
+STYLE_MAP = {style_id: [style_id] for style_id in STYLE_IDS}
+STYLE_NAMES = dict(_STYLE_CONTRACT["display_names"])
+NEIGHBOURS = {style_id: list(_STYLE_CONTRACT["neighbors"][style_id]) for style_id in STYLE_IDS}
 
 STORES = {
     "avito": "Авито", "wb": "Wildberries", "ozon": "Ozon",
@@ -112,15 +87,12 @@ GARMENT_CATS = {"Верх", "Низ", "Платья", "Обувь", "Верхн�
 
 
 def accessory_target_count(style_id, season):
-    expressive = {
-        "archive", "grunge", "punk", "indie", "y2k", "goth", "alt",
-        "avantgarde", "boho", "balletcore", "coquette",
-    }
+    expressive = {"archive", "indie", "y2k"}
     return min(3, 1 + int(season in ("winter", "demi")) + int(style_id in expressive))
 
 
 def wants_headwear(style_id, season, garments=()):
-    if season in ("winter", "demi") or style_id in ("balletcore", "coquette"):
+    if season in ("winter", "demi"):
         return True
     cold_garment_categories = {"Верхняя одежда", "Верх", "Платья"}
     return any(
@@ -177,29 +149,9 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
     """
     Собирает образ: приоритет — соответствие стилю, затем цена в рамках бюджета.
     """
-    tags = STYLE_MAP.get(style_id, ["casual"])
-    NEIGHBOURS = {
-        "balletcore": ["coquette", "cottagecore", "minimal"],
-        "coquette": ["balletcore", "y2k", "cottagecore"],
-        "cottagecore": ["boho", "vintage", "coquette"],
-        "boho": ["cottagecore", "vintage", "indie"],
-        "goth": ["alt", "punk", "avantgarde"],
-        "punk": ["grunge", "goth", "alt"],
-        "grunge": ["punk", "vintage", "casual"],
-        "alt": ["goth", "punk", "grunge"],
-        "archive": ["avantgarde", "streetwear", "indie"],
-        "avantgarde": ["archive", "goth", "minimal"],
-        "y2k": ["streetwear", "coquette", "vintage"],
-        "indie": ["minimal", "vintage", "cottagecore"],
-        "preppy": ["classic", "oldmoney", "sport"],
-        "oldmoney": ["quietluxury", "classic", "preppy"],
-        "classic": ["preppy", "oldmoney", "smart"],
-        "smart": ["classic", "minimal", "preppy"],
-        "casual": ["minimal", "streetwear", "sport"],
-        "streetwear": ["skate", "casual", "y2k"],
-        "sport": ["athleisure", "gorpcore", "casual"],
-        "vintage": ["casual", "grunge", "boho"],
-    }
+    if style_id not in STYLE_MAP:
+        raise ValueError(f"Unsupported style ID: {style_id}")
+    tags = STYLE_MAP[style_id]
     soft_tags = []
     for n in NEIGHBOURS.get(style_id, []):
         for t in STYLE_MAP.get(n, [n]):
@@ -330,8 +282,10 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
         (it[3] for it in pool(ACCESSORY_CATS) if gok(it) and sok(it)),
         default=None,
     )
+    # Add the cheapest accessory even when an exact style/gender slot is absent;
+    # otherwise a partial base can be mistaken for a complete outfit minimum.
     min_cost = min_base_cost
-    if len(min_items) == len(plan) and min_base_cost is not None and cheapest_accessory is not None:
+    if min_base_cost is not None and cheapest_accessory is not None:
         min_cost = min_base_cost + cheapest_accessory
     budget_too_low = bool(budget and min_cost and min_cost > budget)
 
@@ -507,7 +461,9 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
 
 def replace_item(style_id, gender, season, budget, current_items, cat_to_replace, current_name):
     """Замена одной вещи на следующую по соответствию."""
-    tags = STYLE_MAP.get(style_id, ["casual"])
+    if style_id not in STYLE_MAP:
+        raise ValueError(f"Unsupported style ID: {style_id}")
+    tags = STYLE_MAP[style_id]
     accessory_labels = {
         "Аксессуары", "Аксессуар", "Сумки", "Сумка", "Очки", "Украшения",
         "Украшение", "Ремни", "Ремень", "Шарфы", "Шарф", "Галстуки",
@@ -539,8 +495,7 @@ def replace_item(style_id, gender, season, budget, current_items, cat_to_replace
 
 
 if __name__ == "__main__":
-    for st in ["streetwear", "oldmoney", "goth", "balletcore", "preppy",
-               "avantgarde", "cottagecore", "y2k", "boho", "sport"]:
+    for st in STYLE_IDS:
         for g in ("m", "f"):
             r = build_outfit(st, g, "all", 60000)
             names = " | ".join(f"{i['brand']} {i['name'].split(' ',1)[-1][:22]}" for i in r["items"])

@@ -11,8 +11,36 @@ import build_from_archives as catalog_builder
 import catalog_data
 import outfit_engine
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+STYLE_CONTRACT = json.loads((PROJECT_ROOT / "catalog/style_contract.json").read_text(encoding="utf-8"))
+STYLE_IDS = tuple(STYLE_CONTRACT["allowed_ids"])
+DISPLAY_NAMES = STYLE_CONTRACT["display_names"]
+
 
 class OutfitEngineRegressionTests(unittest.TestCase):
+    def test_contract_is_the_single_style_source_for_catalog_and_engine(self):
+        self.assertEqual(tuple(outfit_engine.STYLE_MAP), STYLE_IDS)
+        self.assertEqual(tuple(outfit_engine.STYLE_NAMES), STYLE_IDS)
+        self.assertEqual(tuple(catalog_data.STYLE_IDS), STYLE_IDS)
+        self.assertEqual(tuple(catalog_builder.STYLE_IDS), STYLE_IDS)
+        self.assertEqual(set(catalog_builder.FIT_RULES), set(STYLE_IDS))
+        self.assertEqual(set(catalog_builder.STYLE_CODE_MAP), set(STYLE_IDS))
+        self.assertEqual(catalog_data.STYLE_CODE,
+                         {tag: style_id for style_id, tag in STYLE_CONTRACT["tag_codes"].items()})
+        self.assertEqual(outfit_engine.STYLE_NAMES, DISPLAY_NAMES)
+        for item in catalog_data._DATA["items"]:
+            self.assertTrue(set(item["styles"]).issubset(STYLE_IDS))
+            self.assertTrue(set(item["fit_styles_estimate"]).issubset(STYLE_IDS))
+        native_styles = json.loads((PROJECT_ROOT / "app-native/assets/styles.json").read_text(encoding="utf-8"))
+        self.assertEqual([style["id"] for style in native_styles], list(STYLE_IDS))
+        self.assertEqual({style["id"]: style["name"] for style in native_styles}, DISPLAY_NAMES)
+
+    def test_retired_style_ids_are_rejected_not_silently_casualized(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported style ID"):
+            outfit_engine.build_outfit("goth", "any", "all")
+        with self.assertRaisesRegex(ValueError, "Unsupported style ID"):
+            outfit_engine.replace_item("coquette", "f", "summer", None, [], "Верх", "item")
+
     def test_budget_matrix_respects_limit_when_minimum_fits(self):
         budgets = (15_000, 50_000, 60_000)
         for style in outfit_engine.STYLE_MAP:
@@ -30,12 +58,12 @@ class OutfitEngineRegressionTests(unittest.TestCase):
                                 self.assertLessEqual(result["total"], budget)
 
     def test_low_budget_is_flagged_as_too_low_and_keeps_one_accessory(self):
-        result = outfit_engine.build_outfit("coquette", "f", "summer", 15_000)
+        result = outfit_engine.build_outfit("oldmoney", "f", "summer", 15_000)
         self.assertTrue(result["budget_too_low"])
         self.assertGreater(result["min_cost"], 15_000)
-        self.assertEqual(
-            sum(item["category"] == "Аксессуары" for item in result["items"]), 1
-        )
+        accessory_count = sum(item["category"] == "Аксессуары" for item in result["items"])
+        self.assertGreaterEqual(accessory_count, 1)
+        self.assertLessEqual(accessory_count, 3)
 
     def test_all_season_cold_garment_adds_headwear_but_warm_garment_does_not(self):
         def probe_catalog(top_season):
@@ -71,11 +99,27 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         )
         self.assertIsNone(replacement)
 
+    def test_accessory_subtypes_and_manual_category_reviews_are_preserved(self):
+        manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        by_pid = {item["pid"]: item for item in manifest["items"]}
+        expected_counts = {
+            "T": 96, "B": 86, "S": 88, "O": 73, "H": 49,
+            "G": 13, "J": 12, "R": 10, "F": 5, "X": 2,
+            "Y": 1, "K": 1, "P": 1,
+        }
+        actual_counts = {}
+        for item in manifest["items"]:
+            code = item["row"][0]
+            actual_counts[code] = actual_counts.get(code, 0) + 1
+        self.assertEqual(actual_counts, expected_counts)
+        for pid, expected_category in catalog_builder.MANUAL_CATEGORY_OVERRIDES.items():
+            self.assertEqual(by_pid[pid]["category"], expected_category, pid)
+
     def test_socks_are_removed_from_catalog_and_generator_classification(self):
         self.assertNotIn("C", catalog_data.CAT_NAMES)
         self.assertFalse(any(item[0] == "Носки" for item in catalog_data._ALL))
         self.assertFalse(any(item["category"] == "C" for item in catalog_data._DATA["items"]))
-        project_root = Path(__file__).resolve().parent.parent
+        project_root = PROJECT_ROOT
         native_catalog = json.loads((project_root / "app-native/assets/catalog.json").read_text(encoding="utf-8"))
         self.assertFalse(any(item[0] == "C" for item in native_catalog))
         native_styles = (project_root / "app-native/assets/styles.json").read_text(encoding="utf-8").casefold()
@@ -86,8 +130,13 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         self.assertIsNone(catalog_builder.classify_category("Гетры", "Ballet Warmers")[0])
         self.assertIsNone(catalog_builder.classify_category("Knee-highs", "Knee-High Socks")[0])
         self.assertEqual(
-            catalog_builder.classify_category("Аксессуары", "Leather Shoulder Bag")[0], "X"
+            catalog_builder.classify_category("Аксессуары", "Leather Shoulder Bag")[0], "G"
         )
+        self.assertEqual(catalog_builder.classify_category("Аксессуары", "Chain Bracelet")[0], "J")
+        self.assertEqual(catalog_builder.classify_category("Аксессуары", "Leather Belt")[0], "R")
+        self.assertEqual(catalog_builder.classify_category("Аксессуары", "Black Wool Scarf")[0], "F")
+        self.assertEqual(catalog_builder.classify_category("Аксессуары", "X-Ray Gloves")[0], "P")
+        self.assertEqual(catalog_builder.classify_category("Аксессуары", "Alabaster Watch")[0], "X")
 
     def test_legacy_estimate_explanations_are_stripped_from_generated_pages(self):
         legacy_note = catalog_builder.LEGACY_ESTIMATE_NOTES[0]

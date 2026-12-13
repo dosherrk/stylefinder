@@ -40,20 +40,14 @@ public final class OutfitEngine {
         CAT_NAME.put("Q", "Купальник");
 
         String[][] st = {
-            {"casual", "ca"}, {"smart", "sm"}, {"streetwear", "st"}, {"archive", "ar"},
-            {"vintage", "vi"}, {"grunge", "gr"}, {"punk", "pu"}, {"indie", "in"},
-            {"y2k", "y2"}, {"goth", "go"}, {"alt", "al"}, {"preppy", "pr"},
-            {"oldmoney", "om"}, {"classic", "cl"}, {"boho", "bo"}, {"coquette", "co"},
-            {"balletcore", "ba"}, {"cottagecore", "cc"}, {"sport", "sp"}, {"avantgarde", "av"},
+            {"archive", "ar"}, {"indie", "in"}, {"casual", "ca"},
+            {"oldmoney", "om"}, {"vintage", "vi"}, {"y2k", "y2"}, {"streetwear", "st"},
         };
         for (String[] p : st) STYLE_TAGS.put(p[0], p[1]);
 
         String[][] nb = {
-            {"ba", "coccsm"}, {"co", "bay2cc"}, {"cc", "bovico"}, {"bo", "ccviin"},
-            {"go", "alpuav"}, {"pu", "gogoal"}, {"gr", "puvica"}, {"al", "gopugr"},
-            {"ar", "avin"}, {"av", "argosm"}, {"y2", "stcov"}, {"in", "smvico"},
-            {"pr", "clomsp"}, {"om", "omclpr"}, {"cl", "promsm"}, {"sm", "clcasm"},
-            {"ca", "smstsp"}, {"st", "caca2"}, {"sp", "spcasca"}, {"vi", "cagrbo"},
+            {"ar", "inst"}, {"in", "vi"}, {"ca", "st"}, {"om", ""},
+            {"vi", "ca"}, {"y2", "stvi"}, {"st", "cay2"},
         };
         for (String[] p : nb) NEIGHBOURS.put(p[0], p[1]);
     }
@@ -62,8 +56,7 @@ public final class OutfitEngine {
     private static final List<String> ACCESSORY_CODES = Arrays.asList("G", "Y", "J", "R", "F", "K", "P", "W", "X");
     private static final Set<String> ACCESSORY_CODE_SET = new HashSet<>(ACCESSORY_CODES);
     private static final Set<String> EXPRESSIVE_STYLES = new HashSet<>(Arrays.asList(
-            "archive", "grunge", "punk", "indie", "y2k", "goth", "alt",
-            "avantgarde", "boho", "balletcore", "coquette"));
+            "archive", "indie", "y2k"));
 
     private OutfitEngine() {}
 
@@ -78,8 +71,7 @@ public final class OutfitEngine {
     }
 
     private static boolean wantsHeadwear(String styleId, String season, Iterable<Item> garments) {
-        if ("winter".equals(season) || "demi".equals(season)
-                || "balletcore".equals(styleId) || "coquette".equals(styleId)) return true;
+        if ("winter".equals(season) || "demi".equals(season)) return true;
         if (garments == null) return false;
         for (Item item : garments) {
             if (item == null) continue;
@@ -182,7 +174,7 @@ public final class OutfitEngine {
                                List<Item> catalog, int variation, Set<String> excludedNames) {
         Outfit result = new Outfit();
         String tag = STYLE_TAGS.get(styleId);
-        if (tag == null) tag = "ca";
+        if (tag == null) return result;
 
         List<String> tags = new ArrayList<>();
         tags.add(tag);
