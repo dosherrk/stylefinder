@@ -26,6 +26,38 @@ public class EngineTest {
         return out;
     }
 
+    private static List<OutfitEngine.Item> headwearProbeCatalog(String topSeason, String coatSeason) {
+        List<OutfitEngine.Item> out = new ArrayList<>();
+        out.add(new OutfitEngine.Item("T", "Probe top", "Top brand", 1000, "ca", "u",
+                topSeason, "probe-top", "black"));
+        out.add(new OutfitEngine.Item("B", "Probe bottom", "Bottom brand", 1000, "ca", "u",
+                "all", "probe-bottom", "black"));
+        out.add(new OutfitEngine.Item("S", "Probe shoes", "Shoe brand", 1000, "ca", "u",
+                "all", "probe-shoes", "black"));
+        if (coatSeason != null) {
+            out.add(new OutfitEngine.Item("O", "Probe coat", "Coat brand", 1000, "ca", "u",
+                    coatSeason, "probe-coat", "black"));
+        }
+        out.add(new OutfitEngine.Item("G", "Probe bag", "Bag brand", 100, "ca", "u",
+                "all", "probe-bag", "black"));
+        out.add(new OutfitEngine.Item("H", "Probe hat", "Hat brand", 100, "ca", "u",
+                "all", "probe-hat", "black"));
+        return out;
+    }
+
+    private static boolean hasRole(OutfitEngine.Outfit outfit, String role) {
+        return outfit.roles.contains(role);
+    }
+
+    private static boolean hasColdLayer(OutfitEngine.Outfit outfit) {
+        for (OutfitEngine.Item item : outfit.items) {
+            boolean layer = "O".equals(item.cat) || "T".equals(item.cat) || "D".equals(item.cat);
+            boolean cold = "winter".equals(item.season) || "demi".equals(item.season);
+            if (layer && cold) return true;
+        }
+        return false;
+    }
+
     public static void main(String[] a) throws Exception {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
@@ -50,6 +82,20 @@ public class EngineTest {
         }
         if (!mappingOk) {
             System.out.println("RESULT: FAIL (category mapping)");
+            System.exit(1);
+        }
+
+        OutfitEngine.Outfit coldLayerProbe = OutfitEngine.build("casual", "any", "all", 0,
+                headwearProbeCatalog("winter", "winter"));
+        OutfitEngine.Outfit warmLayerProbe = OutfitEngine.build("casual", "any", "all", 0,
+                headwearProbeCatalog("all", "all"));
+        boolean coldLayerHeadwearOk = hasColdLayer(coldLayerProbe)
+                && hasRole(coldLayerProbe, "Головной убор")
+                && !hasRole(warmLayerProbe, "Головной убор");
+        System.out.println("season-all headwear probe: cold layer adds H, warm layer stays without H "
+                + (coldLayerHeadwearOk ? "ok" : "BAD"));
+        if (!coldLayerHeadwearOk) {
+            System.out.println("RESULT: FAIL (season-all headwear)");
             System.exit(1);
         }
 

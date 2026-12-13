@@ -3,6 +3,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -35,6 +36,29 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         self.assertEqual(
             sum(item["category"] == "Аксессуары" for item in result["items"]), 1
         )
+
+    def test_all_season_cold_garment_adds_headwear_but_warm_garment_does_not(self):
+        def probe_catalog(top_season):
+            return [
+                ("Верх", "Probe top", "Top brand", 1000, ("casual",), "u", top_season, "Probe top"),
+                ("Низ", "Probe bottom", "Bottom brand", 1000, ("casual",), "u", "all", "Probe bottom"),
+                ("Обувь", "Probe shoes", "Shoe brand", 1000, ("casual",), "u", "all", "Probe shoes"),
+                ("Аксессуары", "Probe bag", "Bag brand", 100, ("casual",), "u", "all", "Probe bag"),
+                ("Головной убор", "Probe hat", "Hat brand", 100, ("casual",), "u", "all", "Probe hat"),
+            ]
+
+        for cold_season in ("winter", "demi"):
+            with self.subTest(cold_season=cold_season), patch.object(
+                catalog_data, "_ALL", probe_catalog(cold_season)
+            ):
+                result = outfit_engine.build_outfit("casual", "any", "all")
+                self.assertTrue(any(item["category"] == "Верх" and item["season"] == cold_season
+                                    for item in result["items"]))
+                self.assertTrue(any(item["category"] == "Головной убор" for item in result["items"]))
+
+        with patch.object(catalog_data, "_ALL", probe_catalog("all")):
+            result = outfit_engine.build_outfit("casual", "any", "all")
+            self.assertFalse(any(item["category"] == "Головной убор" for item in result["items"]))
 
     def test_accessory_replacement_never_ignores_remaining_budget(self):
         current_items = [

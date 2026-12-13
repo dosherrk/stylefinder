@@ -238,6 +238,22 @@ function testStandaloneEngine() {
     }
   }
 
+  function headwearProbeCatalog(topSeason) {
+    return [
+      ["T", "Probe top", "Top brand", 1000, "ca", "u", topSeason, "Probe top", "probe-top", "black", ""],
+      ["B", "Probe bottom", "Bottom brand", 1000, "ca", "u", "all", "Probe bottom", "probe-bottom", "black", ""],
+      ["S", "Probe shoes", "Shoe brand", 1000, "ca", "u", "all", "Probe shoes", "probe-shoes", "black", ""],
+      ["G", "Probe bag", "Bag brand", 100, "ca", "u", "all", "Probe bag", "probe-bag", "black", ""],
+      ["H", "Probe hat", "Hat brand", 100, "ca", "u", "all", "Probe hat", "probe-hat", "black", ""],
+    ];
+  }
+  const coldLayerOutfit = engine.build("casual", "any", "all", 0, headwearProbeCatalog("winter"));
+  assert(coldLayerOutfit.items.some((item) => item.cat === "H"),
+    "standalone: selected winter top in all-season outfit should add separate headwear");
+  const warmLayerOutfit = engine.build("casual", "any", "all", 0, headwearProbeCatalog("all"));
+  assert(!warmLayerOutfit.items.some((item) => item.cat === "H"),
+    "standalone: warm all-season outfit should not force headwear");
+
   // Probe remaining-budget replacement against outfits that are not too-low.
   let replacements = 0;
   for (const style of STYLES) {

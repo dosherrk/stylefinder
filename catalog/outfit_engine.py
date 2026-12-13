@@ -119,8 +119,14 @@ def accessory_target_count(style_id, season):
     return min(3, 1 + int(season in ("winter", "demi")) + int(style_id in expressive))
 
 
-def wants_headwear(style_id, season):
-    return season in ("winter", "demi") or style_id in ("balletcore", "coquette")
+def wants_headwear(style_id, season, garments=()):
+    if season in ("winter", "demi") or style_id in ("balletcore", "coquette"):
+        return True
+    cold_garment_categories = {"Верхняя одежда", "Верх", "Платья"}
+    return any(
+        item[0] in cold_garment_categories and item[6] in ("winter", "demi")
+        for item in garments
+    )
 
 
 def candidates(cat, tags, gender, season, budget=None, exclude=(), brand_used=()):
@@ -354,7 +360,7 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
                 it = take_accessory(slot, cap=remaining)
             if it:
                 acc_spent += it[3]
-        if wants_headwear(style_id, season):
+        if wants_headwear(style_id, season, chosen.values()):
             remaining = max(budget - sum(it[3] for it in chosen.values()), 0)
             if remaining > 0:
                 hat_cap = min(max(int(budget * 0.04), 500), remaining)
@@ -377,7 +383,7 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
             it = take_accessory(slot)
             if not it:
                 break
-        if wants_headwear(style_id, season):
+        if wants_headwear(style_id, season, chosen.values()):
             take(HAT_CATS, strict=False)
 
     # Budget fallbacks never exceed the remaining cap unless the minimum

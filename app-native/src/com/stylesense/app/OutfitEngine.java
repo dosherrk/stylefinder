@@ -77,9 +77,17 @@ public final class OutfitEngine {
         return Math.min(3, 1 + (cold ? 1 : 0) + (EXPRESSIVE_STYLES.contains(styleId) ? 1 : 0));
     }
 
-    private static boolean wantsHeadwear(String styleId, String season) {
-        return "winter".equals(season) || "demi".equals(season)
-                || "balletcore".equals(styleId) || "coquette".equals(styleId);
+    private static boolean wantsHeadwear(String styleId, String season, Iterable<Item> garments) {
+        if ("winter".equals(season) || "demi".equals(season)
+                || "balletcore".equals(styleId) || "coquette".equals(styleId)) return true;
+        if (garments == null) return false;
+        for (Item item : garments) {
+            if (item == null) continue;
+            boolean layer = "O".equals(item.cat) || "T".equals(item.cat) || "D".equals(item.cat);
+            boolean cold = "winter".equals(item.season) || "demi".equals(item.season);
+            if (layer && cold) return true;
+        }
+        return false;
     }
 
     /** Одна вещь каталога. */
@@ -366,7 +374,7 @@ public final class OutfitEngine {
             }
         }
 
-        if (wantsHeadwear(styleId, season)) {
+        if (wantsHeadwear(styleId, season, result.items)) {
             int remaining = budget > 0 ? Math.max(budget - spent, 0) : -1;
             if (budget <= 0 || remaining > 0) {
                 int cap = budget > 0

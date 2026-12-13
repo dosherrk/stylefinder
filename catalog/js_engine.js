@@ -191,7 +191,14 @@
     var expressive = { archive: 1, grunge: 1, punk: 1, indie: 1, y2k: 1,
       goth: 1, alt: 1, avantgarde: 1, boho: 1, balletcore: 1, coquette: 1 };
     var accessoryCount = Math.min(3, 1 + ((season === "winter" || season === "demi") ? 1 : 0) + (expressive[styleId] ? 1 : 0));
-    var includeHeadwear = season === "winter" || season === "demi" || styleId === "balletcore" || styleId === "coquette";
+
+    function needsHeadwear() {
+      if (season === "winter" || season === "demi" || styleId === "balletcore" || styleId === "coquette") return true;
+      return ["O", "T", "D"].some(function (code) {
+        var garment = chosen[code];
+        return garment && (garment[6] === "winter" || garment[6] === "demi");
+      });
+    }
 
     function fallbackAccessory(cap, excludedTypes) {
       var best = null, bestScore = -1e9;
@@ -244,7 +251,7 @@
         if (!got && remainingForAccessory > cap) got = takeAccessory(b2, remainingForAccessory, false);
         if (got) accSpent += got[3];
       }
-      if (includeHeadwear) {
+      if (needsHeadwear()) {
         var remainingForHeadwear = Math.max(budget - total(), 0);
         if (remainingForHeadwear > 0) {
           var headwearCap = Math.min(Math.max(Math.round(budget * 0.04), 500), remainingForHeadwear);
@@ -263,7 +270,7 @@
     } else {
       for (var a2 = 0; a2 < plan.length; a2++) take([plan[a2]], true, null, softUsed);
       for (var b3 = 1; b3 <= accessoryCount; b3++) takeAccessory(b3, null, false);
-      if (includeHeadwear) take(["H"], false, null, softUsed, "H");
+      if (needsHeadwear()) take(["H"], false, null, softUsed, "H");
     }
 
     if (!Object.keys(chosen).some(function (k) { return k.indexOf("X#") === 0; })) {
