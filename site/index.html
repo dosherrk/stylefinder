@@ -2192,13 +2192,13 @@ window.CATALOG=CATALOG;
     }
     return items.join('');
   }
-  function brandFloaterInViewport(top,bottom,viewportHeight){
-    var height=Number(viewportHeight)||0;
-    return height>0&&Number(bottom)>0&&Number(top)<height;
+  function brandFloaterInViewport(top,bottom,viewportHeight,viewportInset){
+    var height=Number(viewportHeight)||0,inset=Math.max(0,Number(viewportInset)||0);
+    return height>inset*2&&Number(bottom)>inset&&Number(top)<height-inset;
   }
-  function brandFloaterPairInViewport(first,second,viewportHeight){
-    return !!first&&brandFloaterInViewport(first.top,first.bottom,viewportHeight)
-      &&(!second||brandFloaterInViewport(second.top,second.bottom,viewportHeight));
+  function brandFloaterPairInViewport(first,second,viewportHeight,viewportInset){
+    return !!first&&brandFloaterInViewport(first.top,first.bottom,viewportHeight,viewportInset)
+      &&(!second||brandFloaterInViewport(second.top,second.bottom,viewportHeight,viewportInset));
   }
   function brandFloaterLayout(items,wrap,layer){
     var compact=window.matchMedia&&window.matchMedia('(max-width:1359px)').matches;
@@ -2272,11 +2272,12 @@ window.CATALOG=CATALOG;
       window.requestAnimationFrame(function(){
         scheduled=false;
         var viewportHeight=window.innerHeight||document.documentElement.clientHeight||720;
+        var viewportInset=Math.min(120,Math.round(viewportHeight*.15));
         for(var index=0;index<items.length;index+=2){
           var item=items[index],partner=items[index+1];
           var firstRect=item.getBoundingClientRect();
           var secondRect=partner?partner.getBoundingClientRect():null;
-          var visible=brandFloaterPairInViewport(firstRect,secondRect,viewportHeight);
+          var visible=brandFloaterPairInViewport(firstRect,secondRect,viewportHeight,viewportInset);
           setBrandFloaterVisible(item,visible);
           if(partner) setBrandFloaterVisible(partner,visible);
         }

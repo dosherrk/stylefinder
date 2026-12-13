@@ -163,8 +163,8 @@ function testWebBuild(file, label) {
   const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
   const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side\)\{[\s\S]*?\n  \}/);
   const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
-  const viewportFunctionBlock = html.match(/function brandFloaterInViewport\(top,bottom,viewportHeight\)\{[\s\S]*?\n  \}/);
-  const pairViewportFunctionBlock = html.match(/function brandFloaterPairInViewport\(first,second,viewportHeight\)\{[\s\S]*?\n  \}/);
+  const viewportFunctionBlock = html.match(/function brandFloaterInViewport\(top,bottom,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
+  const pairViewportFunctionBlock = html.match(/function brandFloaterPairInViewport\(first,second,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
   assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock
     && itemFunctionBlock && listFunctionBlock && viewportFunctionBlock && pairViewportFunctionBlock,
     `${label}: floating-brand renderers or viewport helpers are missing`);
@@ -245,7 +245,8 @@ function testWebBuild(file, label) {
     && /var scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
     && /function setBrandFloaterVisible\(item,visible\)\{[\s\S]*?item\.classList\.remove\('is-exiting'\)[\s\S]*?item\.classList\.add\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','false'\)[\s\S]*?item\.classList\.remove\('is-visible'\)[\s\S]*?item\.classList\.add\('is-exiting'\)[\s\S]*?item\.setAttribute\('aria-hidden','true'\)/.test(html)
     && /list\.addEventListener\('animationend',function\(event\)\{[\s\S]*?event\.animationName==='brandFlyOutLeft'\|\|event\.animationName==='brandFlyOutRight'[\s\S]*?item\.classList\.remove\('is-exiting'\)/.test(html)
-    && /for\(var index=0;index<items\.length;index\+=2\)[\s\S]*?var firstRect=item\.getBoundingClientRect\(\);[\s\S]*?var secondRect=partner\?partner\.getBoundingClientRect\(\):null;[\s\S]*?brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight\)[\s\S]*?setBrandFloaterVisible\(item,visible\)[\s\S]*?if\(partner\) setBrandFloaterVisible\(partner,visible\)/.test(html)
+    && /var viewportInset=Math\.min\(120,Math\.round\(viewportHeight\*\.15\)\)/.test(html)
+    && /for\(var index=0;index<items\.length;index\+=2\)[\s\S]*?var firstRect=item\.getBoundingClientRect\(\);[\s\S]*?var secondRect=partner\?partner\.getBoundingClientRect\(\):null;[\s\S]*?brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)[\s\S]*?setBrandFloaterVisible\(item,visible\)[\s\S]*?if\(partner\) setBrandFloaterVisible\(partner,visible\)/.test(html)
     && !/revealTarget|revealTimer|scrollStartThreshold|brandFloaterVisibleCount/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
     && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop>0\) hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
@@ -263,7 +264,7 @@ function testWebBuild(file, label) {
     && /var rightX=Math\.max\(0,Math\.round\(\(rightGutter-width\)\/2\)\)/.test(html)
     && /item\.style\.left=leftX\+'px'/.test(html)
     && /item\.style\.right=rightX\+'px'/.test(html)
-    && /brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight\)/.test(html)
+    && /brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)/.test(html)
     && /item\.getBoundingClientRect\(\)/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
@@ -314,21 +315,22 @@ function testWebBuild(file, label) {
       `${label}: floating brands should alternate between the side margins`);
   });
   assert.deepStrictEqual([
-    logoContext.brandFloaterInViewport(10, 50, 100),
-    logoContext.brandFloaterInViewport(-50, -1, 100),
-    logoContext.brandFloaterInViewport(100, 150, 100),
+    logoContext.brandFloaterInViewport(20, 60, 100, 12),
+    logoContext.brandFloaterInViewport(-50, -1, 100, 12),
+    logoContext.brandFloaterInViewport(100, 150, 100, 12),
+    logoContext.brandFloaterInViewport(-40, 10, 100, 12),
+    logoContext.brandFloaterInViewport(90, 110, 100, 12),
+    logoContext.brandFloaterInViewport(0, 10, 0, 12),
     logoContext.brandFloaterInViewport(-10, 10, 100),
-    logoContext.brandFloaterInViewport(90, 110, 100),
-    logoContext.brandFloaterInViewport(0, 10, 0),
-  ], [true, false, false, true, true, false],
-  `${label}: a mark should be visible only while intersecting the viewport`);
+  ], [true, false, false, false, false, false, true],
+  `${label}: visibility should switch inside the viewport inset, before a mark leaves the screen`);
   assert.deepStrictEqual([
-    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, { top: 20, bottom: 60 }, 100),
-    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, { top: 100, bottom: 140 }, 100),
-    logoContext.brandFloaterPairInViewport({ top: -50, bottom: -10 }, { top: 20, bottom: 60 }, 100),
-    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, null, 100),
+    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, { top: 20, bottom: 60 }, 100, 12),
+    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, { top: -40, bottom: 10 }, 100, 12),
+    logoContext.brandFloaterPairInViewport({ top: -50, bottom: -10 }, { top: 20, bottom: 60 }, 100, 12),
+    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, null, 100, 12),
   ], [true, false, false, true],
-  `${label}: a left/right pair should update together when entering or leaving the viewport`);
+  `${label}: paired marks should cross the inset visibility boundary together`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),
