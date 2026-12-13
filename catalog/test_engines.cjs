@@ -163,12 +163,17 @@ function testWebBuild(file, label) {
   const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
   const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side\)\{[\s\S]*?\n  \}/);
   const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
-  const countFunctionBlock = html.match(/function brandFloaterVisibleCount\(topPositions,revealLine\)\{[\s\S]*?\n  \}/);
+  const viewportFunctionBlock = html.match(/function brandFloaterInViewport\(top,bottom,viewportHeight\)\{[\s\S]*?\n  \}/);
+  const pairViewportFunctionBlock = html.match(/function brandFloaterPairInViewport\(first,second,viewportHeight\)\{[\s\S]*?\n  \}/);
   assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock
-    && itemFunctionBlock && listFunctionBlock && countFunctionBlock,
-    `${label}: floating-brand renderers are missing`);
+    && itemFunctionBlock && listFunctionBlock && viewportFunctionBlock && pairViewportFunctionBlock,
+    `${label}: floating-brand renderers or viewport helpers are missing`);
   const logoContext = {};
-  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${nameFunctionBlock[0]}\n${groupsFunctionBlock[0]}\n${markFunctionBlock[0]}\n${itemFunctionBlock[0]}\n${listFunctionBlock[0]}\n${countFunctionBlock[0]}`, logoContext);
+  vm.runInNewContext([
+    `var BRAND_LOGOS = ${logoMapBlock[1]};`,
+    nameFunctionBlock[0], groupsFunctionBlock[0], markFunctionBlock[0],
+    itemFunctionBlock[0], listFunctionBlock[0], viewportFunctionBlock[0], pairViewportFunctionBlock[0],
+  ].join("\n"), logoContext);
   const logoAssets = {
     "Maison Margiela": { file: "maison-margiela.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Rick Owens": { file: "rick-owens.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -221,26 +226,24 @@ function testWebBuild(file, label) {
     && /\.brand-floater\{position:absolute/.test(brandCssBlock[0])
     && !/position:fixed/.test(brandCssBlock[0])
     && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
-    && /@keyframes brandFlyFromLeft/.test(brandCssBlock[0])
-    && /@keyframes brandFlyFromRight/.test(brandCssBlock[0])
     && /\.brand-floater\{[^}]*min-height:50px/.test(brandCssBlock[0])
     && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
     && /\.brand-floater-name--if-six-was-nine\{font-size:16px;font-weight:600;letter-spacing:\.06em\}/.test(brandCssBlock[0])
     && /@media\(max-width:560px\)[\s\S]*?\.brand-floater-name--if-six-was-nine\{font-size:14px\}/.test(brandCssBlock[0])
-    && /\.brand-floater\.is-visible\{visibility:visible;animation:brandFlyFromLeft \.75s cubic-bezier\(\.2,\.7,\.2,1\) both;/.test(brandCssBlock[0])
-    && /@keyframes brandFlyFromLeft\{0%\{opacity:0;transform:translate3d\(-115vw,0,0\) scale\(\.96\)\}72%\{opacity:1;transform:translate3d\(8px,0,0\) scale\(1\.015\)\}/.test(brandCssBlock[0])
-    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
+    && /\.brand-floater\{[^}]*opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.96\);transition:opacity \.55s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s linear \.75s\}/.test(brandCssBlock[0])
+    && /\.brand-floater--right\{right:var\(--brand-x,12px\);transform:translate3d\(115vw,0,0\) scale\(\.96\)\}/.test(brandCssBlock[0])
+    && /\.brand-floater\.is-visible\{visibility:visible;opacity:1;transform:translate3d\(0,0,0\) scale\(1\);transition:opacity \.55s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s;will-change:transform,opacity\}/.test(brandCssBlock[0])
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{transition:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
-    `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
+    `${label}: marks must be unboxed, anchored, reversible from both edges, and responsive`);
   const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
   assert(/addEventListener\('scroll',handleScroll/.test(html)
-    && /var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
-    && /function revealPair\(\)\{\s*for\(var pairIndex=0;pairIndex<2&&revealed<items\.length;pairIndex\+\+\)\{\s*var item=items\[revealed\];[\s\S]*?item\.classList\.add\('is-visible'\);[\s\S]*?item\.setAttribute\('aria-hidden','false'\);[\s\S]*?revealed\+\+;\s*\}\s*\}/.test(html)
-    && /function revealThrough\(count\)\{\s*var target=Math\.max\(revealed,Math\.max\(0,Math\.min\(items\.length,Number\(count\)\|\|0\)\)\);\s*while\(revealed<target\) revealPair\(\);\s*\}/.test(html)
-    && !/revealTimer|scrollStartThreshold|setTimeout\(revealNext,850\)/.test(html)
-    && /var count=reduced\?items\.length:brandFloaterVisibleCount\(topPositions,line\);\s*revealThrough\(count\)/.test(html)
+    && /var scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
+    && /function setBrandFloaterVisible\(item,visible\)\{[\s\S]*?item\.classList\.add\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','false'\)[\s\S]*?item\.classList\.remove\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','true'\)/.test(html)
+    && /for\(var index=0;index<items\.length;index\+=2\)[\s\S]*?var firstRect=item\.getBoundingClientRect\(\);[\s\S]*?var secondRect=partner\?partner\.getBoundingClientRect\(\):null;[\s\S]*?brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight\)[\s\S]*?setBrandFloaterVisible\(item,visible\)[\s\S]*?if\(partner\) setBrandFloaterVisible\(partner,visible\)/.test(html)
+    && !/revealTarget|revealTimer|scrollStartThreshold|brandFloaterVisibleCount/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
-    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop<=0\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
+    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop>0\) hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
     && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
     && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
@@ -255,11 +258,11 @@ function testWebBuild(file, label) {
     && /var rightX=Math\.max\(0,Math\.round\(\(rightGutter-width\)\/2\)\)/.test(html)
     && /item\.style\.left=leftX\+'px'/.test(html)
     && /item\.style\.right=rightX\+'px'/.test(html)
-    && /brandFloaterVisibleCount\(topPositions,line\)/.test(html)
-    && /item\.getBoundingClientRect\(\)\.top/.test(html)
+    && /brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight\)/.test(html)
+    && /item\.getBoundingClientRect\(\)/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: paired marks should appear in sync with the user-scrolled rows across both side gutters`);
+    `${label}: paired marks should disappear after leaving view and return on reverse scroll`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
@@ -306,12 +309,21 @@ function testWebBuild(file, label) {
       `${label}: floating brands should alternate between the side margins`);
   });
   assert.deepStrictEqual([
-    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], -1),
-    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 20),
-    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 100),
-    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 200),
-    logoContext.brandFloaterVisibleCount([80, 80, 170, 170], 80),
-  ], [1, 2, 3, 4, 2], `${label}: marks should reveal in aligned page-position rows as they approach the viewport`);
+    logoContext.brandFloaterInViewport(10, 50, 100),
+    logoContext.brandFloaterInViewport(-50, -1, 100),
+    logoContext.brandFloaterInViewport(100, 150, 100),
+    logoContext.brandFloaterInViewport(-10, 10, 100),
+    logoContext.brandFloaterInViewport(90, 110, 100),
+    logoContext.brandFloaterInViewport(0, 10, 0),
+  ], [true, false, false, true, true, false],
+  `${label}: a mark should be visible only while intersecting the viewport`);
+  assert.deepStrictEqual([
+    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, { top: 20, bottom: 60 }, 100),
+    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, { top: 100, bottom: 140 }, 100),
+    logoContext.brandFloaterPairInViewport({ top: -50, bottom: -10 }, { top: 20, bottom: 60 }, 100),
+    logoContext.brandFloaterPairInViewport({ top: 10, bottom: 50 }, null, 100),
+  ], [true, false, false, true],
+  `${label}: a left/right pair should update together when entering or leaving the viewport`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),

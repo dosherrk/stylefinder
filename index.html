@@ -428,13 +428,10 @@ body.sheet-open{overflow:hidden}
 .brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none}
 .brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .brand-constellation-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
-.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;min-height:50px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.96)}
+.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;min-height:50px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.96);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),visibility 0s linear .75s}
 .brand-floater--left{left:var(--brand-x,12px)}
 .brand-floater--right{right:var(--brand-x,12px);transform:translate3d(115vw,0,0) scale(.96)}
-.brand-floater.is-visible{visibility:visible;animation:brandFlyFromLeft .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--brand-delay,0ms);will-change:transform,opacity}
-.brand-floater--right.is-visible{animation-name:brandFlyFromRight}
-@keyframes brandFlyFromLeft{0%{opacity:0;transform:translate3d(-115vw,0,0) scale(.96)}72%{opacity:1;transform:translate3d(8px,0,0) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-@keyframes brandFlyFromRight{0%{opacity:0;transform:translate3d(115vw,0,0) scale(.96)}72%{opacity:1;transform:translate3d(-8px,0,0) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.brand-floater.is-visible{visibility:visible;opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity}
 .brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:50px;object-fit:contain;opacity:.92}
 .brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
 .brand-floater .f-brand-logo--white{opacity:.86}
@@ -457,7 +454,7 @@ body.sheet-open{overflow:hidden}
   .brand-floater-name--if-six-was-nine{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-floater,.brand-floater.is-visible{animation:none!important;transform:none!important;will-change:auto}
+  .brand-floater,.brand-floater.is-visible{transition:none!important;transform:none!important;will-change:auto}
   .brand-floater.is-visible{visibility:visible;opacity:1}
 }
 
@@ -2480,13 +2477,13 @@ window.CATALOG=CATALOG;
     }
     return items.join('');
   }
-  function brandFloaterVisibleCount(topPositions,revealLine){
-    var count=0,line=Number(revealLine)||0;
-    for(var i=0;i<topPositions.length;i++){
-      if(Number(topPositions[i])>line) break;
-      count++;
-    }
-    return count;
+  function brandFloaterInViewport(top,bottom,viewportHeight){
+    var height=Number(viewportHeight)||0;
+    return height>0&&Number(bottom)>0&&Number(top)<height;
+  }
+  function brandFloaterPairInViewport(first,second,viewportHeight){
+    return !!first&&brandFloaterInViewport(first.top,first.bottom,viewportHeight)
+      &&(!second||brandFloaterInViewport(second.top,second.bottom,viewportHeight));
   }
   function brandFloaterLayout(items,wrap,layer){
     var compact=window.matchMedia&&window.matchMedia('(max-width:1359px)').matches;
@@ -2535,37 +2532,37 @@ window.CATALOG=CATALOG;
     list.innerHTML=brandFloaterListHtml(groups);
     var items=[].slice.call(list.querySelectorAll('.brand-floater'));
     brandFloaterLayout(items,wrap,layer);
-    var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false;
-    // Each row is emitted left/right, so its two marks reveal together.
-    function revealPair(){
-      for(var pairIndex=0;pairIndex<2&&revealed<items.length;pairIndex++){
-        var item=items[revealed];
-        item.style.setProperty('--brand-delay','0ms');
+    var scheduled=false,layoutScheduled=false,hasScrolled=false;
+    function setBrandFloaterVisible(item,visible){
+      if(visible){
+        if(item.classList.contains('is-visible')) return;
         item.classList.add('is-visible');
         item.setAttribute('aria-hidden','false');
-        revealed++;
+        return;
       }
-    }
-    function revealThrough(count){
-      var target=Math.max(revealed,Math.max(0,Math.min(items.length,Number(count)||0)));
-      while(revealed<target) revealPair();
+      if(!item.classList.contains('is-visible')) return;
+      item.classList.remove('is-visible');
+      item.setAttribute('aria-hidden','true');
     }
     function syncVisibility(){
       if(!hasScrolled||scheduled) return;
       scheduled=true;
       window.requestAnimationFrame(function(){
         scheduled=false;
-        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var line=(window.innerHeight||720)*.86;
-        var topPositions=items.map(function(item){return item.getBoundingClientRect().top;});
-        var count=reduced?items.length:brandFloaterVisibleCount(topPositions,line);
-        revealThrough(count);
+        var viewportHeight=window.innerHeight||document.documentElement.clientHeight||720;
+        for(var index=0;index<items.length;index+=2){
+          var item=items[index],partner=items[index+1];
+          var firstRect=item.getBoundingClientRect();
+          var secondRect=partner?partner.getBoundingClientRect():null;
+          var visible=brandFloaterPairInViewport(firstRect,secondRect,viewportHeight);
+          setBrandFloaterVisible(item,visible);
+          if(partner) setBrandFloaterVisible(partner,visible);
+        }
       });
     }
     function handleScroll(){
       var scrollTop=Number(window.scrollY||window.pageYOffset||0);
-      if(scrollTop<=0) return;
-      hasScrolled=true;
+      if(scrollTop>0) hasScrolled=true;
       syncVisibility();
     }
     function scheduleLayout(){
