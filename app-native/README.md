@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-Version 2.5.3 moves automatic update checks to GitHub first, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.5.3.md` for details and validation notes.
+Version 2.6.0 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.6.0.md` for details, signature-change warning, and validation notes.

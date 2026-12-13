@@ -49,7 +49,8 @@ echo ">> pack"
 
 echo ">> zipalign + sign"
 $BT/zipalign -f -p 4 $BUILD/base.apk $BUILD/aligned.apk
-KS=${KS_PATH:-keystore/stylesense-release.jks}
+KS=${KS_PATH:-keystore/stylesense-release-v2.jks}
+KS_ALIAS=${KS_ALIAS:-stylesense-release-v2}
 if [ ! -f "$KS" ]; then
   echo "!! signing keystore not found: $KS" >&2
   exit 1
@@ -59,7 +60,7 @@ if [ -z "${KS_PASS:-}" ]; then
   exit 1
 fi
 $BT/apksigner sign \
-  --ks "$KS" --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+  --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS --key-pass env:KS_PASS \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out $BUILD/stylesense.apk $BUILD/aligned.apk
 

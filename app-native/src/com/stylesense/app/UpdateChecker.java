@@ -41,7 +41,7 @@ import java.util.concurrent.Executors;
 final class UpdateChecker {
 
     private static final String GITHUB_RAW_BASE =
-            "https://raw.githubusercontent.com/dosherrk/stylefinder/main";
+            "https://raw.githubusercontent.com/dosherrk/stylefinder/feature/genapi-gpt-image-2-6-tryon";
     private static final String VERCEL_BASE = "https://stylesense-eight.vercel.app";
     private static final String[] VERSION_URLS = {
             GITHUB_RAW_BASE + "/apk/version.json",
