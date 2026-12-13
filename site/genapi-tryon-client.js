@@ -1,6 +1,8 @@
 // Frontend adapter for the authenticated Supabase Edge Function.
 // The server gate remains OFF until production protections are configured.
 
+const MAX_CATALOG_ITEMS = 15; // GenAPI allows 1–16 image_urls; one reference is the person photo
+const MAX_REQUEST_BYTES = 12 * 1024 * 1024; // keep in sync with TRYON_MAX_REQUEST_BYTES on the Edge Function
 const ALLOWED_SEASONS = new Set(["spring", "summer", "autumn", "winter"]);
 const ALLOWED_BACKGROUNDS = new Set(["studio", "moscow_city", "park", "japanese_school"]);
 
@@ -11,6 +13,13 @@ export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken 
   const endpoint = `${supabaseUrl.replace(/\/$/, "")}/functions/v1/tryon-gpt-image`;
 
   async function post(payload) {
+    const body = JSON.stringify(payload);
+    if (new TextEncoder().encode(body).byteLength > MAX_REQUEST_BYTES) {
+      const error = new Error("request_too_large");
+      error.status = 413;
+      error.retrySafe = true;
+      throw error;
+    }
     const token = await getAccessToken();
     if (!token) throw new Error("auth_required");
     const response = await fetch(endpoint, {
@@ -21,7 +30,7 @@ export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken 
         "apikey": publishableKey,
       },
       cache: "no-store",
-      body: JSON.stringify(payload),
+      body,
     });
     let data = null;
     try { data = await response.json(); } catch { /* normalized below */ }
@@ -39,8 +48,8 @@ export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken 
       if (typeof personImage !== "string" || !personImage.startsWith("data:image/")) {
         throw new Error("A prepared image data URL is required");
       }
-      if (!Array.isArray(items) || items.length < 1 || items.length > 2) {
-        throw new Error("Choose one or two catalog pieces");
+      if (!Array.isArray(items) || items.length < 1 || items.length > MAX_CATALOG_ITEMS) {
+        throw new Error("Choose up to 15 catalog pieces (16 references including the person photo)");
       }
       const preparedItems = items.map((item) => {
         if (typeof item?.photoId !== "string" || typeof item?.role !== "string" ||

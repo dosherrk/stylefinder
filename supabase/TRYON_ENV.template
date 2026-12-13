@@ -1,0 +1,26 @@
+# Supabase Edge Function secrets. Values are placeholders only; never commit real values.
+GENAPI_API_KEY=
+TRYON_TURNSTILE_SECRET_KEY=
+TRYON_CLEANUP_SECRET=
+TRYON_PUBLIC_ENABLED=false
+
+# Existing Supabase Edge Function environment variables are normally injected by Supabase:
+# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+
+# Non-secret Edge Function settings. Use exact production origins only.
+TRYON_ALLOWED_ORIGINS=https://stylesense-eight.vercel.app
+TRYON_MAX_IMAGE_BYTES=1500000
+TRYON_MAX_ITEM_IMAGE_BYTES=450000
+# 12 MiB allows base64-encoded full-person photo plus up to 15 compressed catalog images.
+TRYON_MAX_REQUEST_BYTES=12582912
+TRYON_JOB_TTL_HOURS=24
+GENAPI_IMAGE_VARIANT=sunburst
+GENAPI_RESULT_HOSTS=gen-api.storage.yandexcloud.net
+
+# Public frontend values (not secrets):
+# site/tryon-public-config.js: enabled=false until coordinated rollout
+# site/tryon-public-config.js: turnstileSiteKey=<Cloudflare site key>
+
+# Vercel production environment:
+# CRON_SECRET=<same value as the Supabase TRYON_CLEANUP_SECRET>
+# vercel.json schedules /api/tryon-cleanup once per day at 03:00 UTC.

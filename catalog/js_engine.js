@@ -1,4 +1,4 @@
-/* STYLEFINDER — движок образов (клиентский, зеркало outfit_engine.py) */
+/* StyleSense — движок образов (клиентский, зеркало outfit_engine.py) */
 (function (root) {
   "use strict";
 

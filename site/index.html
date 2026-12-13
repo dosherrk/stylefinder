@@ -9,8 +9,15 @@ body.sf-auth-open{overflow:hidden}
 #sfAuthGate:not([hidden]){opacity:1;visibility:visible}
 #sfAuthGate[hidden]{display:none!important}
 .sf-auth-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);opacity:0;transform:translateY(7px)}
-#sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .18s ease-out both}
-@keyframes sfAuthCardIn{to{opacity:1;transform:translateY(0)}}
+#sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sfAuthCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sfAuthControlIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#sfAuthGate:not([hidden]) .sf-auth-tabs{animation:sfAuthControlIn .42s cubic-bezier(.2,.8,.2,1) .10s both}
+#sfAuthGate:not([hidden]) .sf-auth-tabs button:nth-child(1){animation:sfAuthControlIn .40s cubic-bezier(.2,.8,.2,1) .16s both}
+#sfAuthGate:not([hidden]) .sf-auth-tabs button:nth-child(2){animation:sfAuthControlIn .40s cubic-bezier(.2,.8,.2,1) .22s both}
+#sfAuthGate:not([hidden]) #sfAuthEmailWrap{animation:sfAuthControlIn .44s cubic-bezier(.2,.8,.2,1) .24s both}
+#sfAuthGate:not([hidden]) #sfAuthPasswordWrap{animation:sfAuthControlIn .44s cubic-bezier(.2,.8,.2,1) .29s both}
+#sfAuthGate:not([hidden]) #sfAuthSubmit{animation:sfAuthControlIn .44s cubic-bezier(.2,.8,.2,1) .34s both}
 .sf-auth-brand{font-size:11px;letter-spacing:.28em;color:#a9a4b2;text-transform:uppercase;white-space:nowrap}
 .sf-auth-brand b{color:#f4f1f6;font-weight:600}
 .sf-auth-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -67,10 +74,42 @@ body.sf-auth-open{overflow:hidden}
 .tryon-select-btn[aria-pressed="true"]{border-color:#dcd5e3!important;background:rgba(230,224,237,.15)!important;color:#f3eff6!important}
 .tryon-select-btn:disabled{opacity:.45;cursor:not-allowed}
 #tryonGenerateBtn:not(:disabled){opacity:1!important;cursor:pointer!important}
+.tryon-scene-controls{position:relative;margin:22px 0 20px;padding:18px;border:1px solid var(--stroke-soft);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));overflow:visible}
+.tryon-scene-heading{font-size:13px;font-weight:600;color:#f2eff5;margin-bottom:14px}
+.tryon-scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tryon-scene-field{position:relative;display:grid;gap:7px;min-width:0;font-size:11px;color:#e8e5ed}
+.tryon-scene-field-title{color:#e7e4eb;font-size:11px;font-weight:600;letter-spacing:.02em}
+.tryon-custom-select{position:relative;min-width:0;z-index:1}
+.tryon-custom-select.is-open{z-index:40}
+.tryon-select-trigger{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));color:#f4f1f7;font:500 12px Inter,Arial,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease}
+.tryon-select-trigger:hover,.tryon-custom-select.is-open .tryon-select-trigger{border-color:rgba(232,226,212,.45);background:rgba(255,255,255,.075);box-shadow:0 0 0 3px rgba(232,226,212,.045)}
+.tryon-select-trigger:active{transform:scale(.995)}
+.tryon-select-trigger:focus-visible,.tryon-select-option:focus-visible{outline:2px solid rgba(232,226,212,.85);outline-offset:2px}
+.tryon-select-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tryon-select-chevron{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#ded9e3;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.tryon-custom-select.is-open .tryon-select-chevron{transform:rotate(180deg)}
+.tryon-select-menu{position:absolute;top:calc(100% + 7px);left:0;right:0;z-index:41;max-height:0;padding:0 5px;border:1px solid transparent;border-radius:13px;background:rgba(24,24,30,.98);box-shadow:0 16px 36px rgba(0,0,0,.48);opacity:0;transform:translateY(-8px) scale(.985);transform-origin:top center;visibility:hidden;pointer-events:none;overflow:hidden;transition:max-height .30s cubic-bezier(.2,.8,.2,1),opacity .18s ease,transform .26s cubic-bezier(.2,.8,.2,1),padding .24s ease,border-color .2s ease,visibility 0s linear .28s;backdrop-filter:blur(18px)}
+.tryon-custom-select.is-open .tryon-select-menu{max-height:260px;padding:5px;border-color:rgba(255,255,255,.12);opacity:1;transform:translateY(0) scale(1);visibility:visible;pointer-events:auto;overflow-y:auto;transition:max-height .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1),padding .24s ease,border-color .2s ease,visibility 0s}
+.tryon-select-option{display:flex;width:100%;min-height:37px;align-items:center;justify-content:flex-start;padding:9px 11px;border:0;border-radius:9px;background:transparent;color:#e8e5ed;font:500 12px Inter,Arial,sans-serif;text-align:left;cursor:pointer;transition:background .16s ease,color .16s ease,transform .16s ease}
+.tryon-select-option:hover,.tryon-select-option[aria-selected="true"]{background:rgba(232,226,212,.13);color:#fff}
+.tryon-select-option:active{transform:scale(.99)}
+.tryon-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.tryon-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.tryon-consent{display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:#eeebf2;font-size:11px;line-height:1.55;cursor:pointer}
+.tryon-consent input{margin-top:2px;accent-color:#e8e2d4;flex:0 0 auto}
+.tryon-consent span{color:#eeebf2}
+#tryonGenerateBtn{transition:background .24s ease,color .24s ease,opacity .24s ease,box-shadow .24s ease,transform .18s ease}
+#tryonGenerateBtn[data-consented="true"]{background:#f4f1f7!important;color:#121116!important;opacity:1!important;box-shadow:0 0 0 1px rgba(255,255,255,.24),0 8px 22px rgba(255,255,255,.08)}
+#tryonGenerateBtn[data-consented="true"]:disabled{cursor:not-allowed!important}
+#tryonStatus{color:#eeeaf2!important}
+#tryonStatus[hidden]{display:none!important}
+.tryon-result-note{color:#dedbe4!important;font-size:11px!important}
+@media(max-width:520px){.tryon-scene-controls{padding:15px}.tryon-scene-grid{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){.tryon-select-trigger,.tryon-select-chevron,.tryon-select-menu,.tryon-select-option,#tryonGenerateBtn{transition:none!important}}
 #tryonStatus[data-kind="error"]{color:#ffaaa7!important}#tryonStatus[data-kind="success"]{color:#a8e3bf!important}
 #tryonResultDownload:hover{color:#fff!important}
 @media(max-width:520px){.sf-auth-card{padding:23px 19px;border-radius:18px}.sf-auth-card h1{font-size:22px}.sf-auth-actions{right:10px;top:10px;gap:6px}.sf-auth-action{padding:8px 11px;font-size:10px}#sfAccountBar{right:10px;top:10px}.sf-auth-top{gap:8px}}
-@media(prefers-reduced-motion:reduce){#sfAuthGate,.sf-auth-lang-thumb,#sfAuthClose,.sf-auth-action,#sfAuthSubmit,.sf-auth-tabs button,.sf-auth-card,.sf-auth-notice,.sf-auth-notice-card,#sfAuthNoticeClose,#sfSignOutButton{transition:none!important;animation:none!important}.sf-auth-card,.sf-auth-notice-card{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#sfAuthGate,.sf-auth-lang-thumb,#sfAuthClose,.sf-auth-action,#sfAuthSubmit,.sf-auth-tabs,.sf-auth-tabs button,#sfAuthEmailWrap,#sfAuthPasswordWrap,.sf-auth-card,.sf-auth-notice,.sf-auth-notice-card,#sfAuthNoticeClose,#sfAuthForgot,#sfAuthReturn,#sfSignOutButton{transition:none!important;animation:none!important}.sf-auth-card,.sf-auth-notice-card{opacity:1;transform:none}}
 </style>
 <title>StyleSense — определи свой стиль по фото</title>
 
@@ -629,8 +668,7 @@ I18N.S = Object.assign(I18N.S, {
   "Сохранить пароль": "Save password",
   "Отправить ссылку": "Send reset link",
   "Аккаунт": "Account",
-  "Выберите до двух вещей в карточках ниже.": "Choose up to two pieces in the cards below.",
-  "Перед запуском требуется проверка от автоматических запросов.": "A bot check is required before starting.",
+  "Все вещи с фото включены по умолчанию. Меняйте набор кнопками на карточках.": "All items with photos are included by default. Use the card buttons to adjust the selection.",
   "Подтверждаю, что имею право использовать это фото и понимаю: оно будет передано Supabase и GenAPI для генерации. Исходное фото StyleSense не сохраняет.": "I confirm I have the right to use this photo and understand it will be sent to Supabase and GenAPI for generation. StyleSense does not store the source photo.",
   "Создать примерку · 1 в день": "Generate try-on · 1 per day",
   "Примерка использует ваше загруженное фото. Генерация ограничена одной попыткой на аккаунт за московский календарный день.": "Try-on uses your uploaded photo. Generation is limited to one attempt per account per Moscow calendar day.",
@@ -639,13 +677,8 @@ I18N.S = Object.assign(I18N.S, {
   "Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.": "This is an illustrative visualization; exact fit and product properties are not guaranteed.",
   "Добавить в примерку": "Add to try-on",
   "Убрать из примерки": "Remove from try-on",
-  "Примерка закрыта до настройки Cloudflare Turnstile и серверной защиты.": "Try-on stays closed until Cloudflare Turnstile and server-side protections are configured.",
-  "Пройдите проверку ниже; токен используется только для одного запуска.": "Complete the check below; its token is used for one start request.",
   "Примерка пока не активирована. Фото не отправляется.": "Try-on is not enabled yet. No photo is being sent.",
-  "Выбрано": "Selected",
-  "из 2 вещей": "of 2 items",
-  "Нажмите «Добавить в примерку» на карточке, чтобы заменить выбор.": "Use “Add to try-on” on a card to change the selection.",
-  "Выберите хотя бы одну вещь с доступным фото.": "Select at least one item with an available photo.",
+  "Добавьте хотя бы одну вещь с доступным фото.": "Add at least one item with an available photo.",
   "Проверка пройдена. Можно запускать примерку.": "Check complete. You can start the try-on.",
   "Не удалось пройти проверку. Обновите её и попробуйте снова.": "The check failed. Refresh it and try again.",
   "Проверка истекла — пройдите её ещё раз.": "The check expired. Complete it again.",
@@ -663,7 +696,6 @@ I18N.S = Object.assign(I18N.S, {
   "Генерация выполняется": "Generating",
   "Готово. Временная ссылка действует 15 минут; откройте или сохраните изображение.": "Done. The temporary link is valid for 15 minutes; open or save the image.",
   "Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.": "The generated image is kept temporarily in private storage; no public link is created.",
-  "Можно выбрать не более двух вещей.": "Choose no more than two items."
 });
 </script>
 <script>
@@ -1932,47 +1964,46 @@ window.CATALOG=CATALOG;
         <button class="btn ghost" id="fitBuild" type="button" data-i18n="Пересобрать образ">Пересобрать образ</button>
       </div>
       <div id="fitAdapted"></div>
-      <div class="f-grid" id="fitGrid"></div>
-      <section class="tryon-scene-controls" aria-labelledby="tryonSceneTitle" style="margin-top:24px;padding:18px;border:1px solid var(--stroke-soft);border-radius:14px;background:rgba(255,255,255,.025)">
-        <div id="tryonSceneTitle" style="font-size:13px;font-weight:600;color:#eaeaee;margin-bottom:14px" data-i18n="Сцена для визуальной примерки">Сцена для визуальной примерки</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
-          <label style="display:grid;gap:7px;font-size:11px;color:var(--muted2)" for="tryonSceneSeason">
-            <span data-i18n="Сезон сцены">Сезон сцены</span>
-            <select id="tryonSceneSeason" required style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--stroke-soft);background:#19191f;color:#f4f2f6;font:inherit">
+      <section class="tryon-scene-controls" aria-labelledby="tryonSceneTitle">
+        <div id="tryonSceneTitle" class="tryon-scene-heading" data-i18n="Сцена для визуальной примерки">Сцена для визуальной примерки</div>
+        <div class="tryon-scene-grid">
+          <div class="tryon-scene-field">
+            <span class="tryon-scene-field-title" id="tryonSceneSeasonLabel" data-i18n="Сезон сцены">Сезон сцены</span>
+            <select id="tryonSceneSeason" class="tryon-native-select" aria-hidden="true" tabindex="-1" required>
               <option value="" selected data-i18n="Выберите сезон">Выберите сезон</option>
               <option value="spring" data-i18n="Весна">Весна</option>
               <option value="summer" data-i18n="Лето">Лето</option>
               <option value="autumn" data-i18n="Осень">Осень</option>
               <option value="winter" data-i18n="Зима">Зима</option>
             </select>
-          </label>
-          <label style="display:grid;gap:7px;font-size:11px;color:var(--muted2)" for="tryonSceneBackground">
-            <span data-i18n="Фон">Фон</span>
-            <select id="tryonSceneBackground" style="width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--stroke-soft);background:#19191f;color:#f4f2f6;font:inherit">
+          </div>
+          <div class="tryon-scene-field">
+            <span class="tryon-scene-field-title" id="tryonSceneBackgroundLabel" data-i18n="Фон">Фон</span>
+            <select id="tryonSceneBackground" class="tryon-native-select" aria-hidden="true" tabindex="-1">
               <option value="studio" selected data-i18n="Студия">Студия</option>
               <option value="moscow_city" data-i18n="Город — Москва-Сити">Город — Москва-Сити</option>
               <option value="park" data-i18n="Парк">Парк</option>
               <option value="japanese_school" data-i18n="Японская школа">Японская школа</option>
             </select>
-          </label>
+          </div>
         </div>
-        <p style="font-size:11px;line-height:1.6;color:var(--muted2);margin:12px 0 0" data-i18n="Сезон меняет только атмосферу сцены и освещение — выбранные вещи остаются без изменений.">Сезон меняет только атмосферу сцены и освещение — выбранные вещи остаются без изменений.</p>
-        <p style="font-size:11px;line-height:1.6;color:var(--muted2);margin:8px 0 0" data-i18n="Поза по умолчанию: полный рост, корпус слегка развёрнут, передняя стопа чуть впереди, руки расслаблены и не закрывают одежду.">Поза по умолчанию: полный рост, корпус слегка развёрнут, передняя стопа чуть впереди, руки расслаблены и не закрывают одежду.</p>
-        <div id="tryonSelectionSummary" style="font-size:11px;line-height:1.6;color:#c7c3ce;margin-top:13px" aria-live="polite">Выберите до двух вещей в карточках ниже.</div>
-        <div id="tryonTurnstileWrap" style="margin-top:12px"><div id="tryonTurnstile"></div><small id="tryonSecurityNote" style="display:block;color:var(--muted2);font-size:10px;line-height:1.5;margin-top:6px">Перед запуском требуется проверка от автоматических запросов.</small></div>
-        <label for="tryonConsent" style="display:flex;align-items:flex-start;gap:9px;margin-top:13px;color:#c7c3ce;font-size:11px;line-height:1.55;cursor:pointer">
-          <input id="tryonConsent" type="checkbox" style="margin-top:2px;accent-color:#d9d3e0;flex:0 0 auto">
+        <div id="tryonSelectionSummary" class="tryon-sr-only" aria-live="polite"></div>
+        <div id="tryonTurnstileWrap" style="margin-top:12px"><div id="tryonTurnstile"></div></div>
+        <label class="tryon-consent" for="tryonConsent">
+          <input id="tryonConsent" type="checkbox">
           <span data-i18n="Подтверждаю, что имею право использовать это фото и понимаю: оно будет передано Supabase и GenAPI для генерации. Исходное фото StyleSense не сохраняет.">Подтверждаю, что имею право использовать это фото и понимаю: оно будет передано Supabase и GenAPI для генерации. Исходное фото StyleSense не сохраняет.</span>
         </label>
         <button id="tryonGenerateBtn" type="button" disabled style="width:100%;margin-top:14px;border:0;border-radius:11px;background:#efecf2;color:#17161a;padding:12px 16px;font:600 13px Inter,Arial,sans-serif;cursor:pointer;opacity:.55" data-i18n="Создать примерку · 1 в день">Создать примерку · 1 в день</button>
-        <p id="tryonStatus" role="status" aria-live="polite" style="min-height:20px;font-size:11px;line-height:1.5;color:var(--muted2);margin:10px 0 0" data-i18n="Примерка использует ваше загруженное фото. Генерация ограничена одной попыткой на аккаунт за московский календарный день.">Примерка использует ваше загруженное фото. Генерация ограничена одной попыткой на аккаунт за московский календарный день.</p>
+        <p id="tryonStatus" hidden role="status" aria-live="polite" style="min-height:20px;font-size:11px;line-height:1.5;margin:10px 0 0"></p>
         <div id="tryonResult" hidden style="margin-top:16px">
           <img id="tryonResultImage" alt="Результат визуальной примерки" style="display:block;width:min(100%,620px);height:auto;border-radius:14px;border:1px solid var(--stroke-soft);background:#17171c;margin:0 auto">
           <a id="tryonResultDownload" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:10px;color:#ded9e4;font-size:11px" data-i18n="Открыть результат">Открыть результат</a>
-          <p style="font-size:10px;line-height:1.5;color:var(--muted2);margin:8px 0 0" data-i18n="Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.">Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.</p>
-          <p style="font-size:10px;line-height:1.5;color:var(--muted2);margin:6px 0 0" data-i18n="Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.">Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.</p>
+          <p class="tryon-result-note" style="font-size:10px;line-height:1.5;margin:8px 0 0" data-i18n="Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.">Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.</p>
+          <p class="tryon-result-note" style="font-size:10px;line-height:1.5;margin:6px 0 0" data-i18n="Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.">Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.</p>
         </div>
       </section>
+      <div class="f-grid" id="fitGrid"></div>
+
     </div>
   </template>
 
@@ -3075,7 +3106,7 @@ moreBtn.addEventListener('click', function(){
       var blob=await response.blob();
       if(!blob.size||blob.size>2000000) throw new Error('catalog_image_invalid');
       var bitmap=await createImageBitmap(blob);
-      try{return await boundedJpeg(bitmap,1000000,768);}finally{bitmap.close();}
+      try{return await boundedJpeg(bitmap,450000,768);}finally{bitmap.close();}
     }
   });
 })();

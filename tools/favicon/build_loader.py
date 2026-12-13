@@ -19,13 +19,13 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STYLEFINDER — определи свой стиль по фото</title>
+<title>StyleSense — определи свой стиль по фото</title>
 <link rel="icon" type="image/png" sizes="32x32" href="__HOST__/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="__HOST__/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="__HOST__/apple-touch-icon.png">
 <meta name="theme-color" content="#07070a">
-<meta name="application-name" content="STYLEFINDER">
-<meta name="apple-mobile-web-app-title" content="STYLEFINDER">
+<meta name="application-name" content="StyleSense">
+<meta name="apple-mobile-web-app-title" content="StyleSense">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
@@ -47,7 +47,7 @@ a.link{color:#9c9c9c;font-size:12.5px;text-decoration:none;border-bottom:1px sol
 <main>
   <div class="box">
     __MARK__
-    <div class="logo">STYLEFINDER</div>
+    <div class="logo">StyleSense</div>
 
     <div id="loading" class="msg">Загружаем сайт…</div>
 

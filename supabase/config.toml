@@ -1,0 +1,11 @@
+project_id = "sckvvierunssukuhmivv"
+
+# The try-on handler independently validates user access tokens via Supabase Auth.
+# Keep gateway verification off so its separately secret-protected cleanup action
+# can be called by Vercel Cron. The public feature gate must remain OFF until rollout.
+[functions.tryon-gpt-image]
+verify_jwt = false
+
+# Pre-signup email lookup; the caller has no authenticated session yet.
+[functions.auth-email-check]
+verify_jwt = false
