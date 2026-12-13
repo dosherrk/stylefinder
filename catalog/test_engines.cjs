@@ -205,6 +205,9 @@ function testWebBuild(file, label) {
   const escapedName = '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>';
   assert.strictEqual(logoContext.brandNameHtml(`<script>"&'`), escapedName,
     `${label}: card brand name is not HTML-escaped`);
+  assert.strictEqual(logoContext.brandFloaterMarkHtml(`<script>"&'`),
+    escapedName.replace('f-brand-name', 'brand-floater-name'),
+    `${label}: floating fallback brand name is not HTML-escaped`);
 
   const constellationBlock = html.match(/<aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">([\s\S]*?)<\/aside>\s*<script>/);
   assert(constellationBlock && /id="brandConstellationHeading"/.test(constellationBlock[1])

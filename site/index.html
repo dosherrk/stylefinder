@@ -2212,7 +2212,7 @@ window.CATALOG=CATALOG;
       var first=revealed;
       while(revealed<count){
         var item=items[revealed];
-        item.style.setProperty('--brand-delay',Math.min((revealed-first)*70,280)+'ms');
+        item.style.setProperty('--brand-delay',(revealed-first)*70+'ms');
         item.classList.add('is-visible');
         item.setAttribute('aria-hidden','false');
         revealed++;
