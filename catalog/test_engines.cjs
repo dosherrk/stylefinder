@@ -242,14 +242,15 @@ function testWebBuild(file, label) {
     && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
     && /var row=Math\.floor\(index\/2\)/.test(html)
     && /var top=topInset\+verticalSpace\*\(\(row\+\.5\)\/rowCount\)/.test(html)
-    && /var edge=16;/.test(html)
-    && /item\.style\.left=edge\+'px'/.test(html)
-    && /item\.style\.right=edge\+'px'/.test(html)
+    && /var leftX=Math\.max\(0,Math\.round\(\(leftGutter-width\)\/2\)\)/.test(html)
+    && /var rightX=Math\.max\(0,Math\.round\(\(rightGutter-width\)\/2\)\)/.test(html)
+    && /item\.style\.left=leftX\+'px'/.test(html)
+    && /item\.style\.right=rightX\+'px'/.test(html)
     && /brandFloaterVisibleCount\(topPositions,line\)/.test(html)
     && /item\.getBoundingClientRect\(\)\.top/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: enlarged marks should align in shared grid rows and begin a soft reveal after a couple of scrolls`);
+    `${label}: enlarged marks should align by center in shared side-gutter grid rows and begin a soft reveal after a couple of scrolls`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();

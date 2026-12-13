@@ -2215,17 +2215,18 @@ window.CATALOG=CATALOG;
     var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
     var width=Math.max(64,Math.min(190,Math.round(gutter*.68)));
     var rowCount=Math.max(1,Math.ceil(items.length/2));
-    var edge=16;
+    var leftX=Math.max(0,Math.round((leftGutter-width)/2));
+    var rightX=Math.max(0,Math.round((rightGutter-width)/2));
     items.forEach(function(item,index){
       var row=Math.floor(index/2);
       var top=topInset+verticalSpace*((row+.5)/rowCount);
       item.style.top=Math.round(top)+'px';
       item.style.width=width+'px';
       if(item.classList.contains('brand-floater--left')){
-        item.style.left=edge+'px';
+        item.style.left=leftX+'px';
         item.style.right='auto';
       } else {
-        item.style.right=edge+'px';
+        item.style.right=rightX+'px';
         item.style.left='auto';
       }
     });
