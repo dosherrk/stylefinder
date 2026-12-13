@@ -1,11 +1,35 @@
-# Verified brand logo assets
+# Verified brand-logo assets
 
-These SVGs were visually checked before integration and are shown only in the landing-page rails for the 16 most frequently represented brands in the catalog. The rails split the ranked list into eight brands on each side and appear after the visitor scrolls down.
+The side rails show the 16 most common catalog brands (eight per side). These local assets are used only in the rails; outfit cards continue to show brand names as text. Each page embeds the corresponding local file as a `data:` image so the logo does not depend on a network request. Text remains alongside every logo for clear identification and accessibility.
 
-- `rick-owens.svg` — rendered monochrome white.
-- `undercover.svg` — rendered monochrome white.
-- `dolce-gabbana.svg` — supplied as a white logo and kept white.
+## Assets in use
 
-Only these three brands currently have verified SVG assets. The other brands in the two rails are displayed as text wordmarks. Outfit cards show brand names as text only; the logo images are not shown beside the cards.
+| Brand | File | Source / note |
+| --- | --- | --- |
+| Maison Margiela | `maison-margiela.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maison_Margiela_logo.svg); source listed as maisonmargiela.com. |
+| Rick Owens | `rick-owens.svg` | Existing verified local asset; unchanged. |
+| Balenciaga | `balenciaga.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Balenciaga_Logo.svg); source is a Dover Street Market PDF. |
+| Dolce & Gabbana | `dolce-gabbana.svg` | Existing verified local white wordmark; unchanged. |
+| Jean Paul Gaultier | `jean-paul-gaultier.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_logo.svg); stacked wordmark. |
+| Supreme | `supreme.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supreme_Logo.svg); the red box mark is kept in its original colors. |
+| adidas | `adidas-2022.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adidas_2022_logo.svg); this file is the three-stripe symbol only, not the wordmark. |
+| Chrome Hearts | `chrome-hearts.svg` | Wordmark asset referenced by the [official Chrome Hearts site stylesheet](https://www.chromehearts.com/on/demandware.static/Sites-ChromeHearts-Site/-/en_US/v1797176160418/css/global.css). |
+| Dior | `dior-2022.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dior_Logo_2022.svg); source listed as Dior.com. Used for the catalog brand “Dior” only. |
+| Shine Luxury Studios | `shine-luxury-studios.png` | Header mark from the brand's [shinelux.eu site](https://shinelux.eu/); the artwork uses the shorter “SHINE LUX” wordmark. |
+| Undercover | `undercover.svg` | Existing verified local asset; unchanged. |
+| Acne Studios | `acne-studios.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acne_Studios_Logo.svg); source listed as an Acne Studios CDN asset. |
+| Comme des Garçons | `comme-des-garcons.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Comme_des_Garcons_logo.svg); source listed as comme-des-garcons.com. Used for the general brand only. |
 
-The same SVG bytes are embedded as `data:` images in both HTML entry points so the logos work without network access. The unverified Dolce & Gabbana JPG candidate was not used.
+The Commons pages describe these text-based marks as public domain for copyright purposes; they also warn that trademarks and other restrictions may still apply. Brand names and marks remain the property of their respective owners.
+
+## Text-only fallbacks
+
+No separately verified, standalone mark is included for **Dior Homme**, **If Six Was Nine**, or **Comme des Garçons Homme**. Those entries retain their full catalog names as text rather than substituting a related brand's mark or cropping a logo from a product photograph.
+
+- Dior's official [Dior Homme Intense page](https://www.dior.com/en_us/beauty/products/dior-homme-intense-Y0479201.html) confirms a DIOR HOMME logo on the bottle cap, but offers product imagery rather than a standalone asset. The shared DIOR wordmark above is therefore not assigned to Dior Homme.
+- The [CIRCUS by MANIAC If Six Was Nine page](https://circusbymaniac.shop/pages/ifsixwasnine) confirms the official store, but no isolated logo file was found there. A similarly named third-party site was not treated as an authoritative source.
+- The separate Comme des Garçons Homme lettering found in a garment photograph is not an isolated, verified logo file. The general Comme des Garçons wordmark is not assigned to the Homme sub-label.
+
+## Rendering
+
+Monochrome dark marks are displayed in white against the dark rail background. The Supreme box remains colored; Dolce & Gabbana's supplied white mark remains white. The logo map and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.

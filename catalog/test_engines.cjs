@@ -152,6 +152,8 @@ function testWebBuild(file, label) {
     `${label}: outfit cards should show brand names without adjacent logo images`);
   assert(/\.f-brand\{[^}]*display:flex[^}]*gap:6px/.test(html),
     `${label}: brand name spacing is missing`);
+  assert(/\.f-brand-logo--color\{opacity:\.92\}/.test(html),
+    `${label}: colored brand marks should retain their original colors`);
   const logoMap = JSON.parse(logoMapBlock[1]);
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
   const labelFunctionBlock = html.match(/function brandLabelHtml\(brand\)\{[\s\S]*?\n\}/);
@@ -161,22 +163,33 @@ function testWebBuild(file, label) {
   const logoContext = {};
   vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${nameFunctionBlock[0]}\n${labelFunctionBlock[0]}\n${groupsFunctionBlock[0]}`, logoContext);
   const logoAssets = {
-    "Rick Owens": ["rick-owens.svg", "f-brand-logo--mono"],
-    "Undercover": ["undercover.svg", "f-brand-logo--mono"],
-    "Dolce & Gabbana": ["dolce-gabbana.svg", "f-brand-logo--white"],
+    "Maison Margiela": { file: "maison-margiela.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Rick Owens": { file: "rick-owens.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Balenciaga": { file: "balenciaga.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Dolce & Gabbana": { file: "dolce-gabbana.svg", mime: "image/svg+xml", className: "f-brand-logo--white" },
+    "Jean Paul Gaultier": { file: "jean-paul-gaultier.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Supreme": { file: "supreme.svg", mime: "image/svg+xml", className: "f-brand-logo--color" },
+    "adidas": { file: "adidas-2022.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Chrome Hearts": { file: "chrome-hearts.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Dior": { file: "dior-2022.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Shine Luxury Studios": { file: "shine-luxury-studios.png", mime: "image/png", className: "f-brand-logo--mono" },
+    "Undercover": { file: "undercover.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Acne Studios": { file: "acne-studios.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "Comme des Garçons": { file: "comme-des-garcons.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
   };
   assert.deepStrictEqual(Object.keys(logoMap).sort(), Object.keys(logoAssets).sort(),
     `${label}: unexpected verified logo set`);
-  for (const [brand, [file, className]] of Object.entries(logoAssets)) {
-    const source = fs.readFileSync(path.join(ROOT, "brand-logos", file)).toString("base64");
-    assert.strictEqual(logoMap[brand].src, `data:image/svg+xml;base64,${source}`,
-      `${label}: ${brand} embedded logo differs from the vetted SVG`);
-    assert.strictEqual(logoMap[brand].className, className, `${label}: ${brand} logo treatment changed`);
+  for (const [brand, asset] of Object.entries(logoAssets)) {
+    const source = fs.readFileSync(path.join(ROOT, "brand-logos", asset.file)).toString("base64");
+    assert.strictEqual(logoMap[brand].src, `data:${asset.mime};base64,${source}`,
+      `${label}: ${brand} embedded logo differs from the vetted asset`);
+    assert.strictEqual(logoMap[brand].className, asset.className,
+      `${label}: ${brand} logo treatment changed`);
     const safeBrand = brand.replace(/&/g, "&amp;");
     const cardLabel = logoContext.brandNameHtml(brand);
     const railLabel = logoContext.brandLabelHtml(brand);
     assert.strictEqual(cardLabel, `<span class="f-brand-name">${safeBrand}</span>`,
-      `${label}: ${brand} card label should be text only`);
+      `${label}: outfit-card brand label should be text only`);
     assert(railLabel.startsWith(`<span class="f-brand-name">${safeBrand}</span><img`),
       `${label}: ${brand} rail should show its verified logo beside its name`);
     assert(railLabel.includes(`src="${logoMap[brand].src}"`) && railLabel.includes('alt="" aria-hidden="true"'),
@@ -206,6 +219,19 @@ function testWebBuild(file, label) {
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
     .slice(0, 16)
     .map(([brand]) => brand);
+  const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
+  assert.deepStrictEqual(textOnlyBrands, ["Dior Homme", "If Six Was Nine", "Comme des Garçons Homme"],
+    `${label}: brands without verified standalone marks should stay readable text fallbacks`);
+  for (const brand of textOnlyBrands) {
+    const safeBrand = brand.replace(/&/g, "&amp;");
+    const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
+    assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
+      `${label}: ${brand} text fallback failed in an outfit card`);
+    assert.strictEqual(logoContext.brandLabelHtml(brand), expectedText,
+      `${label}: ${brand} text fallback failed in a brand rail`);
+  }
+  assert(Object.keys(logoMap).every((brand) => expectedPopular.includes(brand)),
+    `${label}: logo map contains a brand outside the popular-brand rails`);
   const expectedGroups = {
     left: expectedPopular.filter((_, index) => index % 2 === 0),
     right: expectedPopular.filter((_, index) => index % 2 === 1),
