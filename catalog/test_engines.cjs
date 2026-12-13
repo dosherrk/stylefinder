@@ -134,6 +134,9 @@ function testWebBuild(file, label) {
   assert(!/https?:\/\/[^\s"'<>]*lamoda(?:\.ru)?/i.test(html), `${label}: Lamoda search URL remains`);
 
   const scripts = embeddedScripts(html);
+  scripts.forEach((script, index) => {
+    assert.doesNotThrow(() => new vm.Script(script), `${label}: inline script ${index} has a syntax error`);
+  });
   const engine = scripts.find((script) => script.includes("root.OutfitEngine ="));
   assert(engine, `${label}: embedded OutfitEngine not found`);
   assert(!/\|C\|/.test(engine), `${label}: removed category C remains in a category matcher`);
@@ -156,12 +159,16 @@ function testWebBuild(file, label) {
     `${label}: colored brand marks should retain their original colors`);
   const logoMap = JSON.parse(logoMapBlock[1]);
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
-  const labelFunctionBlock = html.match(/function brandLabelHtml\(brand\)\{[\s\S]*?\n\}/);
-  const groupsFunctionBlock = html.match(/function brandRailGroups\(rows\)\{[\s\S]*?\n  \}/);
-  assert(nameFunctionBlock && labelFunctionBlock && groupsFunctionBlock,
-    `${label}: brand rail/name renderers are missing`);
+  const groupsFunctionBlock = html.match(/function brandConstellationGroups\(rows\)\{[\s\S]*?\n  \}/);
+  const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
+  const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side,slot\)\{[\s\S]*?\n  \}/);
+  const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
+  const countFunctionBlock = html.match(/function brandFloaterVisibleCount\(progress,total\)\{[\s\S]*?\n  \}/);
+  assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock
+    && itemFunctionBlock && listFunctionBlock && countFunctionBlock,
+    `${label}: floating-brand renderers are missing`);
   const logoContext = {};
-  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${nameFunctionBlock[0]}\n${labelFunctionBlock[0]}\n${groupsFunctionBlock[0]}`, logoContext);
+  vm.runInNewContext(`var BRAND_LOGOS = ${logoMapBlock[1]};\n${nameFunctionBlock[0]}\n${groupsFunctionBlock[0]}\n${markFunctionBlock[0]}\n${itemFunctionBlock[0]}\n${listFunctionBlock[0]}\n${countFunctionBlock[0]}`, logoContext);
   const logoAssets = {
     "Maison Margiela": { file: "maison-margiela.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Rick Owens": { file: "rick-owens.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -187,29 +194,33 @@ function testWebBuild(file, label) {
       `${label}: ${brand} logo treatment changed`);
     const safeBrand = brand.replace(/&/g, "&amp;");
     const cardLabel = logoContext.brandNameHtml(brand);
-    const railLabel = logoContext.brandLabelHtml(brand);
     assert.strictEqual(cardLabel, `<span class="f-brand-name">${safeBrand}</span>`,
       `${label}: outfit-card brand label should be text only`);
-    assert(railLabel.startsWith(`<span class="f-brand-name">${safeBrand}</span><img`),
-      `${label}: ${brand} rail should show its verified logo beside its name`);
-    assert(railLabel.includes(`src="${logoMap[brand].src}"`) && railLabel.includes('alt="" aria-hidden="true"'),
-      `${label}: ${brand} logo markup is not accessible/complete`);
+    const floatingMark = logoContext.brandFloaterMarkHtml(brand);
+    assert(floatingMark.startsWith(`<img class="f-brand-logo ${asset.className}"`)
+      && floatingMark.includes(`src="${logoMap[brand].src}"`)
+      && floatingMark.includes('alt="" aria-hidden="true"'),
+      `${label}: ${brand} floating mark should be a standalone accessible logo`);
   }
   const escapedName = '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>';
   assert.strictEqual(logoContext.brandNameHtml(`<script>"&'`), escapedName,
     `${label}: card brand name is not HTML-escaped`);
-  assert.strictEqual(logoContext.brandLabelHtml(`<script>"&'`), escapedName,
-    `${label}: rail fallback name is not HTML-escaped`);
 
-  const railBlock = html.match(/<div class="brand-rails" id="brandRails">([\s\S]*?)<\/div>\s*<script>/);
-  assert(railBlock && /id="brandRailLeft"/.test(railBlock[1]) && /id="brandRailRight"/.test(railBlock[1]),
-    `${label}: left/right brand rails are missing`);
-  assert(/\.brand-rail--left\{left:calc\(/.test(html) && /\.brand-rail--right\{right:calc\(/.test(html),
-    `${label}: desktop brand rails are not anchored to opposite sides`);
+  const constellationBlock = html.match(/<aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">([\s\S]*?)<\/aside>\s*<script>/);
+  assert(constellationBlock && /id="brandConstellationHeading"/.test(constellationBlock[1])
+    && /id="brandFloaterList"/.test(constellationBlock[1]),
+    `${label}: accessible floating-brand container is missing`);
+  assert(!/brand-rail|brandRail/.test(html), `${label}: obsolete grouped side-rail markup remains`);
+  assert(/\.brand-floater--left\{left:calc\(/.test(html)
+    && /\.brand-floater--right\{right:calc\(/.test(html)
+    && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{display:grid/.test(html),
+    `${label}: floating marks should occupy desktop side margins and become an inline grid on smaller screens`);
   assert(/addEventListener\('scroll',syncVisibility/.test(html)
-    && /brandRailGroups\(window\.CATALOG\)/.test(html)
-    && /classList\.toggle\('is-visible'/.test(html),
-    `${label}: brand rails are not populated from catalog data and revealed on scroll`);
+    && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
+    && /brandFloaterVisibleCount\(progress,items\.length\)/.test(html)
+    && /classList\.add\('is-visible'/.test(html)
+    && /setAttribute\('aria-hidden','false'\)/.test(html),
+    `${label}: individual brand marks are not progressively revealed as the visitor scrolls`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
@@ -227,19 +238,37 @@ function testWebBuild(file, label) {
     const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
     assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
       `${label}: ${brand} text fallback failed in an outfit card`);
-    assert.strictEqual(logoContext.brandLabelHtml(brand), expectedText,
-      `${label}: ${brand} text fallback failed in a brand rail`);
+    assert.strictEqual(logoContext.brandFloaterMarkHtml(brand),
+      `<span class="brand-floater-name">${safeBrand}</span>`,
+      `${label}: ${brand} should remain a readable text-only floating fallback`);
   }
   assert(Object.keys(logoMap).every((brand) => expectedPopular.includes(brand)),
-    `${label}: logo map contains a brand outside the popular-brand rails`);
+    `${label}: logo map contains a brand outside the popular-brand constellation`);
   const expectedGroups = {
     left: expectedPopular.filter((_, index) => index % 2 === 0),
     right: expectedPopular.filter((_, index) => index % 2 === 1),
   };
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandRailGroups(catalog))), expectedGroups,
-    `${label}: side rails should split the 16 most common catalog brands 8 per side`);
-  assert.strictEqual(expectedGroups.left.length, 8, `${label}: left rail should have 8 brands`);
-  assert.strictEqual(expectedGroups.right.length, 8, `${label}: right rail should have 8 brands`);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandConstellationGroups(catalog))), expectedGroups,
+    `${label}: floating marks should split the 16 most common catalog brands evenly across both sides`);
+  assert.strictEqual(expectedGroups.left.length, 8, `${label}: left side should have 8 floating marks`);
+  assert.strictEqual(expectedGroups.right.length, 8, `${label}: right side should have 8 floating marks`);
+  const floatingMarkup = logoContext.brandFloaterListHtml(expectedGroups);
+  const floatingItems = Array.from(floatingMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" style="--brand-y:(\d+)vh;--brand-delay:0ms" aria-hidden="true">/g));
+  assert.strictEqual(floatingItems.length, 16, `${label}: each popular brand should get its own floating item`);
+  floatingItems.forEach((match, index) => {
+    assert.strictEqual(Number(match[2]), index, `${label}: floating items should retain popularity order`);
+    assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
+      `${label}: floating brands should alternate between the side margins`);
+    assert.strictEqual(Number(match[3]), 16 + Math.floor(index / 2) * 10,
+      `${label}: floating brands should occupy independent vertical positions`);
+  });
+  assert.deepStrictEqual([0, 0.01, 0.25, 0.5, 1].map((progress) =>
+    logoContext.brandFloaterVisibleCount(progress, 16)), [0, 1, 4, 8, 16],
+    `${label}: scroll progress should reveal the 16 marks in order and eventually reveal all`);
+  assert.strictEqual(logoContext.brandFloaterVisibleCount(-1, 16), 0,
+    `${label}: negative scroll progress should reveal no marks`);
+  assert.strictEqual(logoContext.brandFloaterVisibleCount(2, 16), 16,
+    `${label}: scroll progress should be capped at the full brand list`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),

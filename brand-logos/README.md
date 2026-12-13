@@ -1,6 +1,6 @@
 # Verified brand-logo assets
 
-The side rails show the 16 most common catalog brands (eight per side). These local assets are used only in the rails; outfit cards continue to show brand names as text. Each page embeds the corresponding local file as a `data:` image so the logo does not depend on a network request. Text remains alongside every logo for clear identification and accessibility.
+The feature highlights the 16 most common catalog brands as individual floating marks, alternating between the left and right margins on desktop. Each mark appears progressively as the visitor scrolls and stays visible afterward. On smaller screens, the separate marks move into a compact grid instead of fixed side columns. Each page embeds the corresponding local file as a `data:` image so the logo does not depend on a network request. Verified marks are shown without a duplicate visible caption; accessible brand names remain available to screen readers, while brands without a verified standalone logo stay readable as text.
 
 ## Assets in use
 
@@ -32,4 +32,4 @@ No separately verified, standalone mark is included for **Dior Homme**, **If Six
 
 ## Rendering
 
-Monochrome dark marks are displayed in white against the dark rail background. The Supreme box remains colored; Dolce & Gabbana's supplied white mark remains white. The logo map and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.
+Monochrome dark marks are displayed in white on their individual dark glass badges. The Supreme box remains colored; Dolce & Gabbana's supplied white mark remains white. Verified marks appear without duplicate captions; the three unverified standalone marks retain readable text fallbacks. The logo map, separate-item layout, progressive reveal, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.

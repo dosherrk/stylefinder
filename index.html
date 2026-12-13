@@ -424,39 +424,34 @@ body.sheet-open{overflow:hidden}
 .f-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .f-cat .f-season{letter-spacing:.06em;opacity:.7;text-transform:none}
 .f-brand{display:flex;align-items:center;gap:6px;min-height:15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9a9b4;margin-bottom:3px}.f-brand-name{flex:0 0 auto;white-space:nowrap}.f-brand-logo{display:block;flex:0 1 auto;min-width:0;width:auto;height:14px;max-width:112px;object-fit:contain;opacity:.82}.f-brand-logo--mono{filter:brightness(0) invert(1)}.f-brand-logo--white{opacity:.76}.f-brand-logo--color{opacity:.92}
-/* Popular brand rails: enter after the visitor scrolls past the hero. */
-.brand-rails{position:fixed;inset:0;z-index:24;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.brand-rails.is-visible{opacity:1;visibility:visible;transition-delay:0s}
-.brand-rails-heading{display:none}
-.brand-rail{position:fixed;top:50%;z-index:24;width:clamp(112px,8.6vw,132px);max-height:min(78vh,560px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding:8px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:linear-gradient(160deg,rgba(19,19,25,.72),rgba(9,9,13,.5));box-shadow:0 10px 40px rgba(0,0,0,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .42s cubic-bezier(.2,.7,.2,1)}
-.brand-rail::-webkit-scrollbar{display:none}
-.brand-rail--left{left:calc(50% - 540px - 138px);transform:translate3d(-10px,-50%,0)}
-.brand-rail--right{right:calc(50% - 540px - 138px);transform:translate3d(10px,-50%,0)}
-.brand-rails.is-visible .brand-rail--left,.brand-rails.is-visible .brand-rail--right{transform:translate3d(0,-50%,0)}
-.brand-rail-list{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
-.brand-rail-item{display:flex;align-items:center;justify-content:center;min-height:clamp(38px,6.5vh,48px);padding:5px 4px;border:1px solid rgba(255,255,255,.075);border-radius:10px;background:rgba(255,255,255,.027);color:#d4d1da;text-align:center;opacity:0;transform:translateY(7px)}
-.brand-rails.is-visible .brand-rail-item{animation:brandRailReveal .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--brand-delay,0ms)}
-@keyframes brandRailReveal{to{opacity:1;transform:translateY(0)}}
-.brand-rail-item .f-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0;margin:0;color:#e8e5ec;font-size:9px;line-height:1.2;letter-spacing:.08em;text-transform:none;text-align:center}
-.brand-rail-item .f-brand-name{display:block;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
-.brand-rail-item .f-brand-logo{height:14px;max-width:100px;flex:0 0 auto}
+/* Floating brand marks: one independent logo appears as the visitor scrolls. */
+.brand-constellation{position:fixed;inset:0;z-index:24;pointer-events:none}
+.brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.brand-constellation-list{list-style:none;margin:0;padding:0}
+.brand-floater{position:fixed;top:max(124px,var(--brand-y,16vh));display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:clamp(100px,8.1vw,128px);min-height:42px;padding:7px 10px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:linear-gradient(160deg,rgba(19,19,25,.78),rgba(9,9,13,.62));box-shadow:0 8px 28px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translate3d(0,10px,0) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+.brand-floater--left{left:calc(50% - 540px - 136px)}
+.brand-floater--right{right:calc(50% - 540px - 136px)}
+.brand-floater.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);animation:brandFloaterReveal .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--brand-delay,0ms);transition-delay:0s}
+@keyframes brandFloaterReveal{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:auto;height:20px;max-width:110px;object-fit:contain}
+.brand-floater-name{display:block;max-width:100%;font-size:9px;line-height:1.25;letter-spacing:.06em;color:#e8e5ec;text-align:center;text-transform:none;overflow-wrap:anywhere}
+.brand-floater-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:1359px){
-  .brand-rails{position:relative;inset:auto;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:22px 0 4px;opacity:1;visibility:visible;transition:none}
-  .brand-rails.is-visible{opacity:1;visibility:visible}
-  .brand-rails-heading{display:block;grid-column:1/-1;margin:0 0 2px;color:var(--muted2);font-size:10px;letter-spacing:.26em;text-transform:uppercase}
-  .brand-rail{position:relative;top:auto;left:auto;right:auto;z-index:auto;width:auto;max-height:none;overflow:visible;padding:8px;border-radius:14px;transform:none!important;transition:none;box-shadow:none}
-  .brand-rail-item{min-height:44px;opacity:1;transform:none;animation:none!important}
+  .brand-constellation{position:relative;inset:auto;z-index:2;width:calc(100% - 32px);max-width:1080px;margin:22px auto 4px}
+  .brand-constellation-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:auto;min-height:42px;padding:6px 8px;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+  .brand-floater.is-visible{transform:none}
+  .brand-floater .f-brand-logo{height:17px;max-width:100%}
 }
 @media(max-width:560px){
-  .brand-rails{gap:7px;margin:22px 0 2px}
-  .brand-rail{padding:7px 5px}
-  .brand-rail-item{min-height:52px;padding:6px 3px}
-  .brand-rail-item .f-brand{font-size:8px;letter-spacing:.04em}
-  .brand-rail-item .f-brand-logo{height:12px;max-width:88px}
+  .brand-constellation{width:calc(100% - 24px);margin:18px auto 4px}
+  .brand-constellation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .brand-floater{min-height:40px;padding:5px}
+  .brand-floater .f-brand-logo{height:15px}
+  .brand-floater-name{font-size:8.5px}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-rails,.brand-rail,.brand-rail-item{transition:none!important;animation:none!important}
-  .brand-rail-item{opacity:1;transform:none}
+  .brand-floater,.brand-floater.is-visible{animation:none!important;transition:none!important;opacity:1;visibility:visible;transform:none}
 }
 
 .f-name{font-size:13px;line-height:1.4;color:#f2f2f4;font-weight:400;margin-bottom:10px;flex:1}
@@ -724,9 +719,7 @@ I18N.C["Аксессуары"]="Accessories";
 I18N.S = Object.assign(I18N.S, {"Худи":"Hoodie","Футболка":"T-Shirt","Рубашка":"Shirt","Блейзер / пиджак":"Blazer / suit jacket","Кожаная куртка":"Leather jacket","Платье":"Dress","Кардиган":"Cardigan","Поло":"Polo","Оверсайз":"Oversized","Графика / принт":"Graphic / print","Фланель / клетка":"Flannel / check","Кружево":"Lace","Костюм":"Suit","Джинсы":"Jeans","Узкие джинсы":"Skinny jeans","Рваные джинсы":"Ripped jeans","Чиносы":"Chinos","Юбка":"Skirt","Брюки":"Trousers","Леггинсы":"Leggings","Низкая посадка":"Low rise","Кроссовки":"Sneakers","Ботинки":"Boots","Высокие ботинки":"Tall boots","Туфли / лодочки":"Heels / pumps","Балетки":"Ballet flats","Классическая обувь":"Classic shoes","Детали":"Details","Цепи / аксессуары":"Chains / accessories","Пирсинг":"Piercing","Чёлка":"Bangs","Крашеные волосы":"Dyed hair","Банты":"Bows","Блеск / стразы":"Shine / rhinestones","Бахрома":"Fringe","Вещь 20+ лет":"20+ year old piece","Без логотипов":"No logos","Асимметрия":"Asymmetry","Кепка / шапка":"Cap / beanie","Загрузи фото в полный рост — нейросеть прочитает силуэт, палитру и детали образа, выберет один стиль из семи направлений и соберёт аутфит под твою внешность.":"Upload a full-body photo — the AI reads your silhouette, palette and outfit details, chooses a style from seven supported directions and builds an outfit that fits your appearance.","Главные направления года по версии редакции: что носят сейчас и что задаёт тон. Ниже — все 7 стилей.":"The year’s main directions according to our editors: what people wear now and what sets the tone. Below are all 7 styles.","· визуальный AI-стилист · фото отправляется через Supabase в Gemini API для анализа и не сохраняется на сервере":"· visual AI stylist · the photo is sent via Supabase to the Gemini API for analysis and is not stored on the server","Твой результат":"Your result","Стиль определён":"Style detected","Собери образ из реальных вещей":"Build an outfit from real pieces","Конструктор":"Builder","Каталог вещей":"Item catalogue","Пересобрать образ":"Rebuild outfit","Образ в бюджете":"Outfit within budget","Остальные":"The other","Пол":"Gender","Верх":"Tops","Низ":"Bottoms","Обувь":"Shoes","Аксессуары":"Accessories","Форма лица":"Face shape","Телосложение":"Build","Рост / кадр":"Height / frame","Мимика":"Expression","Палитра":"Palette","Текстура":"Texture","Силуэт":"Silhouette"});
 I18N.S = Object.assign(I18N.S, {"Сцена для визуальной примерки":"Virtual try-on scene","Сезон сцены":"Scene season","Выберите сезон":"Choose a season","Весна":"Spring","Осень":"Autumn","Зима":"Winter","Фон":"Background","Студия":"Studio","Город — Москва-Сити":"City — Moscow City","Парк":"Park","Японская школа":"Japanese school","Сезон меняет только атмосферу сцены и освещение — выбранные вещи остаются без изменений.":"The season changes only the scene atmosphere and lighting — selected items stay unchanged.","Поза по умолчанию: полный рост, корпус слегка развёрнут, передняя стопа чуть впереди, руки расслаблены и не закрывают одежду.":"Default pose: full body, torso slightly turned, front foot a little forward, arms relaxed and kept clear of the clothes.","Настройки пока не отправляют запрос: серверная примерка остаётся выключенной.":"These settings do not submit a request yet: server-side try-on remains disabled.","Добро пожаловать в StyleSense":"Welcome to StyleSense","Проверьте почту":"Check your email","Мы отправили письмо со ссылкой подтверждения. Подтвердите email, затем вернитесь ко входу.":"We sent a confirmation link. Verify your email, then return to sign in.","Сначала подтвердите адрес электронной почты по ссылке из письма, затем войдите.":"Confirm your email using the link we sent, then sign in.","Аккаунт с таким email уже существует. Войдите или восстановите пароль.":"An account with this email already exists. Sign in or reset your password.","Проверяем email…":"Checking email…","Не удалось проверить email. Попробуйте позже.":"Could not check this email. Please try again later.","Понятно":"Got it","Войти":"Sign in","Регистрация":"Create account","Email":"Email","Пароль":"Password","Новый пароль":"New password","Забыли пароль?":"Forgot password?","Вернуться ко входу":"Back to sign in","Проверяем сессию…":"Checking session…","Выйти":"Sign out","Создать аккаунт":"Create account","Сохранить пароль":"Save password","Отправить ссылку":"Send reset link","Аккаунт":"Account","Все вещи с фото включены по умолчанию. Меняйте набор кнопками на карточках.":"All items with photos are included by default. Use the card buttons to adjust the selection.","Подтверждаю, что имею право использовать это фото и понимаю: оно будет передано Supabase и GenAPI для генерации. Исходное фото StyleSense не сохраняет.":"I confirm I have the right to use this photo and understand it will be sent to Supabase and GenAPI for generation. StyleSense does not store the source photo.","Создать примерку · 1 в день":"Generate try-on · 1 per day","Примерка использует ваше загруженное фото. Генерация ограничена одной попыткой на аккаунт за московский календарный день.":"Try-on uses your uploaded photo. Generation is limited to one attempt per account per Moscow calendar day.","Открыть результат":"Open result","Результат визуальной примерки":"Virtual try-on result","Визуализация носит иллюстративный характер; точная посадка и свойства товара не гарантируются.":"This is an illustrative visualization; exact fit and product properties are not guaranteed.","Добавить в примерку":"Add to try-on","Убрать из примерки":"Remove from try-on","Примерка пока не активирована. Фото не отправляется.":"Try-on is not enabled yet. No photo is being sent.","Добавьте хотя бы одну вещь с доступным фото.":"Add at least one item with an available photo.","Проверка пройдена. Можно запускать примерку.":"Check complete. You can start the try-on.","Не удалось пройти проверку. Обновите её и попробуйте снова.":"The check failed. Refresh it and try again.","Проверка истекла — пройдите её ещё раз.":"The check expired. Complete it again.","Не загрузилась защита от автоматических запросов. Попробуйте позже.":"The bot-protection widget did not load. Try again later.","Сессия входа истекла. Войдите снова, затем попробуйте продолжить.":"Your sign-in session expired. Sign in again before continuing.","Лимит на сегодня уже использован. Новая попытка будет доступна после полуночи по Москве.":"Today’s allowance has been used. The next attempt is available after midnight Moscow time.","Серверная примерка пока не активирована. Фото не отправлено.":"Server-side try-on is not active yet. No photo was sent.","Проверка безопасности не прошла. Обновите виджет и попробуйте снова.":"The security check did not pass. Refresh the widget and try again.","Не удалось подготовить фото одной из вещей. Выберите вещь с доступным изображением.":"Could not prepare one item image. Choose a piece with an available image.","Статус платного запроса неясен. Не запускайте повторно сегодня: сначала проверьте результат и дневной лимит.":"The paid request status is unclear. Do not restart today; first check the result and daily allowance.","Не удалось завершить примерку. Дневная попытка может быть уже занята; не нажимайте запуск повторно сегодня.":"Try-on could not be completed. Today’s allowance may already be used; do not restart today.","Подготавливаем изображения и проверяем сессию…":"Preparing images and checking the session…","Отправляем один запрос в GenAPI через Supabase…":"Sending one request to GenAPI through Supabase…","Генерация выполняется. Не закрывайте страницу…":"Generation is processing. Keep this page open…","Генерация выполняется":"Generating","Готово. Временная ссылка действует 15 минут; откройте или сохраните изображение.":"Done. The temporary link is valid for 15 minutes; open or save the image.","Сгенерированное изображение хранится временно в закрытом хранилище; публичная ссылка не создаётся.":"The generated image is kept temporarily in private storage; no public link is created."});
 I18N.S = Object.assign(I18N.S, {
-  "Популярные бренды":"Popular brands",
-  "Популярные бренды — левая колонка":"Popular brands — left column",
-  "Популярные бренды — правая колонка":"Popular brands — right column"
+  "Популярные бренды":"Popular brands"
 });
 </script>
 <script>
@@ -760,11 +753,7 @@ function brandNameHtml(brand){
   var safe=name.replace(/[&<>"']/g,function(ch){return ch==='&'?'&amp;':ch==='<'?'&lt;':ch==='>'?'&gt;':ch==='"'?'&quot;':'&#39;';});
   return '<span class=\"f-brand-name\">'+safe+'</span>';
 }
-function brandLabelHtml(brand){
-  var name=String(brand||''); if(!name) return '';
-  var logo=BRAND_LOGOS[name];
-  return brandNameHtml(name)+(logo ? '<img class=\"f-brand-logo '+logo.className+'\" src=\"'+logo.src+'\" alt=\"\" aria-hidden=\"true\" loading=\"lazy\" decoding=\"async\">' : '');
-}
+
 
 
   const FRESH={"4c3e2d7919fc":2,"c6dde7b2aebd":2,"514a8ddadcbd":2,"1b336601e356":2,"faa57e4793fd":2,"ba1d5c59a1a0":2,"7ba93d2b2edb":2,"596d60bdb561":2,"3b535b6e0d37":2,"92415ac4a153":2,"44100024e590":2,"166eefa496c7":2,"46979ceeaca1":2,"bb3efeef4a17":2,"c51ce86234b5":2,"5b6dbd1bf494":2,"09607accb3f4":2,"c9792ad82d46":2,"ba62b4de93cc":2,"1ab9b8a0aa52":2,"f8bb57f85a0b":2,"3f6b6e67b7dc":2,"49f71a8d1690":2,"57b6a91c66f3":2,"0302dafeffbc":2,"4636bc03998c":2,"92db68031fb8":2,"b1cc3b16564b":2,"91eb01a0479c":2,"235180120ca5":2,"a57ff6575023":2,"848f1b62b651":2,"4d5dc72f4ac7":2,"95aedbec29ef":2,"5f636f41671f":2,"c9a8f12e85a0":2,"341555671fac":2,"bcd8178b186c":2,"00d8cb2bbed9":2,"c9b59c14ecb5":2,"4c0c6732ba70":2,"7e74ce8080aa":2,"50741bc2eb87":2,"518e9bb9a95f":2,"2c33481c3899":2,"90758c23abfe":2,"6931e44401aa":2,"373d0f02f4aa":2,"62e395e76ebf":2,"478f2cef55a1":2,"b21a0b316a2f":2,"f984c0c28349":2,"b56218369055":2,"7b56e34bed30":2,"9b9b7908d340":2,"03082153d032":2,"6fd73c62221e":2,"c119c14c4373":2,"6b419a9e1d12":2,"04d3bff20b22":2,"70312121875f":2,"2a85c9b37228":2,"f119a94d8c25":2,"a48685b958db":2,"4bae163988c5":2,"e7aa1fe135db":2,"6556c3619237":2,"6a02a995e288":2,"36c2b3978172":2,"cdb5570f8add":2,"c3f0e32c7e8a":2,"e2b064f013c1":2,"5149a8393726":2,"a869487a4ad8":2,"e776b60e395b":2,"6dba7896d230":2,"41a0ba8eea48":2,"98be82c3f8b9":2,"4f83d4f40f53":2,"b92e8a281352":2,"fd2214357edd":2,"30153fcb4381":2,"7ee5abc9aac8":2,"1e965a6fb912":2,"74f9d2a5080f":2,"7f365baf894a":2,"d1afe7ace69d":2,"6317530e9267":2,"0e42dc46a239":2,"831de230c29f":2,"8513efd286d5":2,"acf3913e4e7e":2,"b846a1bd0c0b":2,"9c89db7ef41b":2,"f55bfb686fa4":2,"c61af2a4d3d8":2,"06b004e04501":2,"6c0a6e0fd77f":2,"2fa8d61b7723":2,"9c0c97ef6968":2,"91d9864e73b8":2,"529b218dea96":2,"80669235c599":2,"a94a92ffeeed":2,"1b7f34301682":2,"7b07bed2c3ce":2,"8dc91c8ed248":2,"f73f7e765974":2,"c27fb8551645":2,"63cac3c3c39a":2,"d87bacab00b1":2,"1feeea032f3c":2,"904c66036223":2,"cae0780b995e":2,"877f48b2d0cb":2,"f6a72c3be540":2,"fc9563cb0ce4":2,"209239af81b8":2,"bc6d965ecc92":2,"020f143916b8":2,"5c0c547a06e5":2,"7e48580683bd":2,"d02134847a26":2,"dd01faccf43f":2,"396e8e06a581":2,"a63b2a7f6124":2,"f9841cd79499":2,"6762294c72c9":2,"7d086979d0cc":2,"7ed37be6c204":2,"c3b6bf50b86a":2,"9c8cf13feb37":2,"d56388608196":2,"36f67fc03e53":2,"2564ed5fb33f":2,"fc578709fe29":2,"5a39ed0e416e":2,"385afba15218":2,"dafe6db43458":2,"6c0832a4b91d":2,"fa1b1f971bc0":2,"02fc956f3fc6":2,"eacd824909e9":2,"bf604bb59fc2":2,"244966d4a0f0":2,"d4ab8bb7b59a":2,"f8f2cf5fcba2":2,"f7a7b5838759":2,"ac3c290d2402":2,"7c27a154313d":2,"c65395c7d7d9":2,"877c5141c502":2,"52165e5e91d5":2,"5e35836620a4":2,"17adc8e25095":2,"e4a3b0bc95f1":2,"c59865c00f91":2,"d78ce96f190c":2,"2fc74063128f":2,"bd2f751e6dc6":2,"7ba58fb42817":2,"b886b4ec6222":2,"8c930868f8e5":2,"ed7da1185c16":2,"7544e4deadfe":2,"cbc88b052e62":2,"5792a379d12c":2,"5418928d4412":2,"3352a5b76a69":2,"e87593e0cafc":2,"21e6ce835961":2,"ec06be5eb835":2,"b5ed567f1cc3":2,"9212cbae84b0":2,"b942f38bac3d":2,"b4fc1cc43feb":2,"9c72fe7d3e64":2,"6fac53eccc3d":2,"34a6389eaeff":2,"2c23eb4406e3":2,"326b31561782":2,"f30ca6aeb737":2,"a84bd837b78e":2,"8254d69a9205":2,"8d0a2d83ddb8":2,"7115c49d401d":2,"fd82146c0c7c":2,"6dc157fc4dc0":2,"9ca5bdc97362":2,"d534012cdd22":2,"9fd0f4252e29":2,"2b5b89c6cc27":2,"707b9a18950d":2,"94b42b9d89e8":2,"46dea430584d":2,"862f1b502067":2,"55310835ba2e":2,"15835d66c93e":2,"c52495ddd123":2,"936d15e38520":2,"da7369c2975a":2,"a7a4b970b246":2,"585662a68769":2,"ec6c1ed529e6":2,"b84043029d71":2,"18aede2c07cf":2,"319ccc1c0783":2,"23366ad69fd7":2,"13b96e89cbb6":2,"24e01e2b45e0":2,"ae175d70535b":2,"41ca41e103b4":2,"690e848d20ec":2,"4a81ad167255":2,"68b0047bf26b":2,"078b633b0dfc":2,"97c218a80088":2,"ae94d59a35c2":2,"69aeffd819e3":2,"d5b8e8224030":2,"b16977f3b70a":2,"d84a9aa00fce":2,"7a893a0d0bbb":2,"62b2d90fc7af":2,"457f2e5957e5":2,"f69ef776fc89":2,"d0c2f93c9626":2,"3c275af69dda":2,"885d7dc68a5a":2,"a43bbe80bfc8":2,"7d7a3c65f5b1":2,"073dd38564f4":2,"d61784c67ec1":2,"184fc2451863":2,"cdf8ce519b7a":2,"f8744f8215dc":2,"8e63ae0e2604":2,"476df7752236":2,"aa85cbcc9372":2,"e5842deed2c6":2,"581572deabfd":2,"21966b51c906":2,"b1be405dd960":2,"d92a7197ffa4":2,"2b680f8ef74c":2,"23048b138694":2,"3b538905baea":2,"8b8314421327":2,"d4d608bcaa4d":2,"0e98eaf68b45":2,"53382f1810f1":2,"98aad6fa01e5":2,"3a66b5704e0f":2,"2bd26fb45ed8":2,"bcf442ac3d15":2,"37d5d7c74723":2,"804f4a310bf0":2,"278870117ae8":2,"da0a9c848aca":2,"d888ab449895":2,"8cc374c26703":2,"ae6c3775f98a":2,"6a65424cac76":2,"27ac57696949":2,"3540d384f455":2,"ba8a810d982e":2,"8cc1ed8700e3":2,"96cbc611b6e0":2,"8e22202b0df6":2,"abea3c8986f6":2,"eda9cfb11b33":2,"11d641afa97c":2,"f5eb46e9f2a7":2,"46367ba3911c":2,"a24ea3a405f2":2,"6f831b0f04d0":2,"cb1c033fb342":2,"1456ad7506da":2,"6f5e5a062afd":2,"71177f25d180":2,"b2932b9f5478":2,"225ec4606fd0":2,"bf11fe80a734":2,"2e37ba87c67a":2,"5e86f9069fca":2,"90412a1e9daf":2,"5a4ad878aae4":2,"f24d99f5f46b":2,"42e76303c4b5":2,"b730a368fbd9":2,"d6a53fd93f48":2,"4c6a22ae7fff":2,"5d9145c5cbb4":2,"70327a92a906":2,"d5590c485fd6":2,"374461358397":2,"caf48d1abdbc":2,"7bbb83cbdcf2":2,"bff91c878813":2,"b2116e50c1be":2,"077c144862e2":2,"6f29fcfb5e39":2,"9f8d3cbc47cd":2,"fa7b0d37cc14":2,"90d5e5be91fb":2,"a65120baee30":2,"85407b29d2d8":2,"8bd61a70e06a":2,"9425af4d6ac5":2,"5ce8ec3eb9f4":2,"0616cd21867c":2,"2f07ce45d168":2,"260e4d7c0a4e":2,"380aec5a3942":2,"ffcb284fba3e":2,"fe60ad1967d7":2,"e5f78d537a48":2,"efca3b0e18a7":2,"75acb101a583":2,"ae21c8f97448":2,"98fde0d23508":2,"f1a64264a2b6":2,"0e7a6280427e":2,"83b4d2a466ae":2,"3c5fa95c1337":2,"86b2cccc5d98":2,"38f7914317a8":2,"1d1545caf161":2,"5e8cd05e89c3":2,"4e0f359dfecb":2,"f7477ee25e8b":2,"a76b9cee7886":2,"bf9d7533a1b8":2,"c69b915c0fbf":2,"359e0a409385":2,"e259ffe444ef":2,"679668cac7c9":2,"555395bd9f6b":2,"ecf3f29fb590":2,"dd9aa77171b3":2,"9b183afe173d":2,"5673560178a8":2,"9df1c7781b8d":2,"a35aa1fb0a5c":2,"aa976ae33a2f":2,"1e3132052598":2,"9e35871f7568":2,"d92db02ff2c7":2,"9093de6473ea":2,"3827750282a7":2,"5679bacc62de":2,"a741f83cf1d6":2,"9e572466863a":2,"bc417f0e373b":2,"f36cdcf47bc8":2,"cf457d1fe03f":2,"afb20b133b6a":2,"947d90bf9469":2,"5d8be8e88771":2,"d927828ea4ba":2,"1bac54a17691":2,"bf5508a0b06e":2,"81503d516041":2,"02cbb511b62b":2,"1c9ae7097f39":2,"d6efc4c91a68":2,"35419b2993ac":2,"fb2fec2ff803":2,"e81de6809bec":2,"cad6579d8707":2,"aa6ca9e915f3":2,"01ce5aa7f8d6":2,"2cea536633d1":2,"68e61c96ef99":2,"4559f5444e04":2,"1caf5cce51fc":2,"3f7c16e5e78a":2,"5a9c80658e4e":2,"58e5874ab04e":2,"ab760cc7687b":2,"b7b22e1acaec":2,"6d95ead21a44":2,"f65fc210634a":2,"4717df4f55c7":2,"89c889dcce48":2,"5af5653ded39":2,"b8dbaaccee84":2,"ad26b01d2270":2,"43c3adea16a0":2,"fbf5153132ec":2,"7dd59c1c5fb5":2,"d45eff4cac42":2,"d5589f9cec0e":2,"a102bb91ec8b":2,"3c2a0746c8f5":2,"60d4c115df92":2,"a892a2e44ba7":2,"ed21d5c3f851":2,"1468aaf469d7":2,"bf493954a11e":2,"b902df6a5e4f":2,"943726080915":2,"6150d39c960b":2,"811e33148c8c":2,"34ef6876a072":2,"5e78da4820c4":2,"8aca8d0f8ac2":2,"9b208b7b8c11":2,"1d47a8008bdf":2,"4c0c87b553dc":2,"9ca4e175d4c3":2,"d8203fc8a80d":2,"7f4a06fa023b":2,"653ecc79709e":2,"f6028a3299c7":2,"9d29f6a2f397":2,"0a49baf9ed8a":2,"2536c62a40ba":2,"b1f5b601831a":2,"9e7b076afa51":2,"94bea6658d79":2,"eb8b88fbd52d":2,"6408a3774631":2,"8490987bee8c":2,"71f8db068603":2,"cf3f0bb26f50":2,"ddbae7f09b41":2,"9284b7151ae3":2,"5bfe4b381f73":2,"c9c8c86599c7":2,"b88cedacf739":2,"622f44e54eb4":2,"a705f4e00952":2,"f996009450a2":2,"f83a38b5584d":2,"1fe842f6cb63":2,"421a78bca0bd":2};
@@ -2444,17 +2433,12 @@ window.CATALOG=CATALOG;
     </div>
   </section>
 
-  <div class="brand-rails" id="brandRails">
-    <h2 class="brand-rails-heading" data-i18n="Популярные бренды">Популярные бренды</h2>
-    <aside class="brand-rail brand-rail--left" aria-label="Популярные бренды — левая колонка" data-i18n-aria="Популярные бренды — левая колонка">
-      <ul class="brand-rail-list" id="brandRailLeft"></ul>
-    </aside>
-    <aside class="brand-rail brand-rail--right" aria-label="Популярные бренды — правая колонка" data-i18n-aria="Популярные бренды — правая колонка">
-      <ul class="brand-rail-list" id="brandRailRight"></ul>
-    </aside>
-  </div>
+  <aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">
+    <h2 class="brand-constellation-heading" id="brandConstellationHeading" data-i18n="Популярные бренды">Популярные бренды</h2>
+    <ul class="brand-constellation-list" id="brandFloaterList"></ul>
+  </aside>
   <script>
-  function brandRailGroups(rows){
+  function brandConstellationGroups(rows){
     var counts=Object.create(null), labels=Object.create(null);
     (Array.isArray(rows)?rows:[]).forEach(function(row){
       var name=String(row&&row[2]||'').trim();
@@ -2471,28 +2455,67 @@ window.CATALOG=CATALOG;
       right:popular.filter(function(name,index){return index%2===1;})
     };
   }
-  function brandRailListHtml(brands){
-    return brands.map(function(brand,index){
-      var delay=Math.min(index*42,294);
-      return '<li class="brand-rail-item" style="--brand-delay:'+delay+'ms"><div class="f-brand">'+brandLabelHtml(brand)+'</div></li>';
-    }).join('');
+  function brandFloaterMarkHtml(brand){
+    var name=String(brand||'').trim(); if(!name) return '';
+    var logo=BRAND_LOGOS[name];
+    return logo ? '<img class=\"f-brand-logo '+logo.className+'\" src=\"'+logo.src+'\" alt=\"\" aria-hidden=\"true\" loading=\"lazy\" decoding=\"async\">' : brandNameHtml(name).replace('f-brand-name','brand-floater-name');
   }
-  (function initBrandRails(){
-    var rails=document.getElementById('brandRails');
-    var left=document.getElementById('brandRailLeft');
-    var right=document.getElementById('brandRailRight');
-    if(!rails||!left||!right||!Array.isArray(window.CATALOG)) return;
-    var groups=brandRailGroups(window.CATALOG);
-    left.innerHTML=brandRailListHtml(groups.left);
-    right.innerHTML=brandRailListHtml(groups.right);
-    var scheduled=false;
+  function brandFloaterItemHtml(brand,index,side,slot){
+    return '<li class=\"brand-floater brand-floater--'+side+'\" data-brand-index=\"'+index+'\" style=\"--brand-y:'+(16+slot*10)+'vh;--brand-delay:0ms\" aria-hidden=\"true\"><span class=\"brand-floater-sr\">'+brandNameHtml(brand)+'</span>'+brandFloaterMarkHtml(brand)+'</li>';
+  }
+  function brandFloaterListHtml(groups){
+    var items=[],slots=Math.max(groups.left.length,groups.right.length);
+    for(var slot=0;slot<slots;slot++){
+      if(groups.left[slot]) items.push(brandFloaterItemHtml(groups.left[slot],slot*2,'left',slot));
+      if(groups.right[slot]) items.push(brandFloaterItemHtml(groups.right[slot],slot*2+1,'right',slot));
+    }
+    return items.join('');
+  }
+  function brandFloaterVisibleCount(progress,total){
+    var ratio=Math.max(0,Math.min(1,Number(progress)||0));
+    var count=Math.max(0,parseInt(total,10)||0);
+    if(!count||ratio<=0) return 0;
+    return Math.min(count,Math.max(1,Math.ceil(ratio*count)));
+  }
+  function brandFloaterScrollProgress(list){
+    var viewport=window.innerHeight||720;
+    if(window.matchMedia&&window.matchMedia('(max-width:1359px)').matches){
+      var rect=list.getBoundingClientRect(),distance=Math.max(1,Math.min(viewport,Math.max(0,rect.height)));
+      return distance ? (viewport-rect.top)/distance : 0;
+    }
+    var doc=document.documentElement;
+    var docHeight=Math.max(doc.scrollHeight,document.body?document.body.scrollHeight:0);
+    var maxScroll=Math.max(0,docHeight-viewport);
+    if(maxScroll<=0) return 1;
+    var start=Math.min(Math.max(160,Math.round(viewport*.2)),maxScroll*.18);
+    if(maxScroll<=start) return window.scrollY>=maxScroll?1:0;
+    return (window.scrollY-start)/(maxScroll-start);
+  }
+  (function initBrandFloaters(){
+    var list=document.getElementById('brandFloaterList');
+    if(!list||!Array.isArray(window.CATALOG)) return;
+    var groups=brandConstellationGroups(window.CATALOG);
+    list.innerHTML=brandFloaterListHtml(groups);
+    var items=[].slice.call(list.querySelectorAll('.brand-floater'));
+    var revealed=0,scheduled=false;
+    function revealThrough(count){
+      var first=revealed;
+      while(revealed<count){
+        var item=items[revealed];
+        item.style.setProperty('--brand-delay',Math.min((revealed-first)*70,280)+'ms');
+        item.classList.add('is-visible');
+        item.setAttribute('aria-hidden','false');
+        revealed++;
+      }
+    }
     function syncVisibility(){
       if(scheduled) return;
       scheduled=true;
       window.requestAnimationFrame(function(){
         scheduled=false;
-        var threshold=Math.max(180,Math.min(280,Math.round((window.innerHeight||720)*.25)));
-        rails.classList.toggle('is-visible',(window.scrollY||0)>threshold);
+        var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var progress=reduced?1:brandFloaterScrollProgress(list);
+        revealThrough(Math.max(revealed,brandFloaterVisibleCount(progress,items.length)));
       });
     }
     window.addEventListener('scroll',syncVisibility,{passive:true});
