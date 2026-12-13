@@ -235,7 +235,9 @@ function testWebBuild(file, label) {
   const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
   assert(/addEventListener\('scroll',handleScroll/.test(html)
     && /var revealed=0,revealTarget=0,revealTimer=null,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
-    && /function revealThrough\(count,immediate\)\{[\s\S]*?function revealNext\(\)\{[\s\S]*?revealTimer=window\.setTimeout\(revealNext,850\)/.test(html)
+    && /function revealPair\(\)\{\s*for\(var pairIndex=0;pairIndex<2&&revealed<items\.length;pairIndex\+\+\)\{\s*var item=items\[revealed\];[\s\S]*?item\.classList\.add\('is-visible'\);[\s\S]*?item\.setAttribute\('aria-hidden','false'\);[\s\S]*?revealed\+\+;\s*\}\s*\}/.test(html)
+    && /while\(revealed<revealTarget\) revealPair\(\)/.test(html)
+    && /function revealNext\(\)\{[\s\S]*?revealPair\(\);[\s\S]*?revealTimer=window\.setTimeout\(revealNext,850\)/.test(html)
     && /revealThrough\(Math\.max\(revealed,count\),reduced\)/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
     && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*var scrollStartThreshold=Math\.max\(240,Math\.round\(\(window\.innerHeight\|\|720\)\*\.38\)\);\s*if\(scrollTop<scrollStartThreshold\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)

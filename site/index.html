@@ -2248,23 +2248,26 @@ window.CATALOG=CATALOG;
     var revealed=0,revealTarget=0,revealTimer=null,scheduled=false,layoutScheduled=false,hasScrolled=false;
     function revealThrough(count,immediate){
       revealTarget=Math.max(revealTarget,Math.max(0,Math.min(items.length,Number(count)||0)));
-      function revealOne(){
-        var item=items[revealed];
-        item.style.setProperty('--brand-delay','0ms');
-        item.classList.add('is-visible');
-        item.setAttribute('aria-hidden','false');
-        revealed++;
+      // The list is emitted left/right in pairs, so reveal both edges together.
+      function revealPair(){
+        for(var pairIndex=0;pairIndex<2&&revealed<items.length;pairIndex++){
+          var item=items[revealed];
+          item.style.setProperty('--brand-delay','0ms');
+          item.classList.add('is-visible');
+          item.setAttribute('aria-hidden','false');
+          revealed++;
+        }
       }
       if(immediate){
         if(revealTimer!==null){window.clearTimeout(revealTimer);revealTimer=null;}
-        while(revealed<revealTarget) revealOne();
+        while(revealed<revealTarget) revealPair();
         return;
       }
       if(revealTimer!==null||revealed>=revealTarget) return;
       function revealNext(){
         revealTimer=null;
         if(revealed>=revealTarget) return;
-        revealOne();
+        revealPair();
         if(revealed<revealTarget) revealTimer=window.setTimeout(revealNext,850);
       }
       revealNext();
