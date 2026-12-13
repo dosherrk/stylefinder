@@ -183,6 +183,8 @@ function testWebBuild(file, label) {
     "Undercover": { file: "undercover.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Acne Studios": { file: "acne-studios.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Comme des Garçons": { file: "comme-des-garcons.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
+    "DC Shoes": { file: "dc-shoes.png", mime: "image/png", className: "f-brand-logo--white" },
+    "Racer Worldwide": { file: "racer-worldwide.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
   };
   assert.deepStrictEqual(Object.keys(logoMap).sort(), Object.keys(logoAssets).sort(),
     `${label}: unexpected verified logo set`);
@@ -223,14 +225,18 @@ function testWebBuild(file, label) {
     && /@keyframes brandFlyFromRight/.test(brandCssBlock[0])
     && /\.brand-floater\{[^}]*min-height:50px/.test(brandCssBlock[0])
     && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
-    && /\.brand-floater\.is-visible\{visibility:visible;animation:brandFlyFromLeft 1\.15s cubic-bezier\(\.2,\.7,\.2,1\) both;/.test(brandCssBlock[0])
+    && /\.brand-floater-name--if-six-was-nine\{font-size:16px;font-weight:600;letter-spacing:\.06em\}/.test(brandCssBlock[0])
+    && /@media\(max-width:560px\)[\s\S]*?\.brand-floater-name--if-six-was-nine\{font-size:14px\}/.test(brandCssBlock[0])
+    && /\.brand-floater\.is-visible\{visibility:visible;animation:brandFlyFromLeft \.75s cubic-bezier\(\.2,\.7,\.2,1\) both;/.test(brandCssBlock[0])
     && /@keyframes brandFlyFromLeft\{0%\{opacity:0;transform:translate3d\(-115vw,0,0\) scale\(\.96\)\}72%\{opacity:1;transform:translate3d\(8px,0,0\) scale\(1\.015\)\}/.test(brandCssBlock[0])
     && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
     `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
   const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
   assert(/addEventListener\('scroll',handleScroll/.test(html)
-    && /var revealed=0,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
+    && /var revealed=0,revealTarget=0,revealTimer=null,scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
+    && /function revealThrough\(count,immediate\)\{[\s\S]*?function revealNext\(\)\{[\s\S]*?revealTimer=window\.setTimeout\(revealNext,850\)/.test(html)
+    && /revealThrough\(Math\.max\(revealed,count\),reduced\)/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
     && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*var scrollStartThreshold=Math\.max\(240,Math\.round\(\(window\.innerHeight\|\|720\)\*\.38\)\);\s*if\(scrollTop<scrollStartThreshold\) return;\s*hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
     && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
@@ -257,21 +263,25 @@ function testWebBuild(file, label) {
     const brand = String(item[2] || "").trim();
     if (brand) counts.set(brand, (counts.get(brand) || 0) + 1);
   }
+  const excludedFloaters = ["Dior Homme", "Comme des Garçons Homme"];
   const expectedPopular = Array.from(counts.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
+    .filter(([brand]) => !excludedFloaters.includes(brand))
     .slice(0, 16)
     .map(([brand]) => brand);
   const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
-  assert.deepStrictEqual(textOnlyBrands, ["Dior Homme", "If Six Was Nine", "Comme des Garçons Homme"],
-    `${label}: brands without verified standalone marks should stay readable text fallbacks`);
+  assert.deepStrictEqual(textOnlyBrands, ["If Six Was Nine"],
+    `${label}: only the requested If Six Was Nine text mark should remain in the floating constellation`);
+  assert(excludedFloaters.every((brand) => !expectedPopular.includes(brand)),
+    `${label}: Dior Homme and Comme des Garçons Homme should not appear as floating labels`);
   for (const brand of textOnlyBrands) {
     const safeBrand = brand.replace(/&/g, "&amp;");
     const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
     assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
       `${label}: ${brand} text fallback failed in an outfit card`);
     assert.strictEqual(logoContext.brandFloaterMarkHtml(brand),
-      `<span class="brand-floater-name">${safeBrand}</span>`,
-      `${label}: ${brand} should remain a readable text-only floating fallback`);
+      `<span class="brand-floater-name brand-floater-name--if-six-was-nine">${safeBrand}</span>`,
+      `${label}: ${brand} should be a larger readable text-only floating mark`);
   }
   assert(Object.keys(logoMap).every((brand) => expectedPopular.includes(brand)),
     `${label}: logo map contains a brand outside the popular-brand constellation`);
