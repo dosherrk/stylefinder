@@ -432,6 +432,10 @@ body.sheet-open{overflow:hidden}
 .brand-floater--left{left:var(--brand-x,12px)}
 .brand-floater--right{right:var(--brand-x,12px);transform:translate3d(115vw,0,0) scale(.96)}
 .brand-floater.is-visible{visibility:visible;opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity}
+.brand-floater.is-exiting{visibility:visible;animation:brandFlyOutLeft .45s cubic-bezier(.4,0,.8,.4) both;will-change:transform,opacity}
+.brand-floater--right.is-exiting{animation-name:brandFlyOutRight}
+@keyframes brandFlyOutLeft{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.9)}}
+@keyframes brandFlyOutRight{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}100%{opacity:0;visibility:hidden;transform:translate3d(115vw,0,0) scale(.9)}}
 .brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:50px;object-fit:contain;opacity:.92}
 .brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
 .brand-floater .f-brand-logo--white{opacity:.86}
@@ -454,8 +458,9 @@ body.sheet-open{overflow:hidden}
   .brand-floater-name--if-six-was-nine{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-floater,.brand-floater.is-visible{transition:none!important;transform:none!important;will-change:auto}
+  .brand-floater,.brand-floater.is-visible,.brand-floater.is-exiting{transition:none!important;animation:none!important;transform:none!important;will-change:auto}
   .brand-floater.is-visible{visibility:visible;opacity:1}
+  .brand-floater.is-exiting{visibility:hidden;opacity:0}
 }
 
 .f-name{font-size:13px;line-height:1.4;color:#f2f2f4;font-weight:400;margin-bottom:10px;flex:1}
@@ -2535,15 +2540,22 @@ window.CATALOG=CATALOG;
     var scheduled=false,layoutScheduled=false,hasScrolled=false;
     function setBrandFloaterVisible(item,visible){
       if(visible){
-        if(item.classList.contains('is-visible')) return;
+        if(item.classList.contains('is-visible')&&!item.classList.contains('is-exiting')) return;
+        item.classList.remove('is-exiting');
         item.classList.add('is-visible');
         item.setAttribute('aria-hidden','false');
         return;
       }
-      if(!item.classList.contains('is-visible')) return;
+      if(item.classList.contains('is-exiting')||!item.classList.contains('is-visible')) return;
       item.classList.remove('is-visible');
+      item.classList.add('is-exiting');
       item.setAttribute('aria-hidden','true');
     }
+    list.addEventListener('animationend',function(event){
+      var item=event.target;
+      if(!item||!item.classList||!item.classList.contains('is-exiting')) return;
+      if(event.animationName==='brandFlyOutLeft'||event.animationName==='brandFlyOutRight') item.classList.remove('is-exiting');
+    });
     function syncVisibility(){
       if(!hasScrolled||scheduled) return;
       scheduled=true;

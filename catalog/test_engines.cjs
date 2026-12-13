@@ -233,13 +233,18 @@ function testWebBuild(file, label) {
     && /\.brand-floater\{[^}]*opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.96\);transition:opacity \.55s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s linear \.75s\}/.test(brandCssBlock[0])
     && /\.brand-floater--right\{right:var\(--brand-x,12px\);transform:translate3d\(115vw,0,0\) scale\(\.96\)\}/.test(brandCssBlock[0])
     && /\.brand-floater\.is-visible\{visibility:visible;opacity:1;transform:translate3d\(0,0,0\) scale\(1\);transition:opacity \.55s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s;will-change:transform,opacity\}/.test(brandCssBlock[0])
-    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{transition:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}/.test(brandCssBlock[0])
+    && /\.brand-floater\.is-exiting\{visibility:visible;animation:brandFlyOutLeft \.45s cubic-bezier\(\.4,0,\.8,\.4\) both;will-change:transform,opacity\}/.test(brandCssBlock[0])
+    && /\.brand-floater--right\.is-exiting\{animation-name:brandFlyOutRight\}/.test(brandCssBlock[0])
+    && /@keyframes brandFlyOutLeft\{0%\{opacity:1;transform:translate3d\(0,0,0\) scale\(1\)\}100%\{opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.9\)\}\}/.test(brandCssBlock[0])
+    && /@keyframes brandFlyOutRight\{0%\{opacity:1;transform:translate3d\(0,0,0\) scale\(1\)\}100%\{opacity:0;visibility:hidden;transform:translate3d\(115vw,0,0\) scale\(\.9\)\}\}/.test(brandCssBlock[0])
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible,.brand-floater\.is-exiting\{transition:none!important;animation:none!important;transform:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}[\s\S]*?\.brand-floater\.is-exiting\{visibility:hidden;opacity:0\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
     `${label}: marks must be unboxed, anchored, reversible from both edges, and responsive`);
   const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
   assert(/addEventListener\('scroll',handleScroll/.test(html)
     && /var scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
-    && /function setBrandFloaterVisible\(item,visible\)\{[\s\S]*?item\.classList\.add\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','false'\)[\s\S]*?item\.classList\.remove\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','true'\)/.test(html)
+    && /function setBrandFloaterVisible\(item,visible\)\{[\s\S]*?item\.classList\.remove\('is-exiting'\)[\s\S]*?item\.classList\.add\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','false'\)[\s\S]*?item\.classList\.remove\('is-visible'\)[\s\S]*?item\.classList\.add\('is-exiting'\)[\s\S]*?item\.setAttribute\('aria-hidden','true'\)/.test(html)
+    && /list\.addEventListener\('animationend',function\(event\)\{[\s\S]*?event\.animationName==='brandFlyOutLeft'\|\|event\.animationName==='brandFlyOutRight'[\s\S]*?item\.classList\.remove\('is-exiting'\)/.test(html)
     && /for\(var index=0;index<items\.length;index\+=2\)[\s\S]*?var firstRect=item\.getBoundingClientRect\(\);[\s\S]*?var secondRect=partner\?partner\.getBoundingClientRect\(\):null;[\s\S]*?brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight\)[\s\S]*?setBrandFloaterVisible\(item,visible\)[\s\S]*?if\(partner\) setBrandFloaterVisible\(partner,visible\)/.test(html)
     && !/revealTarget|revealTimer|scrollStartThreshold|brandFloaterVisibleCount/.test(html)
     && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
@@ -262,7 +267,7 @@ function testWebBuild(file, label) {
     && /item\.getBoundingClientRect\(\)/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: paired marks should disappear after leaving view and return on reverse scroll`);
+    `${label}: pairs should animate out, then return from both sides on reverse scroll`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
