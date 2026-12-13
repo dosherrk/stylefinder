@@ -1,6 +1,6 @@
 # Verified brand-logo assets
 
-The feature highlights the 16 most common catalog brands as individual floating marks, alternating between the left and right margins on desktop. Each mark appears progressively as the visitor scrolls and stays visible afterward. On smaller screens, the separate marks move into a compact grid instead of fixed side columns. Each page embeds the corresponding local file as a `data:` image so the logo does not depend on a network request. Verified marks are shown without a duplicate visible caption; accessible brand names remain available to screen readers, while brands without a verified standalone logo stay readable as text.
+The feature places the 16 most common catalog brands as standalone marks across the side gutters, alternating left and right and spreading across the page height. On desktop, each mark is anchored to its own document position (not fixed to the viewport); as that position approaches, it flies in from the corresponding screen edge and then scrolls naturally with the page. On smaller screens, the marks remain individual and unboxed in a compact in-flow grid. Each page embeds the corresponding local file as a `data:` image so the logo does not depend on a network request. Verified marks are shown without a duplicate visible caption; accessible brand names remain available to screen readers, while brands without a verified standalone logo stay readable as text.
 
 ## Assets in use
 
@@ -32,4 +32,4 @@ No separately verified, standalone mark is included for **Dior Homme**, **If Six
 
 ## Rendering
 
-Monochrome dark marks are displayed in white on their individual dark glass badges. The Supreme box remains colored; Dolce & Gabbana's supplied white mark remains white. Verified marks appear without duplicate captions; the three unverified standalone marks retain readable text fallbacks. The logo map, separate-item layout, progressive reveal, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.
+Monochrome dark marks are displayed in white directly on the page, with no badge, border, or background. The Supreme box remains colored; Dolce & Gabbana's supplied white mark remains white. Verified marks appear without duplicate captions; the three unverified standalone marks retain readable text fallbacks. The logo map, page-anchored positions, edge-fly-in animation, responsive layout, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.

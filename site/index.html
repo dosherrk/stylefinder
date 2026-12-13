@@ -424,34 +424,38 @@ body.sheet-open{overflow:hidden}
 .f-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .f-cat .f-season{letter-spacing:.06em;opacity:.7;text-transform:none}
 .f-brand{display:flex;align-items:center;gap:6px;min-height:15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9a9b4;margin-bottom:3px}.f-brand-name{flex:0 0 auto;white-space:nowrap}.f-brand-logo{display:block;flex:0 1 auto;min-width:0;width:auto;height:14px;max-width:112px;object-fit:contain;opacity:.82}.f-brand-logo--mono{filter:brightness(0) invert(1)}.f-brand-logo--white{opacity:.76}.f-brand-logo--color{opacity:.92}
-/* Floating brand marks: one independent logo appears as the visitor scrolls. */
-.brand-constellation{position:fixed;inset:0;z-index:24;pointer-events:none}
+/* Standalone brand marks are positioned in page gutters and scroll with the document. */
+.brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none}
 .brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
-.brand-constellation-list{list-style:none;margin:0;padding:0}
-.brand-floater{position:fixed;top:max(124px,var(--brand-y,16vh));display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:clamp(100px,8.1vw,128px);min-height:42px;padding:7px 10px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:linear-gradient(160deg,rgba(19,19,25,.78),rgba(9,9,13,.62));box-shadow:0 8px 28px rgba(0,0,0,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translate3d(0,10px,0) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
-.brand-floater--left{left:calc(50% - 540px - 136px)}
-.brand-floater--right{right:calc(50% - 540px - 136px)}
-.brand-floater.is-visible{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);animation:brandFloaterReveal .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--brand-delay,0ms);transition-delay:0s}
-@keyframes brandFloaterReveal{to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
-.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:auto;height:20px;max-width:110px;object-fit:contain}
-.brand-floater-name{display:block;max-width:100%;font-size:9px;line-height:1.25;letter-spacing:.06em;color:#e8e5ec;text-align:center;text-transform:none;overflow-wrap:anywhere}
+.brand-constellation-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-110vw,0,0) rotate(-10deg) scale(.82)}
+.brand-floater--left{left:var(--brand-x,12px)}
+.brand-floater--right{right:var(--brand-x,12px);transform:translate3d(110vw,0,0) rotate(10deg) scale(.82)}
+.brand-floater.is-visible{visibility:visible;animation:brandFlyFromLeft .86s cubic-bezier(.16,.8,.2,1) both;animation-delay:var(--brand-delay,0ms);will-change:transform,opacity}
+.brand-floater--right.is-visible{animation-name:brandFlyFromRight}
+@keyframes brandFlyFromLeft{0%{opacity:0;transform:translate3d(-110vw,0,0) rotate(-10deg) scale(.82)}70%{opacity:1;transform:translate3d(10px,0,0) rotate(2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes brandFlyFromRight{0%{opacity:0;transform:translate3d(110vw,0,0) rotate(10deg) scale(.82)}70%{opacity:1;transform:translate3d(-10px,0,0) rotate(-2deg) scale(1.06)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
+.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:38px;object-fit:contain;opacity:.92}
+.brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
+.brand-floater .f-brand-logo--white{opacity:.86}
+.brand-floater .f-brand-logo--color{filter:none;opacity:1}
+.brand-floater-name{display:block;max-width:100%;font-size:10px;line-height:1.25;letter-spacing:.03em;color:#f4f1f6;text-align:center;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .brand-floater-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:1359px){
-  .brand-constellation{position:relative;inset:auto;z-index:2;width:calc(100% - 32px);max-width:1080px;margin:22px auto 4px}
-  .brand-constellation-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:auto;min-height:42px;padding:6px 8px;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
-  .brand-floater.is-visible{transform:none}
-  .brand-floater .f-brand-logo{height:17px;max-width:100%}
+  .brand-constellation{position:relative;top:auto;left:auto;width:calc(100% - 32px);height:auto;transform:none;max-width:1080px;margin:22px auto 4px}
+  .brand-constellation-list{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px}
+  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:min(100%,142px);min-height:36px;margin:0 auto;justify-self:center}
+  .brand-floater .f-brand-logo{max-height:32px}
 }
 @media(max-width:560px){
   .brand-constellation{width:calc(100% - 24px);margin:18px auto 4px}
-  .brand-constellation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .brand-floater{min-height:40px;padding:5px}
-  .brand-floater .f-brand-logo{height:15px}
-  .brand-floater-name{font-size:8.5px}
+  .brand-constellation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+  .brand-floater{min-height:34px}
+  .brand-floater .f-brand-logo{max-height:28px}
+  .brand-floater-name{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-floater,.brand-floater.is-visible{animation:none!important;transition:none!important;opacity:1;visibility:visible;transform:none}
+  .brand-floater,.brand-floater.is-visible{animation:none!important;visibility:visible;opacity:1;transform:none!important;will-change:auto}
 }
 
 .f-name{font-size:13px;line-height:1.4;color:#f2f2f4;font-weight:400;margin-bottom:10px;flex:1}
@@ -2170,44 +2174,74 @@ window.CATALOG=CATALOG;
     var logo=BRAND_LOGOS[name];
     return logo ? '<img class=\"f-brand-logo '+logo.className+'\" src=\"'+logo.src+'\" alt=\"\" aria-hidden=\"true\" loading=\"lazy\" decoding=\"async\">' : brandNameHtml(name).replace('f-brand-name','brand-floater-name');
   }
-  function brandFloaterItemHtml(brand,index,side,slot){
-    return '<li class=\"brand-floater brand-floater--'+side+'\" data-brand-index=\"'+index+'\" style=\"--brand-y:'+(16+slot*10)+'vh;--brand-delay:0ms\" aria-hidden=\"true\"><span class=\"brand-floater-sr\">'+brandNameHtml(brand)+'</span>'+brandFloaterMarkHtml(brand)+'</li>';
+  function brandFloaterItemHtml(brand,index,side){
+    return '<li class=\"brand-floater brand-floater--'+side+'\" data-brand-index=\"'+index+'\" aria-hidden=\"true\"><span class=\"brand-floater-sr\">'+brandNameHtml(brand)+'</span>'+brandFloaterMarkHtml(brand)+'</li>';
   }
   function brandFloaterListHtml(groups){
     var items=[],slots=Math.max(groups.left.length,groups.right.length);
     for(var slot=0;slot<slots;slot++){
-      if(groups.left[slot]) items.push(brandFloaterItemHtml(groups.left[slot],slot*2,'left',slot));
-      if(groups.right[slot]) items.push(brandFloaterItemHtml(groups.right[slot],slot*2+1,'right',slot));
+      if(groups.left[slot]) items.push(brandFloaterItemHtml(groups.left[slot],slot*2,'left'));
+      if(groups.right[slot]) items.push(brandFloaterItemHtml(groups.right[slot],slot*2+1,'right'));
     }
     return items.join('');
   }
-  function brandFloaterVisibleCount(progress,total){
-    var ratio=Math.max(0,Math.min(1,Number(progress)||0));
-    var count=Math.max(0,parseInt(total,10)||0);
-    if(!count||ratio<=0) return 0;
-    return Math.min(count,Math.max(1,Math.ceil(ratio*count)));
-  }
-  function brandFloaterScrollProgress(list){
-    var viewport=window.innerHeight||720;
-    if(window.matchMedia&&window.matchMedia('(max-width:1359px)').matches){
-      var rect=list.getBoundingClientRect(),distance=Math.max(1,Math.min(viewport,Math.max(0,rect.height)));
-      return distance ? (viewport-rect.top)/distance : 0;
+  function brandFloaterVisibleCount(topPositions,revealLine){
+    var count=0,line=Number(revealLine)||0;
+    for(var i=0;i<topPositions.length;i++){
+      if(Number(topPositions[i])>line) break;
+      count++;
     }
-    var doc=document.documentElement;
-    var docHeight=Math.max(doc.scrollHeight,document.body?document.body.scrollHeight:0);
-    var maxScroll=Math.max(0,docHeight-viewport);
-    if(maxScroll<=0) return 1;
-    var start=Math.min(Math.max(160,Math.round(viewport*.2)),maxScroll*.18);
-    if(maxScroll<=start) return window.scrollY>=maxScroll?1:0;
-    return (window.scrollY-start)/(maxScroll-start);
+    return count;
+  }
+  function brandFloaterLayout(items,wrap,layer){
+    var compact=window.matchMedia&&window.matchMedia('(max-width:1359px)').matches;
+    if(compact){
+      layer.style.height='';
+      items.forEach(function(item){item.style.removeProperty('top');item.style.removeProperty('left');item.style.removeProperty('right');item.style.removeProperty('width');});
+      return;
+    }
+    var viewportWidth=window.innerWidth||document.documentElement.clientWidth||1280;
+    var viewportHeight=window.innerHeight||720;
+    var frame=wrap.getBoundingClientRect();
+    var contentLeft=Math.max(0,frame.left+22);
+    var contentRight=Math.min(viewportWidth,frame.right-22);
+    var leftGutter=contentLeft,rightGutter=Math.max(0,viewportWidth-contentRight);
+    var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
+    var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
+    layer.style.height=pageHeight+'px';
+    var topInset=Math.max(150,Math.round(viewportHeight*.16));
+    var bottomInset=Math.max(120,Math.round(viewportHeight*.13));
+    var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
+    var baseWidth=Math.max(52,Math.min(142,Math.round(gutter*.44)));
+    var fractions=[.04,.70,.29,.88,.48,.96,.16,.59];
+    var sizes=[1,.9,1.08,.94,1.04,.88,1.06,.96];
+    items.forEach(function(item,index){
+      var slot=Math.floor(index/2),fraction=fractions[slot%fractions.length];
+      var width=Math.max(48,Math.min(142,Math.round(baseWidth*sizes[slot%sizes.length])));
+      var edge=12,top=topInset+verticalSpace*((index+.5)/Math.max(1,items.length));
+      item.style.top=Math.round(top)+'px';
+      item.style.width=width+'px';
+      if(item.classList.contains('brand-floater--left')){
+        var maxLeft=Math.max(edge,leftGutter-width-edge);
+        item.style.left=Math.round(edge+Math.max(0,maxLeft-edge)*fraction)+'px';
+        item.style.right='auto';
+      } else {
+        var maxRight=Math.max(edge,rightGutter-width-edge);
+        item.style.right=Math.round(edge+Math.max(0,maxRight-edge)*fraction)+'px';
+        item.style.left='auto';
+      }
+    });
   }
   (function initBrandFloaters(){
     var list=document.getElementById('brandFloaterList');
-    if(!list||!Array.isArray(window.CATALOG)) return;
+    var layer=document.getElementById('brandConstellation');
+    var wrap=document.querySelector('.wrap');
+    if(!list||!layer||!wrap||!Array.isArray(window.CATALOG)) return;
     var groups=brandConstellationGroups(window.CATALOG);
     list.innerHTML=brandFloaterListHtml(groups);
     var items=[].slice.call(list.querySelectorAll('.brand-floater'));
-    var revealed=0,scheduled=false;
+    brandFloaterLayout(items,wrap,layer);
+    var revealed=0,scheduled=false,layoutScheduled=false;
     function revealThrough(count){
       var first=revealed;
       while(revealed<count){
@@ -2224,12 +2258,27 @@ window.CATALOG=CATALOG;
       window.requestAnimationFrame(function(){
         scheduled=false;
         var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var progress=reduced?1:brandFloaterScrollProgress(list);
-        revealThrough(Math.max(revealed,brandFloaterVisibleCount(progress,items.length)));
+        var line=(window.innerHeight||720)*.86;
+        var topPositions=items.map(function(item){return item.getBoundingClientRect().top;});
+        var count=reduced?items.length:brandFloaterVisibleCount(topPositions,line);
+        revealThrough(Math.max(revealed,count));
+      });
+    }
+    function scheduleLayout(){
+      if(layoutScheduled) return;
+      layoutScheduled=true;
+      window.requestAnimationFrame(function(){
+        layoutScheduled=false;
+        brandFloaterLayout(items,wrap,layer);
+        syncVisibility();
       });
     }
     window.addEventListener('scroll',syncVisibility,{passive:true});
-    window.addEventListener('resize',syncVisibility,{passive:true});
+    window.addEventListener('resize',scheduleLayout,{passive:true});
+    if('ResizeObserver' in window){
+      var observer=new ResizeObserver(scheduleLayout);
+      observer.observe(wrap);
+    }
     syncVisibility();
   })();
   </script>

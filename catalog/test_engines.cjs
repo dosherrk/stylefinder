@@ -161,9 +161,9 @@ function testWebBuild(file, label) {
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
   const groupsFunctionBlock = html.match(/function brandConstellationGroups\(rows\)\{[\s\S]*?\n  \}/);
   const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
-  const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side,slot\)\{[\s\S]*?\n  \}/);
+  const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side\)\{[\s\S]*?\n  \}/);
   const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
-  const countFunctionBlock = html.match(/function brandFloaterVisibleCount\(progress,total\)\{[\s\S]*?\n  \}/);
+  const countFunctionBlock = html.match(/function brandFloaterVisibleCount\(topPositions,revealLine\)\{[\s\S]*?\n  \}/);
   assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock
     && itemFunctionBlock && listFunctionBlock && countFunctionBlock,
     `${label}: floating-brand renderers are missing`);
@@ -214,16 +214,25 @@ function testWebBuild(file, label) {
     && /id="brandFloaterList"/.test(constellationBlock[1]),
     `${label}: accessible floating-brand container is missing`);
   assert(!/brand-rail|brandRail/.test(html), `${label}: obsolete grouped side-rail markup remains`);
-  assert(/\.brand-floater--left\{left:calc\(/.test(html)
-    && /\.brand-floater--right\{right:calc\(/.test(html)
-    && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{display:grid/.test(html),
-    `${label}: floating marks should occupy desktop side margins and become an inline grid on smaller screens`);
+  const brandCssBlock = html.match(/\/\* Standalone brand marks are positioned[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
+  assert(brandCssBlock && /\.brand-constellation\{position:absolute/.test(brandCssBlock[0])
+    && /\.brand-floater\{position:absolute/.test(brandCssBlock[0])
+    && !/position:fixed/.test(brandCssBlock[0])
+    && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
+    && /@keyframes brandFlyFromLeft/.test(brandCssBlock[0])
+    && /@keyframes brandFlyFromRight/.test(brandCssBlock[0])
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible\{animation:none!important;visibility:visible;opacity:1/.test(brandCssBlock[0])
+    && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
+    `${label}: marks must be icon-only, unboxed, page-anchored, fly in from both edges, and adapt on smaller screens`);
   assert(/addEventListener\('scroll',syncVisibility/.test(html)
     && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
-    && /brandFloaterVisibleCount\(progress,items\.length\)/.test(html)
+    && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
+    && /var pageHeight=wrap\.offsetHeight\|\|wrap\.scrollHeight/.test(html)
+    && /brandFloaterVisibleCount\(topPositions,line\)/.test(html)
+    && /item\.getBoundingClientRect\(\)\.top/.test(html)
     && /classList\.add\('is-visible'/.test(html)
     && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: individual brand marks are not progressively revealed as the visitor scrolls`);
+    `${label}: individual page-anchored marks are not progressively revealed as the visitor scrolls`);
   const counts = new Map();
   for (const item of catalog) {
     const brand = String(item[2] || "").trim();
@@ -256,22 +265,21 @@ function testWebBuild(file, label) {
   assert.strictEqual(expectedGroups.left.length, 8, `${label}: left side should have 8 floating marks`);
   assert.strictEqual(expectedGroups.right.length, 8, `${label}: right side should have 8 floating marks`);
   const floatingMarkup = logoContext.brandFloaterListHtml(expectedGroups);
-  const floatingItems = Array.from(floatingMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" style="--brand-y:(\d+)vh;--brand-delay:0ms" aria-hidden="true">/g));
+  const floatingItems = Array.from(floatingMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" aria-hidden="true">/g));
   assert.strictEqual(floatingItems.length, 16, `${label}: each popular brand should get its own floating item`);
+  assert(!/style=|background|border-radius/.test(floatingMarkup),
+    `${label}: generated marks should not have a badge or per-item layout baked into their markup`);
   floatingItems.forEach((match, index) => {
     assert.strictEqual(Number(match[2]), index, `${label}: floating items should retain popularity order`);
     assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
       `${label}: floating brands should alternate between the side margins`);
-    assert.strictEqual(Number(match[3]), 16 + Math.floor(index / 2) * 10,
-      `${label}: floating brands should occupy independent vertical positions`);
   });
-  assert.deepStrictEqual([0, 0.01, 0.25, 0.5, 1].map((progress) =>
-    logoContext.brandFloaterVisibleCount(progress, 16)), [0, 1, 4, 8, 16],
-    `${label}: scroll progress should reveal the 16 marks in order and eventually reveal all`);
-  assert.strictEqual(logoContext.brandFloaterVisibleCount(-1, 16), 0,
-    `${label}: negative scroll progress should reveal no marks`);
-  assert.strictEqual(logoContext.brandFloaterVisibleCount(2, 16), 16,
-    `${label}: scroll progress should be capped at the full brand list`);
+  assert.deepStrictEqual([
+    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], -1),
+    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 20),
+    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 100),
+    logoContext.brandFloaterVisibleCount([-100, 20, 60, 160], 200),
+  ], [1, 2, 3, 4], `${label}: marks should reveal in page-position order as they approach the viewport`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),
