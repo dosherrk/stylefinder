@@ -30,8 +30,26 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 2482) {
+        if (items.size() != 437) {
             System.out.println("RESULT: FAIL (size)");
+            System.exit(1);
+        }
+        for (OutfitEngine.Item item : items) {
+            if ("C".equals(item.cat)) {
+                System.out.println("RESULT: FAIL (removed socks category C is still present)");
+                System.exit(1);
+            }
+        }
+        String[] accessoryCodes = {"G", "Y", "J", "R", "F", "K", "P", "W", "X"};
+        boolean mappingOk = !OutfitEngine.CAT_NAME.containsKey("C")
+                && "Головной убор".equals(OutfitEngine.CAT_NAME.get("H"))
+                && "H".equals(OutfitEngine.filterCategoryCode("H"));
+        for (String code : accessoryCodes) {
+            mappingOk &= "Аксессуары".equals(OutfitEngine.CAT_NAME.get(code))
+                    && "X".equals(OutfitEngine.filterCategoryCode(code));
+        }
+        if (!mappingOk) {
+            System.out.println("RESULT: FAIL (category mapping)");
             System.exit(1);
         }
 
@@ -41,7 +59,7 @@ public class EngineTest {
                 {"streetwear", "m", "winter", "0"},
                 {"oldmoney", "any", "all", "150000"},
                 {"goth", "f", "winter", "60000"},
-                {"coquette", "f", "summer", "15000"},
+                {"coquette", "f", "summer", "60000"},
                 {"classic", "m", "all", "0"},
                 {"y2k", "f", "all", "30000"},
                 {"boho", "f", "summer", "0"},
@@ -53,15 +71,84 @@ public class EngineTest {
             int budget = Integer.parseInt(c[3]);
             OutfitEngine.Outfit o = OutfitEngine.build(c[0], c[1], c[2], budget, items);
             StringBuilder ids = new StringBuilder();
-            for (OutfitEngine.Item it : o.items) ids.append(it.cat);
-            boolean within = budget == 0 || o.total() <= budget;
+            int accessoryCount = 0;
+            boolean categoryLabelsOk = true;
+            for (int i = 0; i < o.items.size(); i++) {
+                OutfitEngine.Item it = o.items.get(i);
+                ids.append(it.cat);
+                if ("Аксессуары".equals(o.roles.get(i))) {
+                    accessoryCount++;
+                    if (!"Аксессуары".equals(it.catName()) || "H".equals(it.cat)) categoryLabelsOk = false;
+                }
+                if ("Головной убор".equals(o.roles.get(i))
+                        && (!"H".equals(it.cat) || !"Головной убор".equals(it.catName()))) categoryLabelsOk = false;
+            }
+            boolean within = budget == 0 || o.budgetTooLow || o.total() <= budget;
             boolean nonEmpty = o.items.size() >= 3;
-            if (within && nonEmpty) ok++;
-            System.out.println(String.format("%-12s %-4s %-7s %7d -> %d items, %8d RUB %s [%s]",
-                    c[0], c[1], c[2], budget, o.items.size(), o.total(),
-                    (within && nonEmpty) ? "ok" : "BAD", ids));
+            boolean accessoriesOk = accessoryCount >= 1 && accessoryCount <= 3;
+            boolean good = within && nonEmpty && accessoriesOk && categoryLabelsOk;
+            if (good) ok++;
+            System.out.println(String.format("%-12s %-4s %-7s %7d -> %d items (%d accessories), %8d RUB %s [%s]",
+                    c[0], c[1], c[2], budget, o.items.size(), accessoryCount, o.total(),
+                    good ? "ok" : "BAD", ids));
         }
+        OutfitEngine.Outfit lowBudget = OutfitEngine.build("coquette", "f", "summer", 15000, items);
+        int lowBudgetAccessories = 0;
+        for (String role : lowBudget.roles) if ("Аксессуары".equals(role)) lowBudgetAccessories++;
+        boolean lowBudgetOk = lowBudget.budgetTooLow
+                && lowBudget.minimumCost > 15000
+                && lowBudgetAccessories >= 1 && lowBudgetAccessories <= 3;
+        System.out.println(String.format("coquette budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
+                15000, lowBudget.total(), lowBudget.minimumCost, lowBudgetAccessories,
+                lowBudget.budgetTooLow, lowBudgetOk ? "ok" : "BAD"));
+        String[] matrixStyles = {"casual", "smart", "streetwear", "archive", "vintage", "grunge",
+                "punk", "indie", "y2k", "goth", "alt", "preppy", "oldmoney", "classic",
+                "boho", "coquette", "balletcore", "cottagecore", "sport", "avantgarde"};
+        String[] genders = {"any", "m", "f"};
+        String[] seasons = {"all", "summer", "winter", "demi"};
+        int[] budgets = {0, 10000, 15000, 20000, 30000, 50000, 60000};
+        int matrixCases = 0;
+        int tooLowCases = 0;
+        int matrixErrors = 0;
+        for (String style : matrixStyles) for (String gender : genders)
+                for (String season : seasons) for (int budget : budgets) {
+            OutfitEngine.Outfit outfit = OutfitEngine.build(style, gender, season, budget, items);
+            int accessoryCount = 0;
+            boolean labelsOk = true;
+            for (int i = 0; i < outfit.items.size(); i++) {
+                OutfitEngine.Item item = outfit.items.get(i);
+                String role = outfit.roles.get(i);
+                if ("Аксессуары".equals(role)) {
+                    accessoryCount++;
+                    if (!"Аксессуары".equals(item.catName()) || "H".equals(item.cat)) labelsOk = false;
+                }
+                if ("Головной убор".equals(role)
+                        && (!"H".equals(item.cat) || !"Головной убор".equals(item.catName()))) labelsOk = false;
+            }
+            boolean tooLowConsistent = budget <= 0 || !outfit.budgetTooLow
+                    || outfit.minimumCost > budget;
+            boolean budgetOk = budget <= 0 || outfit.budgetTooLow || outfit.total() <= budget;
+            boolean good = accessoryCount >= 1 && accessoryCount <= 3 && labelsOk
+                    && outfit.items.size() >= 3 && tooLowConsistent && budgetOk;
+            if (!good) matrixErrors++;
+            if (outfit.budgetTooLow) tooLowCases++;
+            matrixCases++;
+        }
+
+        java.util.Set<String> previousNames = new java.util.HashSet<>();
+        OutfitEngine.Outfit original = OutfitEngine.build("oldmoney", "any", "all", 150000, items);
+        for (OutfitEngine.Item item : original.items) previousNames.add(item.name);
+        OutfitEngine.Outfit rebuilt = OutfitEngine.build("oldmoney", "any", "all", 150000,
+                items, 2, previousNames);
+        int rebuiltAccessories = 0;
+        for (String role : rebuilt.roles) if ("Аксессуары".equals(role)) rebuiltAccessories++;
+        boolean rebuildOk = (rebuilt.budgetTooLow || rebuilt.total() <= 150000)
+                && rebuiltAccessories >= 1 && rebuiltAccessories <= 3;
+
+        System.out.println("MATRIX: " + matrixCases + " combinations, " + tooLowCases
+                + " explicitly flagged too-low, " + matrixErrors + " failures");
+        System.out.println("REBUILD: " + (rebuildOk ? "budget/accessory checks passed" : "FAILED"));
         System.out.println("RESULT: " + ok + "/" + cases.length + " наборов собраны корректно");
-        if (ok < cases.length) System.exit(1);
+        if (ok < cases.length || !lowBudgetOk || matrixErrors > 0 || !rebuildOk) System.exit(1);
     }
 }

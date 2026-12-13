@@ -52,19 +52,20 @@ CAT_RU = {
     "D": "Платья",
     "S": "Обувь",
     "O": "Верхняя одежда",
-    "G": "Сумки",
-    "H": "Головные уборы",
-    "Y": "Очки",
-    "J": "Украшения",
-    "R": "Ремни",
-    "F": "Шарфы",
-    "K": "Галстуки",
-    "C": "Носки",
-    "P": "Перчатки",
+    "G": "Аксессуары",
+    "H": "Головной убор",
+    "Y": "Аксессуары",
+    "J": "Аксессуары",
+    "R": "Аксессуары",
+    "F": "Аксессуары",
+    "K": "Аксессуары",
+    "P": "Аксессуары",
+    "W": "Аксессуары",
     "X": "Аксессуары",
     "Q": "Купальники",
 }
-CAT_ORDER = ["T", "B", "D", "O", "S", "G", "H", "Y", "J", "R", "F", "K", "C", "P", "X", "Q"]
+# Active category codes. Accessory subtypes share X; headwear remains H.
+CAT_ORDER = ["T", "B", "D", "O", "S", "H", "X", "Q"]
 FOLDER_CAT = {
     "штанцы": "B",
     "новые штанцы": "B",
@@ -289,13 +290,20 @@ def classify_accessory(title: str) -> str:
     return "X"
 
 
-def classify_category(folder: str, title: str) -> tuple[str, str]:
+def classify_category(folder: str, title: str) -> tuple[str | None, str]:
     f = fold(folder)
-    # The garbled accessory folder in indie sleaze.zip has the same images as
-    # the explicit accessories folder in archive.zip.
-    if f in {"аксессуары", "a ss n p a"} or folder == "á¬ßÑßπáαδ":
-        code = classify_accessory(title)
-        return code, "filename accessory subtype" if code != "X" else "folder"
+    # Hosiery is deliberately excluded rather than folded into accessories (X).
+    sock_terms = re.compile(
+        r"\b(?:socks?|tights|stockings?|hosiery|pantyhose|leg[\s-]*warmers?|knee[\s-]*highs?)\b"
+        r"|(?:^|\s)(?:носк\w*|колготк\w*|чулк\w*|гетр\w*|гольф\w*)(?:\s|$)",
+        re.I,
+    )
+    if sock_terms.search(f) or sock_terms.search(fold(title)):
+        return None, "excluded hosiery"
+    # Both archives' Accessories folders share one catalog/filter category.
+    # Headwear remains H because it comes from a separate source folder.
+    if f in {"аксессуары", "a ss n p a"} or f == fold("á¬ßÑßπáαδ"):
+        return "X", "folder"
     if f in FOLDER_CAT:
         return FOLDER_CAT[f], "folder"
     if "штан" in f or "bottom" in f:
@@ -306,7 +314,7 @@ def classify_category(folder: str, title: str) -> tuple[str, str]:
         return "H", "folder"
     if "верх" in f or "top" in f:
         return ("O" if DEMI_RE.search(title) else "T"), "folder/filename"
-    return classify_accessory(title), "filename fallback"
+    return "X", "filename fallback"
 
 
 def specific_type(code: str, title: str) -> str:
@@ -357,7 +365,6 @@ def specific_type(code: str, title: str) -> str:
         return "Украшение"
     if code == "Y": return "Очки"
     if code == "P": return "Перчатки"
-    if code == "C": return "Носки"
     return CAT_RU.get(code, "Аксессуар")
 
 
@@ -613,7 +620,12 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
     if any(m in markers for m in ("предположительно", "возможный вариант", "похожий вариант", "возможно", "possible variant", "likely/assumed")) and brand_confidence == "high":
         brand_confidence = "medium; source filename carries an uncertainty marker"
     code, category_basis = classify_category(canonical.folder, title)
-    type_ru = specific_type(code, title)
+    if code is None:
+        return None
+    # The category is unified as X, but use the detected subtype for the
+    # human-readable item label and subtype-specific estimates.
+    type_code = classify_accessory(title) if code == "X" else code
+    type_ru = specific_type(type_code, title)
     short_title = remove_brand_prefix(title, brand)
     if re.search(r"[А-Яа-яЁё]", short_title):
         name = short_title
@@ -625,14 +637,14 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
     if brand and fold(brand) not in fold(query):
         query = f"{brand} {query}".strip()
     gender, gender_basis = infer_gender(raw_title)
-    season, season_basis = infer_season(code, raw_title)
+    season, season_basis = infer_season(type_code, raw_title)
     color, accent = filename_colors(title)
     color_basis = "filename color words" if color else ""
     color_confidence = 0.75 if color else 0.0
     if not color:
         color, accent, color_confidence = image_colors(canonical.raw)
         color_basis = "central image palette heuristic"
-    price, price_basis, price_confidence = estimate_price(brand, code, title, price_stats)
+    price, price_basis, price_confidence = estimate_price(brand, type_code, title, price_stats)
     styles = []
     for style_code, style_name in (("ar", "archive"), ("in", "indie")):
         if any(e.style_code == style_code for e in group):
@@ -761,7 +773,8 @@ def prepare(archive_path: Path, indie_path: Path):
             f"SHA-256 audit mismatch: within-archive duplicates={within_archive_duplicate_count}, "
             f"cross-archive duplicate hashes={cross_archive_duplicate_hashes}"
         )
-    items = [build_item(group, old_brands, extras, stats) for group in groups.values()]
+    items = [item for group in groups.values()
+             if (item := build_item(group, old_brands, extras, stats)) is not None]
     # Make display names unique without losing the original source names.
     counts = Counter(item["name"] for item in items)
     for item in items:
@@ -802,7 +815,6 @@ def prepare(archive_path: Path, indie_path: Path):
         "within_archive_duplicate_count": within_archive_duplicate_count,
         "unique_item_count": len(items),
         "style_labels": STYLE_LABELS,
-        "estimate_notice": "Prices use previous-catalog category/brand ranges and a brand-tier heuristic; RUB is assumed from the previous catalog but currency and comparability are not verified. Brand/gender/season/color and outfit-style fit hints are inferred from filenames, catalog names, brand matches or image pixels; these are not verified seller facts.",
         "items": items,
     }
     write_json(STAGING / MANIFEST_NAME, manifest)
@@ -886,8 +898,44 @@ def clear_manual_color(text: str) -> str:
     return text[:start] + "{}" + text[end + 1:]
 
 
-CATALOG_NOTE_RU = "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото. Подсказки стилевого соответствия также эвристические; ничего из этого не подтверждено объявлениями продавцов."
-CATALOG_NOTE_EN = "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos. Style-fit hints are heuristic too; none of these details are confirmed by seller listings."
+LEGACY_ESTIMATE_NOTES = (
+    "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото. Подсказки стилевого соответствия также эвристические; ничего из этого не подтверждено объявлениями продавцов.",
+    "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены, бренд, пол, сезон и цвет оценены по фото и именам файлов, а не подтверждены объявлениями продавцов.",
+    "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото и не проверены по объявлениям продавцов.",
+    "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos. Style-fit hints are heuristic too; none of these details are confirmed by seller listings.",
+    "437 unique items from the Archive and Indie Sleaze archives. Prices, brands, gender, season and color are inferred from photos and filenames, not verified seller listings.",
+    "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos, not checked against seller listings.",
+    "2482 реальные вещи из 10 магазинов — собери образ под свой стиль, пол и сезон.",
+    "2110 реальных вещей из 10 магазинов — собери образ под свой стиль, пол и сезон.",
+)
+FIT_NOTE_RU = "Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля."
+
+
+def strip_user_facing_estimate_notes(text: str) -> str:
+    # Remove the old catalog callout (including its translated i18n entry),
+    # runtime text injection, and the appended duplicate in the fit note.
+    text = re.sub(
+        r'<(?:div|p|small|span)\b[^>]*data-i18n="437 уникальных вещей[^"]*"[^>]*>.*?</(?:div|p|small|span)>',
+        "",
+        text,
+        flags=re.DOTALL,
+    )
+    text = re.sub(r'I18N\.S\["437 уникальных вещей[^"]*"\]\s*=\s*"[^"]*";?', "", text)
+    text = re.sub(
+        r"\s*try\{\s*var fe=document\.querySelector\('#fitEntry div div:nth-child\(2\)'\);.*?catch\(e\)\{\}",
+        "",
+        text,
+        flags=re.DOTALL,
+    )
+    text = re.sub(
+        r"note\.textContent=t\('" + re.escape(FIT_NOTE_RU)
+        + r"'\)\s*\+\s*' '\s*\+\s*t\('437 уникальных вещей[^']*'\);",
+        "note.textContent=t('" + FIT_NOTE_RU + "');",
+        text,
+    )
+    for note in LEGACY_ESTIMATE_NOTES:
+        text = text.replace(note, "")
+    return text
 
 
 def update_html(path: Path, rows: list[list], count: int):
@@ -921,25 +969,7 @@ def update_html(path: Path, rows: list[list], count: int):
         "https://raw.githubusercontent.com/dosherrk/stylefinder/main/photos/",
         "https://raw.githubusercontent.com/dosherrk/stylefinder/feature/genapi-gpt-image-2-6-tryon/photos/",
     )
-    old_ru_lines = (
-        "2482 реальные вещи из 10 магазинов — собери образ под свой стиль, пол и сезон.",
-        "2110 реальных вещей из 10 магазинов — собери образ под свой стиль, пол и сезон.",
-        "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены, бренд, пол, сезон и цвет оценены по фото и именам файлов, а не подтверждены объявлениями продавцов.",
-        "437 уникальных вещей из архивов Archive и Indie Sleaze. Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по именам файлов/фото и не проверены по объявлениям продавцов.",
-    )
-    old_en_notes = (
-        "437 unique items from the Archive and Indie Sleaze archives. Prices, brands, gender, season and color are inferred from photos and filenames, not verified seller listings.",
-        "437 unique items from the Archive and Indie Sleaze archives. Prices use previous-catalog ranges (RUB is assumed); brands, gender, season and color are inferred from filenames/photos, not checked against seller listings.",
-    )
-    for old in old_ru_lines:
-        text = text.replace(old, CATALOG_NOTE_RU)
-    for old in old_en_notes:
-        text = text.replace(old, CATALOG_NOTE_EN)
-    text = re.sub(
-        r"[0-9,]+ real items from 10 stores — build an outfit for your style, gender, season and budget\.",
-        CATALOG_NOTE_EN,
-        text,
-    )
+    text = strip_user_facing_estimate_notes(text)
     text = re.sub(r"(КАТАЛОГ ВЕЩЕЙ\s*\()\d+\s+позиций\)", rf"\g<1>{count} позиций)", text)
     old_item_json = (
         "colorAccent: p.accent ? (COLOR_LABEL[p.accent] || p.accent) : null,\n"
@@ -967,12 +997,6 @@ def update_html(path: Path, rows: list[list], count: int):
         text = text.replace(old_card_line, new_card_line)
     elif "f-style-tags" not in text:
         raise ValueError(f"Could not find the outfit card template in {path}")
-    note_old = "note.textContent=t('Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля.');"
-    note_new = "note.textContent=t('Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля.')+' '+t('" + CATALOG_NOTE_RU + "');"
-    if note_old in text:
-        text = text.replace(note_old, note_new)
-    elif note_new not in text:
-        raise ValueError(f"Could not find the fit-note disclaimer point in {path}")
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(path)
@@ -987,8 +1011,9 @@ from pathlib import Path
 _DATA = json.loads((Path(__file__).with_name("catalog_items.json")).read_text(encoding="utf-8"))
 CAT_NAMES = {
     "T": "Верх", "B": "Низ", "D": "Платья", "S": "Обувь", "O": "Верхняя одежда",
-    "G": "Сумки", "H": "Головные уборы", "Y": "Очки", "J": "Украшения", "R": "Ремни",
-    "F": "Шарфы", "K": "Галстуки", "C": "Носки", "P": "Перчатки", "X": "Аксессуары", "Q": "Купальники",
+    "G": "Аксессуары", "H": "Головной убор", "Y": "Аксессуары", "J": "Аксессуары", "R": "Аксессуары",
+    "F": "Аксессуары", "K": "Аксессуары", "P": "Аксессуары", "W": "Аксессуары",
+    "X": "Аксессуары", "Q": "Купальники",
 }
 STYLE_CODE = {
     "ca": "casual", "sm": "smart", "st": "streetwear", "ar": "archive", "vi": "vintage",
@@ -999,7 +1024,6 @@ STYLE_CODE = {
 # Marketplace search bases retained for the offline outfit-engine utility.
 BRANDS_RU = {
     "avito": "https://www.avito.ru/rossiya?q=",
-    "lamoda": "https://www.lamoda.ru/catalogsearch/result/?q=",
     "wb": "https://www.wildberries.ru/catalog/0/search.aspx?search=",
     "ozon": "https://www.ozon.ru/search/?text=",
     "poizon": "https://poizon.ru/search?keyword=",

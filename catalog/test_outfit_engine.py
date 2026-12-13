@@ -1,0 +1,76 @@
+"""Regression coverage for unified accessory and budget behavior."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import build_from_archives as catalog_builder
+import catalog_data
+import outfit_engine
+
+
+class OutfitEngineRegressionTests(unittest.TestCase):
+    def test_budget_matrix_respects_limit_when_minimum_fits(self):
+        budgets = (15_000, 50_000, 60_000)
+        for style in outfit_engine.STYLE_MAP:
+            for gender in ("m", "f"):
+                for season in ("summer", "winter"):
+                    for budget in budgets:
+                        with self.subTest(style=style, gender=gender, season=season, budget=budget):
+                            result = outfit_engine.build_outfit(style, gender, season, budget)
+                            accessory_count = sum(
+                                item["category"] == "Аксессуары" for item in result["items"]
+                            )
+                            self.assertGreaterEqual(accessory_count, 1)
+                            self.assertLessEqual(accessory_count, 3)
+                            if not result["budget_too_low"]:
+                                self.assertLessEqual(result["total"], budget)
+
+    def test_low_budget_is_flagged_as_too_low_and_keeps_one_accessory(self):
+        result = outfit_engine.build_outfit("coquette", "f", "summer", 15_000)
+        self.assertTrue(result["budget_too_low"])
+        self.assertGreater(result["min_cost"], 15_000)
+        self.assertEqual(
+            sum(item["category"] == "Аксессуары" for item in result["items"]), 1
+        )
+
+    def test_accessory_replacement_never_ignores_remaining_budget(self):
+        current_items = [
+            {"name": "current accessory", "brand": "", "price": 1, "category": "Аксессуары"},
+            {"name": "other item", "brand": "", "price": 10_000, "category": "Верх"},
+        ]
+        replacement = outfit_engine.replace_item(
+            "casual", "any", "all", 10_000,
+            current_items, "Аксессуары", "current accessory",
+        )
+        self.assertIsNone(replacement)
+
+    def test_socks_are_removed_from_catalog_and_generator_classification(self):
+        self.assertNotIn("C", catalog_data.CAT_NAMES)
+        self.assertFalse(any(item[0] == "Носки" for item in catalog_data._ALL))
+        self.assertFalse(any(item["category"] == "C" for item in catalog_data._DATA["items"]))
+        project_root = Path(__file__).resolve().parent.parent
+        native_catalog = json.loads((project_root / "app-native/assets/catalog.json").read_text(encoding="utf-8"))
+        self.assertFalse(any(item[0] == "C" for item in native_catalog))
+        native_styles = (project_root / "app-native/assets/styles.json").read_text(encoding="utf-8").casefold()
+        self.assertNotRegex(native_styles, r"носки|колгот|чулк|гетр|гольф|\bsocks?\b|\btights?\b|leg warmers?")
+        for title in ("Ribbed Socks", "Sheer Tights", "Vintage Hosiery", "Nylon Pantyhose", "Knee-Highs"):
+            with self.subTest(title=title):
+                self.assertIsNone(catalog_builder.classify_category("Аксессуары", title)[0])
+        self.assertIsNone(catalog_builder.classify_category("Гетры", "Ballet Warmers")[0])
+        self.assertIsNone(catalog_builder.classify_category("Knee-highs", "Knee-High Socks")[0])
+        self.assertEqual(
+            catalog_builder.classify_category("Аксессуары", "Leather Shoulder Bag")[0], "X"
+        )
+
+    def test_legacy_estimate_explanations_are_stripped_from_generated_pages(self):
+        legacy_note = catalog_builder.LEGACY_ESTIMATE_NOTES[0]
+        page = f'<div data-i18n="{legacy_note}">{legacy_note}</div><p>{legacy_note}</p>'
+        cleaned = catalog_builder.strip_user_facing_estimate_notes(page)
+        self.assertNotIn(legacy_note, cleaned)
+
+
+if __name__ == "__main__":
+    unittest.main()

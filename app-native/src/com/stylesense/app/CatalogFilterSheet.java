@@ -54,11 +54,12 @@ final class CatalogFilterSheet {
         this.a = a;
         this.items = items == null ? new ArrayList<>() : items;
         this.query = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
-        this.category = category == null ? "all" : category;
+        this.category = category == null || "all".equals(category)
+                ? "all" : OutfitEngine.filterCategoryCode(category);
         this.season = season == null ? "all" : season;
         this.gender = gender == null ? "any" : gender;
         this.listener = listener;
-        for (OutfitEngine.Item item : this.items) categories.add(item.cat);
+        for (OutfitEngine.Item item : this.items) categories.add(OutfitEngine.filterCategoryCode(item.cat));
 
         overlay = new FrameLayout(a);
         overlay.setBackgroundColor(MainActivity.DIM);
@@ -263,8 +264,9 @@ final class CatalogFilterSheet {
         for (OutfitEngine.Item item : items) {
             if (!matchesSearchAndOtherFilters(item)) continue;
             counts.put("all", counts.get("all") + 1);
-            Integer current = counts.get(item.cat);
-            counts.put(item.cat, current == null ? 1 : current + 1);
+            String code = OutfitEngine.filterCategoryCode(item.cat);
+            Integer current = counts.get(code);
+            counts.put(code, current == null ? 1 : current + 1);
         }
         return counts;
     }
@@ -323,7 +325,8 @@ final class CatalogFilterSheet {
         int count = 0;
         for (OutfitEngine.Item item : items) {
             if (!matchesSearchAndOtherFilters(item)) continue;
-            if (!"all".equals(category) && !category.equals(item.cat)) continue;
+            if (!"all".equals(category)
+                    && !category.equals(OutfitEngine.filterCategoryCode(item.cat))) continue;
             count++;
         }
         return count;

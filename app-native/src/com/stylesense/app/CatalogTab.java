@@ -75,7 +75,8 @@ final class CatalogTab {
     void restoreState(State state) {
         if (state == null) return;
         query = state.query == null ? "" : state.query;
-        cat = state.category == null ? "all" : state.category;
+        cat = state.category == null || "all".equals(state.category)
+                ? "all" : OutfitEngine.filterCategoryCode(state.category);
         seasonFilter = state.season == null ? "all" : state.season;
         genderFilter = state.gender == null ? "any" : state.gender;
     }
@@ -99,15 +100,6 @@ final class CatalogTab {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = a.dp(4);
         root.addView(counter, clp);
-
-        TextView estimateNote = a.label(
-                "Цены оценены по диапазонам прежнего каталога (валюта ₽ предположительна); бренд, пол, сезон и цвет оценены по фото/имени файлов. Подсказки стилевого соответствия также эвристические; сведения не проверены по объявлениям продавцов.",
-                11.5f, MainActivity.MUTED2);
-        estimateNote.setLineSpacing(a.dp(2), 1f);
-        LinearLayout.LayoutParams estimateLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        estimateLp.topMargin = a.dp(7);
-        root.addView(estimateNote, estimateLp);
 
         LinearLayout searchRow = new LinearLayout(a);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -181,7 +173,7 @@ final class CatalogTab {
     private void applyFilters() {
         shown.clear();
         for (OutfitEngine.Item item : all) {
-            if (!"all".equals(cat) && !cat.equals(item.cat)) continue;
+            if (!"all".equals(cat) && !cat.equals(OutfitEngine.filterCategoryCode(item.cat))) continue;
             if (!matchesSeason(item.season, seasonFilter)) continue;
             if (!"any".equals(genderFilter) && !"u".equals(item.gender)
                     && !genderFilter.equals(item.gender)) continue;

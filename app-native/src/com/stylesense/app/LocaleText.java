@@ -87,17 +87,8 @@ final class LocaleText {
         add("Платье", "Dress");
         add("Обувь", "Shoes");
         add("Верхняя одежда", "Outerwear");
-        add("Сумка", "Bag");
+        add("Аксессуары", "Accessories");
         add("Головной убор", "Headwear");
-        add("Очки", "Eyewear");
-        add("Украшения", "Jewelry");
-        add("Ремень", "Belt");
-        add("Шарф", "Scarf");
-        add("Галстук", "Tie");
-        add("Носки", "Socks");
-        add("Перчатки", "Gloves");
-        add("Аксессуар", "Accessory");
-        add("Брошь", "Brooch");
         add("Купальник", "Swimwear");
         add("Вещь", "Item");
         add("Подготовка загрузки…", "Preparing download…");

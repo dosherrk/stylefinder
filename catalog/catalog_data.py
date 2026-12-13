@@ -6,8 +6,9 @@ from pathlib import Path
 _DATA = json.loads((Path(__file__).with_name("catalog_items.json")).read_text(encoding="utf-8"))
 CAT_NAMES = {
     "T": "Верх", "B": "Низ", "D": "Платья", "S": "Обувь", "O": "Верхняя одежда",
-    "G": "Сумки", "H": "Головные уборы", "Y": "Очки", "J": "Украшения", "R": "Ремни",
-    "F": "Шарфы", "K": "Галстуки", "C": "Носки", "P": "Перчатки", "X": "Аксессуары", "Q": "Купальники",
+    "G": "Аксессуары", "H": "Головной убор", "Y": "Аксессуары", "J": "Аксессуары",
+    "R": "Аксессуары", "F": "Аксессуары", "K": "Аксессуары",
+    "P": "Аксессуары", "W": "Аксессуары", "X": "Аксессуары", "Q": "Купальники",
 }
 STYLE_CODE = {
     "ca": "casual", "sm": "smart", "st": "streetwear", "ar": "archive", "vi": "vintage",
@@ -18,7 +19,6 @@ STYLE_CODE = {
 # Marketplace search bases retained for the offline outfit-engine utility.
 BRANDS_RU = {
     "avito": "https://www.avito.ru/rossiya?q=",
-    "lamoda": "https://www.lamoda.ru/catalogsearch/result/?q=",
     "wb": "https://www.wildberries.ru/catalog/0/search.aspx?search=",
     "ozon": "https://www.ozon.ru/search/?text=",
     "poizon": "https://poizon.ru/search?keyword=",

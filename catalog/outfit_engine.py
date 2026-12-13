@@ -43,14 +43,14 @@ STYLE_NAMES = {
 }
 
 STORES = {
-    "avito": "Авито", "lamoda": "Lamoda", "wb": "Wildberries", "ozon": "Ozon",
+    "avito": "Авито", "wb": "Wildberries", "ozon": "Ozon",
     "poizon": "Poizon", "asos": "ASOS", "farfetch": "Farfetch",
     "ssense": "SSENSE", "uniqlo": "Uniqlo", "end": "END.", "zalando": "Zalando",
 }
 
 # какие магазины показывать для какой цены
 def stores_for(price):
-    out = ["avito", "lamoda", "wb", "ozon"]
+    out = ["avito", "wb", "ozon"]
     if price >= 30000:
         out += ["poizon", "farfetch", "ssense"]
     elif price >= 10000:
@@ -58,7 +58,7 @@ def stores_for(price):
     return out
 
 
-def search_url(query, store="lamoda"):
+def search_url(query, store="avito"):
     return C.BRANDS_RU[store] + urllib.parse.quote_plus(query)
 
 
@@ -106,18 +106,22 @@ BOTTOM_CATS = ["Низ"]
 DRESS_CATS = ["Платья"]
 OUTER_CATS = ["Верхняя одежда"]
 SHOE_CATS = ["Обувь"]
-BAG_CATS = ["Сумки"]
-HAT_CATS = ["Головные уборы"]
-BELT_CATS = ["Ремни"]
-GLASS_CATS = ["Очки"]
-JEWEL_CATS = ["Украшения"]
-SCARF_CATS = ["Шарфы"]
-TIE_CATS = ["Галстуки"]
-SOCK_CATS = ["Носки"]
-GLOVE_CATS = ["Перчатки"]
+ACCESSORY_CATS = ["Аксессуары"]
+HAT_CATS = ["Головной убор"]
+GARMENT_CATS = {"Верх", "Низ", "Платья", "Обувь", "Верхняя одежда"}
 
 
-GARMENT_CATS = {"Верх", "Низ", "Платья", "Обувь", "Верхняя одежда", "Сумки"}
+def accessory_target_count(style_id, season):
+    expressive = {
+        "archive", "grunge", "punk", "indie", "y2k", "goth", "alt",
+        "avantgarde", "boho", "balletcore", "coquette",
+    }
+    return min(3, 1 + int(season in ("winter", "demi")) + int(style_id in expressive))
+
+
+def wants_headwear(style_id, season):
+    return season in ("winter", "demi") or style_id in ("balletcore", "coquette")
+
 
 def candidates(cat, tags, gender, season, budget=None, exclude=(), brand_used=()):
     """Все подходящие вещи категории, отсортированные по соответствию.
@@ -237,12 +241,35 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
         out.sort(key=lambda x: (-x[0], x[1][3]))
         return out
 
-    def take(cats, strict=True, cap=None):
+    def take(cats, strict=True, cap=None, key=None):
         cs = cands(cats, strict, cap, soft=soft_used)
         if not cs:
             return None
         it = cs[0][1]
-        chosen[cats[0]] = it
+        chosen[key or cats[0]] = it
+        used_names.add(it[1])
+        brand_used.add(it[2])
+        return it
+
+    def take_accessory(slot, cap=None, prefer_cheapest=False):
+        key = f"Аксессуары#{slot}"
+        cs = cands(ACCESSORY_CATS, strict=False, cap=cap, soft=soft_used)
+        if not cs and soft_tags:
+            cs = cands(ACCESSORY_CATS, strict=False, cap=cap, soft=True)
+        if not cs and slot == 1:
+            # If no style-scored accessory fits, fall back to any category item,
+            # while keeping the same hard price cap.
+            fallback = [it for it in pool(ACCESSORY_CATS)
+                        if it[1] not in used_names and gok(it) and sok(it)
+                        and (cap is None or it[3] <= cap)]
+            fallback.sort(key=lambda it: (-score(it, tags + soft_tags, gender, season), it[3], it[1]))
+            cs = [(score(fallback[0], tags + soft_tags, gender, season), fallback[0])] if fallback else []
+        if not cs:
+            return None
+        if prefer_cheapest:
+            cs.sort(key=lambda row: (row[1][3], -row[0], row[1][1]))
+        it = cs[0][1]
+        chosen[key] = it
         used_names.add(it[1])
         brand_used.add(it[2])
         return it
@@ -269,66 +296,99 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
         cs.sort(key=lambda i: i[3])
         return cs[0] if cs else None
 
-    min_items, seen = [], set()
+    min_items, min_by_category, seen = [], {}, set()
     for cats in plan:
         c = cheap(cats, seen)
         if c:
             min_items.append(c)
+            min_by_category[cats[0]] = c
             seen.add(c[1])
-    min_cost = sum(i[3] for i in min_items) if min_items else None
+    min_base_cost = sum(i[3] for i in min_items) if min_items else None
 
     soft_used = False
     if len(min_items) < len(plan) and soft_tags:
         # для этого пола в чистом стиле вещей нет — берём ближайшие стили
         soft_used = True
-        min_items, seen = [], set()
+        min_items, min_by_category, seen = [], {}, set()
         for cats in plan:
             cs = [i for i in pool(cats) if gok(i) and sok(i) and i[1] not in seen
                   and (set(i[4]) & set(tags + soft_tags))]
             cs.sort(key=lambda i: i[3])
             if cs:
                 min_items.append(cs[0])
+                min_by_category[cats[0]] = cs[0]
                 seen.add(cs[0][1])
-        min_cost = sum(i[3] for i in min_items) if min_items else None
+        min_base_cost = sum(i[3] for i in min_items) if min_items else None
 
+    cheapest_accessory = min(
+        (it[3] for it in pool(ACCESSORY_CATS) if gok(it) and sok(it)),
+        default=None,
+    )
+    min_cost = min_base_cost
+    if len(min_items) == len(plan) and min_base_cost is not None and cheapest_accessory is not None:
+        min_cost = min_base_cost + cheapest_accessory
     budget_too_low = bool(budget and min_cost and min_cost > budget)
 
     # доли бюджета
     weights = {"Верхняя одежда": 30, "Верх": 20, "Платья": 25, "Низ": 15,
-               "Обувь": 25, "Сумки": 12, "Украшения": 8, "Головные уборы": 4,
-               "Очки": 8, "Ремни": 4, "Шарфы": 6, "Перчатки": 4,
-               "Галстуки": 4, "Носки": 2}
-    acc_cats = [BAG_CATS, JEWEL_CATS, GLASS_CATS, HAT_CATS, BELT_CATS]
-    if season == "winter":
-        acc_cats += [SCARF_CATS, GLOVE_CATS]
-    if season == "demi":
-        acc_cats += [SCARF_CATS]
-    if style_id in ("preppy", "classic"):
-        acc_cats.append(TIE_CATS)
-    if style_id in ("balletcore", "coquette"):
-        acc_cats.append(SOCK_CATS)
+               "Обувь": 25, "Аксессуары": 20, "Головной убор": 4}
+    accessory_target = accessory_target_count(style_id, season)
 
     if budget and not budget_too_low:
-        # 1) обязательные вещи в пределах своей доли
         for cats in plan:
             w = weights.get(cats[0], 20)
             take(cats, cap=int(budget * w / 100 * 1.35))
-        # 2) аксессуары на остаток (до ~25% бюджета на все)
         acc_budget = int(budget * 0.25)
         acc_spent = 0
-        for cats in acc_cats:
+        for slot in range(1, accessory_target + 1):
             left = acc_budget - acc_spent
-            if left <= 800:
+            if left <= 0 and slot > 1:
                 break
-            it = take(cats, strict=False, cap=min(left, int(budget * 0.15)))
+            remaining = max(budget - sum(it[3] for it in chosen.values()), 0)
+            if remaining <= 0:
+                break
+            preferred_cap = min(left, int(budget * 0.15)) if left > 0 else remaining
+            cap = min(remaining, preferred_cap)
+            it = take_accessory(slot, cap=cap)
+            if not it and remaining > cap:
+                it = take_accessory(slot, cap=remaining)
             if it:
                 acc_spent += it[3]
+        if wants_headwear(style_id, season):
+            remaining = max(budget - sum(it[3] for it in chosen.values()), 0)
+            if remaining > 0:
+                hat_cap = min(max(int(budget * 0.04), 500), remaining)
+                take(HAT_CATS, strict=False, cap=hat_cap)
+    elif budget_too_low:
+        for cats in plan:
+            item = min_by_category.get(cats[0])
+            if item is not None:
+                chosen[cats[0]] = item
+                used_names.add(item[1])
+                brand_used.add(item[2])
+            else:
+                take(cats)
+        # Too-low budgets still get one accessory, but avoid piling on extras.
+        take_accessory(1, prefer_cheapest=True)
     else:
         for cats in plan:
             take(cats)
-        if not budget_too_low:
-            for cats in acc_cats:
-                take(cats, strict=False)
+        for slot in range(1, accessory_target + 1):
+            it = take_accessory(slot)
+            if not it:
+                break
+        if wants_headwear(style_id, season):
+            take(HAT_CATS, strict=False)
+
+    # Budget fallbacks never exceed the remaining cap unless the minimum
+    # complete outfit is already known to be over budget.
+    if not any(key.startswith("Аксессуары#") for key in chosen):
+        if budget and not budget_too_low:
+            remaining = max(budget - sum(it[3] for it in chosen.values()), 0)
+            if remaining > 0:
+                take_accessory(1, cap=remaining)
+        else:
+            take_accessory(1, prefer_cheapest=bool(budget))
 
     # --- страховка: добрать обязательные, если бюджет отсёк ---
     for cats in plan:
@@ -347,8 +407,7 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
         return sum(v[3] for v in chosen.values())
 
     if budget and not budget_too_low:
-        optional = ["Сумки", "Украшения", "Очки", "Головные уборы", "Ремни",
-                    "Шарфы", "Перчатки", "Галстуки", "Носки"]
+        optional = ["Головной убор", "Аксессуары#3", "Аксессуары#2"]
         while total() > budget:
             opts = [(c, chosen[c]) for c in optional if c in chosen]
             if not opts:
@@ -356,6 +415,7 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
             worst = max(opts, key=lambda x: x[1][3])
             del chosen[worst[0]]
         # всё ещё дорого — понижаем обязательные
+        fit_tags = tags + soft_tags if soft_used else tags
         for cat in ("Верхняя одежда", "Обувь", "Платья", "Верх", "Низ"):
             if total() <= budget or cat not in chosen:
                 continue
@@ -363,35 +423,63 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
             rest = total() - cur[3]
             used2 = {v[1] for c, v in chosen.items() if c != cat}
             alt = [i for i in pool([cat]) if i[1] not in used2 and gok(i) and sok(i)
-                   and i[3] <= budget - rest and (set(i[4]) & set(tags))]
+                   and i[3] <= budget - rest and (set(i[4]) & set(fit_tags))]
             if alt:
-                alt.sort(key=lambda i: (not (set(i[4]) & set(tags)), -score(i, tags, gender, season), i[3]))
+                alt.sort(key=lambda i: (-score(i, fit_tags, gender, season), i[3], i[1]))
                 chosen[cat] = alt[0]
+
+        has_accessory = any(key.startswith("Аксессуары#") for key in chosen)
+        if total() > budget or not has_accessory:
+            # Last-resort feasible outfit: minimum-price required base plus one
+            # capped accessory. Only use this when the catalog says it can fit.
+            if len(min_by_category) == len(plan) and cheapest_accessory is not None and min_cost is not None and min_cost <= budget:
+                chosen.clear()
+                used_names.clear()
+                brand_used.clear()
+                for cats in plan:
+                    item = min_by_category[cats[0]]
+                    chosen[cats[0]] = item
+                    used_names.add(item[1])
+                    brand_used.add(item[2])
+                remaining = max(budget - total(), 0)
+                fit_tags = tags + soft_tags if soft_used else tags
+                affordable = [it for it in pool(ACCESSORY_CATS)
+                              if gok(it) and sok(it) and it[3] <= remaining]
+                affordable.sort(key=lambda it: (-score(it, fit_tags, gender, season), it[3], it[1]))
+                if affordable:
+                    item = affordable[0]
+                    chosen["Аксессуары#1"] = item
+                    used_names.add(item[1])
+                    brand_used.add(item[2])
+                else:
+                    budget_too_low = True
+            elif not has_accessory:
+                budget_too_low = True
 
     if budget and not budget_too_low:
         # --- качественный добор: улучшаем, пока есть запас, не теряя соответствия ---
         for _ in range(3):
             changed = False
-            for cat, cur in list(chosen.items()):
+            for key, cur in list(chosen.items()):
                 if total() > budget * 0.92:
                     break
+                cats = ACCESSORY_CATS if key.startswith("Аксессуары#") else (HAT_CATS if key == HAT_CATS[0] else [key])
                 rest = total() - cur[3]
-                used2 = {v[1] for c, v in chosen.items() if c != cat}
+                used2 = {v[1] for c, v in chosen.items() if c != key}
                 fit_tags = tags + soft_tags if soft_used else tags
                 base_sc = score(cur, fit_tags, gender, season)
-                ups = [i for i in pool([cat]) if i[1] not in used2 and gok(i) and sok(i)
+                ups = [i for i in pool(cats) if i[1] not in used2 and gok(i) and sok(i)
                        and i[3] > cur[3] and rest + i[3] <= budget * 0.95
                        and score(i, fit_tags, gender, season) >= max(base_sc - 3, 1)]
                 if ups:
                     ups.sort(key=lambda i: (-score(i, fit_tags, gender, season), i[3]))
-                    chosen[cat] = ups[0]
+                    chosen[key] = ups[0]
                     changed = True
             if not changed:
                 break
 
-    ORDER = ["Верхняя одежда", "Верх", "Платья", "Низ", "Обувь", "Сумки",
-             "Головные уборы", "Очки", "Украшения", "Ремни", "Шарфы",
-             "Перчатки", "Галстуки", "Носки"]
+    ORDER = ["Верхняя одежда", "Верх", "Платья", "Низ", "Обувь",
+             "Головной убор", "Аксессуары#1", "Аксессуары#2", "Аксессуары#3"]
     items = [to_json(chosen[c]) for c in ORDER if c in chosen]
     return {
         "style": style_id,
@@ -401,7 +489,7 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
         "budget": budget,
         "items": items,
         "total": sum(i["price"] for i in items),
-        "within_budget": budget is None or sum(i["price"] for i in items) <= budget,
+        "within_budget": not budget or sum(i["price"] for i in items) <= budget,
         "min_cost": min_cost,
         "budget_too_low": budget_too_low,
         "adapted": soft_used,
@@ -414,22 +502,33 @@ def build_outfit(style_id, gender="any", season="all", budget=None):
 def replace_item(style_id, gender, season, budget, current_items, cat_to_replace, current_name):
     """Замена одной вещи на следующую по соответствию."""
     tags = STYLE_MAP.get(style_id, ["casual"])
+    accessory_labels = {
+        "Аксессуары", "Аксессуар", "Сумки", "Сумка", "Очки", "Украшения",
+        "Украшение", "Ремни", "Ремень", "Шарфы", "Шарф", "Галстуки",
+        "Галстук", "Перчатки", "Перчатка", "Брошь",
+        "G", "Y", "J", "R", "F", "K", "P", "W", "X",
+    }
     cat_map = {
         "Верх": TOP_CATS, "Низ": BOTTOM_CATS, "Платья": DRESS_CATS,
-        "Обувь": SHOE_CATS, "Верхняя одежда": OUTER_CATS, "Сумки": BAG_CATS,
-        "Головные уборы": HAT_CATS, "Очки": GLASS_CATS, "Украшения": JEWEL_CATS,
-        "Ремни": BELT_CATS, "Шарфы": SCARF_CATS, "Галстуки": TIE_CATS,
-        "Носки": SOCK_CATS, "Перчатки": GLOVE_CATS,
+        "Обувь": SHOE_CATS, "Верхняя одежда": OUTER_CATS,
+        "H": HAT_CATS, "Головные уборы": HAT_CATS, "Головной убор": HAT_CATS,
     }
-    cats = cat_map.get(cat_to_replace, TOP_CATS)
+    cats = ACCESSORY_CATS if cat_to_replace in accessory_labels else cat_map.get(cat_to_replace, TOP_CATS)
     used = {i["name"] for i in current_items}
     brand_used = {i["brand"] for i in current_items}
     # бюджет с учётом остального образа
     others = sum(i["price"] for i in current_items if i["name"] != current_name)
-    cap = None if budget is None else max(budget - others, 0)
+    cap = None if budget is None or budget <= 0 else max(budget - others, 0)
     cands = candidates(cats, tags, gender, season, cap, used, brand_used)
     if not cands:
-        cands = candidates(cats, tags, gender, season, cap, used - {current_name}, ())
+        cands = candidates(cats, tags, gender, season, cap, used, ())
+    if not cands and cats == ACCESSORY_CATS:
+        rows = [it for it in pool(ACCESSORY_CATS)
+                if it[1] not in used and it[1] != current_name
+                and gender_ok(it[5], gender) and season_ok(it[6], season)
+                and (cap is None or it[3] <= cap)]
+        rows.sort(key=lambda it: (-score(it, tags, gender, season), it[3], it[1]))
+        cands = rows
     return to_json(cands[0]) if cands else None
 
 

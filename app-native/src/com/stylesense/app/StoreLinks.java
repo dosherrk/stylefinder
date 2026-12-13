@@ -31,7 +31,6 @@ final class StoreLinks {
     static List<Link> forItem(OutfitEngine.Item item) {
         List<Link> out = new ArrayList<>();
         out.add(new Link("Авито", "Авито", "https://www.avito.ru/rossiya?q="));
-        out.add(new Link("Lamoda", "Lamoda", "https://www.lamoda.ru/catalogsearch/result/?q="));
         out.add(new Link("Wildberries", "WB", "https://www.wildberries.ru/catalog/0/search.aspx?search="));
         out.add(new Link("Ozon", "Ozon", "https://www.ozon.ru/search/?text="));
         if (item.price >= 10000) {

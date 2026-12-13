@@ -107,8 +107,6 @@ BALLET_FILL = [
     ("Головные уборы", "Ободок с бантом Shushu/Tong", "Shushu/Tong", 18000, ("balletcore", "coquette"), "f", "all", "Shushu Tong ободок"),
     ("Украшения", "Серьги-жемчуг Simone Rocha", "Simone Rocha", 28000, ("balletcore", "coquette", "archive"), "f", "all", "Simone Rocha жемчуг серьги"),
     ("Украшения", "Колье жемчужное Miu Miu", "Miu Miu", 62000, ("balletcore", "coquette", "quietluxury"), "f", "all", "Miu Miu жемчуг колье"),
-    ("Носки", "Гетры балетные Repetto", "Repetto", 3900, ("balletcore", "coquette"), "f", "all", "Repetto гетры"),
-    ("Носки", "Колготки с бантом", "Wolford", 3200, ("balletcore", "coquette"), "f", "all", "колготки с бантом"),
     ("Перчатки", "Митенки атласные Shushu/Tong", "Shushu/Tong", 12000, ("balletcore", "coquette"), "f", "all", "Shushu Tong митенки"),
     ("Платья", "Платье-пачка Molly Goddard", "Molly Goddard", 92000, ("balletcore", "coquette", "indie"), "f", "all", "Molly Goddard платье пачка"),
     ("Платья", "Платье атласное Selkie", "Selkie", 36000, ("balletcore", "coquette"), "f", "summer", "Selkie атласное платье"),

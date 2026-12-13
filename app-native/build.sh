@@ -7,8 +7,8 @@ SDK=${ANDROID_SDK_ROOT:-/home/user/.cache/sdk}
 BT=$SDK/build-tools/34.0.0
 PLATFORM=$SDK/platforms/android-34/android.jar
 
-VC=${1:-19}
-VN=${2:-2.6.0}
+VC=${1:-20}
+VN=${2:-2.6.1}
 
 BUILD=build
 rm -rf $BUILD

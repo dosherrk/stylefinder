@@ -17,8 +17,6 @@ ACC_EXT = [
     ("Чокер атласный Selkie", "Selkie", 4500, ("balletcore", "coquette"), "f", "all", "Selkie чокер"),
     ("Шарф-пашмина пудровый COS", "COS", 6500, ("balletcore", "minimal", "quietluxury"), "f", "demi", "COS пашмина пудровая"),
     ("Перчатки атласные Miu Miu", "Miu Miu", 42000, ("balletcore", "coquette"), "f", "winter", "Miu Miu атласные перчатки"),
-    ("Колготки белые Wolford", "Wolford", 4500, ("balletcore", "coquette", "minimal"), "f", "all", "Wolford белые колготки"),
-    ("Гетры вязаные COS", "COS", 3500, ("balletcore", "cottagecore"), "f", "winter", "COS гетры"),
     ("Балетки-кроссовки Puma Speedcat Ballet", "Puma", 8900, ("balletcore", "y2k", "sport"), "f", "all", "Puma Speedcat Ballet"),
     ("Сумка мини Jacquemus", "Jacquemus", 48000, ("balletcore", "coquette", "minimal"), "f", "all", "Jacquemus мини сумка"),
     ("Зеркальце-медальон Selkie", "Selkie", 2900, ("balletcore", "coquette"), "f", "all", "медальон аксессуар"),
@@ -169,8 +167,6 @@ ACC_EXT = [
     ("Поясная сумка Uniqlo Round", "Uniqlo", 2500, ("sport", "casual", "streetwear"), "u", "all", "Uniqlo поясная сумка"),
     ("Шапка Nike Club", "Nike", 2500, ("sport", "streetwear", "casual"), "u", "winter", "Nike Club шапка"),
     ("Перчатки спортивные Nike", "Nike", 1900, ("sport"), "u", "winter", "Nike перчатки"),
-    ("Носки Nike Everyday", "Nike", 1200, ("sport", "casual"), "u", "all", "Nike Everyday носки"),
-    ("Гетры спортивные adidas", "adidas", 2200, ("sport", "balletcore"), "u", "all", "adidas гетры"),
     ("Сумка Lululemon Belt Bag", "Lululemon", 6500, ("sport", "athleisure", "casual"), "u", "all", "Lululemon Belt Bag"),
     # ALT
     ("Сумка Demonia", "Demonia", 9500, ("alt", "goth"), "u", "all", "Demonia сумка"),

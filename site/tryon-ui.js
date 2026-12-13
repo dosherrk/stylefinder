@@ -7,7 +7,7 @@
   const ROLE_BY_CATEGORY = {
     T: 'top', B: 'bottom', D: 'one_piece', Q: 'one_piece', O: 'outerwear',
     S: 'shoes', G: 'bag', H: 'accessory', Y: 'accessory', J: 'accessory',
-    R: 'accessory', F: 'accessory', K: 'accessory', C: 'accessory',
+    R: 'accessory', F: 'accessory', K: 'accessory',
     P: 'accessory', X: 'accessory',
   };
   const selected = new Set();
