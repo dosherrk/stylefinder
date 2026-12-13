@@ -98,8 +98,10 @@ function testWebBuild(file, label) {
   const i18n = readJsonAssignment(html, "I18N=");
   assert.deepStrictEqual(Object.keys(i18n.ST).sort(), [...STYLES].sort(),
     `${label}: style translations include a stale style ID`);
-  assert(!/20 styles|15 styles|20 стилей|15 стилей|out of 20|из 20/.test(html),
-    `${label}: old 20-style copy remains`);
+  assert(!/20 styles|15 styles|20 стилей|15 стилей|out of 20|из 20|Остальные\s*<b>\s*15\s*<\/b>/i.test(html),
+    `${label}: old 20-style copy/count remains`);
+  assert(/Остальные\s*<b>\s*2\s*<\/b>/.test(html),
+    `${label}: remaining-style gallery count should be 2`);
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
   const byPid = new Map(catalog.map((item) => [item[8], item]));
   for (const item of catalog) {
