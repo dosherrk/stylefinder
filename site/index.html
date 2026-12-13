@@ -11,6 +11,7 @@ body.sf-auth-open{overflow:hidden}
 .sf-auth-card{position:relative;width:min(100%,440px);max-height:calc(100vh - 36px);overflow:auto;padding:30px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);opacity:0;transform:translateY(7px)}
 #sfAuthGate:not([hidden]) .sf-auth-card{animation:sfAuthCardIn .42s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sfAuthCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sfSoftEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes sfAuthControlIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sfAuthActionIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 #sfAuthActions:not([hidden]) .sf-auth-action{animation:sfAuthActionIn .52s cubic-bezier(.2,.8,.2,1) both}
@@ -55,7 +56,8 @@ body.sf-auth-open{overflow:hidden}
 .sf-auth-footer{display:flex;justify-content:flex-start;align-items:center;margin-top:12px}
 .sf-auth-notice{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(7,7,10,.94);color:#f1eff4;font:14px/1.55 Inter,Arial,sans-serif}
 .sf-auth-notice[hidden]{display:none!important}
-.sf-auth-notice-card{width:min(100%,390px);padding:30px 28px 26px;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);text-align:center;opacity:0;transform:translateY(7px);animation:sfAuthCardIn .18s ease-out both}
+.sf-auth-notice-card{width:min(100%,390px);padding:30px 28px 26px;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:#141419;box-shadow:0 24px 72px rgba(0,0,0,.48);text-align:center;opacity:0;transform:translateY(18px)}
+#sfAuthNotice:not([hidden]) .sf-auth-notice-card{animation:sfSoftEnter .9s cubic-bezier(.2,.7,.2,1) .26s both}
 .sf-auth-notice-icon{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 18px;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#e9e5ec}
 .sf-auth-notice-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sf-auth-notice-card h2{margin:0 0 9px;color:#f8f6fa;font-size:22px;line-height:1.2;letter-spacing:-.025em}
@@ -159,8 +161,8 @@ body{
 /* Появление — progressive enhancement: без успешного JS контент остаётся видимым. */
 .reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 html.reveal-ready .reveal{opacity:0;transform:translateY(18px)}
-html.reveal-ready .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal,html.reveal-ready .reveal,html.reveal-ready .reveal.in{opacity:1;transform:none;transition:none}.bgwrap{transition:none}}
+html.reveal-ready .reveal.in{opacity:1;transform:none;animation:sfSoftEnter .9s cubic-bezier(.2,.7,.2,1) .26s both}
+@media(prefers-reduced-motion:reduce){.reveal,html.reveal-ready .reveal,html.reveal-ready .reveal.in{opacity:1;transform:none;transition:none;animation:none!important}.bgwrap{transition:none}}
 
 /* ===== шапка ===== */
 /* знак в шапке */
@@ -489,6 +491,14 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
   html.i18n-swapping [data-i18n]{animation:none!important}
   .lang-fab .lang-pill{transition:none}
 }
+/* Entrance motion for the language control, matching the main page. */
+@keyframes langEnter{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:.9;transform:none}
+}
+.lang-fab{animation:langEnter .9s cubic-bezier(.2,.7,.2,1) .26s both}
+.lang-fab:hover{animation:none}
+@media (prefers-reduced-motion: reduce){.lang-fab{animation:none}}
 @media (max-width:640px){.lang-fab{left:12px;bottom:12px;font-size:10px;padding:3px}}
 </style>
 
@@ -609,22 +619,27 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
       items.forEach(function(el){ el.classList.add('in'); });
       return;
     }
+    function revealItem(el){
+      var i = items.indexOf(el);
+      el.style.animationDelay = (260 + Math.min(Math.max(i,0) * 90, 360)) + 'ms';
+      el.classList.add('in');
+    }
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (!en.isIntersecting) return;
         var el = en.target;
-        var i = items.indexOf(el);
-        el.style.transitionDelay = Math.min(Math.max(i,0) * 90, 360) + 'ms';
-        el.classList.add('in');
+        revealItem(el);
         io.unobserve(el);
-        setTimeout(function(){ el.style.transitionDelay = '0ms'; }, 1200);
       });
     }, {threshold:0.05, rootMargin:'0px 0px -4% 0px'});
     items.forEach(function(el){ io.observe(el); });
     document.documentElement.classList.add('reveal-ready');
     // если наблюдатель почему-то не сработал за 2.5 с — показываем принудительно
     setTimeout(function(){
-      items.forEach(function(el){ if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+      items.forEach(function(el){
+        var rect = el.getBoundingClientRect();
+        if (!el.classList.contains('in') && el.getClientRects().length && rect.top < innerHeight) revealItem(el);
+      });
     }, 2500);
   }
 
