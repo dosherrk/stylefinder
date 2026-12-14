@@ -26,4 +26,6 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.6.9 release adds AI outfit selection while enforcing source-archive-only membership in the native catalog and outfit builder. Heuristic fit hints and neighboring styles do not add items; the 45 exact Archive/Indie duplicates remain in both source styles. Paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.6.9.md` for the release details.
+The latest signed Android release is 2.6.9 (versionCode 28). It adds AI outfit selection while enforcing source-archive-only membership in the native catalog and outfit builder. Heuristic fit hints and neighboring styles do not add items; the 45 exact Archive/Indie duplicates remain in both source styles. Paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.6.9.md` for the release details.
+
+The next source target is 2.7.0 (versionCode 29). It contains the Profile tab fix, account sync for favorites, saved outfits, latest analysis JSON, and style/season/gender selections, plus the already-published seasonal filtering changes. The catalog and style reference remain bundled; photos and provider API keys are not synced. Its signed APK and update metadata will be prepared only after release signing is available.
