@@ -51,8 +51,9 @@ public final class AIOutfitContractTest {
 
         List<AIOutfitContract.Candidate> archive = AIOutfitContract.filterEligible(
                 catalog, "archive", "any", "all", "", null);
-        check(ids(archive).equals(new HashSet<>(Arrays.asList("0", "1", "2", "3", "4", "5", "8", "9", "11"))),
+        check(ids(archive).equals(new HashSet<>(Arrays.asList("0", "1", "2", "3", "4", "5", "8", "11"))),
                 "Archive allowlist must use exact source tags, category, gender, and season rules: " + ids(archive));
+        check(!ids(archive).contains("9"), "Summer-only items must be excluded from round-year AI candidates");
         check(!ids(archive).contains("6"), "A neighboring style tag must not grant archive membership");
         check(!ids(archive).contains("7"), "A tag substring must not grant archive membership");
         check(!ids(archive).contains("10"), "Unsupported catalog categories must not be sent");
@@ -69,6 +70,7 @@ public final class AIOutfitContractTest {
         check(!ids(female).contains("8"), "Gender filter must be applied before sending candidates");
         List<AIOutfitContract.Candidate> summer = AIOutfitContract.filterEligible(
                 catalog, "archive", "any", "summer", "", null);
+        check(ids(summer).contains("9"), "Summer-only items must remain eligible for summer");
         check(!ids(summer).contains("5"), "Headwear must be filtered out for summer");
         check(ids(summer).contains("4"), "Archive allows its source-tagged outerwear in warm seasons");
         List<OutfitEngine.Item> casualCoats = Arrays.asList(

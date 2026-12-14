@@ -36,6 +36,11 @@ final class SupabaseAuth {
         return current == null ? "" : current.email;
     }
 
+    String userId() {
+        Session current = session;
+        return current == null ? "" : current.userId;
+    }
+
     /** Passwords are used only for this request and are never persisted. */
     synchronized void signIn(String email, String password) throws AuthException {
         JSONObject body = new JSONObject();

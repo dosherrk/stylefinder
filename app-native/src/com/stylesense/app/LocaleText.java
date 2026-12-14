@@ -178,7 +178,13 @@ final class LocaleText {
         add("После успешного анализа здесь появится твой стиль.", "Your style will appear here after a successful analysis.");
         add("Посмотреть результат  →", "View results  →");
         add("Определи стиль по фото  →", "Find your style from a photo  →");
-        add("Профиль хранится только на этом устройстве.", "Your profile is stored only on this device.");
+        add("В гостевом режиме данные пока хранятся на устройстве. Войдите, чтобы синхронизировать их.", "As a guest, your data is stored on this device. Sign in to sync it.");
+        add("Синхронизируем профиль, избранное и настройки образа…", "Syncing your profile, favorites, and outfit preferences…");
+        add("Личные данные синхронизированы с облаком.", "Personal data is synced with the cloud.");
+        add("Серверная база данных ещё не подготовлена. Данные сохранены на устройстве.", "The server database isn't ready yet. Your data is saved on this device.");
+        add("Нет связи с облаком. Изменения сохранены на устройстве и будут отправлены позже.", "Couldn't reach the cloud. Changes are saved on this device and will be sent later.");
+        add("Данные хранятся на устройстве до входа в аккаунт.", "Data stays on this device until you sign in.");
+        add("Войдите или создайте аккаунт, чтобы синхронизировать данные и пользоваться примеркой.", "Sign in or create an account to sync your data and use try-on.");
         add("Сохранённых образов пока нет", "No favorite outfits yet");
         add("Сохранённых вещей пока нет", "No favorite items yet");
         add("Сохранить образ", "Save outfit");

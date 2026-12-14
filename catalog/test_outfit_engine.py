@@ -171,6 +171,62 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         self.assertGreaterEqual(accessory_count, 1)
         self.assertLessEqual(accessory_count, 3)
 
+    def test_catalog_marks_obvious_warm_and_cold_weather_items_correctly(self):
+        manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        shorts = [item for item in manifest["items"]
+                  if catalog_builder.SHORTS_RE.search(item.get("source_title", ""))]
+        self.assertEqual(len(shorts), 11)
+        for item in shorts:
+            with self.subTest(pid=item["pid"]):
+                self.assertEqual(item["season"], "summer")
+                self.assertEqual(item["row"][6], "summer")
+
+        cold_items = {
+            "3e2558679fc7": "winter",  # furry sneakers
+            "37d5d7c74723": "winter",  # padded boots
+            "4717df4f55c7": "winter",  # furry trapper hat
+            "a35aa1fb0a5c": "winter",  # Gore-Tex trooper / FW22
+            "b88cedacf739": "winter",  # verified 100% wool Vivienne Westwood scarf
+            "a705f4e00952": "winter",  # verified 95% wool Acne Studios scarf
+        }
+        by_pid = {item["pid"]: item for item in manifest["items"]}
+        for pid, season in cold_items.items():
+            with self.subTest(pid=pid):
+                self.assertEqual(by_pid[pid]["season"], season)
+                self.assertEqual(by_pid[pid]["row"][6], season)
+
+        self.assertEqual(catalog_builder.infer_season("B", "Denim Jorts"),
+                         ("summer", "shorts/jorts are warm-weather bottoms"))
+        self.assertEqual(catalog_builder.infer_season("H", "Furry Trapper Hat"),
+                         ("winter", "winter/material keywords"))
+        self.assertEqual(catalog_builder.infer_season("S", "Black Sandals"),
+                         ("summer", "summer footwear type"))
+        self.assertEqual(catalog_builder.infer_season("Q", "Black Bikini"),
+                         ("summer", "swimwear type"))
+        self.assertEqual(catalog_builder.infer_season("F", "Orb Embroidered Scarf", "b88cedacf739"),
+                         ("winter", "manual product-material verification: 100% wool scarf"))
+        self.assertEqual(catalog_builder.infer_season("F", "Veda Logo Check Scarf", "a705f4e00952"),
+                         ("winter", "manual product-material verification: 95% wool, 5% nylon"))
+
+    def test_summer_only_bottoms_are_excluded_from_winter_and_round_year_outfits(self):
+        self.assertFalse(outfit_engine.season_ok("summer", "all"))
+        self.assertFalse(outfit_engine.season_ok("summer", "winter"))
+        self.assertTrue(outfit_engine.season_ok("winter", "all"),
+                        "cold-layer compatibility for round-year looks should remain intact")
+        probe = [
+            ("Верх", "Probe top", "Top brand", 1000, ("casual",), "u", "all", "Probe top"),
+            ("Низ", "Probe shorts", "Bottom brand", 1000, ("casual",), "u", "summer", "Probe shorts"),
+            ("Низ", "Probe trousers", "Bottom brand", 1000, ("casual",), "u", "all", "Probe trousers"),
+            ("Обувь", "Probe shoes", "Shoe brand", 1000, ("casual",), "u", "all", "Probe shoes"),
+            ("Аксессуары", "Probe bag", "Bag brand", 100, ("casual",), "u", "all", "Probe bag"),
+        ]
+        with patch.object(catalog_data, "_ALL", probe):
+            for season in ("winter", "all"):
+                result = outfit_engine.build_outfit("casual", "any", season)
+                self.assertNotIn("Probe shorts", [item["name"] for item in result["items"]])
+            summer = outfit_engine.build_outfit("casual", "any", "summer")
+            self.assertIn("Probe shorts", [item["name"] for item in summer["items"]])
+
     def test_all_season_cold_garment_adds_headwear_but_warm_garment_does_not(self):
         def probe_catalog(top_season):
             return [

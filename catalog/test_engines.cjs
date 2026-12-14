@@ -78,6 +78,27 @@ function embeddedScripts(html) {
     .map((match) => match[2]);
 }
 
+function assertSummerOnlySelectionPolicy(label, build) {
+  const probe = [
+    ["T", "Probe top", "Top", 1000, "ca", "u", "all", "Probe top", "probe-top", "black", ""],
+    ["B", "Probe year-round trousers", "Bottom", 1000, "ca", "u", "all", "Probe trousers", "probe-trousers", "black", ""],
+    ["B", "Probe summer shorts", "Bottom", 1000, "ca", "u", "summer", "Probe shorts", "probe-shorts", "black", ""],
+    ["S", "Probe shoes", "Shoes", 1000, "ca", "u", "all", "Probe shoes", "probe-shoes", "black", ""],
+    ["G", "Probe bag", "Bag", 100, "ca", "u", "all", "Probe bag", "probe-bag", "black", ""],
+  ];
+  const allSeason = build("all", probe);
+  const winter = build("winter", probe);
+  const summer = build("summer", probe);
+  for (const [season, result] of [["all", allSeason], ["winter", winter]]) {
+    assert(!result.items.some((item) => item.name === "Probe summer shorts"),
+      `${label}: summer-only shorts must be excluded from ${season} outfits`);
+    assert(result.items.some((item) => item.name === "Probe year-round trousers"),
+      `${label}: year-round trousers should remain eligible for ${season} outfits`);
+  }
+  assert(summer.items.some((item) => item.name === "Probe summer shorts"),
+    `${label}: summer shorts should remain eligible for summer outfits`);
+}
+
 function testWebBuild(file, label) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const catalog = readJsonAssignment(html, "const CATALOG=");
@@ -109,6 +130,11 @@ function testWebBuild(file, label) {
   assert(/Другие стили<\/span>\s*<b>\s*4\s*<\/b>/.test(html),
     `${label}: remaining-style gallery count should be 4`);
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
+  const summerShorts = catalog.filter((item) => item[0] === "B"
+    && /\b(?:shorts?|jorts?|bermudas?)\b/i.test(`${item[1]} ${item[7]}`));
+  assert.strictEqual(summerShorts.length, 11, `${label}: expected all 11 shorts/jorts records`);
+  assert(summerShorts.every((item) => item[6] === "summer"),
+    `${label}: shorts/jorts must be marked summer, not all-season`);
   const byPid = new Map(catalog.map((item) => [item[8], item]));
   for (const item of catalog) {
     assert.strictEqual(item[4].length % 2, 0, `${label}: odd-length style tag string for ${item[8]}`);
@@ -374,6 +400,12 @@ function testWebBuild(file, label) {
   vm.runInContext(engine, context, { timeout: 5000 });
   const outfitEngine = context.OutfitEngine;
   assert(outfitEngine && typeof outfitEngine.build === "function", `${label}: engine did not initialize`);
+  assertSummerOnlySelectionPolicy(label, (season, probe) => {
+    const original = context.CATALOG;
+    context.CATALOG = probe;
+    try { return outfitEngine.build("casual", "any", season); }
+    finally { context.CATALOG = original; }
+  });
   assert.deepStrictEqual(JSON.parse(JSON.stringify(outfitEngine.STYLE_TAGS)), EXPECTED_TAGS,
     `${label}: embedded engine style map differs from contract`);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(outfitEngine.NEIGHBOURS)), EXPECTED_NEIGHBOURS,
@@ -500,6 +532,8 @@ function testStandaloneEngine() {
   const source = fs.readFileSync(path.join(ROOT, "catalog/js_engine.js"), "utf8");
   vm.runInContext(source, context, { timeout: 5000 });
   const engine = root.OutfitEngine;
+  assertSummerOnlySelectionPolicy("standalone", (season, probe) =>
+    engine.build("casual", "any", season, 0, probe));
   assert.deepStrictEqual(JSON.parse(JSON.stringify(engine.STYLE_TAGS)), EXPECTED_TAGS,
     "standalone: style map differs from contract");
   const standaloneNeighbours = Object.fromEntries(STYLES.map((id) => [

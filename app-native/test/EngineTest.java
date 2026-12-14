@@ -134,6 +134,16 @@ public class EngineTest {
             System.out.println("RESULT: FAIL (category mapping)");
             System.exit(1);
         }
+        boolean seasonRulesOk = OutfitEngine.isSeasonEligible("all", "winter")
+                && OutfitEngine.isSeasonEligible("winter", "all")
+                && OutfitEngine.isSeasonEligible("summer", "summer")
+                && !OutfitEngine.isSeasonEligible("summer", "winter")
+                && !OutfitEngine.isSeasonEligible("summer", "all");
+        if (!seasonRulesOk) {
+            System.out.println("RESULT: FAIL (summer-only items must not enter winter or round-year outfits)");
+            System.exit(1);
+        }
+        System.out.println("season policy: summer-only items excluded from winter/round-year outfits");
         String[][] contractStyles = {
                 {"archive", "ar"}, {"indie", "in"}, {"casual", "ca"},
                 {"oldmoney", "om"}, {"vintage", "vi"}, {"y2k", "y2"}, {"streetwear", "st"},

@@ -38,6 +38,8 @@
   }
 
   function seasonOk(itemSeason, requestedSeason) {
+    // Round-year outfits may use cold layers, but must not include summer-only pieces.
+    if (requestedSeason === "all" && itemSeason === "summer") return false;
     if (itemSeason === "all" || requestedSeason === "all") return true;
     if (itemSeason === requestedSeason) return true;
     if (itemSeason === "demi") return requestedSeason === "winter";

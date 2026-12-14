@@ -123,6 +123,8 @@ public final class OutfitEngine {
     }
 
     private static boolean seasonOk(String s, String want) {
+        // Round-year outfits may use cold layers, but must not include summer-only pieces.
+        if ("all".equals(want) && "summer".equals(s)) return false;
         if ("all".equals(s) || "all".equals(want)) return true;
         if (s.equals(want)) return true;
         if ("demi".equals(s)) return "winter".equals(want);

@@ -37,6 +37,9 @@ def search_url(query, store="avito"):
 
 
 def season_ok(item_season, want):
+    # A round-year outfit may use versatile or cold-layer pieces, but not summer-only garments.
+    if want == "all" and item_season == "summer":
+        return False
     if item_season == "all" or want == "all":
         return True
     if item_season == want:

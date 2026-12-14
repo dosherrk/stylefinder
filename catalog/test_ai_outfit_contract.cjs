@@ -52,6 +52,25 @@ const filtered = OutfitContract.filterEligibleCandidates([estimateOnly], {
 });
 assert.strictEqual(filtered.length, 0, "estimates cannot admit a product into another style");
 
+const summerShorts = {
+  id: "summer-shorts", cat: "B", name: "Denim Jorts", brand: "test",
+  price: 1000, tags: "ar", gender: "u", season: "summer",
+};
+assert.strictEqual(OutfitContract.seasonOk("summer", "summer"), true);
+assert.strictEqual(OutfitContract.seasonOk("summer", "winter"), false);
+assert.strictEqual(OutfitContract.seasonOk("summer", "all"), false,
+  "summer-only pieces must not enter round-year outfit candidates");
+assert.strictEqual(OutfitContract.seasonOk("winter", "all"), true,
+  "existing cold-layer compatibility for round-year outfits is preserved");
+for (const season of ["winter", "all"]) {
+  assert.strictEqual(OutfitContract.filterEligibleCandidates([summerShorts], {
+    styleId: "archive", gender: "any", season,
+  }).length, 0, `summer shorts must be filtered from ${season} AI candidates`);
+}
+assert.strictEqual(OutfitContract.filterEligibleCandidates([summerShorts], {
+  styleId: "archive", gender: "any", season: "summer",
+}).length, 1, "summer shorts remain eligible for summer outfits");
+
 const candidates = [
   { id: "top", cat: "T", name: "Top", brand: "A", price: 1000, tags: "ar", gender: "u", season: "all" },
   { id: "bottom", cat: "B", name: "Bottom", brand: "B", price: 1000, tags: "ar", gender: "u", season: "all" },

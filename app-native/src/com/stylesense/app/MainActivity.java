@@ -109,6 +109,11 @@ public class MainActivity extends Activity implements Store.Ready {
     static final int TAB_CATALOG = 2;
     static final int TAB_TRYON = 3;
     static final int TAB_PROFILE = 4;
+    static final int TAB_COUNT = TAB_PROFILE + 1;
+
+    static boolean isValidTab(int index) {
+        return index >= TAB_PHOTO && index < TAB_COUNT;
+    }
 
     private FrameLayout content;
     private LinearLayout tabBar;
@@ -124,6 +129,7 @@ public class MainActivity extends Activity implements Store.Ready {
     final ExecutorService authWorker = Executors.newSingleThreadExecutor();
 
     SupabaseAuth auth;
+    UserDataSync userDataSync;
     Bitmap selectedPhoto;
     JSONObject analysisResult;
     String selectedPhotoName = "";
@@ -144,9 +150,8 @@ public class MainActivity extends Activity implements Store.Ready {
         super.onCreate(savedInstanceState);
         applyPalette(LocalData.isLightTheme(this));
         auth = new SupabaseAuth(this);
+        userDataSync = new UserDataSync(this, auth);
         analysisResult = PhotoAnalyzer.sanitizeStoredAnalysis(this, LocalData.latestAnalysis(this));
-        if (analysisResult == null) LocalData.clearLatestAnalysis(this);
-        else LocalData.saveLatestAnalysis(this, analysisResult);
         buildInterface(TAB_PHOTO);
 
         if (android.os.Build.VERSION.SDK_INT >= 33) {
@@ -154,6 +159,7 @@ public class MainActivity extends Activity implements Store.Ready {
         }
 
         Store.get().load(this, this);
+        if (userDataSync != null) userDataSync.onAuthStateChanged();
         updateChecker = new UpdateChecker(this);
         if (savedInstanceState == null && LocalData.areAutomaticUpdatesEnabled(this)) {
             ui.postDelayed(() -> {
@@ -243,7 +249,7 @@ public class MainActivity extends Activity implements Store.Ready {
         catalogTab.bind(currentItems);
         photoTab.bind();
         profileTab.refresh();
-        selectTab(selectedTab < TAB_PHOTO || selectedTab > TAB_TRYON ? TAB_PHOTO : selectedTab);
+        selectTab(isValidTab(selectedTab) ? selectedTab : TAB_PHOTO);
     }
 
     // ---- нижняя навигация ------------------------------------------------
@@ -287,7 +293,7 @@ public class MainActivity extends Activity implements Store.Ready {
     }
 
     void selectTab(int index) {
-        if (index < TAB_PHOTO || index > TAB_TRYON) return;
+        if (!isValidTab(index)) return;
         boolean alreadyVisible = index == tab && activeContent != null;
         tab = index;
         updateTabButtons();
@@ -575,8 +581,29 @@ public class MainActivity extends Activity implements Store.Ready {
     }
 
     void onAuthStateChanged() {
+        if (userDataSync != null) userDataSync.onAuthStateChanged();
+        analysisResult = PhotoAnalyzer.sanitizeStoredAnalysis(this, LocalData.latestAnalysis(this));
+        if (styleTab != null) styleTab.reloadPreferencesFromData();
+        if (catalogTab != null) catalogTab.refreshFavoriteStates();
         if (profileTab != null) profileTab.refresh();
-        if (tryOnTab != null) tryOnTab.refresh();
+        refreshPhotoViews();
+    }
+
+    void scheduleUserDataSync() {
+        if (userDataSync != null) userDataSync.requestSync();
+    }
+
+    void onUserDataSyncStateChanged() {
+        if (profileTab != null) profileTab.refresh();
+    }
+
+    void onUserDataSyncApplied() {
+        analysisResult = PhotoAnalyzer.sanitizeStoredAnalysis(this, LocalData.latestAnalysis(this));
+        if (styleTab != null) styleTab.reloadPreferencesFromData();
+        if (profileTab != null) profileTab.refresh();
+        if (catalogTab != null) catalogTab.refreshFavoriteStates();
+        if (styleTab != null) styleTab.refreshFavoriteButton();
+        refreshPhotoViews();
     }
 
     void applyDetectedStyle(String styleName, String resultGender) {
@@ -636,7 +663,7 @@ public class MainActivity extends Activity implements Store.Ready {
     }
 
     void refreshAppearance(boolean reopenSettings) {
-        int selected = tab < TAB_PHOTO || tab > TAB_TRYON ? TAB_PHOTO : tab;
+        int selected = isValidTab(tab) ? tab : TAB_PHOTO;
         StyleTab.State styleState = styleTab == null ? null : styleTab.saveState();
         CatalogTab.State catalogState = catalogTab == null ? null : catalogTab.saveState();
         for (View overlay : new ArrayList<>(modalOverlays)) {
@@ -683,6 +710,7 @@ public class MainActivity extends Activity implements Store.Ready {
     protected void onResume() {
         super.onResume();
         if (updateChecker != null) updateChecker.resumeInstallIfAllowed();
+        if (userDataSync != null) userDataSync.onAppResumed();
     }
 
     private boolean handleBack() {
@@ -784,6 +812,7 @@ public class MainActivity extends Activity implements Store.Ready {
             backCallback = null;
         }
         if (updateChecker != null) updateChecker.shutdown();
+        if (userDataSync != null) userDataSync.shutdown();
         photoWorker.shutdownNow();
         authWorker.shutdownNow();
         if (tryOnTab != null) tryOnTab.shutdown();

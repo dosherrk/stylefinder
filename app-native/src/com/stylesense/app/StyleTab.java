@@ -49,6 +49,7 @@ final class StyleTab {
 
     StyleTab(MainActivity a) {
         this.a = a;
+        readSavedPreferences();
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
         scroll.setBackgroundColor(android.graphics.Color.TRANSPARENT);
@@ -73,6 +74,26 @@ final class StyleTab {
     }
 
     State saveState() { return new State(styleId, season, gender); }
+
+    private void readSavedPreferences() {
+        JSONObject saved = LocalData.stylePreferences(a);
+        String savedStyle = saved.optString("styleId", "casual");
+        String savedSeason = saved.optString("season", "all");
+        String savedGender = saved.optString("gender", "any");
+        if (OutfitEngine.STYLE_TAGS.containsKey(savedStyle)) styleId = savedStyle;
+        if ("all".equals(savedSeason) || "summer".equals(savedSeason)
+                || "winter".equals(savedSeason) || "demi".equals(savedSeason)) season = savedSeason;
+        if ("any".equals(savedGender) || "f".equals(savedGender) || "m".equals(savedGender)) gender = savedGender;
+    }
+
+    void reloadPreferencesFromData() {
+        String beforeStyle = styleId, beforeSeason = season, beforeGender = gender;
+        readSavedPreferences();
+        if (beforeStyle.equals(styleId) && beforeSeason.equals(season) && beforeGender.equals(gender)) return;
+        variation = 0;
+        invalidateCurrentOutfit();
+        if (root.getChildCount() > 0) build();
+    }
 
     void restoreState(State state) {
         if (state == null) return;
@@ -134,7 +155,9 @@ final class StyleTab {
             TextView c = chip(s[1], s[0].equals(season));
             c.setOnClickListener(v -> {
                 if (season.equals(s[0])) return;
-                season = s[0]; variation = 0; invalidateCurrentOutfit(); build(); buildOutfit(false);
+                season = s[0]; variation = 0;
+                LocalData.saveStylePreferences(a, styleId, season, gender);
+                invalidateCurrentOutfit(); build(); buildOutfit(false);
             });
             seasons.addView(c, chipMargin());
         }
@@ -149,7 +172,9 @@ final class StyleTab {
             TextView c = chip(g[1], g[0].equals(gender));
             c.setOnClickListener(v -> {
                 if (gender.equals(g[0])) return;
-                gender = g[0]; variation = 0; invalidateCurrentOutfit(); build(); buildOutfit(false);
+                gender = g[0]; variation = 0;
+                LocalData.saveStylePreferences(a, styleId, season, gender);
+                invalidateCurrentOutfit(); build(); buildOutfit(false);
             });
             genders.addView(c, chipMargin());
         }
@@ -198,6 +223,7 @@ final class StyleTab {
                 if (styleId.equals(id)) return;
                 styleId = id;
                 variation = 0;
+                LocalData.saveStylePreferences(a, styleId, season, gender);
                 invalidateCurrentOutfit();
                 renderStyleChips();
                 buildOutfit(false);
@@ -210,6 +236,7 @@ final class StyleTab {
         String match = matchStyle(name);
         if (match != null) styleId = match;
         if ("m".equals(resultGender) || "f".equals(resultGender)) gender = resultGender;
+        LocalData.saveStylePreferences(a, styleId, season, gender);
         variation = 0;
         invalidateCurrentOutfit();
         if (root.getChildCount() == 0) build();

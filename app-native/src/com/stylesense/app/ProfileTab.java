@@ -47,6 +47,7 @@ final class ProfileTab {
         root.removeAllViews();
         addHeader();
         addAccountCard();
+        addDataSyncStatus();
         addLatestAnalysisCard();
         addFavoritesCards();
 
@@ -102,7 +103,7 @@ final class ProfileTab {
 
         boolean signedIn = a.auth != null && a.auth.isSignedIn();
         TextView detail = a.label(signedIn ? a.auth.email()
-                : a.t("Войдите или создайте аккаунт, чтобы пользоваться примеркой."),
+                : a.t("Войдите или создайте аккаунт, чтобы синхронизировать данные и пользоваться примеркой."),
                 11.5f, MainActivity.MUTED);
         detail.setLineSpacing(a.dp(2), 1f);
         LinearLayout.LayoutParams detailLp = matchWrap();
@@ -114,6 +115,25 @@ final class ProfileTab {
         actionLp.topMargin = a.dp(12);
         card.addView(action, actionLp);
         action.setOnClickListener(v -> AccountSheet.show(a));
+    }
+
+    private void addDataSyncStatus() {
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(a.dp(14), a.dp(12), a.dp(14), a.dp(12));
+        card.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(16)));
+        LinearLayout.LayoutParams cardLp = matchWrap();
+        cardLp.topMargin = a.dp(9);
+        root.addView(card, cardLp);
+
+        TextView status = a.label(a.userDataSync == null
+                        ? a.t("Данные хранятся на устройстве до входа в аккаунт.")
+                        : a.userDataSync.statusMessage(),
+                11.5f, MainActivity.MUTED);
+        status.setLineSpacing(a.dp(2), 1f);
+        card.addView(status, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
     }
 
     private void addLatestAnalysisCard() {

@@ -92,6 +92,11 @@ MANUAL_CATEGORY_OVERRIDES = {
     "4c3e2d7919fc": "T", "7b56e34bed30": "T",
     "9b9b7908d340": "T", "03082153d032": "T",
 }
+# Product-material verification on 2026-12-10: both scarf listings specify wool.
+MANUAL_SEASON_OVERRIDES = {
+    "b88cedacf739": ("winter", "manual product-material verification: 100% wool scarf"),
+    "a705f4e00952": ("winter", "manual product-material verification: 95% wool, 5% nylon"),
+}
 FOLDER_CAT = {
     "штанцы": "B",
     "новые штанцы": "B",
@@ -205,9 +210,15 @@ MARKER_PATTERNS = [
     ("attribution unverified", re.compile(r"\battribution\s+unverified\b", re.I)),
 ]
 
-WINTER_RE = re.compile(r"\b(puffer|down|parka|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
+WINTER_RE = re.compile(r"\b(puffer|down|parka|furry|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
 SUMMER_RE = re.compile(r"\b(t-?shirt|tee|baby tee|tank top|short sleeve|sleeveless|linen|summer|футболк|майк|лен)\b", re.I)
 DEMI_RE = re.compile(r"\b(puffer|down(?:\s+jacket)?|parka|anorak|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
+SHORTS_RE = re.compile(r"\b(shorts?|jorts?|bermudas?)\b|шорт|бермуд", re.I)
+COLD_HEADWEAR_RE = re.compile(r"\b(trapper|trooper|ushanka)\b|ушанк", re.I)
+COLD_SEASON_HEADWEAR_RE = re.compile(r"\b(?:fw|aw)\s?\d{2,4}\b|\bfall[- ]winter\b", re.I)
+PADDED_BOOT_RE = re.compile(r"\b(?:padded|insulated)\s+(?:snow\s+)?boots?\b", re.I)
+SUMMER_FOOTWEAR_RE = re.compile(r"\b(sandals?|slides?|flip.?flops?|espadrilles?)\b", re.I)
+SWIMWEAR_RE = re.compile(r"\b(swimwear|swimsuit|bikini|swimming trunks?)\b|купальник|плават", re.I)
 MEN_RE = re.compile(r"\b(men'?s|men|menswear|for men|male|homme|мужск)\b", re.I)
 WOMEN_RE = re.compile(r"\b(women'?s|women|womenswear|for women|women only|only women|ladies|female|femme|женск|girls? tee)\b", re.I)
 
@@ -500,9 +511,23 @@ def infer_gender(title: str) -> tuple[str, str]:
     return "u", "unisex default; archive has no gender field"
 
 
-def infer_season(code: str, title: str) -> tuple[str, str]:
+def infer_season(code: str, title: str, pid: str = "") -> tuple[str, str]:
+    if pid in MANUAL_SEASON_OVERRIDES:
+        return MANUAL_SEASON_OVERRIDES[pid]
     if WINTER_RE.search(title):
         return "winter", "winter/material keywords"
+    if code == "H" and COLD_HEADWEAR_RE.search(title):
+        return "winter", "cold-weather headwear type"
+    if code == "H" and COLD_SEASON_HEADWEAR_RE.search(title):
+        return "winter", "fall/winter headwear collection marker"
+    if code == "S" and PADDED_BOOT_RE.search(title):
+        return "winter", "padded/insulated boot type"
+    if code == "B" and SHORTS_RE.search(title):
+        return "summer", "shorts/jorts are warm-weather bottoms"
+    if code == "S" and SUMMER_FOOTWEAR_RE.search(title):
+        return "summer", "summer footwear type"
+    if code == "Q" and SWIMWEAR_RE.search(title):
+        return "summer", "swimwear type"
     if SUMMER_RE.search(title):
         return "summer", "lightweight/short-sleeve keywords"
     if code == "O" and DEMI_RE.search(title):
@@ -658,7 +683,7 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
     if brand and fold(brand) not in fold(query):
         query = f"{brand} {query}".strip()
     gender, gender_basis = infer_gender(raw_title)
-    season, season_basis = infer_season(type_code, raw_title)
+    season, season_basis = infer_season(type_code, raw_title, pid)
     color, accent = filename_colors(title)
     color_basis = "filename color words" if color else ""
     color_confidence = 0.75 if color else 0.0
