@@ -511,6 +511,12 @@ final class StyleTab {
             outfitBox.addView(row);
             a.animateIn(row, Math.min(280, i * 34L));
         }
+        TextView tryOn = button("Примерить этот образ →", true,
+                () -> a.selectTab(MainActivity.TAB_TRYON));
+        LinearLayout.LayoutParams tryOnLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tryOnLp.topMargin = a.dp(14);
+        outfitBox.addView(tryOn, tryOnLp);
         outfitBox.setAlpha(0f);
         outfitBox.animate().cancel();
         outfitBox.animate().alpha(1f).setDuration(220).start();

@@ -324,18 +324,12 @@ final class TryOnTab {
         consent.setLineSpacing(a.dp(2), 1f);
         consent.setButtonTintList(android.content.res.ColorStateList.valueOf(MainActivity.ACCENT));
         consent.setChecked(consented);
-        consent.setEnabled(TryOnConfig.FEATURE_ENABLED);
+        consent.setEnabled(true);
         consent.setOnCheckedChangeListener((button, checked) -> {
             consented = checked;
             refresh();
         });
         card.addView(consent);
-        TextView limit = a.label("Ограничение сервера: одна попытка на аккаунт за московский календарный день.",
-                10.5f, MainActivity.MUTED2);
-        limit.setLineSpacing(a.dp(2), 1f);
-        LinearLayout.LayoutParams limitLp = matchWrap();
-        limitLp.topMargin = a.dp(5);
-        card.addView(limit, limitLp);
         addPanel(card, 10);
     }
 

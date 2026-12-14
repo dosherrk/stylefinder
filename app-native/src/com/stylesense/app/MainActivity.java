@@ -107,8 +107,8 @@ public class MainActivity extends Activity implements Store.Ready {
     static final int TAB_PHOTO = 0;
     static final int TAB_STYLE = 1;
     static final int TAB_CATALOG = 2;
-    static final int TAB_PROFILE = 3;
-    static final int TAB_TRYON = 4;
+    static final int TAB_TRYON = 3;
+    static final int TAB_PROFILE = 4;
 
     private FrameLayout content;
     private LinearLayout tabBar;
@@ -235,8 +235,8 @@ public class MainActivity extends Activity implements Store.Ready {
         addTab(t("Фото"), NavIconView.PHOTO, TAB_PHOTO);
         addTab(t("Образ"), NavIconView.LOOK, TAB_STYLE);
         addTab(t("Каталог"), NavIconView.GRID, TAB_CATALOG);
-        addTab(t("Профиль"), NavIconView.PROFILE, TAB_PROFILE);
         addTab(t("Примерка"), NavIconView.TRYON, TAB_TRYON);
+        addTab(t("Профиль"), NavIconView.PROFILE, TAB_PROFILE);
 
         List<OutfitEngine.Item> currentItems = new ArrayList<>(Store.get().items);
         styleTab.bind(currentItems);

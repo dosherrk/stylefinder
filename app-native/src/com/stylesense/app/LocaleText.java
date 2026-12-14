@@ -257,7 +257,6 @@ final class LocaleText {
         add("Японская школа", "Japanese school");
         add("Сезон меняет атмосферу и освещение; выбранные вещи остаются прежними.", "The season changes the scene atmosphere and lighting; selected pieces stay the same.");
         add("Подтверждаю право использовать фото и понимаю, что исходное фото и выбранные изображения вещей будут переданы Supabase и GenAPI для генерации. Условия хранения GenAPI определяются политикой провайдера.", "I confirm I have the right to use this photo and understand the source photo and selected item images will be sent to Supabase and GenAPI for generation. GenAPI data retention is governed by the provider's policy.");
-        add("Ограничение сервера: одна попытка на аккаунт за московский календарный день.", "Server limit: one attempt per account per Moscow calendar day.");
         add("Примерка пока не активирована", "Try-on is not active yet");
         add("Серверная функция ещё не развёрнута. В этой версии фото не отправляется и платная генерация не запускается.", "The server function is not deployed yet. This version does not send photos or start paid generation.");
         add("Создать примерку", "Generate try-on");
@@ -304,6 +303,7 @@ final class LocaleText {
         add("Сессия аккаунта хранится на устройстве в зашифрованном виде.", "The account session is encrypted on this device.");
         add("Войдите или создайте аккаунт, чтобы пользоваться примеркой.", "Sign in or create an account to use try-on.");
         add("Войти или зарегистрироваться", "Sign in or create an account");
+        add("Примерить этот образ →", "Try on this outfit →");
         add("Управлять аккаунтом", "Manage account");
         add("Выйти", "Sign out");
         add("Введите корректный email.", "Enter a valid email.");
