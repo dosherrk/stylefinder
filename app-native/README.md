@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 29 / versionName 2.7.0 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 30 / versionName 2.7.1 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -26,4 +26,4 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.7.0 release includes the Profile tab fix, account data synchronization, and seasonal filtering updates. The signed APK updates 2.6.9 in place using the same signing certificate. It also carries forward AI outfit selection with source-archive-only catalog membership; paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.7.0.md` for release details.
+The 2.7.1 release removes redundant model/timing and outfit-selection explanations from the Android UI while preserving functional status, consent, and provider-security notices. It carries forward the 2.7.0 account data synchronization, seasonal filtering, and source-archive-only AI outfit selection; paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.7.1.md` for release details.

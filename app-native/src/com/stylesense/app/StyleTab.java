@@ -33,8 +33,6 @@ final class StyleTab {
     private int variation = 0;
     private int selectionGeneration = 0;
     private boolean currentOutfitFromAi;
-    private String currentOutfitModel = "";
-    private String currentOutfitRationale = "";
     private Bitmap observedPhoto;
     private JSONObject observedAnalysis;
     private boolean photoContextInitialized;
@@ -203,8 +201,7 @@ final class StyleTab {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         olp.topMargin = a.dp(22);
         root.addView(outfitBox, olp);
-        renderOutfitState(a.t("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога."),
-                false, false, false, false);
+        renderOutfitState("", false, false, false, false);
 
         if (animate) {
             root.setAlpha(0.9f);
@@ -341,8 +338,6 @@ final class StyleTab {
         if (currentOutfitFromAi) {
             currentOutfit = null;
             currentOutfitFromAi = false;
-            currentOutfitModel = "";
-            currentOutfitRationale = "";
             a.onOutfitChanged();
         }
         if (outfitBox != null) {
@@ -567,11 +562,8 @@ final class StyleTab {
                 for (OutfitEngine.Item item : selectionResult.items) next.roles.add(roleFor(item));
                 currentOutfit = next;
                 currentOutfitFromAi = true;
-                currentOutfitModel = selectionResult.model;
-                currentOutfitRationale = selectionResult.rationale;
                 a.onOutfitChanged();
-                renderOutfitState("AI выбрал комплект только из разрешённых карточек исходного архива.",
-                        false, false, false, reroll);
+                renderOutfitState("", false, false, false, reroll);
             });
         });
     }
@@ -594,12 +586,10 @@ final class StyleTab {
         }
         currentOutfit = next;
         currentOutfitFromAi = false;
-        currentOutfitModel = "";
-        currentOutfitRationale = "";
         a.onOutfitChanged();
         String message = next.items.isEmpty()
                 ? "Локальный алгоритм не нашёл полный комплект в исходном архиве."
-                : "Локальный алгоритм запущен по твоему выбору; AI-подбор не использовался.";
+                : "";
         renderOutfitState(message, false, false, false, false);
     }
 
@@ -607,8 +597,6 @@ final class StyleTab {
         selectionGeneration++;
         currentOutfit = null;
         currentOutfitFromAi = false;
-        currentOutfitModel = "";
-        currentOutfitRationale = "";
         a.onOutfitChanged();
     }
 
@@ -712,33 +700,8 @@ final class StyleTab {
         if (currentOutfit == null || currentOutfit.items.isEmpty()) {
             outfitFavoriteButton.setEnabled(false);
             outfitFavoriteButton.setAlpha(0.45f);
-            if (status == null || status.trim().isEmpty()) {
-                TextView empty = a.label(a.t("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога."),
-                        12.5f, MainActivity.MUTED);
-                LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                elp.topMargin = a.dp(10);
-                outfitBox.addView(empty, elp);
-            }
             return;
         }
-
-        String source = currentOutfitFromAi
-                ? "AI использовал только карточки исходного архива выбранного стиля. Фото и анализ отправлены тому же провайдеру вместе со списком допустимых карточек."
-                : "Результат выбран локальным алгоритмом по твоему явному запросу; AI не использовался.";
-        StringBuilder disclosure = new StringBuilder(a.t(source));
-        if (currentOutfitFromAi && !currentOutfitModel.isEmpty()) {
-            disclosure.append(" · ").append(a.t("Модель: ")).append(currentOutfitModel);
-        }
-        if (currentOutfitFromAi && !currentOutfitRationale.isEmpty()) {
-            disclosure.append("\n").append(currentOutfitRationale);
-        }
-        TextView sourceLabel = a.label(disclosure.toString(), 10.5f, MainActivity.MUTED2);
-        sourceLabel.setMaxLines(6);
-        LinearLayout.LayoutParams sourceLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sourceLp.topMargin = a.dp(10);
-        outfitBox.addView(sourceLabel, sourceLp);
 
         for (int i = 0; i < currentOutfit.items.size(); i++) {
             OutfitEngine.Item item = currentOutfit.items.get(i);

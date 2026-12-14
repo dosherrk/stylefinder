@@ -382,12 +382,6 @@ final class PhotoTab {
         JSONArray outfit = result.optJSONArray("outfit");
         if (outfit != null && outfit.length() > 0) addListSection(card, "Идеи для образа", outfit);
 
-        String model = result.optString("model", "");
-        long elapsed = result.optLong("elapsedMs", 0);
-        String meta = (model.isEmpty() ? "AI-анализ" : model)
-                + (elapsed > 0 ? " · " + String.format(java.util.Locale.US, "%.1f", elapsed / 1000f) + " с" : "");
-        addText(card, meta, 10, MainActivity.MUTED2, a.dp(14));
-
         TextView build = button("Подобрать вещи этого стиля  →", true,
                 () -> a.applyDetectedStyle(style, result.optString("gender", a.photoGender)));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(

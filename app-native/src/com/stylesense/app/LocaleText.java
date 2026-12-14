@@ -79,8 +79,6 @@ final class LocaleText {
         add("Твой образ", "Your outfit");
         add("Пересобрать", "Regenerate");
         add("↻  Пересобрать", "↻  Regenerate");
-        add("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога.",
-                "Tap Build outfit to let AI choose from eligible catalogue items.");
         add("Для AI-подбора сначала загрузи фото и выполни анализ стиля.",
                 "Upload a photo and analyze your style before using AI outfit selection.");
         add("Для AI-подбора сначала выполни анализ стиля.",
@@ -112,17 +110,8 @@ final class LocaleText {
                 "There are not enough eligible items in the selected style's source archive.");
         add("Локальный алгоритм не нашёл полный комплект в исходном архиве.",
                 "The local algorithm could not find a complete outfit in the source archive.");
-        add("Локальный алгоритм запущен по твоему выбору; AI-подбор не использовался.",
-                "The local algorithm ran at your request; AI selection was not used.");
-        add("AI выбрал комплект только из разрешённых карточек исходного архива.",
-                "AI selected an outfit only from eligible source-archive cards.");
-        add("AI использовал только карточки исходного архива выбранного стиля. Фото и анализ отправлены тому же провайдеру вместе со списком допустимых карточек.",
-                "AI used only cards from the selected style's source archive. The photo and analysis were sent to the same provider with the eligible-card list.");
-        add("Результат выбран локальным алгоритмом по твоему явному запросу; AI не использовался.",
-                "This outfit was selected by the local algorithm at your explicit request; AI was not used.");
         add("Использовать локальный алгоритм", "Use local algorithm");
         add("Повторить AI-подбор", "Retry AI selection");
-        add("Модель: ", "Model: ");
         add("Не удалось собрать образ под эти параметры. Попробуй другой стиль, сезон или пол.",
                 "Couldn't build an outfit with these settings. Try a different style, season, or gender.");
         add("НАЙТИ ПО НАЗВАНИЮ", "SEARCH BY NAME");
