@@ -193,9 +193,21 @@ function testWebBuild(file, label) {
     `${label}: monochrome marks should not be forced through the white-only filter`);
   const logoMap = JSON.parse(logoMapBlock[1]);
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
-  assert(nameFunctionBlock, `${label}: outfit-card brand-name renderer is missing`);
+  const groupsFunctionBlock = html.match(/function brandConstellationGroups\(rows\)\{[\s\S]*?\n  \}/);
+  const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
+  const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side\)\{[\s\S]*?\n  \}/);
+  const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
+  const viewportFunctionBlock = html.match(/function brandFloaterInViewport\(top,bottom,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
+  const pairViewportFunctionBlock = html.match(/function brandFloaterPairInViewport\(first,second,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
+  assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock && itemFunctionBlock
+    && listFunctionBlock && viewportFunctionBlock && pairViewportFunctionBlock,
+    `${label}: outfit-card or foreground-brand renderers are missing`);
   const logoContext = {};
-  vm.runInNewContext([`var BRAND_LOGOS = ${logoMapBlock[1]};`, nameFunctionBlock[0]].join("\n"), logoContext);
+  vm.runInNewContext([
+    `var BRAND_LOGOS = ${logoMapBlock[1]};`, nameFunctionBlock[0], groupsFunctionBlock[0],
+    markFunctionBlock[0], itemFunctionBlock[0], listFunctionBlock[0],
+    viewportFunctionBlock[0], pairViewportFunctionBlock[0],
+  ].join("\n"), logoContext);
   const logoAssets = {
     "Maison Margiela": { file: "maison-margiela.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Rick Owens": { file: "rick-owens.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -233,16 +245,74 @@ function testWebBuild(file, label) {
     const safeBrand = brand.replace(/&/g, "&amp;");
     assert.strictEqual(logoContext.brandNameHtml(brand), `<span class="f-brand-name">${safeBrand}</span>`,
       `${label}: outfit-card brand label should be text only`);
+    const floatingMark = logoContext.brandFloaterMarkHtml(brand);
+    assert(floatingMark.startsWith(`<img class="f-brand-logo ${asset.className}"`)
+      && floatingMark.includes(`src="${logoMap[brand].src}"`)
+      && floatingMark.includes('alt="" aria-hidden="true"'),
+      `${label}: ${brand} should return as a foreground floating logo`);
   }
   const escapedName = '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>';
   assert.strictEqual(logoContext.brandNameHtml(`<script>"&'`), escapedName,
     `${label}: card brand name is not HTML-escaped`);
+  assert.strictEqual(logoContext.brandFloaterMarkHtml(`<script>"&'`),
+    '<span class="brand-floater-name">&lt;script&gt;&quot;&amp;&#39;</span>',
+    `${label}: fallback floating brand name is not HTML-escaped`);
+
+  const brandCounts = new Map();
+  for (const item of catalog) {
+    const brand = String(item[2] || "").trim();
+    if (brand) brandCounts.set(brand, (brandCounts.get(brand) || 0) + 1);
+  }
+  const excludedFloaters = ["Dior Homme", "Comme des Garçons Homme"];
+  const expectedPopular = Array.from(brandCounts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
+    .filter(([brand]) => !excludedFloaters.includes(brand))
+    .slice(0, 16)
+    .map(([brand]) => brand);
+  assert.deepStrictEqual(expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand)), [],
+    `${label}: every foreground brand mark should use a verified logo asset`);
+  const expectedGroups = {
+    left: expectedPopular.filter((_, index) => index % 2 === 0),
+    right: expectedPopular.filter((_, index) => index % 2 === 1),
+  };
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandConstellationGroups(catalog))), expectedGroups,
+    `${label}: the 16 most common catalog brands should be restored on both sides`);
+  assert.strictEqual(expectedGroups.left.length, 8, `${label}: eight foreground logos should be on the left`);
+  assert.strictEqual(expectedGroups.right.length, 8, `${label}: eight foreground logos should be on the right`);
+  const logoMarkup = logoContext.brandFloaterListHtml(expectedGroups);
+  const floatingBrandItems = Array.from(logoMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" aria-hidden="true">/g));
+  assert.strictEqual(floatingBrandItems.length, 16, `${label}: all 16 floating logos should return`);
+  assert(!/style=|background|border-radius/.test(logoMarkup),
+    `${label}: floating logos should remain unboxed over the photos`);
+  floatingBrandItems.forEach((match, index) => {
+    assert.strictEqual(Number(match[2]), index, `${label}: floating logos should retain popularity order`);
+    assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
+      `${label}: foreground logos should alternate across both photo columns`);
+  });
+  const logoContainer = html.match(/<aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">([\s\S]*?)<\/aside>\s*<script>/);
+  assert(logoContainer && /id="brandFloaterList"/.test(logoContainer[1])
+    && /brandConstellationHeading/.test(logoContainer[1]),
+    `${label}: foreground logo layer is missing`);
+  const brandCssBlock = html.match(/\/\* Standalone brand marks are positioned[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
+  assert(brandCssBlock
+    && /\.brand-constellation\{position:absolute[^}]*z-index:5/.test(brandCssBlock[0])
+    && /\.brand-floater\.is-visible\{visibility:visible;opacity:1/.test(brandCssBlock[0])
+    && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
+    && /@media\(max-width:1359px\)[\s\S]*?\.brand-floater\{position:relative/.test(brandCssBlock[0]),
+    `${label}: crisp logos should sit in the foreground above the photos and stay responsive`);
+  const brandInitBlock = html.match(/\(function initBrandFloaters\(\)\{[\s\S]*?\n  \}\)\(\);/);
+  assert(brandInitBlock
+    && /var scheduled=false,layoutScheduled=false/.test(brandInitBlock[0])
+    && /brandFloaterLayout\(items,wrap,layer\)/.test(brandInitBlock[0])
+    && /brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)/.test(brandInitBlock[0])
+    && /window\.addEventListener\('scroll',handleScroll,\{passive:true\}\)/.test(brandInitBlock[0])
+    && /syncVisibility\(\);\s*\}\)\(\);/.test(brandInitBlock[0])
+    && !/hasScrolled/.test(brandInitBlock[0]),
+    `${label}: foreground logos should be visible on load and respond to scrolling`);
 
   const photoContainer = html.match(/<aside class="outfit-photo-constellation" id="outfitPhotoConstellation" aria-hidden="true">([\s\S]*?)<\/aside>\s*<script>/);
   assert(photoContainer && /id="outfitPhotoList"/.test(photoContainer[1]),
     `${label}: decorative outfit-photo layer is missing or exposed to assistive technology`);
-  assert(!/brand-constellation|brand-floater|brandConstellation|brandFloater/.test(html),
-    `${label}: old floating-brand component remains`);
   const photos = readJsonAssignment(html, "var OUTFIT_FLOATING_PHOTOS =");
   const expectedPhotoFiles = Array.from({ length: 8 }, (_, index) => `look-${String(index + 1).padStart(2, "0")}.jpg`);
   assert.strictEqual(photos.length, 8, `${label}: exactly eight outfit photos should float at the sides`);
@@ -312,21 +382,24 @@ function testWebBuild(file, label) {
     && /\.outfit-photo-constellation\{position:absolute/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\{position:absolute/.test(photoCssBlock[0])
     && /border:0[^}]*background:transparent/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.68\) saturate\(\.56\) contrast\(\.9\) blur\(\.55px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.62\) saturate\(\.48\) contrast\(\.9\) blur\(\.75px\)/.test(photoCssBlock[0])
     && /-webkit-mask-image:radial-gradient\(/.test(photoCssBlock[0])
     && /mask-image:radial-gradient\(/.test(photoCssBlock[0])
     && /\.outfit-photo-floater::after\{[^}]*filter:blur\(12px\)/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.46/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34/.test(photoCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.outfit-photo-constellation\{display:none!important\}/.test(photoCssBlock[0])
-    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.46\}/.test(photoCssBlock[0]),
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34\}/.test(photoCssBlock[0]),
     `${label}: photos must be dimmed, desaturated, softly feathered, and hidden on narrow screens`);
   assert(/function outfitPhotoLayout\(items,wrap,layer\)/.test(html)
-    && /var width=Math\.max\(64,Math\.min\(176,Math\.round\(gutter\*\.56\)\)\)/.test(html)
+    && /var leftWidth=Math\.max\(0,Math\.round\(leftGutter\)\)/.test(html)
+    && /var rightWidth=Math\.max\(0,Math\.round\(rightGutter\)\)/.test(html)
     && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
     && /var row=Math\.floor\(index\/2\)/.test(html)
-    && /item\.style\.left=leftX\+'px'/.test(html)
-    && /item\.style\.right=rightX\+'px'/.test(html),
-    `${label}: photo pairs should be distributed vertically in the page gutters`);
+    && /item\.style\.width=leftWidth\+'px'/.test(html)
+    && /item\.style\.width=rightWidth\+'px'/.test(html)
+    && /item\.style\.left='0px'/.test(html)
+    && /item\.style\.right='0px'/.test(html),
+    `${label}: outfit photos should fill both gutters from screen edge to interface`);
   const photoInitBlock = html.match(/\(function initOutfitPhotoFloaters\(\)\{[\s\S]*?\n  \}\)\(\);/);
   assert(photoInitBlock
     && /var scheduled=false,layoutScheduled=false/.test(photoInitBlock[0])
