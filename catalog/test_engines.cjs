@@ -182,6 +182,11 @@ function testWebBuild(file, label) {
     "Dolce & Gabbana": { file: "dolce-gabbana.svg", mime: "image/svg+xml", className: "f-brand-logo--white" },
     "Jean Paul Gaultier": { file: "jean-paul-gaultier.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Supreme": { file: "supreme.svg", mime: "image/svg+xml", className: "f-brand-logo--color" },
+    "BAPE": { file: "bape.png", mime: "image/png", className: "f-brand-logo--mono" },
+    "Diesel": { file: "diesel.png", mime: "image/png", className: "f-brand-logo--color" },
+    "If Six Was Nine": { file: "if-six-was-nine.png", mime: "image/png", className: "f-brand-logo--white" },
+    "Stüssy": { file: "stussy.png", mime: "image/png", className: "f-brand-logo--mono" },
+    "Vetements": { file: "vetements.png", mime: "image/png", className: "f-brand-logo--white" },
     "adidas": { file: "adidas-2022.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Chrome Hearts": { file: "chrome-hearts.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Dior": { file: "dior-2022.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -192,6 +197,10 @@ function testWebBuild(file, label) {
     "DC Shoes": { file: "dc-shoes.png", mime: "image/png", className: "f-brand-logo--white" },
     "Racer Worldwide": { file: "racer-worldwide.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
   };
+  const supremeSvg = fs.readFileSync(path.join(ROOT, "brand-logos", "supreme.svg"), "utf8");
+  assert(supremeSvg.includes('M575.84 198.67H0V0h575.84v198.67" style="fill:#fff;')
+    && supremeSvg.includes('style="fill:#000;') && !/fill:#ed1c24/i.test(supremeSvg),
+    `${label}: Supreme should use a white box with black lettering on the dark UI`);
   assert.deepStrictEqual(Object.keys(logoMap).sort(), Object.keys(logoAssets).sort(),
     `${label}: unexpected verified logo set`);
   for (const [brand, asset] of Object.entries(logoAssets)) {
@@ -283,8 +292,8 @@ function testWebBuild(file, label) {
     .slice(0, 16)
     .map(([brand]) => brand);
   const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
-  assert.deepStrictEqual(textOnlyBrands, ["BAPE", "Diesel", "If Six Was Nine", "Stüssy", "Vetements"],
-    `${label}: text-only fallbacks should cover the newly popular Streetwear brands and If Six Was Nine`);
+  assert.deepStrictEqual(textOnlyBrands, [],
+    `${label}: every brand in the popular floating-logo set should use a verified logo asset`);
   assert(excludedFloaters.every((brand) => !expectedPopular.includes(brand)),
     `${label}: Dior Homme and Comme des Garçons Homme should not appear as floating labels`);
   for (const brand of textOnlyBrands) {
