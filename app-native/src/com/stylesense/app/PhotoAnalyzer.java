@@ -20,7 +20,9 @@ import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Native photo analysis: keep the existing StyleSense route as the default, or call a selected provider directly. */
 final class PhotoAnalyzer {
@@ -76,7 +78,10 @@ final class PhotoAnalyzer {
     /** Routes to the old built-in analysis unless an external provider was explicitly saved. */
     static JSONObject analyze(Context context, Bitmap photo, String gender, JSONArray tags) throws Exception {
         String provider = ProviderConfig.provider(context);
-        if (!ProviderConfig.isExternal(provider)) return analyzeBuiltIn(photo, gender, tags);
+        if (!ProviderConfig.isExternal(provider)) {
+            JSONObject raw = analyzeBuiltIn(photo, gender, tags);
+            return normalizeBuiltInAnalysis(context, raw);
+        }
 
         final String apiKey;
         try {
@@ -384,51 +389,92 @@ final class PhotoAnalyzer {
         } catch (Exception e) {
             throw new ApiException(200, "AI вернул некорректный JSON. Попробуй ещё раз.", null);
         }
+        String providerLabel = ProviderConfig.GEMINI.equals(provider) ? "Gemini"
+                : ProviderConfig.OPENAI.equals(provider) ? "OpenAI"
+                : ProviderConfig.CLAUDE.equals(provider) ? "Claude" : "OpenAI-compatible";
+        return normalizeResult(context, raw, provider,
+                providerLabel + " · " + model, elapsedMs);
+    }
 
-        String style = scalar(raw.opt("style"));
-        style = canonicalStyle(context, style);
-        if (style.isEmpty()) throw new ApiException(200, "AI не смог определить стиль по этому фото.", null);
+    private static JSONObject normalizeBuiltInAnalysis(Context context, JSONObject raw) throws Exception {
+        String model = scalar(raw.opt("model"));
+        if (model.isEmpty()) model = "StyleSense · Gemini";
+        return normalizeResult(context, raw, ProviderConfig.BUILTIN, model,
+                Math.max(0L, raw.optLong("elapsedMs", 0L)));
+    }
+
+    private static JSONObject normalizeResult(Context context, JSONObject raw, String provider,
+                                              String model, long elapsedMs) throws Exception {
+        List<StyleOption> styles = readStyleOptions(context);
+        String style = canonicalStyle(styles, scalar(raw.opt("style")));
+        if (style.isEmpty()) {
+            throw new ApiException(422,
+                    "Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.", null);
+        }
 
         JSONObject result = new JSONObject();
         result.put("style", style);
         double confidence = number(raw.opt("confidence"), 0.72d);
         if (confidence > 1d) confidence /= 100d;
-        confidence = Math.max(0d, Math.min(1d, confidence));
-        result.put("confidence", confidence);
+        result.put("confidence", Math.max(0d, Math.min(1d, confidence)));
         result.put("summary", scalar(raw.opt("summary")));
-        result.put("alternatives", normalizeAlternatives(context, raw.optJSONArray("alternatives")));
+        result.put("alternatives", normalizeAlternatives(styles,
+                raw.optJSONArray("alternatives"), style));
         result.put("observed", normalizeArray(raw.opt("observed"), "text", "description", "label"));
         result.put("palette", normalizeArray(raw.opt("palette"), "hex", "color", "name"));
         result.put("outfit", normalizeArray(raw.opt("outfit"), "text", "suggestion", "item"));
         String gender = scalar(raw.opt("gender")).toLowerCase(java.util.Locale.ROOT);
         if (!("f".equals(gender) || "m".equals(gender))) gender = "any";
         result.put("gender", gender);
-        String providerLabel = ProviderConfig.GEMINI.equals(provider) ? "Gemini"
-                : ProviderConfig.OPENAI.equals(provider) ? "OpenAI"
-                : ProviderConfig.CLAUDE.equals(provider) ? "Claude" : "OpenAI-compatible";
-        result.put("model", providerLabel + " · " + model);
+        result.put("model", model == null ? "" : model);
         result.put("provider", provider);
-        result.put("elapsedMs", elapsedMs);
+        result.put("elapsedMs", Math.max(0L, elapsedMs));
         return result;
     }
 
-    private static JSONArray normalizeAlternatives(Context context, JSONArray values) throws Exception {
+    /** Sanitize a persisted result from earlier versions, discarding retired primary styles. */
+    static JSONObject sanitizeStoredAnalysis(Context context, JSONObject raw) {
+        if (raw == null) return null;
+        try {
+            String provider = scalar(raw.opt("provider"));
+            if (provider.isEmpty()) provider = ProviderConfig.BUILTIN;
+            String model = scalar(raw.opt("model"));
+            return normalizeResult(context, raw, provider, model, raw.optLong("elapsedMs", 0L));
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    static String canonicalStyleName(Context context, String value) {
+        try {
+            return canonicalStyle(readStyleOptions(context), value);
+        } catch (Exception ignored) {
+            return "";
+        }
+    }
+
+    private static JSONArray normalizeAlternatives(List<StyleOption> styles, JSONArray values,
+                                                   String primaryStyle) throws Exception {
         JSONArray result = new JSONArray();
         if (values == null) return result;
+        Set<String> seen = new HashSet<>();
+        seen.add(StyleCatalog.canonicalId(primaryStyle));
         for (int i = 0; i < values.length(); i++) {
             Object item = values.opt(i);
-            String style;
+            String candidate;
             double match = 0d;
             if (item instanceof JSONObject) {
                 JSONObject object = (JSONObject) item;
-                style = scalar(object.opt("style"));
-                if (style.isEmpty()) style = scalar(object.opt("name"));
+                candidate = scalar(object.opt("style"));
+                if (candidate.isEmpty()) candidate = scalar(object.opt("name"));
                 match = number(object.opt("match"), number(object.opt("confidence"), 0d));
             } else {
-                style = scalar(item);
+                candidate = scalar(item);
             }
-            style = canonicalStyle(context, style);
+            String style = canonicalStyle(styles, candidate);
             if (style.isEmpty()) continue;
+            String id = StyleCatalog.canonicalId(style);
+            if (id.isEmpty() || !seen.add(id)) continue;
             if (match > 1d) match /= 100d;
             JSONObject normalized = new JSONObject();
             normalized.put("style", style);
@@ -463,26 +509,13 @@ final class PhotoAnalyzer {
         return result;
     }
 
-    private static String canonicalStyle(Context context, String value) throws Exception {
-        String raw = value == null ? "" : value.trim();
-        if (raw.isEmpty()) return "";
-        String normalized = normalizeName(raw);
-        List<StyleOption> styles = readStyleOptions(context);
+    private static String canonicalStyle(List<StyleOption> styles, String value) {
+        String id = StyleCatalog.canonicalId(value);
+        if (id.isEmpty()) return "";
         for (StyleOption style : styles) {
-            if (normalized.equals(normalizeName(style.id)) || normalized.equals(normalizeName(style.name))) {
-                return style.name;
-            }
-        }
-        for (StyleOption style : styles) {
-            if (normalizeName(style.name).startsWith(normalized)
-                    || normalized.startsWith(normalizeName(style.id))) return style.name;
+            if (id.equals(style.id)) return style.name;
         }
         return "";
-    }
-
-    private static String normalizeName(String value) {
-        return value == null ? "" : value.toLowerCase(java.util.Locale.ROOT)
-                .replaceAll("[^a-z0-9а-я]+", "");
     }
 
     private static String scalar(Object value) {

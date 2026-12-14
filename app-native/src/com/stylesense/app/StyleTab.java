@@ -202,21 +202,12 @@ final class StyleTab {
     }
 
     private String matchStyle(String name) {
-        if (name == null) return null;
-        String q = normalize(name);
-        for (Store.Style s : Store.get().styles) {
-            if (q.equals(normalize(s.id)) || q.equals(normalize(s.name))) return s.id;
-        }
-        for (Store.Style s : Store.get().styles) {
-            String n = normalize(s.name);
-            String first = normalize(s.name.split("/")[0]);
-            if (n.startsWith(q) || q.startsWith(first) || q.startsWith(normalize(s.id))) return s.id;
+        String id = StyleCatalog.canonicalId(name);
+        if (id.isEmpty()) return null;
+        for (Store.Style style : Store.get().styles) {
+            if (id.equals(style.id)) return style.id;
         }
         return null;
-    }
-
-    private static String normalize(String value) {
-        return value == null ? "" : value.toLowerCase().replaceAll("[^a-z0-9а-я]+", "");
     }
 
     private static String stripName(String n) {

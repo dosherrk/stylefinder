@@ -194,6 +194,7 @@ final class LocaleText {
         add("AI вернул некорректный JSON. Попробуй ещё раз.", "The AI returned invalid JSON. Try again.");
         add("Не удалось разобрать структурированный ответ AI.", "Couldn't parse the structured AI response.");
         add("AI не смог определить стиль по этому фото.", "The AI couldn't identify a style in this photo.");
+        add("Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.", "The AI returned a style that is not in the catalog. Run the analysis again.");
         add("Проверить обновления", "Check for updates");
         add("Проверяем обновления…", "Checking for updates…");
         add("Установлена последняя версия StyleSense.", "You have the latest version of StyleSense.");

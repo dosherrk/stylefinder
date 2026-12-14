@@ -139,7 +139,9 @@ public class MainActivity extends Activity implements Store.Ready {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         applyPalette(LocalData.isLightTheme(this));
-        analysisResult = LocalData.latestAnalysis(this);
+        analysisResult = PhotoAnalyzer.sanitizeStoredAnalysis(this, LocalData.latestAnalysis(this));
+        if (analysisResult == null) LocalData.clearLatestAnalysis(this);
+        else LocalData.saveLatestAnalysis(this, analysisResult);
         buildInterface(TAB_PHOTO);
 
         if (android.os.Build.VERSION.SDK_INT >= 33) {
@@ -521,6 +523,7 @@ public class MainActivity extends Activity implements Store.Ready {
         if (status == 404) return t("Модель или endpoint не найдены. Проверь параметры AI-провайдера.");
         if (status == 429) return t("Лимит запросов API исчерпан или слишком много запросов. Проверь тариф и попробуй позже.");
         if (status == 413) return t("Фото слишком большое. Выбери другое изображение.");
+        if (status == 422) return t("Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.");
         if (status == 503) return t("Нейросеть временно занята. Подожди немного и повтори.");
         return t("Не удалось получить ответ от нейросети. Проверь интернет и попробуй ещё раз.");
     }

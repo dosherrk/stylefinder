@@ -76,6 +76,10 @@ final class LocalData {
         }
     }
 
+    static void clearLatestAnalysis(Context context) {
+        prefs(context).edit().remove(KEY_LATEST_ANALYSIS).apply();
+    }
+
     static boolean isFavoriteItem(Context context, String pid) {
         if (pid == null || pid.isEmpty()) return false;
         JSONArray items = readArray(context, KEY_FAVORITE_ITEMS);

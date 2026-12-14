@@ -4,13 +4,13 @@ Native Android client source used to build the StyleSense APK in `../apk/stylese
 
 ## Build
 
-Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` if the SDK is not at `/home/user/.cache/sdk`. Signing material is intentionally not stored in source control. Set `KS_PATH` to the local signing keystore and `KS_PASS` in the environment, then run:
+Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` if the SDK is not at `/home/user/.cache/sdk`. Signing material is intentionally not stored in source control. Set `KS_PATH`, `KS_ALIAS`, and `KS_PASS` in the environment; if the private-key password differs from the store password, set `KS_KEY_PASS` too. Then run:
 
 ```bash
 ./build.sh
 ```
 
-The build script defaults to versionCode 21 / versionName 2.6.2. Never commit keystores, signing passwords, or generated files under `build/`.
+The build script defaults to versionCode 23 / versionName 2.6.4. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-Version 2.6.3 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. See `../apk/RELEASE_NOTES_2.6.3.md` for the seven-style catalog update, signature compatibility note, and validation details.
+Version 2.6.4 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. It adds strict style-catalog filtering to photo analysis. See `../apk/RELEASE_NOTES_2.6.4.md` for validation and upgrade details.

@@ -2801,7 +2801,7 @@ async function analyzeWithAI(){
     const err=new Error(msg); err.status=res.status; err.details=data&&data.details;
     throw err;
   }
-  return data;
+  return normalizeAIResponse(data);
 }
 
 /* --- анимация сканирования (бесконечная, до ответа) --- */
@@ -2854,23 +2854,40 @@ $('analyzeBtn').addEventListener('click', async ()=>{
 });
 
 /* ================= UI: РЕЗУЛЬТАТ НЕЙРОСЕТИ ================= */
+function styleKey(value){
+  return String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+}
 function findStyleByName(name){
   if(!name) return null;
-  const q = String(name).toLowerCase().trim();
-  const exact = STYLES.find(s=>s.name.toLowerCase()===q);
+  const key=styleKey(name);
+  const exact=STYLES.find(s=>styleKey(s.id)===key||styleKey(s.name)===key);
   if(exact) return exact;
-  // «Old money» должно находить «Old money / Quiet luxury» и наоборот
-  const slug = q.replace(/[^a-z0-9]+/g,'');
-  const byId = STYLES.find(s=>s.id===slug);
-  if(byId) return byId;
-  const partial = STYLES.find(s=>{
-    const n=s.name.toLowerCase();
-    return n.indexOf(q)===0 || q.indexOf(n.split('/')[0].trim())===0;
-  });
-  if(partial) return partial;
-  // самый близкий по первому слову («smart» → Smart casual)
-  const head = q.split('/')[0].trim().split(/\s+/)[0];
-  return STYLES.find(s=>s.name.toLowerCase().split(/\s+/)[0]===head) || null;
+  // Legacy production used this expanded label for the same supported Old Money style.
+  if(key==='oldmoneyquietluxury') return STYLES.find(s=>s.id==='oldmoney')||null;
+  return null;
+}
+function normalizeAIResponse(ai){
+  if(!ai||typeof ai!=='object') throw new Error('empty_analysis_result');
+  const style=findStyleByName(ai.style);
+  if(!style){
+    const err=new Error(LANG==='ru'
+      ? 'Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.'
+      : 'The AI returned a style outside the catalog. Please run the analysis again.');
+    err.code='unsupported_style'; err.status=502; throw err;
+  }
+  const seen=new Set([style.id]);
+  const alternatives=(Array.isArray(ai.alternatives)?ai.alternatives:[]).reduce((out,item)=>{
+    const name=(typeof item==='string')?item:(item&&(item.style||item.name));
+    const candidate=findStyleByName(name);
+    if(!candidate||seen.has(candidate.id)) return out;
+    seen.add(candidate.id);
+    let match=Number(item&&typeof item==='object'?item.match:0);
+    if(!Number.isFinite(match)) match=0;
+    if(match>1) match/=100;
+    out.push({style:candidate.name,match:Math.max(0,Math.min(1,match))});
+    return out;
+  },[]);
+  return {...ai,style:style.name,alternatives};
 }
 /* i18n: чипы анализа и теги-группы строятся из данных — перерисовываем по языку */
 function renderAnalysisChips(){
@@ -2902,7 +2919,10 @@ function renderTagGroups(){
 }
 
 function renderAIResult(ai){
-  const style=findStyleByName(ai.style) || STYLES.find(function(s){ return s.id === "casual"; }) || STYLES[0];
+  try{ ai=normalizeAIResponse(ai); }
+  catch(err){ renderAIError(err); return; }
+  const style=findStyleByName(ai.style);
+  if(!style) return;
   const aiTitle = $('aiSheetTitle');
   if(aiTitle) aiTitle.textContent = (LANG==='ru' ? 'Стиль определён: ' : 'Style detected: ') + style.name;
   aiResult={...ai, styleObj:style};
@@ -2953,8 +2973,10 @@ function renderAIResult(ai){
 
 function renderAIError(err){
   const details=(err.details&&Array.isArray(err.details))?err.details:null;
-  const hint = err.status===429
-    ? t('Бесплатная квота на сегодня закончилась — все 5 моделей отработали свой лимит (20 запросов каждая). Лимит сбрасывается в 00:00 по Тихоокеанскому времени, это около 10:00 МСК. Чтобы снять ограничение совсем, нужен платный ключ Gemini.')
+  const hint = err.code==='unsupported_style'
+    ? (LANG==='ru' ? 'Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.' : 'The AI returned a style outside the catalog. Please run the analysis again.')
+    : err.status===429
+      ? t('Бесплатная квота на сегодня закончилась — все 5 моделей отработали свой лимит (20 запросов каждая). Лимит сбрасывается в 00:00 по Тихоокеанскому времени, это около 10:00 МСК. Чтобы снять ограничение совсем, нужен платный ключ Gemini.')
     : err.status===503
       ? t('Все модели сейчас перегружены запросами. Это временно: подожди минуту и нажми «Повторить».')
       : err.status===413

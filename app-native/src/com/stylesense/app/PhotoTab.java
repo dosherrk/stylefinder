@@ -297,6 +297,8 @@ final class PhotoTab {
         resultSlot.removeAllViews();
         JSONObject result = a.analysisResult;
         if (result == null) return;
+        String style = PhotoAnalyzer.canonicalStyleName(a, result.optString("style", ""));
+        if (style.isEmpty()) return;
 
         LinearLayout card = new LinearLayout(a);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -310,7 +312,6 @@ final class PhotoTab {
         eyebrow.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         card.addView(eyebrow);
 
-        String style = result.optString("style", "Стиль определён");
         LinearLayout titleRow = new LinearLayout(a);
         titleRow.setOrientation(LinearLayout.HORIZONTAL);
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -354,7 +355,8 @@ final class PhotoTab {
             for (int i = 0; i < alternatives.length(); i++) {
                 JSONObject alt = alternatives.optJSONObject(i);
                 if (alt == null) continue;
-                String text = alt.optString("style", "");
+                String text = PhotoAnalyzer.canonicalStyleName(a, alt.optString("style", ""));
+                if (text.isEmpty()) continue;
                 int match = confidence(alt.optDouble("match", 0));
                 TextView chip = a.label(text + (match > 0 ? "  " + match + "%" : ""), 11, MainActivity.MUTED);
                 chip.setPadding(a.dp(11), a.dp(8), a.dp(11), a.dp(8));

@@ -1,5 +1,9 @@
 project_id = "sckvvierunssukuhmivv"
 
+# Existing photo analysis deployment uses the same gateway setting; this change only tightens its style contract.
+[functions.analyze]
+verify_jwt = false
+
 # The try-on handler independently validates user access tokens via Supabase Auth.
 # Keep gateway verification off so its separately secret-protected cleanup action
 # can be called by Vercel Cron. The public feature gate must remain OFF until rollout.
