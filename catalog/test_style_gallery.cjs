@@ -39,6 +39,10 @@ for (const [file, assetRoot] of [
   }
 
   assert(source.includes('data-i18n="Топ-3 стиля"'), `${file}: localized Top 3 heading`);
+  assert(/\.mini img\{width:128px;height:170px;object-fit:cover/.test(source),
+    `${file}: remaining-style cards should show substantially larger photos`);
+  assert(/@media\(max-width:700px\)\{\.more-list\{grid-template-columns:1fr\}\.mini img\{width:112px;height:149px\}\}/.test(source),
+    `${file}: remaining-style photos should stay large on narrow screens`);
   assert(source.includes('data-i18n="Показать остальные 4 стиля ↓"'), `${file}: four remaining styles are disclosed`);
   assert(source.includes('<b>4</b>'), `${file}: remaining-style count is four`);
   for (const obsolete of ["TOP5", "Топ-5 стилей", "Показать остальные 2 стиля ↓", "/base64,"]) {
