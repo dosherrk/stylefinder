@@ -1,5 +1,5 @@
 -- StyleSense / GenAPI GPT Image 2.6 try-on schema.
--- Local preparation only. This migration is not applied to Supabase.
+-- Private result storage, account-level daily quota, and service-role-only data access.
 -- Daily usage is keyed to an authenticated account and hard-limited to one
 -- generation per Europe/Moscow calendar day. User photos are never persisted in Storage.
 
@@ -30,7 +30,7 @@ create table if not exists public.tryon_jobs (
     check (job_token_hash ~ '^[0-9a-f]{64}$'),
   constraint tryon_jobs_provider_request_id_digits
     check (provider_request_id is null or provider_request_id ~ '^[0-9]+$'),
-  constraint tryon_jobs_item_count check (cardinality(item_photo_ids) between 1 and 2)
+  constraint tryon_jobs_item_count check (cardinality(item_photo_ids) between 1 and 15)
 );
 
 create unique index if not exists tryon_jobs_provider_request_id_uidx

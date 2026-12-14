@@ -3,6 +3,6 @@
  * Supabase Edge Function secrets. Keep this file free of secret values.
  */
 window.StyleSenseTryOnConfig = Object.freeze({
-  enabled: false,
+  enabled: true,
   turnstileSiteKey: "0x4AAAAAAGsaoEyMIMyKOv8Z",
 });
