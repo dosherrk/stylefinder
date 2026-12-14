@@ -426,13 +426,13 @@ body.sheet-open{overflow:hidden}
 .f-cat .f-season{letter-spacing:.06em;opacity:.7;text-transform:none}
 .f-brand{display:flex;align-items:center;gap:6px;min-height:15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9a9b4;margin-bottom:3px}.f-brand-name{flex:0 0 auto;white-space:nowrap}.f-brand-logo{display:block;flex:0 1 auto;min-width:0;width:auto;height:14px;max-width:112px;object-fit:contain;opacity:.82}.f-brand-logo--mono{filter:brightness(0) invert(1)}.f-brand-logo--white{opacity:.76}.f-brand-logo--color{opacity:.92}.f-brand-logo--bw{filter:none;opacity:1}
 /* Muted outfit photos sit in the side gutters and never compete with the central subject. */
-.outfit-photo-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none;overflow:visible}
+.outfit-photo-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:visible}
 .outfit-photo-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
 .outfit-photo-floater{position:absolute;top:var(--photo-top,0px);display:block;box-sizing:border-box;width:var(--photo-width,120px);height:var(--photo-height,220px);margin:0;padding:0;border:0;background:#09090c;overflow:hidden;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.94);filter:blur(4px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s linear .78s}
-.outfit-photo-floater--left{left:var(--photo-x,12px)}
-.outfit-photo-floater--right{right:var(--photo-x,12px);transform:translate3d(115vw,0,0) scale(.94)}
+.outfit-photo-floater--left{left:var(--photo-x,12px);border-radius:0 26px 26px 0;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 calc(100% - 12px),transparent 100%)}
+.outfit-photo-floater--right{right:var(--photo-x,12px);border-radius:26px 0 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12px);mask-image:linear-gradient(90deg,transparent 0%,#000 12px);transform:translate3d(115vw,0,0) scale(.94)}
 .outfit-photo-floater img{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.62) saturate(.48) contrast(.9) blur(.55px)}
-.outfit-photo-floater::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,8,.34) 0%,transparent 14%,transparent 86%,rgba(5,6,8,.44) 100%),linear-gradient(90deg,rgba(5,6,8,.08) 0%,transparent 16%,transparent 84%,rgba(5,6,8,.22) 100%);filter:blur(8px)}
+.outfit-photo-floater::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,8,.34) 0%,transparent 14%,transparent 86%,rgba(5,6,8,.44) 100%),linear-gradient(90deg,rgba(5,6,8,.08) 0%,transparent 16%,transparent 84%,rgba(5,6,8,.22) 100%);filter:blur(8px)}
 .outfit-photo-floater.is-visible{visibility:visible;opacity:.34;transform:translate3d(0,0,0) scale(1);filter:blur(0);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity,filter}
 .outfit-photo-floater.is-exiting{visibility:visible;animation:outfitPhotoFlyOutLeft .62s cubic-bezier(.4,0,.8,.4) both;will-change:transform,opacity,filter}
 .outfit-photo-floater--right.is-exiting{animation-name:outfitPhotoFlyOutRight}
@@ -2162,18 +2162,23 @@ window.CATALOG=CATALOG;
     }
     var viewportWidth=window.innerWidth||document.documentElement.clientWidth||1280;
     var frame=wrap.getBoundingClientRect();
-    var contentLeft=Math.max(0,frame.left+22);
-    var contentRight=Math.min(viewportWidth,frame.right-22);
+    var sideNudge=Math.min(12,Math.max(8,Math.round(viewportWidth*.006)));
+    var contentLeft=Math.max(0,frame.left+22+sideNudge);
+    var contentRight=Math.min(viewportWidth,frame.right-22+sideNudge);
     var leftGutter=contentLeft,rightGutter=Math.max(0,viewportWidth-contentRight);
+    var firstCard=wrap.querySelector('#step1')||wrap.querySelector('.card');
+    var photoStart=firstCard?Math.max(0,Math.round(firstCard.offsetTop)):0;
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
+    photoStart=Math.min(pageHeight,photoStart);
+    var photoSpace=Math.max(0,pageHeight-photoStart);
     layer.style.height=pageHeight+'px';
     var rowCount=Math.max(1,Math.ceil(items.length/2));
     var leftWidth=Math.max(0,Math.round(leftGutter));
     var rightWidth=Math.max(0,Math.round(rightGutter));
     items.forEach(function(item,index){
       var row=Math.floor(index/2);
-      var top=Math.round(row*pageHeight/rowCount);
-      var bottom=Math.round((row+1)*pageHeight/rowCount);
+      var top=Math.round(photoStart+row*photoSpace/rowCount);
+      var bottom=Math.round(photoStart+(row+1)*photoSpace/rowCount);
       item.style.top=top+'px';
       item.style.height=Math.max(0,bottom-top)+'px';
       if(item.classList.contains('outfit-photo-floater--left')){
@@ -2192,7 +2197,7 @@ window.CATALOG=CATALOG;
     var layer=document.getElementById('outfitPhotoConstellation');
     var wrap=document.querySelector('.wrap');
     if(!list||!layer||!wrap) return;
-    list.innerHTML=outfitPhotoListHtml(OUTFIT_FLOATING_PHOTOS);
+    list.innerHTML=outfitPhotoListHtml(OUTFIT_FLOATING_PHOTOS.slice(2));
     var items=[].slice.call(list.querySelectorAll('.outfit-photo-floater'));
     outfitPhotoLayout(items,wrap,layer);
     var scheduled=false,layoutScheduled=false;
@@ -2307,8 +2312,9 @@ window.CATALOG=CATALOG;
     var viewportWidth=window.innerWidth||document.documentElement.clientWidth||1280;
     var viewportHeight=window.innerHeight||720;
     var frame=wrap.getBoundingClientRect();
-    var contentLeft=Math.max(0,frame.left+22);
-    var contentRight=Math.min(viewportWidth,frame.right-22);
+    var sideNudge=Math.min(12,Math.max(8,Math.round(viewportWidth*.006)));
+    var contentLeft=Math.max(0,frame.left+22+sideNudge);
+    var contentRight=Math.min(viewportWidth,frame.right-22+sideNudge);
     var leftGutter=contentLeft,rightGutter=Math.max(0,viewportWidth-contentRight);
     var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;

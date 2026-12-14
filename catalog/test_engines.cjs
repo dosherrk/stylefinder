@@ -337,28 +337,30 @@ function testWebBuild(file, label) {
   const photoListFunctionBlock = html.match(/function outfitPhotoListHtml\(photos\)\{[\s\S]*?\n  \}/);
   const photoViewportFunctionBlock = html.match(/function outfitPhotoInViewport\(top,bottom,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
   const photoPairViewportFunctionBlock = html.match(/function outfitPhotoPairInViewport\(first,second,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
-  assert(photoItemFunctionBlock && photoListFunctionBlock && photoViewportFunctionBlock && photoPairViewportFunctionBlock,
-    `${label}: outfit-photo renderer or viewport helpers are missing`);
+  const photoLayoutFunctionBlock = html.match(/function outfitPhotoLayout\(items,wrap,layer\)\{[\s\S]*?\n  \}/);
+  assert(photoItemFunctionBlock && photoListFunctionBlock && photoViewportFunctionBlock && photoPairViewportFunctionBlock && photoLayoutFunctionBlock,
+    `${label}: outfit-photo renderer, layout, or viewport helpers are missing`);
   const photoContext = {};
   vm.runInNewContext([
     photoItemFunctionBlock[0], photoListFunctionBlock[0],
-    photoViewportFunctionBlock[0], photoPairViewportFunctionBlock[0],
+    photoViewportFunctionBlock[0], photoPairViewportFunctionBlock[0], photoLayoutFunctionBlock[0],
   ].join("\n"), photoContext);
-  const photoMarkup = photoContext.outfitPhotoListHtml(photos);
+  const photoMarkup = photoContext.outfitPhotoListHtml(photos.slice(2));
   const floatingItems = Array.from(photoMarkup.matchAll(/<li class="outfit-photo-floater outfit-photo-floater--(left|right)" data-photo-index="(\d+)"><img src="([^"]+)" width="(\d+)" height="(\d+)" alt="" loading="lazy" decoding="async"><\/li>/g));
-  assert.strictEqual(floatingItems.length, 8, `${label}: all eight side images should render`);
+  assert.strictEqual(floatingItems.length, 6, `${label}: the crossed-out top pair should be omitted from the side-photo layout`);
   floatingItems.forEach((match, index) => {
-    assert.strictEqual(Number(match[2]), index, `${label}: outfit photos should retain their order`);
+    const photo = photos[index + 2];
+    assert.strictEqual(Number(match[2]), index, `${label}: visible outfit photos should retain their order`);
     assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
-      `${label}: four outfit photos should alternate evenly across both sides`);
-    assert.strictEqual(match[3], photos[index].src, `${label}: rendered photo source differs from its approved asset`);
-    assert.strictEqual(Number(match[4]), photos[index].width, `${label}: intrinsic photo width should avoid layout shift`);
-    assert.strictEqual(Number(match[5]), photos[index].height, `${label}: intrinsic photo height should avoid layout shift`);
+      `${label}: visible outfit photos should alternate evenly across both sides`);
+    assert.strictEqual(match[3], photo.src, `${label}: rendered photo source differs from its approved asset`);
+    assert.strictEqual(Number(match[4]), photo.width, `${label}: intrinsic photo width should avoid layout shift`);
+    assert.strictEqual(Number(match[5]), photo.height, `${label}: intrinsic photo height should avoid layout shift`);
   });
-  assert.strictEqual(floatingItems.filter((match) => match[1] === "left").length, 4,
-    `${label}: four outfit photos should appear on the left`);
-  assert.strictEqual(floatingItems.filter((match) => match[1] === "right").length, 4,
-    `${label}: four outfit photos should appear on the right`);
+  assert.strictEqual(floatingItems.filter((match) => match[1] === "left").length, 3,
+    `${label}: three outfit photos should remain on the left`);
+  assert.strictEqual(floatingItems.filter((match) => match[1] === "right").length, 3,
+    `${label}: three outfit photos should remain on the right`);
   assert(!/style=|border-radius|<h[1-6]/.test(photoMarkup),
     `${label}: generated background photos should stay unboxed and purely decorative`);
   assert.deepStrictEqual([
@@ -381,32 +383,58 @@ function testWebBuild(file, label) {
 
   const photoCssBlock = html.match(/\/\* Muted outfit photos sit[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
   assert(photoCssBlock
-    && /\.outfit-photo-constellation\{position:absolute/.test(photoCssBlock[0])
+    && /\.outfit-photo-constellation\{position:absolute[^}]*z-index:1;pointer-events:none/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\{position:absolute/.test(photoCssBlock[0])
     && /border:0[^}]*background:#09090c;overflow:hidden/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater--left\{[^}]*border-radius:0 26px 26px 0;[^}]*mask-image:linear-gradient\(90deg,#000 0%,#000 calc\(100% - 12px\),transparent 100%\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater--right\{[^}]*border-radius:26px 0 0 26px;[^}]*mask-image:linear-gradient\(90deg,transparent 0%,#000 12px\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.62\) saturate\(\.48\) contrast\(\.9\) blur\(\.55px\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater img\{[^}]*width:100%;height:100%;object-fit:cover/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater::after\{[^}]*filter:blur\(8px\)/.test(photoCssBlock[0])
-    && !/mask-image/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater::after\{[^}]*border-radius:inherit[^}]*filter:blur\(8px\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34/.test(photoCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.outfit-photo-constellation\{display:none!important\}/.test(photoCssBlock[0])
     && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34\}/.test(photoCssBlock[0]),
-    `${label}: photos must be dimmed, desaturated, softly feathered, and hidden on narrow screens`);
-  assert(/function outfitPhotoLayout\(items,wrap,layer\)/.test(html)
-    && /var leftWidth=Math\.max\(0,Math\.round\(leftGutter\)\)/.test(html)
-    && /var rightWidth=Math\.max\(0,Math\.round\(rightGutter\)\)/.test(html)
-    && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
-    && /var row=Math\.floor\(index\/2\)/.test(html)
-    && /var top=Math\.round\(row\*pageHeight\/rowCount\)/.test(html)
-    && /var bottom=Math\.round\(\(row\+1\)\*pageHeight\/rowCount\)/.test(html)
-    && /item\.style\.height=Math\.max\(0,bottom-top\)\+'px'/.test(html)
-    && /item\.style\.width=leftWidth\+'px'/.test(html)
-    && /item\.style\.width=rightWidth\+'px'/.test(html)
-    && /item\.style\.left='0px'/.test(html)
-    && /item\.style\.right='0px'/.test(html),
-    `${label}: equal photo tiles should fill both gutters in non-overlapping rows`);
+    `${label}: photos must stay dark, rounded and softly feathered, behind the UI, and hidden on narrow screens`);
+
+  const photoLayoutContext = {
+    window: { matchMedia: () => ({ matches: false }), innerWidth: 1568 },
+    document: { documentElement: { clientWidth: 1568 } },
+  };
+  vm.runInNewContext(photoLayoutFunctionBlock[0], photoLayoutContext);
+  const photoLayoutItems = Array.from({ length: 6 }, (_, index) => ({
+    style: {},
+    classList: { contains: (name) => name === (index % 2 ? "outfit-photo-floater--right" : "outfit-photo-floater--left") },
+  }));
+  const photoWrap = {
+    offsetHeight: 1200,
+    scrollHeight: 1200,
+    getBoundingClientRect: () => ({ left: 244, right: 1324 }),
+    querySelector: (selector) => selector === "#step1" ? { offsetTop: 400 } : null,
+  };
+  const photoLayer = { style: {} };
+  photoLayoutContext.outfitPhotoLayout(photoLayoutItems, photoWrap, photoLayer);
+  const columnNudge = Math.min(12, Math.max(8, Math.round(1568 * .006)));
+  assert.strictEqual(photoLayoutItems[0].style.top, "400px", `${label}: first remaining photos should align with the upload card top`);
+  assert.strictEqual(photoLayoutItems[1].style.top, "400px", `${label}: left and right photos should start on the same row`);
+  assert.strictEqual(photoLayoutItems[0].style.width, `${244 + 22 + columnNudge}px`, `${label}: left photo edge should close the remaining gap`);
+  assert.strictEqual(photoLayoutItems[1].style.width, `${1568 - (1324 - 22 + columnNudge)}px`, `${label}: right photo column should move away from the interface`);
+  assert.strictEqual(photoLayoutItems[0].style.left, "0px", `${label}: left photos should remain flush to the viewport edge`);
+  assert.strictEqual(photoLayoutItems[1].style.right, "0px", `${label}: right photos should remain flush to the viewport edge`);
+  assert.strictEqual(photoLayer.style.height, "1200px", `${label}: photo layer should track the page height`);
+  for (let row = 0; row < 3; row += 1) {
+    const left = photoLayoutItems[row * 2];
+    const right = photoLayoutItems[row * 2 + 1];
+    assert.strictEqual(left.style.top, right.style.top, `${label}: each left/right photo pair should share a row`);
+    assert.strictEqual(left.style.height, right.style.height, `${label}: each left/right photo pair should share a row height`);
+    const bottom = Number.parseInt(left.style.top, 10) + Number.parseInt(left.style.height, 10);
+    if (row < 2) assert.strictEqual(bottom, Number.parseInt(photoLayoutItems[(row + 1) * 2].style.top, 10), `${label}: photo rows must touch without overlapping`);
+    else assert.strictEqual(bottom, 1200, `${label}: final photo row should end at the page boundary`);
+  }
+  assert.strictEqual((html.match(/var sideNudge=Math\.min\(12,Math\.max\(8,Math\.round\(viewportWidth\*\.006\)\)\)/g) || []).length, 2,
+    `${label}: photo columns and foreground logos should use the same horizontal adjustment`);
   const photoInitBlock = html.match(/\(function initOutfitPhotoFloaters\(\)\{[\s\S]*?\n  \}\)\(\);/);
   assert(photoInitBlock
+    && /list\.innerHTML=outfitPhotoListHtml\(OUTFIT_FLOATING_PHOTOS\.slice\(2\)\)/.test(photoInitBlock[0])
     && /var scheduled=false,layoutScheduled=false/.test(photoInitBlock[0])
     && /outfitPhotoLayout\(items,wrap,layer\)/.test(photoInitBlock[0])
     && /outfitPhotoPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)/.test(photoInitBlock[0])
