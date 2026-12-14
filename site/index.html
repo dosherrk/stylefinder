@@ -309,7 +309,7 @@ header{text-align:center;padding:26px 0 8px}
 .gcard .grank{font-size:9.5px;letter-spacing:.2em;color:var(--muted2);font-weight:700;text-transform:uppercase;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gcard .gn{font-weight:600;font-size:15.5px;letter-spacing:-.01em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard .gt{color:var(--muted2);font-size:11.5px;line-height:1.6;margin-top:7px;font-weight:300}
-.gcard .gtrend{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(232,226,212,.28);border-radius:99px;padding:4px 9px;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gcard .gtrend{display:inline-flex;min-width:0;max-width:100%;align-items:flex-start;gap:6px;align-self:flex-start;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(232,226,212,.28);border-radius:99px;padding:4px 9px;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
 /* топ-3: три крупные редакционные карточки */
 .gallery.top{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 /* остальные списком */
@@ -1986,16 +1986,13 @@ window.CATALOG=CATALOG;
   </section>
 
   <section class="card reveal" id="step2" hidden>
-    <h2><span data-i18n="02 · Детали образа">02 · Детали образа</span> <span class="opt" data-i18n="опционально — повышают точность">опционально — повышают точность</span></h2>
     <div class="field-label" data-i18n="Пол">Пол</div>
     <div class="segmented" id="genderSeg">
       <button type="button" data-g="m" data-i18n="Мужской">Мужской</button>
       <button type="button" data-g="f" data-i18n="Женский">Женский</button>
       <button type="button" data-g="any" class="on" data-i18n="Не указывать">Не указывать</button>
     </div>
-    <div id="tagGroups"></div>
     <button class="btn primary big" id="analyzeBtn" type="button" data-i18n="Определить стиль →">Определить стиль →</button>
-    <p class="note" data-i18n="Чем больше деталей отмечено — тем точнее результат. Нейросеть объединяет анализ фото и твои отметки.">Чем больше деталей отмечено — тем точнее результат. Нейросеть объединяет анализ фото и твои отметки.</p>
   </section>
 
   <template id="fitCardMarkup">
@@ -2321,14 +2318,6 @@ const STYLES = [
  {id:'streetwear', name:'Streetwear', tag:'Уличная энергия: оверсайз, графика и кроссовки.', desc:'Свободные силуэты, принты, логотипы и акцентные цвета. Стиль вырос из хип-хоп культуры и скейт-тусовок и до сих пор задаёт тон уличной моде.', colors:['#212529','#f8f9fa','#ff922b','#845ef7'], outfit:['Оверсайз-худи или футболка с графикой','Карго или широкие джинсы','Массивные кроссовки','Кепка, цепь или рюкзак']},
 ];
 
-/* ================= ДАННЫЕ: ТЕГИ ДЕТАЛЕЙ ================= */
-const TAG_GROUPS = [
- {title:'Верх', tags:[['hoodie','Худи'],['tshirt','Футболка'],['shirt','Рубашка'],['blazer','Блейзер / пиджак'],['leather','Кожаная куртка'],['dress','Платье'],['cardigan','Кардиган'],['polo','Поло'],['oversize','Оверсайз'],['graphic','Графика / принт'],['flannel','Фланель / клетка'],['lace','Кружево'],['suit','Костюм']]},
- {title:'Низ', tags:[['jeans','Джинсы'],['skinny','Узкие джинсы'],['ripped','Рваные джинсы'],['chinos','Чиносы'],['skirt','Юбка'],['pants','Брюки'],['leggings','Леггинсы'],['lowrise','Низкая посадка']]},
- {title:'Обувь', tags:[['sneakers','Кроссовки'],['boots','Ботинки'],['highboots','Высокие ботинки'],['heels','Туфли / лодочки'],['flats','Балетки'],['shoes','Классическая обувь']]},
- {title:'Детали', tags:[['chain','Цепи / аксессуары'],['piercings','Пирсинг'],['fringe','Чёлка'],['dyedhair','Крашеные волосы'],['bows','Банты'],['shine','Блеск / стразы'],['bohofringe','Бахрома'],['vintage','Вещь 20+ лет'],['nologo','Без логотипов'],['asym','Асимметрия'],['cap','Кепка / шапка']]}
-];
-
 /* ================= УТИЛИТЫ ================= */
 const $ = id => document.getElementById(id);
 
@@ -2343,11 +2332,8 @@ const SUPABASE_URL='https://sckvvierunssukuhmivv.supabase.co';
 const ANALYZE_ENDPOINT = SUPABASE_URL + '/functions/v1/analyze';
 // Публичный ключ Supabase (publishable — безопасен для браузера, это не секрет)
 const SUPABASE_ANON_KEY='sb_publishable_3cJQ-Pi_B5Pq9cA0QMEFUA_rHNlUzEb';
-const selectedTags=new Set();
 
-/* ================= UI: ТЕГИ И ПОЛ ================= */
-const tgWrap=$('tagGroups');
-renderTagGroups();
+/* ================= UI: ПОЛ ================= */
 $('genderSeg').addEventListener('click',e=>{
   const btn=e.target.closest('button'); if(!btn) return;
   document.querySelectorAll('#genderSeg button').forEach(b=>b.classList.remove('on'));
@@ -2377,6 +2363,9 @@ dz.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f && require
 $('changePhotoBtn').addEventListener('click',openPhotoPicker);
 
 function showError(msg){ const e=$('error'); e.textContent=msg; e.hidden=false; }
+function notifyTryOnStateChange(){
+  try{ window.dispatchEvent(new Event('stylesense-tryon-state-change')); }catch(e){}
+}
 function loadFile(file){
   if(!file.type.startsWith('image/')){ showError('Нужен файл изображения (JPG, PNG, WEBP).'); return; }
   if(imgURL) URL.revokeObjectURL(imgURL);
@@ -2394,6 +2383,7 @@ function onImageReady(name){
   $('fileName').textContent=name;
   $('error').hidden=true;
   $('result').hidden=true; $('result').innerHTML='';
+  notifyTryOnStateChange();
   $('step2').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
@@ -2443,7 +2433,6 @@ async function analyzeWithAI(){
     body:JSON.stringify({
       image:dataUrl,
       mimeType:'image/jpeg',
-      tags:[...selectedTags],
       gender:gender
     })
   });
@@ -2553,28 +2542,6 @@ function renderAnalysisChips(){
     if(!c.hasAttribute('data-ru')) c.setAttribute('data-ru', ru);
     c.textContent = (LANG==='ru')? ru : t(ru); });
 }
-function renderTagGroups(){
-  var wrap=document.getElementById('tagGroups'); if(!wrap) return;
-  var html=TAG_GROUPS.map(function(g){
-    var title=(LANG==='ru')? g.title : (I18N.C[g.title]||I18N.S[g.title]||g.title);
-    return '<div class="tag-group"><div class="tg-title">'+title+'</div><div class="chips">'
-      + g.tags.map(function(p){
-          var label=(LANG==='ru')? p[1] : (I18N.S[p[1]]||p[1]);
-          var on=selectedTags.has(p[0])?' on':'';
-          return '<button type="button" class="chip tag'+on+'" data-tag="'+p[0]+'">'+label+'</button>';
-        }).join('')
-      + '</div></div>';
-  }).join('');
-  wrap.innerHTML=html;
-  wrap.querySelectorAll('.chip.tag').forEach(function(b){
-    b.addEventListener('click', function(){
-      b.classList.toggle('on');
-      var id=b.getAttribute('data-tag');
-      if(b.classList.contains('on')) selectedTags.add(id); else selectedTags.delete(id);
-    });
-  });
-}
-
 function renderAIResult(ai){
   try{ ai=normalizeAIResponse(ai); }
   catch(err){ renderAIError(err); return; }
@@ -2592,8 +2559,6 @@ function renderAIResult(ai){
   const observed=(ai.observed||[]).map(o=>'<li>'+o+'</li>').join('');
   const outfit=(ai.outfit||[]).map(o=>'<li>'+o+'</li>').join('');
   const palette=(ai.palette||[]).map(c=>'<div class="sw"><div class="c" style="background:'+c+'"></div><div class="n">'+c+'</div></div>').join('');
-  const desc=(LANG==='ru' && ai.summary) ? ai.summary : styleDesc(style);
-
   $('result').innerHTML=
    '<div class="card">'
    + '<div class="res-top">'
@@ -2602,7 +2567,6 @@ function renderAIResult(ai){
    +   '<div class="res-vibe">'+styleTag(style)+'</div></div>'
    +   '<div class="res-pct"><div class="pct-num">'+pct+'%</div><div class="pct-label">'+conf+'</div></div>'
    + '</div>'
-   + '<p class="res-desc">'+desc+'</p>'
    + (alts?'<h3>'+t('Близкие стили')+'</h3><div class="alt-list">'+alts+'</div>':'')
    + '<div class="res-grid">'
    +   '<div><h3>'+t('Что увидела нейросеть')+'</h3>'
@@ -2613,10 +2577,6 @@ function renderAIResult(ai){
    +   (outfit?'<ul class="outfit">'+outfit+'</ul>':'<ul class="outfit">'+styleOutfit(style).map(o=>'<li>'+o+'</li>').join('')+'</ul>')
    +   '</div>'
    + '</div>'
-   + '<div class="ai-note"><span>ⓘ</span><span><b>'+t('Как это работает.')+'</b> '+(LANG==='ru'
-       ? 'Фото отправилось на сервер Supabase → Gemini Vision для анализа образа. Результат показан в одном из 7 поддерживаемых стилей; сервер фото не сохраняет.'
-       : 'The photo went to the Supabase server → Gemini Vision for analysis. The result is shown in one of seven supported styles; the server does not store the photo.')
-   + ' <span class="model-tag">'+(LANG==='ru'?'Модель: ':'Model: ')+(ai.model||'gemini')+' · '+((ai.elapsedMs||0)/1000).toFixed(1)+(LANG==='ru'?' с':' s')+'</span></span></div>'
    + '<div class="res-actions"><button class="btn primary" id="fitBtn" type="button" data-style="'+style.id+'" data-gender="'+(ai.gender||'any')+'">'+t('Собрать образ из вещей →')+'</button>'
    + '<button class="btn ghost" id="againBtn" type="button">'+t('Новое фото')+'</button>'
    + '<button class="btn ghost" id="editBtn" type="button">'+t('Изменить детали')+'</button></div>'
@@ -2629,7 +2589,6 @@ function renderAIResult(ai){
 }
 
 function renderAIError(err){
-  const details=(err.details&&Array.isArray(err.details))?err.details:null;
   const hint = err.code==='unsupported_style'
     ? (LANG==='ru' ? 'Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.' : 'The AI returned a style outside the catalog. Please run the analysis again.')
     : err.status===429
@@ -2641,9 +2600,7 @@ function renderAIError(err){
         : t('Не удалось получить ответ от нейросети. Проверь соединение и попробуй ещё раз.');
   $('result').innerHTML=
    '<div class="card">'
-   + '<div class="error-box"><b>Нейросеть не ответила.</b><br>'+hint
-   + (details?'<div class="model-tag" style="margin-top:8px;word-break:break-all">'+details.join(' · ').slice(0,300)+'</div>':'')
-   + '</div>'
+   + '<div class="error-box"><b>Нейросеть не ответила.</b><br>'+hint+'</div>'
    + '<div class="res-actions">'
    + (err.status===429 ? '' : '<button class="btn primary" id="retryBtn" type="button">Повторить</button>')
    + '<button class="btn ghost" id="againBtn" type="button">Новое фото</button></div>'
@@ -2737,7 +2694,6 @@ function rerenderDynamic(){
   try{ if(window.FIT && FIT.result && typeof renderFit==='function') renderFit(FIT.result, true); }catch(e){}
   try{ if(window.aiResult && $('result') && !$('result').hidden && typeof renderAIResult==='function'){
         var r=$('result'); window.__AI_RERENDER=true; renderAIResult(aiResult); window.__AI_RERENDER=false; } }catch(e){ window.__AI_RERENDER=false; }
-  try{ if(typeof renderTagGroups==='function') renderTagGroups(); }catch(e){}
   try{ if(typeof renderAnalysisChips==='function') renderAnalysisChips(); }catch(e){}
   try{
     var m={aiSheetTitle:'Твой результат', fitSheetTitle:'Собери образ из реальных вещей'};
@@ -2771,15 +2727,14 @@ function fitSeasonLabel(s){
 
 function renderFit(res, keepBase){
   FIT.result = res;
-  if(!keepBase && res.items) FIT.base = JSON.parse(JSON.stringify(res));   // эталон для «Пересобрать»
+  if(!keepBase && res && res.items) FIT.base = JSON.parse(JSON.stringify(res));   // эталон для «Пересобрать»
   var grid=$('fitGrid'), sumBox=$('fitSum'), note=$('fitNote');
+  if(note){note.className='fit-note';note.textContent='';}
   if(!res || !res.items.length){
     grid.innerHTML='<div class="f-empty">'+t('В каталоге нет вещей из исходного архива выбранного стиля, подходящих под эти параметры. Соседние стили не используются.')+'</div>';
-    sumBox.textContent='—'; return;
+    sumBox.textContent='—'; notifyTryOnStateChange(); return;
   }
   sumBox.innerHTML='<b>'+res.items.length+'</b> <span style="font-size:12px;color:var(--muted2)">'+(LANG==='ru' ? 'вещей в образе' : 'items in the look')+'</span>';
-  note.className='fit-note';
-  note.textContent=t('Образ собран по совпадению со стилем — без оглядки на цены. «Заменить» подберёт другую вещь того же стиля.');
   function photoTag(name, pid){
     var u = pid ? PHOTO_BASE + pid + '.webp' : '';
     if (!u) return '<div class="f-photo missing"><span class="f-ph">'+t('фото нет')+'</span></div>';
@@ -2850,38 +2805,53 @@ function renderFit(res, keepBase){
       }, true);                                   // keepBase = true: эталон не перезаписываем
     });
   });
+  notifyTryOnStateChange();
 }
 
 /* v33.2: «Пересобрать» больше не возвращает тот же эталон — каждый раз
    берётся следующий вариант из ещё не показанных вещей того же качества. */
 function buildFit(reset){
   if(reset){
-    /* новый образ: помним все ранее показанные вещи, чтобы «кинуть» их все */
+    /* Vary the look while keeping every piece from the current result out. */
     FIT.seed = (FIT.seed || 1) + 1;
-    var tried = {}, key;
-    var avoid = [];
-    (FIT.history || []).forEach(function(set){
-      set.forEach(function(n){ if(!tried[n]) { tried[n] = 1; avoid.push(n); } });
+    var tried = {}, key, avoid = [], previousNames = [];
+    function addAvoidName(name){
+      if(name&&!tried[name]){tried[name]=1;avoid.push(name);}
+    }
+    (FIT.history || []).forEach(function(set){set.forEach(addAvoidName);});
+    var currentItems=FIT.result&&Array.isArray(FIT.result.items)?FIT.result.items:[];
+    if(currentItems.length) currentItems.forEach(function(item){
+      if(item&&item.name&&previousNames.indexOf(item.name)<0) previousNames.push(item.name);
     });
-    /* несколько сидов: берём свежий набор с лучшей сочетаемостью */
+    else if(FIT.history&&FIT.history.length) previousNames=(FIT.history[FIT.history.length-1]||[]).slice();
+    previousNames.forEach(addAvoidName);
     var next = null, bestScore = -1e9;
     for(var attempt = 0; attempt < 6; attempt++){
       var cand = OutfitEngine.rebuild(FIT.style, FIT.gender, FIT.season,
                                       (FIT.seed + attempt) * 7919, avoid);
-      if(!cand || !cand.items.length) continue;
-      key = cand.items.map(function(i){ return i.name; }).join('|');
+      if(!cand || !cand.items || !cand.items.length) continue;
+      if(cand.items.some(function(item){return previousNames.indexOf(item.name)>=0;})) continue;
+      key = cand.items.map(function(item){ return item.name; }).sort().join('|');
       var known = (FIT.historyKeys || {})[key];
-      var fresh = !known && cand.items.every(function(i){ return avoid.indexOf(i.name) < 0; });
-      var sc = (cand.cohesion != null ? cand.cohesion : 0) + (fresh ? 40 : 0) - (known ? 40 : 0);
-      if(sc > bestScore){ bestScore = sc; next = cand; }
+      var fresh = !known && cand.items.every(function(item){ return avoid.indexOf(item.name) < 0; });
+      var score = (cand.cohesion != null ? cand.cohesion : 0) + (fresh ? 60 : 0) - (known ? 60 : 0);
+      if(score > bestScore){ bestScore = score; next = cand; }
+      if(fresh) break;
     }
     FIT.history = FIT.history || [];
     FIT.historyKeys = FIT.historyKeys || {};
-    if(next){
-      FIT.history.push(next.items.map(function(i){ return i.name; }));
-      FIT.historyKeys[next.items.map(function(i){ return i.name; }).join('|')] = 1;
-      if(FIT.history.length > 6) FIT.history.shift();
+    if(!next){
+      var note=$('fitNote');
+      if(note){
+        note.className='fit-note bad';
+        note.textContent=LANG==='ru'?'Новых вещей без повторов не нашлось.':'No fresh items are available without repeats.';
+      }
+      notifyTryOnStateChange();
+      return;
     }
+    FIT.history.push(next.items.map(function(item){ return item.name; }));
+    FIT.historyKeys[next.items.map(function(item){ return item.name; }).sort().join('|')] = 1;
+    if(FIT.history.length > 6) FIT.history.shift();
     renderFit(next);
     return;
   }
@@ -2890,7 +2860,7 @@ function buildFit(reset){
   var first = OutfitEngine.build(FIT.style, FIT.gender, FIT.season);
   if(first && first.items.length){
     FIT.history.push(first.items.map(function(i){ return i.name; }));
-    FIT.historyKeys[first.items.map(function(i){ return i.name; }).join('|')] = 1;
+    FIT.historyKeys[first.items.map(function(i){ return i.name; }).sort().join('|')] = 1;
   }
   renderFit(first);
 }
@@ -3308,17 +3278,6 @@ moreBtn.addEventListener('click', function(){
       if(!blob.size||blob.size>2000000) throw new Error('catalog_image_invalid');
       var bitmap=await createImageBitmap(blob);
       try{return await boundedJpeg(bitmap,450000,768);}finally{bitmap.close();}
-    }
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="auth.js"></script>
-<script src="tryon-public-config.js"></script>
-<script src="tryon-ui.js"></script>
-</body>
-</html>
-undedJpeg(bitmap,450000,768);}finally{bitmap.close();}
     }
   });
 })();

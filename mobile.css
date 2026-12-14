@@ -156,6 +156,17 @@
     overflow-wrap: anywhere;
   }
 
+  .gcard .gtrend {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    align-items: flex-start;
+    line-height: 1.35;
+  }
+
   .f-total .fit-note {
     max-width: 100%;
   }

@@ -309,7 +309,7 @@ header{text-align:center;padding:26px 0 8px}
 .gcard .grank{font-size:9.5px;letter-spacing:.2em;color:var(--muted2);font-weight:700;text-transform:uppercase;line-height:1.45;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .gcard .gn{font-weight:600;font-size:15.5px;letter-spacing:-.01em;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gcard .gt{color:var(--muted2);font-size:11.5px;line-height:1.6;margin-top:7px;font-weight:300}
-.gcard .gtrend{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(232,226,212,.28);border-radius:99px;padding:4px 9px;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gcard .gtrend{display:inline-flex;min-width:0;max-width:100%;align-items:flex-start;gap:6px;align-self:flex-start;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(232,226,212,.28);border-radius:99px;padding:4px 9px;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
 /* топ-3: три крупные редакционные карточки */
 .gallery.top{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 /* остальные списком */
@@ -742,8 +742,6 @@ I18N.S = Object.assign(I18N.S, {
   "AI-подбор временно недоступен.":"AI outfit selection is temporarily unavailable.",
   "Нейросеть вернула некорректный комплект. Можно использовать локальный алгоритм.":"The AI returned an invalid outfit. You can use the local algorithm.",
   "AI сейчас подбирает комплект из допустимых вещей каталога.":"AI is selecting a look from eligible catalogue items.",
-  "Для AI-подбора фото и результат анализа отправляются тому же AI-провайдеру повторно вместе со списком разрешённых карточек. Фото не сохраняется.":"For AI outfit selection, the photo and analysis result are sent again to the same AI provider with the eligible item list. The photo is not stored.",
-  "AI выбрал комплект только из карточек исходного архива выбранного стиля.":"AI selected an outfit only from items in the selected style's source archive.",
   "Локальный алгоритм собрал комплект из карточек исходного архива. AI не использовался.":"The local algorithm selected items from the source archive. AI was not used.",
   "Нейросеть не смогла подобрать комплект.":"AI could not select an outfit.",
   "Использовать локальный алгоритм":"Use local algorithm",
@@ -2300,16 +2298,13 @@ window.CATALOG=CATALOG;
   </section>
 
   <section class="card reveal" id="step2" hidden>
-    <h2><span data-i18n="02 · Детали образа">02 · Детали образа</span> <span class="opt" data-i18n="опционально — повышают точность">опционально — повышают точность</span></h2>
     <div class="field-label" data-i18n="Пол">Пол</div>
     <div class="segmented" id="genderSeg">
       <button type="button" data-g="m" data-i18n="Мужской">Мужской</button>
       <button type="button" data-g="f" data-i18n="Женский">Женский</button>
       <button type="button" data-g="any" class="on" data-i18n="Не указывать">Не указывать</button>
     </div>
-    <div id="tagGroups"></div>
     <button class="btn primary big" id="analyzeBtn" type="button" data-i18n="Определить стиль →">Определить стиль →</button>
-    <p class="note" data-i18n="Чем больше деталей отмечено — тем точнее результат. Нейросеть объединяет анализ фото и твои отметки.">Чем больше деталей отмечено — тем точнее результат. Нейросеть объединяет анализ фото и твои отметки.</p>
   </section>
 
   <template id="fitCardMarkup">
@@ -2644,13 +2639,6 @@ var LANG = (function(){
   return 'ru';
 })();
 
-const TAG_GROUPS = [
- {title:'Верх', tags:[['hoodie','Худи'],['tshirt','Футболка'],['shirt','Рубашка'],['blazer','Блейзер / пиджак'],['leather','Кожаная куртка'],['dress','Платье'],['cardigan','Кардиган'],['polo','Поло'],['oversize','Оверсайз'],['graphic','Графика / принт'],['flannel','Фланель / клетка'],['lace','Кружево'],['suit','Костюм']]},
- {title:'Низ', tags:[['jeans','Джинсы'],['skinny','Узкие джинсы'],['ripped','Рваные джинсы'],['chinos','Чиносы'],['skirt','Юбка'],['pants','Брюки'],['leggings','Леггинсы'],['lowrise','Низкая посадка']]},
- {title:'Обувь', tags:[['sneakers','Кроссовки'],['boots','Ботинки'],['highboots','Высокие ботинки'],['heels','Туфли / лодочки'],['flats','Балетки'],['shoes','Классическая обувь']]},
- {title:'Детали', tags:[['chain','Цепи / аксессуары'],['piercings','Пирсинг'],['fringe','Чёлка'],['dyedhair','Крашеные волосы'],['bows','Банты'],['shine','Блеск / стразы'],['bohofringe','Бахрома'],['vintage','Вещь 20+ лет'],['nologo','Без логотипов'],['asym','Асимметрия'],['cap','Кепка / шапка']]}
-];
-
 /* ================= УТИЛИТЫ ================= */
 const $ = id => document.getElementById(id);
 
@@ -2667,11 +2655,8 @@ const SUPABASE_URL='https://sckvvierunssukuhmivv.supabase.co';
 const ANALYZE_ENDPOINT = SUPABASE_URL + '/functions/v1/analyze';
 // Публичный ключ Supabase (publishable — безопасен для браузера, это не секрет)
 const SUPABASE_ANON_KEY='sb_publishable_3cJQ-Pi_B5Pq9cA0QMEFUA_rHNlUzEb';
-const selectedTags=new Set();
 
-/* ================= UI: ТЕГИ И ПОЛ ================= */
-const tgWrap=$('tagGroups');
-/* первый рендер отложен до инициализации i18n (см. applyStaticLang) */
+/* ================= UI: ПОЛ ================= */
 $('genderSeg').addEventListener('click',e=>{
   const btn=e.target.closest('button'); if(!btn) return;
   document.querySelectorAll('#genderSeg button').forEach(b=>b.classList.remove('on'));
@@ -2701,11 +2686,15 @@ dz.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f && require
 $('changePhotoBtn').addEventListener('click',openPhotoPicker);
 
 function showError(msg){ const e=$('error'); e.textContent=msg; e.hidden=false; }
+function notifyTryOnStateChange(){
+  try{ window.dispatchEvent(new Event('stylesense-tryon-state-change')); }catch(e){}
+}
 function invalidateFitSelectionState(){
   if(typeof FIT==='undefined'||!FIT) return;
   FIT.requestId=(FIT.requestId||0)+1;
   FIT.result=null;FIT.base=null;FIT.history=[];FIT.historyIds=[];FIT.historyKeys={};FIT.seed=1;
   setFitBuildBusy(false);
+  notifyTryOnStateChange();
 }
 function loadFile(file){
   if(!file.type.startsWith('image/')){ showError('Нужен файл изображения (JPG, PNG, WEBP).'); return; }
@@ -2792,7 +2781,6 @@ async function analyzeWithAI(){
       body:JSON.stringify({
         image:dataUrl,
         mimeType:'image/jpeg',
-        tags:[...selectedTags],
         gender:gender
       }),
       signal:controller?controller.signal:undefined
@@ -2919,33 +2907,12 @@ function normalizeAIResponse(ai){
   },[]);
   return {...ai,style:style.name,alternatives};
 }
-/* i18n: чипы анализа и теги-группы строятся из данных — перерисовываем по языку */
+/* i18n: статические чипы анализа перерисовываются по языку */
 function renderAnalysisChips(){
   var chips=document.querySelectorAll('.achip');
   chips.forEach(function(c){ var ru=c.getAttribute('data-ru')||c.textContent.trim();
     if(!c.hasAttribute('data-ru')) c.setAttribute('data-ru', ru);
     c.textContent = (LANG==='ru')? ru : t(ru); });
-}
-function renderTagGroups(){
-  var wrap=document.getElementById('tagGroups'); if(!wrap) return;
-  var html=TAG_GROUPS.map(function(g){
-    var title=(LANG==='ru')? g.title : (I18N.C[g.title]||I18N.S[g.title]||g.title);
-    return '<div class="tag-group"><div class="tg-title">'+title+'</div><div class="chips">'
-      + g.tags.map(function(p){
-          var label=(LANG==='ru')? p[1] : (I18N.S[p[1]]||p[1]);
-          var on=selectedTags.has(p[0])?' on':'';
-          return '<button type="button" class="chip tag'+on+'" data-tag="'+p[0]+'">'+label+'</button>';
-        }).join('')
-      + '</div></div>';
-  }).join('');
-  wrap.innerHTML=html;
-  wrap.querySelectorAll('.chip.tag').forEach(function(b){
-    b.addEventListener('click', function(){
-      b.classList.toggle('on');
-      var id=b.getAttribute('data-tag');
-      if(b.classList.contains('on')) selectedTags.add(id); else selectedTags.delete(id);
-    });
-  });
 }
 
 function renderAIResult(ai){
@@ -2969,8 +2936,6 @@ function renderAIResult(ai){
   const observed=(ai.observed||[]).map(o=>'<li>'+o+'</li>').join('');
   const outfit=(ai.outfit||[]).map(o=>'<li>'+o+'</li>').join('');
   const palette=(ai.palette||[]).map(c=>'<div class="sw"><div class="c" style="background:'+c+'"></div><div class="n">'+c+'</div></div>').join('');
-  const desc=(LANG==='ru' && ai.summary) ? ai.summary : styleDesc(style);
-
   $('result').innerHTML=
    '<div class="card">'
    + '<div class="res-top">'
@@ -2979,7 +2944,6 @@ function renderAIResult(ai){
    +   '<div class="res-vibe">'+styleTag(style)+'</div></div>'
    +   '<div class="res-pct"><div class="pct-num">'+pct+'%</div><div class="pct-label">'+conf+'</div></div>'
    + '</div>'
-   + '<p class="res-desc">'+desc+'</p>'
    + (alts?'<h3>'+t('Близкие стили')+'</h3><div class="alt-list">'+alts+'</div>':'')
    + '<div class="res-grid">'
    +   '<div><h3>'+t('Что увидела нейросеть')+'</h3>'
@@ -2990,10 +2954,6 @@ function renderAIResult(ai){
    +   (outfit?'<ul class="outfit">'+outfit+'</ul>':'<ul class="outfit">'+styleOutfit(style).map(o=>'<li>'+o+'</li>').join('')+'</ul>')
    +   '</div>'
    + '</div>'
-   + '<div class="ai-note"><span>ⓘ</span><span><b>'+t('Как это работает.')+'</b> '+(LANG==='ru'
-       ? 'Фото отправляется через Supabase в тот же Gemini для анализа; при AI-подборе оно и результат анализа отправляются повторно вместе со списком разрешённых вещей. Фото на сервере не сохраняется.'
-       : 'The photo is sent through Supabase to the same Gemini for analysis; AI outfit selection sends it and the analysis result again with the allowed item list. The server does not store the photo.')
-   + ' <span class="model-tag">'+(LANG==='ru'?'Модель: ':'Model: ')+(ai.model||'gemini')+' · '+((ai.elapsedMs||0)/1000).toFixed(1)+(LANG==='ru'?' с':' s')+'</span></span></div>'
    + '<div class="res-actions"><button class="btn primary" id="fitBtn" type="button" data-style="'+style.id+'" data-gender="'+(ai.gender||'any')+'">'+t('Собрать образ из вещей →')+'</button>'
    + '<button class="btn ghost" id="againBtn" type="button">'+t('Новое фото')+'</button>'
    + '<button class="btn ghost" id="editBtn" type="button">'+t('Изменить детали')+'</button></div>'
@@ -3006,7 +2966,6 @@ function renderAIResult(ai){
 }
 
 function renderAIError(err){
-  const details=(err.details&&Array.isArray(err.details))?err.details:null;
   const hint = err.code==='unsupported_style'
     ? (LANG==='ru' ? 'Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.' : 'The AI returned a style outside the catalog. Please run the analysis again.')
     : err.code==='analysis_timeout'
@@ -3020,9 +2979,7 @@ function renderAIError(err){
         : t('Не удалось получить ответ от нейросети. Проверь соединение и попробуй ещё раз.');
   $('result').innerHTML=
    '<div class="card">'
-   + '<div class="error-box"><b>Нейросеть не ответила.</b><br>'+hint
-   + (details?'<div class="model-tag" style="margin-top:8px;word-break:break-all">'+details.join(' · ').slice(0,300)+'</div>':'')
-   + '</div>'
+   + '<div class="error-box"><b>Нейросеть не ответила.</b><br>'+hint+'</div>'
    + '<div class="res-actions">'
    + (err.status===429 ? '' : '<button class="btn primary" id="retryBtn" type="button">Повторить</button>')
    + '<button class="btn ghost" id="againBtn" type="button">Новое фото</button></div>'
@@ -3040,6 +2997,39 @@ function renderAIError(err){
 /* ================= UI: ПОДБОР ОБРАЗА ИЗ РЕАЛЬНЫХ ВЕЩЕЙ ================= */
 var FIT = {style:'casual', gender:'any', season:'all', result:null, seed:1,
            history:[], historyIds:[], requestId:0, analysisVersion:0};
+
+function fitCatalogIds(items){
+  var ids=[];
+  (items||[]).forEach(function(item){
+    var id=item&&item.catalogId!=null?String(item.catalogId):'';
+    if(!id&&item&&item.name&&typeof CATALOG!=='undefined'){
+      var index=CATALOG.findIndex(function(raw){return raw&&raw[1]===item.name;});
+      if(index>=0) id=String(index);
+    }
+    if(id&&ids.indexOf(id)<0) ids.push(id);
+  });
+  return ids;
+}
+function mergeFitIds(){
+  var ids=[];
+  for(var a=0;a<arguments.length;a++) (arguments[a]||[]).forEach(function(id){
+    id=String(id);
+    if(id&&ids.indexOf(id)<0) ids.push(id);
+  });
+  return ids;
+}
+function fitSetKey(items){
+  return (items||[]).map(function(item){return String(item&&(item.catalogId||item.name)||'');})
+    .filter(Boolean).sort().join('|');
+}
+function canBuildFitWithExclusions(styleId,genderValue,seasonValue,excludeIds){
+  try{
+    var contract=window.StyleSenseAIOutfitContract;
+    if(!contract||!contract.canBuild) return false;
+    var options={styleId:styleId,gender:genderValue,season:seasonValue,excludeIds:excludeIds||[]};
+    return contract.canBuild(webFitCandidates(styleId,genderValue,seasonValue,excludeIds,''),options);
+  }catch(_){return false;}
+}
 
 function webFitCandidates(styleId, genderValue, seasonValue, excludeIds, targetCategory){
   var contract=window.StyleSenseAIOutfitContract,engine=window.OutfitEngine;
@@ -3194,7 +3184,6 @@ function rerenderDynamic(){
   try{ if(window.FIT && FIT.result && typeof renderFit==='function') renderFit(FIT.result, true); }catch(e){}
   try{ if(window.aiResult && $('result') && !$('result').hidden && typeof renderAIResult==='function'){
         var r=$('result'); window.__AI_RERENDER=true; renderAIResult(aiResult); window.__AI_RERENDER=false; } }catch(e){ window.__AI_RERENDER=false; }
-  try{ if(typeof renderTagGroups==='function') renderTagGroups(); }catch(e){}
   try{ if(typeof renderAnalysisChips==='function') renderAnalysisChips(); }catch(e){}
   try{
     var m={aiSheetTitle:'Твой результат', fitSheetTitle:'Собери образ из реальных вещей'};
@@ -3251,6 +3240,7 @@ function showFitChoice(message, actions, clearIfEmpty){
     if(grid){grid.innerHTML='';var empty=document.createElement('div');empty.className='f-empty';empty.textContent=message;grid.appendChild(empty);}
     if(sum) sum.textContent='—';
   }
+  notifyTryOnStateChange();
 }
 
 function renderFit(res, keepBase){
@@ -3259,16 +3249,12 @@ function renderFit(res, keepBase){
   var grid=$('fitGrid'), sumBox=$('fitSum'), note=$('fitNote');
   var actionBox=$('fitAdapted');
   if(actionBox) actionBox.innerHTML='';
-  note.classList.remove('bad');
+  if(note){note.className='fit-note';note.textContent='';}
   if(!res || !res.items.length){
     grid.innerHTML='<div class="f-empty">'+t('В каталоге нет вещей из исходного архива выбранного стиля, подходящих под эти параметры. Соседние стили не используются.')+'</div>';
-    sumBox.textContent='—'; return;
+    sumBox.textContent='—'; notifyTryOnStateChange(); return;
   }
   sumBox.innerHTML='<b>'+res.items.length+'</b> <span style="font-size:12px;color:var(--muted2)">'+(LANG==='ru' ? 'вещей в образе' : 'items in the look')+'</span>';
-  note.className='fit-note';
-  note.textContent=res.selectionSource==='ai'
-    ? t('AI выбрал комплект только из карточек исходного архива выбранного стиля.')+' '+t('Для AI-подбора фото и результат анализа отправляются тому же AI-провайдеру повторно вместе со списком разрешённых карточек. Фото не сохраняется.')
-    : t('Локальный алгоритм собрал комплект из карточек исходного архива. AI не использовался.');
   function photoTag(name, pid){
     var u = pid ? PHOTO_BASE + pid + '.webp' : '';
     if (!u) return '<div class="f-photo missing"><span class="f-ph">'+t('фото нет')+'</span></div>';
@@ -3328,6 +3314,7 @@ function renderFit(res, keepBase){
       });
     });
   });
+  notifyTryOnStateChange();
 }
 
 function replaceFitLocally(index){
@@ -3391,7 +3378,7 @@ function buildFit(reset){
   var analysisVersion=aiAnalysisVersion,sourceImage=imgEl,analysisSnapshot=aiResult;
   var stale=FIT.result && (FIT.result.style!==style || FIT.result.gender!==genderValue
     || FIT.result.season!==seasonValue || FIT.analysisVersion!==aiAnalysisVersion);
-  if(stale){FIT.result=null;FIT.base=null;}
+  if(stale){FIT.result=null;FIT.base=null;notifyTryOnStateChange();}
   if(!imgEl||!aiResult){
     setFitBuildBusy(false);
     showFitChoice(t('Для AI-подбора сначала загрузи фото и выполни анализ стиля.'),[
@@ -3402,11 +3389,21 @@ function buildFit(reset){
 
   setFitBuildBusy(true);
   var note=$('fitNote');
-  if(note){note.className='fit-note';note.textContent=t('AI сейчас подбирает комплект из допустимых вещей каталога.')+' '
-    +t('Для AI-подбора фото и результат анализа отправляются тому же AI-провайдеру повторно вместе со списком разрешённых карточек. Фото не сохраняется.');}
+  if(note){note.className='fit-note';note.textContent='';}
   var actionBox=$('fitAdapted');if(actionBox) actionBox.innerHTML='';
   var excludeIds=[];
-  if(reset)(FIT.historyIds||[]).forEach(function(set){set.forEach(function(id){if(excludeIds.indexOf(id)<0)excludeIds.push(id);});});
+  if(reset){
+    var historyIds=[];
+    (FIT.historyIds||[]).forEach(function(set){historyIds=mergeFitIds(historyIds,set);});
+    var previousIds=fitCatalogIds(FIT.result&&FIT.result.items);
+    if(!previousIds.length&&FIT.historyIds&&FIT.historyIds.length)
+      previousIds=mergeFitIds(FIT.historyIds[FIT.historyIds.length-1]);
+    excludeIds=mergeFitIds(historyIds,previousIds);
+    /* Keep the latest outfit excluded even when avoiding every older look
+       would leave too few catalogue items for another complete selection. */
+    if(excludeIds.length&&!canBuildFitWithExclusions(style,genderValue,seasonValue,excludeIds))
+      excludeIds=previousIds;
+  }
 
   selectOutfitWithAI({style:style,gender:genderValue,season:seasonValue,
     sourceImage:sourceImage,analysis:analysisSnapshot,excludeIds:excludeIds})
@@ -3415,9 +3412,9 @@ function buildFit(reset){
           ||imgEl!==sourceImage||aiResult!==analysisSnapshot||aiAnalysisVersion!==analysisVersion) return;
       if(!next||!next.items||!next.items.length) throw new Error('empty_outfit');
       var names=next.items.map(function(item){return item.name;});
-      var ids=next.items.map(function(item){return item.catalogId;}).filter(Boolean);
+      var ids=fitCatalogIds(next.items);
       FIT.history=FIT.history||[];FIT.historyIds=FIT.historyIds||[];FIT.historyKeys=FIT.historyKeys||{};
-      FIT.history.push(names);FIT.historyIds.push(ids);FIT.historyKeys[ids.join('|')]=1;
+      FIT.history.push(names);FIT.historyIds.push(ids);FIT.historyKeys[fitSetKey(next.items)]=1;
       if(FIT.history.length>6){FIT.history.shift();FIT.historyIds.shift();}
       FIT.analysisVersion=aiAnalysisVersion;
       renderFit(next);
@@ -3441,32 +3438,44 @@ function buildFitLocal(reset){
   setFitBuildBusy(false);
   var actionBox=$('fitAdapted');if(actionBox) actionBox.innerHTML='';
   if(reset){
-    /* Локальный fallback исключает уже показанные названия из новых вариантов. */
+    /* Fallback varies the whole look and never repeats a piece from the
+       immediately preceding result; older pieces are avoided when possible. */
     FIT.seed=(FIT.seed||1)+1;
-    var tried={},key,avoid=[];
+    var tried={},historyNames=[],previousNames=[],key;
     (FIT.history||[]).forEach(function(set){
-      set.forEach(function(name){if(!tried[name]){tried[name]=1;avoid.push(name);}});
+      set.forEach(function(name){if(name&&!tried[name]){tried[name]=1;historyNames.push(name);}});
     });
+    var currentItems=FIT.result&&Array.isArray(FIT.result.items)?FIT.result.items:[];
+    if(currentItems.length) currentItems.forEach(function(item){
+      if(item&&item.name&&previousNames.indexOf(item.name)<0) previousNames.push(item.name);
+    });
+    else if(FIT.history&&FIT.history.length) previousNames=(FIT.history[FIT.history.length-1]||[]).slice();
+    var avoid=historyNames.slice();
+    previousNames.forEach(function(name){if(avoid.indexOf(name)<0) avoid.push(name);});
     var next=null,bestScore=-1e9;
-    for(var attempt=0;attempt<3;attempt++){
+    for(var attempt=0;attempt<6;attempt++){
       var candidate=OutfitEngine.rebuild(FIT.style,FIT.gender,FIT.season,
         (FIT.seed+attempt)*7919,avoid);
-      if(!candidate||!candidate.items.length) continue;
-      key=candidate.items.map(function(item){return item.name;}).join('|');
+      if(!candidate||!candidate.items||!candidate.items.length) continue;
+      if(candidate.items.some(function(item){return previousNames.indexOf(item.name)>=0;})) continue;
+      key=fitSetKey(candidate.items);
       var known=(FIT.historyKeys||{})[key];
       var fresh=!known&&candidate.items.every(function(item){return avoid.indexOf(item.name)<0;});
-      var score=(candidate.cohesion!=null?candidate.cohesion:0)+(fresh?40:0)-(known?40:0);
+      var score=(candidate.cohesion!=null?candidate.cohesion:0)+(fresh?60:0)-(known?60:0);
       if(score>bestScore){bestScore=score;next=candidate;}
-      if(fresh&&score>=40) break;
+      if(fresh) break;
     }
     FIT.history=FIT.history||[];FIT.historyIds=FIT.historyIds||[];FIT.historyKeys=FIT.historyKeys||{};
-    if(next){
-      next.selectionSource='local';
-      var names=next.items.map(function(item){return item.name;});
-      var ids=next.items.map(function(item){return item.catalogId;}).filter(Boolean);
-      FIT.history.push(names);FIT.historyIds.push(ids);FIT.historyKeys[ids.join('|')]=1;
-      if(FIT.history.length>6){FIT.history.shift();FIT.historyIds.shift();}
+    if(!next){
+      var unavailable=LANG==='ru'?'Новых вещей без повторов не нашлось.':'No fresh items are available without repeats.';
+      showFitChoice(unavailable,[],!FIT.result);
+      return;
     }
+    next.selectionSource='local';
+    var names=next.items.map(function(item){return item.name;});
+    var ids=fitCatalogIds(next.items);
+    FIT.history.push(names);FIT.historyIds.push(ids);FIT.historyKeys[fitSetKey(next.items)]=1;
+    if(FIT.history.length>6){FIT.history.shift();FIT.historyIds.shift();}
     renderFit(next);
     return;
   }
@@ -3475,8 +3484,8 @@ function buildFitLocal(reset){
   if(first&&first.items.length){
     first.selectionSource='local';
     FIT.history.push(first.items.map(function(item){return item.name;}));
-    FIT.historyIds.push(first.items.map(function(item){return item.catalogId;}).filter(Boolean));
-    FIT.historyKeys[FIT.historyIds[0].join('|')]=1;
+    FIT.historyIds.push(fitCatalogIds(first.items));
+    FIT.historyKeys[fitSetKey(first.items)]=1;
   }
   renderFit(first);
 }
@@ -3576,6 +3585,7 @@ function openFitCard(styleId, genderHint){
   updateFitHead();
   if(styleChanged||genderChanged||analysisChanged){
     FIT.history=[];FIT.historyIds=[];FIT.historyKeys={};FIT.seed=1;FIT.result=null;FIT.base=null;
+    notifyTryOnStateChange();
   }
   /* первый заход в конструктор: тела ещё нет, его создаёт renderFit() */
   if(!body.hasChildNodes()){ buildFit(); return; }
@@ -3826,7 +3836,6 @@ if(fitEntryBtn) fitEntryBtn.addEventListener('click', function(){
 /* ---- i18n: старт ---- */
 applyStaticLang();
 /* первые рендеры блоков, зависящих от языка (раньше шли до инициализации) */
-try{ if(typeof renderTagGroups==='function') renderTagGroups(); }catch(e){}
 try{ if(typeof renderAnalysisChips==='function') renderAnalysisChips(); }catch(e){}
 (function(){
   var fab=document.querySelector('.lang-fab');
@@ -3901,17 +3910,6 @@ moreBtn.addEventListener('click', function(){
       if(!blob.size||blob.size>2000000) throw new Error('catalog_image_invalid');
       var bitmap=await createImageBitmap(blob);
       try{return await boundedJpeg(bitmap,450000,768);}finally{bitmap.close();}
-    }
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/site/auth.js"></script>
-<script src="/site/tryon-public-config.js"></script>
-<script src="/site/tryon-ui.js"></script>
-</body>
-</html>
-50000,768);}finally{bitmap.close();}
     }
   });
 })();

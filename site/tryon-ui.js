@@ -316,12 +316,16 @@
     }
   }
 
+  function syncSelectionUi(entries) {
+    updateSelectionUi(entries);
+    setReadyState(entries);
+  }
+
   function syncUi() {
     const button = $('tryonGenerateBtn');
     if (!button) return;
     const entries = ensureSelectionMatchesOutfit();
-    updateSelectionUi(entries);
-    setReadyState(entries);
+    syncSelectionUi(entries);
     bindLiveControls();
     if (config.enabled && config.turnstileSiteKey) initializeTurnstile();
   }
@@ -535,17 +539,15 @@
     else selected.add(index);
     const output = $('tryonResult');
     if (output) output.hidden = true;
-    syncUi();
+    syncSelectionUi(entries);
   });
 
+  window.addEventListener('stylesense-tryon-state-change', syncUi);
   window.addEventListener('stylesense-auth-change', syncUi);
-  window.addEventListener('stylesense-language-change', refreshSceneSelects);
-  const status = $('tryonStatus');
-  const observer = new MutationObserver((mutations) => {
-    // Syncing the live status message must not trigger another full UI sync.
-    if (mutations.some((mutation) => mutation.target !== status)) syncUi();
+  window.addEventListener('stylesense-language-change', () => {
+    refreshSceneSelects();
+    syncUi();
   });
-  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'src'] });
   document.addEventListener('DOMContentLoaded', syncUi, { once: true });
   syncUi();
 })();
