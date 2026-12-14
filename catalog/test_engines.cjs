@@ -89,19 +89,20 @@ function testWebBuild(file, label) {
   const fitEntries = Array.from(fitBlock[1].matchAll(/\['([^']+)','([^']+)'\]/g), (m) => [m[1], m[2]]);
   assert.deepStrictEqual(fitEntries, STYLES.map((id) => [id, DISPLAY_NAMES[id]]),
     `${label}: outfit builder styles differ from contract`);
-  const topBlock = html.match(/const TOP5 = \[([\s\S]*?)\n\];/);
-  assert(topBlock, `${label}: TOP5 list missing`);
+  const topBlock = html.match(/const TOP3 = \[([\s\S]*?)\n\];/);
+  assert(topBlock, `${label}: TOP3 list missing`);
   const topIds = Array.from(topBlock[1].matchAll(/id:'([^']+)'/g), (m) => m[1]);
-  assert.strictEqual(topIds.length, 5, `${label}: editorial gallery must retain five cards`);
+  assert.deepStrictEqual(topIds, ["archive", "streetwear", "indie"],
+    `${label}: editorial Top 3 order must be Archive, Streetwear, Indie Sleaze`);
   assert.strictEqual(new Set(topIds).size, topIds.length, `${label}: duplicate top style`);
-  assert(topIds.every((id) => STYLES.includes(id)), `${label}: TOP5 includes a disallowed style`);
+  assert(topIds.every((id) => STYLES.includes(id)), `${label}: TOP3 includes a disallowed style`);
   const i18n = readJsonAssignment(html, "I18N=");
   assert.deepStrictEqual(Object.keys(i18n.ST).sort(), [...STYLES].sort(),
     `${label}: style translations include a stale style ID`);
   assert(!/20 styles|15 styles|20 стилей|15 стилей|out of 20|из 20|Остальные\s*<b>\s*15\s*<\/b>/i.test(html),
     `${label}: old 20-style copy/count remains`);
-  assert(/Остальные\s*<b>\s*2\s*<\/b>/.test(html),
-    `${label}: remaining-style gallery count should be 2`);
+  assert(/Другие стили<\/span>\s*<b>\s*4\s*<\/b>/.test(html),
+    `${label}: remaining-style gallery count should be 4`);
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
   const byPid = new Map(catalog.map((item) => [item[8], item]));
   for (const item of catalog) {
