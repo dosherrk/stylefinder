@@ -39,6 +39,7 @@ final class CatalogTab {
 
     private String query = "";
     private String cat = "all";
+    private String styleFilter = "all";
     private String seasonFilter = "all";
     private String genderFilter = "any";
     private static final int PAGE = 36;
@@ -61,22 +62,25 @@ final class CatalogTab {
     View view() { return scroll; }
 
     static final class State {
-        final String query, category, season, gender;
-        State(String query, String category, String season, String gender) {
+        final String query, category, style, season, gender;
+        State(String query, String category, String style, String season, String gender) {
             this.query = query;
             this.category = category;
+            this.style = style;
             this.season = season;
             this.gender = gender;
         }
     }
 
-    State saveState() { return new State(query, cat, seasonFilter, genderFilter); }
+    State saveState() { return new State(query, cat, styleFilter, seasonFilter, genderFilter); }
 
     void restoreState(State state) {
         if (state == null) return;
         query = state.query == null ? "" : state.query;
         cat = state.category == null || "all".equals(state.category)
                 ? "all" : OutfitEngine.filterCategoryCode(state.category);
+        styleFilter = state.style == null || "all".equals(state.style)
+                || !StyleCatalog.isAllowedId(state.style) ? "all" : state.style;
         seasonFilter = state.season == null ? "all" : state.season;
         genderFilter = state.gender == null ? "any" : state.gender;
     }
@@ -174,6 +178,7 @@ final class CatalogTab {
         shown.clear();
         for (OutfitEngine.Item item : all) {
             if (!"all".equals(cat) && !cat.equals(OutfitEngine.filterCategoryCode(item.cat))) continue;
+            if (!"all".equals(styleFilter) && !StyleCatalog.hasStyleTag(item.tags, styleFilter)) continue;
             if (!matchesSeason(item.season, seasonFilter)) continue;
             if (!"any".equals(genderFilter) && !"u".equals(item.gender)
                     && !genderFilter.equals(item.gender)) continue;
@@ -212,17 +217,19 @@ final class CatalogTab {
         if (filterButton == null) return;
         int active = 0;
         if (!"all".equals(cat)) active++;
+        if (!"all".equals(styleFilter)) active++;
         if (!"all".equals(seasonFilter)) active++;
         if (!"any".equals(genderFilter)) active++;
         filterButton.setText(a.t(active == 0 ? "Фильтры" : "Фильтры · " + active));
     }
 
     private void openFilterSheet() {
-        CatalogFilterSheet.show(a, all, query, cat, seasonFilter, genderFilter,
-                (nextQuery, nextCategory, nextSeason, nextGender) -> {
+        CatalogFilterSheet.show(a, all, query, cat, styleFilter, seasonFilter, genderFilter,
+                (nextQuery, nextCategory, nextStyle, nextSeason, nextGender) -> {
                     query = nextQuery == null ? ""
                             : nextQuery.trim().toLowerCase(java.util.Locale.ROOT);
                     cat = nextCategory;
+                    styleFilter = nextStyle;
                     seasonFilter = nextSeason;
                     genderFilter = nextGender;
                     if (searchInput != null && !searchInput.getText().toString().trim()
@@ -361,13 +368,12 @@ final class CatalogTab {
     private static String styleLabelText(String tags) {
         if (tags == null || tags.isEmpty()) return "";
         StringBuilder labels = new StringBuilder();
-        for (int i = 0; i + 1 < tags.length(); i += 2) {
-            String tag = tags.substring(i, i + 2);
-            String label = "ar".equals(tag) ? "Archive" : "in".equals(tag) ? "Indie Sleaze" : null;
-            if (label != null) {
-                if (labels.length() > 0) labels.append(" · ");
-                labels.append(label);
-            }
+        for (String styleId : StyleCatalog.orderedIds()) {
+            if (!StyleCatalog.hasStyleTag(tags, styleId)) continue;
+            String label = StyleCatalog.canonicalName(styleId);
+            if (label.isEmpty()) continue;
+            if (labels.length() > 0) labels.append(" · ");
+            labels.append(label);
         }
         return labels.toString();
     }

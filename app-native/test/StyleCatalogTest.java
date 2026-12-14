@@ -24,6 +24,20 @@ public final class StyleCatalogTest {
             expect(style[0], style[0]);
             expect(style[1], style[0]);
             expect(style[1].toUpperCase(java.util.Locale.ROOT), style[0]);
+            String tag = OutfitEngine.STYLE_TAGS.get(style[0]);
+            if (!StyleCatalog.hasStyleTag(tag, style[0])
+                    || !StyleCatalog.hasStyleTag("ar" + tag, style[0])) {
+                throw new AssertionError("compact style tag wasn't matched: " + style[0]);
+            }
+        }
+        if (!StyleCatalog.hasStyleTag("arom", "oldmoney")
+                || StyleCatalog.hasStyleTag("arom", "streetwear")
+                || StyleCatalog.hasStyleTag("ar", "grunge")) {
+            throw new AssertionError("compact style tag match leaked to another/unsupported style");
+        }
+        if (!java.util.Arrays.equals(StyleCatalog.orderedIds(), new String[]{
+                "archive", "indie", "casual", "oldmoney", "vintage", "y2k", "streetwear"})) {
+            throw new AssertionError("catalog style filter order changed");
         }
         expect("Old money / Quiet luxury", "oldmoney");
 
@@ -37,7 +51,7 @@ public final class StyleCatalogTest {
         expect(null, "");
         expect("  ", "");
 
-        System.out.println("StyleCatalogTest: 7 supported styles, legacy alias, and "
+        System.out.println("StyleCatalogTest: 7 supported styles, compact tags, legacy alias, and "
                 + retiredOrNonCanonical.length + " retired/partial labels passed");
     }
 }

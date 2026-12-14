@@ -108,6 +108,7 @@ public class MainActivity extends Activity implements Store.Ready {
     static final int TAB_STYLE = 1;
     static final int TAB_CATALOG = 2;
     static final int TAB_PROFILE = 3;
+    static final int TAB_TRYON = 4;
 
     private FrameLayout content;
     private LinearLayout tabBar;
@@ -120,7 +121,9 @@ public class MainActivity extends Activity implements Store.Ready {
     private UpdateChecker updateChecker;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService photoWorker = Executors.newFixedThreadPool(2);
+    final ExecutorService authWorker = Executors.newSingleThreadExecutor();
 
+    SupabaseAuth auth;
     Bitmap selectedPhoto;
     JSONObject analysisResult;
     String selectedPhotoName = "";
@@ -134,11 +137,13 @@ public class MainActivity extends Activity implements Store.Ready {
     CatalogTab catalogTab;
     PhotoTab photoTab;
     ProfileTab profileTab;
+    TryOnTab tryOnTab;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         applyPalette(LocalData.isLightTheme(this));
+        auth = new SupabaseAuth(this);
         analysisResult = PhotoAnalyzer.sanitizeStoredAnalysis(this, LocalData.latestAnalysis(this));
         if (analysisResult == null) LocalData.clearLatestAnalysis(this);
         else LocalData.saveLatestAnalysis(this, analysisResult);
@@ -224,18 +229,21 @@ public class MainActivity extends Activity implements Store.Ready {
         catalogTab.restoreState(catalogState);
         photoTab = new PhotoTab(this);
         profileTab = new ProfileTab(this);
+        if (tryOnTab == null) tryOnTab = new TryOnTab(this);
+        else tryOnTab.refresh();
 
         addTab(t("Фото"), NavIconView.PHOTO, TAB_PHOTO);
         addTab(t("Образ"), NavIconView.LOOK, TAB_STYLE);
         addTab(t("Каталог"), NavIconView.GRID, TAB_CATALOG);
         addTab(t("Профиль"), NavIconView.PROFILE, TAB_PROFILE);
+        addTab(t("Примерка"), NavIconView.TRYON, TAB_TRYON);
 
         List<OutfitEngine.Item> currentItems = new ArrayList<>(Store.get().items);
         styleTab.bind(currentItems);
         catalogTab.bind(currentItems);
         photoTab.bind();
         profileTab.refresh();
-        selectTab(selectedTab < TAB_PHOTO || selectedTab > TAB_PROFILE ? TAB_PHOTO : selectedTab);
+        selectTab(selectedTab < TAB_PHOTO || selectedTab > TAB_TRYON ? TAB_PHOTO : selectedTab);
     }
 
     // ---- нижняя навигация ------------------------------------------------
@@ -279,15 +287,18 @@ public class MainActivity extends Activity implements Store.Ready {
     }
 
     void selectTab(int index) {
-        if (index < TAB_PHOTO || index > TAB_PROFILE) return;
+        if (index < TAB_PHOTO || index > TAB_TRYON) return;
         boolean alreadyVisible = index == tab && activeContent != null;
         tab = index;
         updateTabButtons();
+        if (index == TAB_TRYON && tryOnTab != null) tryOnTab.refresh();
+        if (index == TAB_PROFILE && profileTab != null) profileTab.refresh();
         if (alreadyVisible) return;
 
         View next = index == TAB_PHOTO ? photoTab.view()
                 : index == TAB_STYLE ? styleTab.view()
-                : index == TAB_CATALOG ? catalogTab.view() : profileTab.view();
+                : index == TAB_CATALOG ? catalogTab.view()
+                : index == TAB_PROFILE ? profileTab.view() : tryOnTab.view();
         ViewGroup parent = (ViewGroup) next.getParent();
         if (parent != null) parent.removeView(next);
 
@@ -337,7 +348,7 @@ public class MainActivity extends Activity implements Store.Ready {
 
     /** Лаконичные линейные иконки, нарисованные локально — без внешних ресурсов. */
     private static final class NavIconView extends View {
-        static final int LOOK = 0, GRID = 1, PHOTO = 2, UPLOAD = 3, PROFILE = 4;
+        static final int LOOK = 0, GRID = 1, PHOTO = 2, UPLOAD = 3, PROFILE = 4, TRYON = 5;
         private final int type;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean selected;
@@ -396,6 +407,27 @@ public class MainActivity extends Activity implements Store.Ready {
                 canvas.drawCircle(cx, cy + 0.2f * d, 4.2f * d, paint);
                 paint.setStyle(Paint.Style.FILL);
                 canvas.drawCircle(cx + 6.3f * d, cy - 3.5f * d, 1f * d, paint);
+            } else if (type == TRYON) {
+                canvas.drawCircle(cx - 2f * d, cy - 5.7f * d, 3.2f * d, paint);
+                Path body = new Path();
+                body.moveTo(cx - 8.6f * d, cy + 9f * d);
+                body.lineTo(cx - 7.2f * d, cy + 2f * d);
+                body.quadTo(cx - 5.8f * d, cy - 0.5f * d, cx - 2f * d, cy - 0.5f * d);
+                body.lineTo(cx + 3.5f * d, cy - 0.5f * d);
+                body.quadTo(cx + 6.2f * d, cy - 0.5f * d, cx + 7.5f * d, cy + 2.2f * d);
+                body.lineTo(cx + 8.7f * d, cy + 9f * d);
+                canvas.drawPath(body, paint);
+                Path sparkle = new Path();
+                sparkle.moveTo(cx + 8.2f * d, cy - 9.7f * d);
+                sparkle.lineTo(cx + 9.3f * d, cy - 7.4f * d);
+                sparkle.lineTo(cx + 11.6f * d, cy - 6.5f * d);
+                sparkle.lineTo(cx + 9.3f * d, cy - 5.6f * d);
+                sparkle.lineTo(cx + 8.2f * d, cy - 3.3f * d);
+                sparkle.lineTo(cx + 7.2f * d, cy - 5.6f * d);
+                sparkle.lineTo(cx + 4.9f * d, cy - 6.5f * d);
+                sparkle.lineTo(cx + 7.2f * d, cy - 7.4f * d);
+                sparkle.close();
+                canvas.drawPath(sparkle, paint);
             } else if (type == PROFILE) {
                 canvas.drawCircle(cx, cy - 4.5f * d, 3.6f * d, paint);
                 RectF shoulders = new RectF(cx - 8.8f * d, cy + 1f * d,
@@ -531,6 +563,16 @@ public class MainActivity extends Activity implements Store.Ready {
     void refreshPhotoViews() {
         if (styleTab != null) styleTab.refreshPhotoPanel();
         if (photoTab != null) photoTab.refresh();
+        if (tryOnTab != null) tryOnTab.refresh();
+    }
+
+    void onOutfitChanged() {
+        if (tryOnTab != null) tryOnTab.onOutfitChanged();
+    }
+
+    void onAuthStateChanged() {
+        if (profileTab != null) profileTab.refresh();
+        if (tryOnTab != null) tryOnTab.refresh();
     }
 
     void applyDetectedStyle(String styleName, String resultGender) {
@@ -551,6 +593,7 @@ public class MainActivity extends Activity implements Store.Ready {
             photoTab.bind();
             refreshPhotoViews();
             if (profileTab != null) profileTab.refresh();
+            if (tryOnTab != null) tryOnTab.refresh();
         });
     }
 
@@ -589,7 +632,7 @@ public class MainActivity extends Activity implements Store.Ready {
     }
 
     void refreshAppearance(boolean reopenSettings) {
-        int selected = tab < TAB_PHOTO || tab > TAB_PROFILE ? TAB_PHOTO : tab;
+        int selected = tab < TAB_PHOTO || tab > TAB_TRYON ? TAB_PHOTO : tab;
         StyleTab.State styleState = styleTab == null ? null : styleTab.saveState();
         CatalogTab.State catalogState = catalogTab == null ? null : catalogTab.saveState();
         for (View overlay : new ArrayList<>(modalOverlays)) {
@@ -738,6 +781,8 @@ public class MainActivity extends Activity implements Store.Ready {
         }
         if (updateChecker != null) updateChecker.shutdown();
         photoWorker.shutdownNow();
+        authWorker.shutdownNow();
+        if (tryOnTab != null) tryOnTab.shutdown();
         super.onDestroy();
     }
 

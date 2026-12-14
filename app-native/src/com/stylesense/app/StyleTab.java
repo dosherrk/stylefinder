@@ -456,6 +456,7 @@ final class StyleTab {
             next = OutfitEngine.build(styleId, gender, season, 0, catalog, variation, null);
         }
         currentOutfit = next;
+        a.onOutfitChanged();
 
         LinearLayout heading = new LinearLayout(a);
         heading.setOrientation(LinearLayout.HORIZONTAL);
@@ -517,6 +518,11 @@ final class StyleTab {
 
     void refreshFavoriteButton() {
         renderFavoriteButton();
+    }
+
+    List<OutfitEngine.Item> currentOutfitItems() {
+        return currentOutfit == null ? new ArrayList<OutfitEngine.Item>()
+                : new ArrayList<>(currentOutfit.items);
     }
 
     private void renderFavoriteButton() {

@@ -46,10 +46,11 @@ final class ProfileTab {
     void refresh() {
         root.removeAllViews();
         addHeader();
+        addAccountCard();
         addLatestAnalysisCard();
         addFavoritesCards();
 
-        TextView privacy = a.label("Профиль хранится только на этом устройстве.",
+        TextView privacy = a.label(a.t("Сессия аккаунта хранится на устройстве в зашифрованном виде."),
                 10.5f, MainActivity.MUTED2);
         LinearLayout.LayoutParams privacyLp = matchWrap();
         privacyLp.topMargin = a.dp(16);
@@ -76,6 +77,43 @@ final class ProfileTab {
         TextView settings = a.iconButton("⚙", "Настройки", () -> SettingsSheet.show(a));
         header.addView(settings, new LinearLayout.LayoutParams(a.dp(42), a.dp(42)));
         root.addView(header);
+    }
+
+    private void addAccountCard() {
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(a.dp(16), a.dp(15), a.dp(16), a.dp(15));
+        card.setBackground(a.outlined(MainActivity.CARD, MainActivity.STROKE_SOFT, a.dp(21)));
+        LinearLayout.LayoutParams cardLp = matchWrap();
+        cardLp.topMargin = a.dp(15);
+        root.addView(card, cardLp);
+
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = a.label(a.t("Общий аккаунт StyleSense"), 15, MainActivity.INK);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        row.addView(title, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView accountIcon = a.label(a.auth != null && a.auth.isSignedIn() ? "●" : "○",
+                17, a.auth != null && a.auth.isSignedIn() ? MainActivity.ACCENT : MainActivity.MUTED2);
+        row.addView(accountIcon);
+        card.addView(row);
+
+        boolean signedIn = a.auth != null && a.auth.isSignedIn();
+        TextView detail = a.label(signedIn ? a.auth.email()
+                : a.t("Войдите или создайте аккаунт, чтобы пользоваться примеркой."),
+                11.5f, MainActivity.MUTED);
+        detail.setLineSpacing(a.dp(2), 1f);
+        LinearLayout.LayoutParams detailLp = matchWrap();
+        detailLp.topMargin = a.dp(7);
+        card.addView(detail, detailLp);
+
+        TextView action = actionButton(a.t(signedIn ? "Управлять аккаунтом" : "Войти или зарегистрироваться"), true);
+        LinearLayout.LayoutParams actionLp = matchWrap();
+        actionLp.topMargin = a.dp(12);
+        card.addView(action, actionLp);
+        action.setOnClickListener(v -> AccountSheet.show(a));
     }
 
     private void addLatestAnalysisCard() {

@@ -27,11 +27,9 @@ import java.util.Set;
 /** Native photo analysis: keep the existing StyleSense route as the default, or call a selected provider directly. */
 final class PhotoAnalyzer {
 
-    private static final String ENDPOINT =
-            "https://sckvvierunssukuhmivv.supabase.co/functions/v1/analyze";
-    // Public client key used by the existing built-in StyleSense analysis. Never a user API key.
-    private static final String PUBLIC_KEY =
-            "sb_publishable_3cJQ-Pi_B5Pq9cA0QMEFUA_rHNlUzEb";
+    private static final String ENDPOINT = SupabaseConfig.URL + "/functions/v1/analyze";
+    // Public client key used by existing built-in services; never a user API key.
+    private static final String PUBLIC_KEY = SupabaseConfig.PUBLISHABLE_KEY;
     private static final int MAX_SOURCE_SIDE = 1600;
     private static final int MAX_API_SIDE = 1024;
 

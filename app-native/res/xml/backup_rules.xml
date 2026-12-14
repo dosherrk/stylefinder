@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <exclude domain="sharedpref" path="sf_provider_secrets.xml" />
+    <exclude domain="sharedpref" path="sf_auth_session.xml" />
 </full-backup-content>

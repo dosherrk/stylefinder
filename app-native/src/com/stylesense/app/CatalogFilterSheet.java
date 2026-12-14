@@ -23,7 +23,7 @@ import java.util.Set;
 final class CatalogFilterSheet {
 
     interface Listener {
-        void onApply(String query, String category, String season, String gender);
+        void onApply(String query, String category, String style, String season, String gender);
     }
 
     private final MainActivity a;
@@ -34,6 +34,7 @@ final class CatalogFilterSheet {
     private final LinearLayout sheet;
     private final EditText searchInput;
     private final LinearLayout categoriesBox;
+    private final LinearLayout stylesBox;
     private final LinearLayout seasonsBox;
     private final LinearLayout gendersBox;
     private final TextView summary;
@@ -41,21 +42,24 @@ final class CatalogFilterSheet {
     private final Set<String> categories = new LinkedHashSet<>();
 
     private String category;
+    private String style;
     private String season;
     private String gender;
 
     static void show(MainActivity a, List<OutfitEngine.Item> items, String query,
-                     String category, String season, String gender, Listener listener) {
-        new CatalogFilterSheet(a, items, query, category, season, gender, listener).show();
+                     String category, String style, String season, String gender, Listener listener) {
+        new CatalogFilterSheet(a, items, query, category, style, season, gender, listener).show();
     }
 
     private CatalogFilterSheet(MainActivity a, List<OutfitEngine.Item> items, String query,
-                               String category, String season, String gender, Listener listener) {
+                               String category, String style, String season, String gender, Listener listener) {
         this.a = a;
         this.items = items == null ? new ArrayList<>() : items;
         this.query = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         this.category = category == null || "all".equals(category)
                 ? "all" : OutfitEngine.filterCategoryCode(category);
+        this.style = style == null || "all".equals(style) || !StyleCatalog.isAllowedId(style)
+                ? "all" : style;
         this.season = season == null ? "all" : season;
         this.gender = gender == null ? "any" : gender;
         this.listener = listener;
@@ -129,6 +133,11 @@ final class CatalogFilterSheet {
         categoriesBox.setOrientation(LinearLayout.VERTICAL);
         options.addView(categoriesBox, matchWrap());
 
+        options.addView(sectionTitle("Стиль"));
+        stylesBox = new LinearLayout(a);
+        stylesBox.setOrientation(LinearLayout.VERTICAL);
+        options.addView(stylesBox, matchWrap());
+
         options.addView(sectionTitle("Сезон"));
         seasonsBox = new LinearLayout(a);
         seasonsBox.setOrientation(LinearLayout.VERTICAL);
@@ -155,6 +164,7 @@ final class CatalogFilterSheet {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         reset.setOnClickListener(v -> {
             this.category = "all";
+            this.style = "all";
             this.season = "all";
             this.gender = "any";
             if (searchInput.length() > 0) searchInput.setText("");
@@ -168,7 +178,8 @@ final class CatalogFilterSheet {
         applyLp.leftMargin = a.dp(9);
         footer.addView(applyButton, applyLp);
         applyButton.setOnClickListener(v -> {
-            if (listener != null) listener.onApply(this.query, this.category, this.season, this.gender);
+            if (listener != null) listener.onApply(
+                    this.query, this.category, this.style, this.season, this.gender);
             a.dismissModalOverlay(overlay);
         });
 
@@ -206,6 +217,7 @@ final class CatalogFilterSheet {
 
     private void renderOptions() {
         renderCategories();
+        renderStyles();
         renderSeasons();
         renderGenders();
         updateSummary();
@@ -223,9 +235,33 @@ final class CatalogFilterSheet {
         }
     }
 
+    private void renderStyles() {
+        stylesBox.removeAllViews();
+        Map<String, Integer> counts = styleCounts();
+        addStyleRow("all", "Все стили", counts.get("all"), stylesBox);
+        for (String styleId : StyleCatalog.orderedIds()) {
+            Integer count = counts.get(styleId);
+            addStyleRow(styleId, StyleCatalog.canonicalName(styleId), count, stylesBox);
+        }
+    }
+
     private void addCategoryRow(String code, String name, Integer countValue, LinearLayout parent) {
+        addFilterRow(name, countValue, parent, code.equals(category), v -> {
+            category = code;
+            renderOptions();
+        });
+    }
+
+    private void addStyleRow(String styleId, String name, Integer countValue, LinearLayout parent) {
+        addFilterRow(name, countValue, parent, styleId.equals(style), v -> {
+            style = styleId;
+            renderOptions();
+        });
+    }
+
+    private void addFilterRow(String name, Integer countValue, LinearLayout parent,
+                              boolean selected, View.OnClickListener listener) {
         int count = countValue == null ? 0 : countValue;
-        boolean selected = code.equals(category);
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -234,7 +270,8 @@ final class CatalogFilterSheet {
                 ? a.rounded(MainActivity.ACCENT, a.dp(14))
                 : a.outlined(MainActivity.CARD2, MainActivity.STROKE_SOFT, a.dp(14)));
 
-        TextView label = a.label(name, 12.5f, selected ? MainActivity.ACCENT_INK : MainActivity.INK);
+        TextView label = a.label(a.t(name), 12.5f,
+                selected ? MainActivity.ACCENT_INK : MainActivity.INK);
         label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         row.addView(label, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -249,11 +286,7 @@ final class CatalogFilterSheet {
         lp.bottomMargin = a.dp(5);
         parent.addView(row, lp);
         row.setClickable(true);
-        row.setOnClickListener(v -> {
-            category = code;
-            renderCategories();
-            updateSummary();
-        });
+        row.setOnClickListener(listener);
         a.addPressEffect(row);
     }
 
@@ -267,6 +300,24 @@ final class CatalogFilterSheet {
             String code = OutfitEngine.filterCategoryCode(item.cat);
             Integer current = counts.get(code);
             counts.put(code, current == null ? 1 : current + 1);
+        }
+        return counts;
+    }
+
+    private Map<String, Integer> styleCounts() {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        counts.put("all", 0);
+        for (String styleId : StyleCatalog.orderedIds()) counts.put(styleId, 0);
+        for (OutfitEngine.Item item : items) {
+            if (!matchesSearchAndBaseFilters(item)) continue;
+            if (!"all".equals(category)
+                    && !category.equals(OutfitEngine.filterCategoryCode(item.cat))) continue;
+            counts.put("all", counts.get("all") + 1);
+            for (String styleId : StyleCatalog.orderedIds()) {
+                if (StyleCatalog.hasStyleTag(item.tags, styleId)) {
+                    counts.put(styleId, counts.get(styleId) + 1);
+                }
+            }
         }
         return counts;
     }
@@ -333,6 +384,11 @@ final class CatalogFilterSheet {
     }
 
     private boolean matchesSearchAndOtherFilters(OutfitEngine.Item item) {
+        if (!matchesSearchAndBaseFilters(item)) return false;
+        return "all".equals(style) || StyleCatalog.hasStyleTag(item.tags, style);
+    }
+
+    private boolean matchesSearchAndBaseFilters(OutfitEngine.Item item) {
         if (!matchesSeason(item.season, season)) return false;
         if (!"any".equals(gender) && !"u".equals(item.gender) && !gender.equals(item.gender)) return false;
         if (!query.isEmpty()) {
@@ -359,7 +415,7 @@ final class CatalogFilterSheet {
     }
 
     private View sectionTitle(String text) {
-        TextView title = a.label(text.toUpperCase(Locale.ROOT), 10, MainActivity.MUTED2);
+        TextView title = a.label(a.t(text).toUpperCase(Locale.ROOT), 10, MainActivity.MUTED2);
         title.setLetterSpacing(0.18f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(

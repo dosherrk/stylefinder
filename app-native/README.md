@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 23 / versionName 2.6.4. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 25 / versionName 2.6.6. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-Version 2.6.4 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. It adds strict style-catalog filtering to photo analysis. See `../apk/RELEASE_NOTES_2.6.4.md` for validation and upgrade details.
+Version 2.6.6 points automatic update checks at the active release branch on GitHub, with Vercel as a metadata fallback. It adds shared email/password accounts and the native try-on flow. The app-side client is ready, but paid generation remains disabled until the Supabase try-on backend, SMTP, redirects, and Turnstile are configured and deployed. See `../apk/RELEASE_NOTES_2.6.6.md` for details.
