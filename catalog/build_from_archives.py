@@ -100,6 +100,7 @@ MANUAL_SEASON_OVERRIDES = {
 FOLDER_CAT = {
     "штанцы": "B",
     "новые штанцы": "B",
+    "джинсы": "B",
     "футболки и кофты": "T",
     "новый верх": "T",
     "обувь": "S",
@@ -210,9 +211,9 @@ MARKER_PATTERNS = [
     ("attribution unverified", re.compile(r"\battribution\s+unverified\b", re.I)),
 ]
 
-WINTER_RE = re.compile(r"\b(puffer|down|parka|furry|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
+WINTER_RE = re.compile(r"\b(puffer|down\s+(?:jacket|coat|parka)|parka|furry|fur|faux fur|shearling|wool|fleece|thermal|insulated|winter|beanie|gloves|шерст|мех|пухов|парка|зимн|перчатк|шапк)\b", re.I)
 SUMMER_RE = re.compile(r"\b(t-?shirt|tee|baby tee|tank top|short sleeve|sleeveless|linen|summer|футболк|майк|лен)\b", re.I)
-DEMI_RE = re.compile(r"\b(puffer|down(?:\s+jacket)?|parka|anorak|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
+DEMI_RE = re.compile(r"\b(puffer|down\s+jacket|parka|anorak|jacket|coat|bomber|windbreaker|overshirt|leather jacket|denim jacket|куртк|бомбер|пальто|ветровк|косух|парка|пухов)\b", re.I)
 SHORTS_RE = re.compile(r"\b(shorts?|jorts?|bermudas?)\b|шорт|бермуд", re.I)
 COLD_HEADWEAR_RE = re.compile(r"\b(trapper|trooper|ushanka)\b|ушанк", re.I)
 COLD_SEASON_HEADWEAR_RE = re.compile(r"\b(?:fw|aw)\s?\d{2,4}\b|\bfall[- ]winter\b", re.I)
@@ -305,8 +306,8 @@ def classify_accessory(title: str) -> str:
         return "K"
     if words & {"belt", "belts"} or any(word.startswith(("ремень", "пояс")) for word in words):
         return "R"
-    if words & {"bag", "bags", "tote", "totes", "wallet", "wallets", "purse", "purses", "messenger"} \
-            or any(word.startswith(("сумк", "кошел", "портмоне")) for word in words):
+    if words & {"bag", "bags", "handbag", "handbags", "clutch", "clutches", "tote", "totes", "wallet", "wallets", "purse", "purses", "messenger", "cardholder", "cardholders"} \
+            or "card holder" in text or any(word.startswith(("сумк", "кошел", "портмоне")) for word in words):
         return "G"
     if words & {"ring", "rings", "bracelet", "bracelets", "necklace", "necklaces",
                 "earring", "earrings", "jewelry", "jewellery", "cuff", "cuffs", "chain", "chains"} \
@@ -1341,6 +1342,16 @@ def apply_catalog():
     expected_items = int(manifest.get("unique_item_count", -1))
     if expected_items < 1 or len(items) != expected_items or len(new_pids) != expected_items:
         raise ValueError("Staged item count does not match the manifest's unique_item_count.")
+    import_summary = manifest.get("incremental_import", {})
+    expected_base_items = int(import_summary.get("existing_items_preserved", -1))
+    if expected_base_items < 1:
+        raise ValueError("Staged manifest lacks a valid existing_items_preserved count.")
+    expected_additions = next((
+        int(import_summary[key]) for key in ("vintage_items_added", "streetwear_items_added")
+        if key in import_summary
+    ), None)
+    if expected_additions is None:
+        expected_additions = max(0, expected_items - expected_base_items)
     staged_files = {p.stem for p in stage_photos.glob("*.webp")}
     if staged_files != new_pids:
         raise ValueError("Staged WebP set does not exactly match the manifest.")
@@ -1350,12 +1361,13 @@ def apply_catalog():
     collisions = old_pids & new_pids if len(old_rows) == 2482 else set()
     if collisions:
         raise ValueError(f"New image ID collides with an existing catalog photo ID: {sorted(collisions)[:5]}")
-    if len(old_rows) not in (2482, 437, expected_items):
+    allowed_old_counts = {2482, expected_base_items, expected_items}
+    if len(old_rows) not in allowed_old_counts:
         raise ValueError(
-            f"Refusing replacement: expected 2482 legacy rows, 437 previous-import rows, "
+            f"Refusing replacement: expected 2482 legacy rows, {expected_base_items} preserved rows, "
             f"or {expected_items} current rows; found {len(old_rows)}"
         )
-    if len(old_rows) in (437, expected_items):
+    if len(old_rows) in (expected_base_items, expected_items):
         if not old_pids.issubset(staged_by_pid):
             raise ValueError("Staged catalog would drop one or more existing item IDs.")
         def without_style_tag(row):
@@ -1371,8 +1383,12 @@ def apply_catalog():
                 changed.append(str(old_row[8]))
         if changed:
             raise ValueError(f"Staged catalog would modify existing non-style item fields: {changed[:8]}")
-        if len(old_rows) == 437 and len(new_pids - old_pids) != 244:
-            raise ValueError(f"Expected 244 additions to the current catalog; found {len(new_pids - old_pids)}.")
+        if len(old_rows) == expected_base_items and expected_base_items != expected_items:
+            actual_additions = len(new_pids - old_pids)
+            if actual_additions != expected_additions:
+                raise ValueError(
+                    f"Expected {expected_additions} new items from the staged import; found {actual_additions}."
+                )
         if len(old_rows) == expected_items and old_pids != new_pids:
             raise ValueError("Idempotent apply refused: current and staged photo ID sets differ.")
     if len(old_rows) == expected_items and old_pids == new_pids:
@@ -1450,7 +1466,11 @@ def apply_catalog():
         shutil.copyfile(report_src, ROOT / "catalog" / "catalog_import_report.md")
     shutil.rmtree(STAGING)
     print(f"Applied {len(items)} catalog items and synchronized {len(new_pids)} images across web and Android assets.")
-    print("All previous catalog rows were verified and retained; the 244 Streetwear-only additions are tagged as Streetwear.")
+    print(f"All {len(old_rows)} current catalog rows were verified; {len(new_pids - old_pids)} new photo IDs were added.")
+    if "vintage_items_added" in import_summary:
+        print(f"Vintage-only additions in this import: {int(import_summary['vintage_items_added'])}; style tags derive only from source archives.")
+    elif "streetwear_items_added" in import_summary:
+        print(f"Streetwear-only additions in this import: {int(import_summary['streetwear_items_added'])}; style tags derive only from source archives.")
 
 
 def main():

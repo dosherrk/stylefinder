@@ -4054,16 +4054,23 @@
     "ok": true,
     "source": "user-provided Google Drive archive",
     "source_archives": [
-      "archive.zip"
+      "archive.zip",
+      "vintage.zip"
     ],
     "style_labels": [
-      "Archive Fashion"
+      "Archive Fashion",
+      "Vintage"
     ],
     "source_files": [
       {
         "archive": "archive.zip",
         "path": "Все категории/Штанцы/48 Vavell straight fit washed blue jeans — предположительно.jpg",
         "style": "archive"
+      },
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/24 Black Coated Distressed Wide Jeans.jpg",
+        "style": "vintage"
       }
     ],
     "price_estimated": true,
@@ -15971,6 +15978,4307 @@
         "archive": "streetwear.zip",
         "path": "Аксессуары/24 Silver Eight Ball Dice Charm Keychain.jpg",
         "style": "streetwear"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0afdba56298b": {
+    "name": "Верх — Green Satoshi Nakamoto Layered Top",
+    "q_name": "Верх — Green Satoshi Nakamoto Layered Top",
+    "q_saved": "Green Satoshi Nakamoto Layered Top",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/27 Green Satoshi Nakamoto Layered Top.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a53f899b3b49": {
+    "name": "Верх — Olive Jersey Top",
+    "q_name": "Верх — Olive Jersey Top",
+    "q_saved": "Von Dutch Olive Jersey Top",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/16 Von Dutch Olive Jersey Top — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "793c6ea75b28": {
+    "name": "Лонгслив — Brown Glamour Graphic Long Sleeve Top",
+    "q_name": "Лонгслив — Brown Glamour Graphic Long Sleeve Top",
+    "q_saved": "Brown Glamour Graphic Long Sleeve Top",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/01 Brown Glamour Graphic Long Sleeve Top.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6cfb168f91ed": {
+    "name": "Лонгслив — CDG Junya Watanabe Nothing Compares To You Longsleeve",
+    "q_name": "Лонгслив — CDG Junya Watanabe Nothing Compares To You Longsleeve",
+    "q_saved": "CDG Junya Watanabe Nothing Compares To You Longsleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/05 CDG Junya Watanabe Nothing Compares To You Longsleeve — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ed6fbf0a54bb": {
+    "name": "Лонгслив — Cream Orb Graphic Long Sleeve",
+    "q_name": "Лонгслив — Cream Orb Graphic Long Sleeve",
+    "q_saved": "Cream Orb Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/38 Cream Orb Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f4cb251f3864": {
+    "name": "Лонгслив — Desigual Fingerprint Long Sleeve",
+    "q_name": "Лонгслив — Desigual Fingerprint Long Sleeve",
+    "q_saved": "Desigual Fingerprint Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/07 Desigual Fingerprint Long Sleeve — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "068ddf754cfc": {
+    "name": "Лонгслив — Green Yellow Raglan Graphic Long Sleeve",
+    "q_name": "Лонгслив — Green Yellow Raglan Graphic Long Sleeve",
+    "q_saved": "Green Yellow Raglan Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/25 Green Yellow Raglan Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e7568f5fad54": {
+    "name": "Лонгслив — Grey Graphic Spirit Dancer Long Sleeve",
+    "q_name": "Лонгслив — Grey Graphic Spirit Dancer Long Sleeve",
+    "q_saved": "Grey Graphic Spirit Dancer Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/08 Grey Graphic Spirit Dancer Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "adffc297adaa": {
+    "name": "Лонгслив — Lilac Sick Puppy Graphic Long Sleeve",
+    "q_name": "Лонгслив — Lilac Sick Puppy Graphic Long Sleeve",
+    "q_saved": "Lilac Sick Puppy Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/24 Lilac Sick Puppy Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa4516a062d9": {
+    "name": "Лонгслив — Napapijri Grey Vintage Long Sleeve",
+    "q_name": "Лонгслив — Napapijri Grey Vintage Long Sleeve",
+    "q_saved": "Napapijri Grey Vintage Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/15 Napapijri Grey Vintage Long Sleeve — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3c6393621281": {
+    "name": "Лонгслив — Navy Graphic Fitted Long Sleeve",
+    "q_name": "Лонгслив — Navy Graphic Fitted Long Sleeve",
+    "q_saved": "Navy Graphic Fitted Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/40 Navy Graphic Fitted Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "350584db0bd1": {
+    "name": "Лонгслив — Navy Sinful Graphic Long Sleeve",
+    "q_name": "Лонгслив — Navy Sinful Graphic Long Sleeve",
+    "q_saved": "Navy Sinful Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/22 Navy Sinful Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c2fa0e623ca6": {
+    "name": "Лонгслив — Navy Text Graphic Long Sleeve",
+    "q_name": "Лонгслив — Navy Text Graphic Long Sleeve",
+    "q_saved": "Navy Text Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/06 Navy Text Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "402ada64a2da": {
+    "name": "Лонгслив — Olive Graphic Fitted Long Sleeve Top",
+    "q_name": "Лонгслив — Olive Graphic Fitted Long Sleeve Top",
+    "q_saved": "Olive Graphic Fitted Long Sleeve Top",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/03 Olive Graphic Fitted Long Sleeve Top.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9e28f8c63171": {
+    "name": "Лонгслив — Olive Graphic Henley Long Sleeve",
+    "q_name": "Лонгслив — Olive Graphic Henley Long Sleeve",
+    "q_saved": "Olive Graphic Henley Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/28 Olive Graphic Henley Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "928dd40bfe64": {
+    "name": "Лонгслив — Pastel Gradient Graphic Long Sleeve",
+    "q_name": "Лонгслив — Pastel Gradient Graphic Long Sleeve",
+    "q_saved": "Pastel Gradient Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/23 Pastel Gradient Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "78423aead07f": {
+    "name": "Лонгслив — Purple Glamour Graphic Long Sleeve",
+    "q_name": "Лонгслив — Purple Glamour Graphic Long Sleeve",
+    "q_saved": "Purple Glamour Graphic Long Sleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/41 Purple Glamour Graphic Long Sleeve.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "50d65b707baf": {
+    "name": "Лонгслив — Versace Navy Longsleeve",
+    "q_name": "Лонгслив — Versace Navy Longsleeve",
+    "q_saved": "Versace Navy Longsleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/19 Versace Navy Longsleeve — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0ccae0fc455c": {
+    "name": "Лонгслив — WhiteArmor Upside Down Layered Longsleeve",
+    "q_name": "Лонгслив — WhiteArmor Upside Down Layered Longsleeve",
+    "q_saved": "WhiteArmor Upside Down Layered Longsleeve",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/21 WhiteArmor Upside Down Layered Longsleeve — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "802e5ac1a314": {
+    "name": "Рубашка — White Printed Button Up Shirt",
+    "q_name": "Рубашка — White Printed Button Up Shirt",
+    "q_saved": "White Printed Button Up Shirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/18 White Printed Button Up Shirt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "55bc67649fdb": {
+    "name": "Свитер — Black Distressed Graphic Knit Sweater",
+    "q_name": "Свитер — Black Distressed Graphic Knit Sweater",
+    "q_saved": "Black Distressed Graphic Knit Sweater",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/14 Black Distressed Graphic Knit Sweater.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b9651a546548": {
+    "name": "Свитер — Blue Logo Pattern Knit Sweater",
+    "q_name": "Свитер — Blue Logo Pattern Knit Sweater",
+    "q_saved": "Blue Logo Pattern Knit Sweater",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/02 Blue Logo Pattern Knit Sweater.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d4b1e986408a": {
+    "name": "Свитшот — Black Distressed Portrait Graphic Sweatshirt",
+    "q_name": "Свитшот — Black Distressed Portrait Graphic Sweatshirt",
+    "q_saved": "Black Distressed Portrait Graphic Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/31 Black Distressed Portrait Graphic Sweatshirt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f336e989135f": {
+    "name": "Свитшот — Black Graphic Patch Sweatshirt",
+    "q_name": "Свитшот — Black Graphic Patch Sweatshirt",
+    "q_saved": "Black Graphic Patch Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/34 Black Graphic Patch Sweatshirt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3f99466c61f6": {
+    "name": "Свитшот — Black Split Logo Graphic Sweatshirt",
+    "q_name": "Свитшот — Black Split Logo Graphic Sweatshirt",
+    "q_saved": "Black Split Logo Graphic Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/37 Black Split Logo Graphic Sweatshirt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4c77d4625deb": {
+    "name": "Свитшот — Black Target Graphic Sweatshirt",
+    "q_name": "Свитшот — Black Target Graphic Sweatshirt",
+    "q_saved": "Black Target Graphic Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/39 Black Target Graphic Sweatshirt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "328545e951ae": {
+    "name": "Свитшот — Patches Short Sleeve Sweatshirt",
+    "q_name": "Свитшот — Patches Short Sleeve Sweatshirt",
+    "q_saved": "Raf Simons Patches Short Sleeve Sweatshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/17 Raf Simons Patches Short Sleeve Sweatshirt — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "959c01291ff0": {
+    "name": "Футболка — Black Brown Sex Pistols Tee",
+    "q_name": "Футболка — Black Brown Sex Pistols Tee",
+    "q_saved": "Black Brown Sex Pistols Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/33 Black Brown Sex Pistols Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b75a1163b4b": {
+    "name": "Футболка — Black Graphic Oversized Tee",
+    "q_name": "Футболка — Black Graphic Oversized Tee",
+    "q_saved": "Black Graphic Oversized Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/36 Black Graphic Oversized Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "536dc103c194": {
+    "name": "Футболка — Black Grey Spliced Graphic Tee",
+    "q_name": "Футболка — Black Grey Spliced Graphic Tee",
+    "q_saved": "Black Grey Spliced Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/35 Black Grey Spliced Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "959ea3836be5": {
+    "name": "Футболка — Black Necklace Print Graphic Tee",
+    "q_name": "Футболка — Black Necklace Print Graphic Tee",
+    "q_saved": "Black Necklace Print Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/09 Black Necklace Print Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6d8811c8e29d": {
+    "name": "Футболка — Brown Enfants Riches Deprimes Graphic Tee",
+    "q_name": "Футболка — Brown Enfants Riches Deprimes Graphic Tee",
+    "q_saved": "Brown Enfants Riches Deprimes Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/29 Brown Enfants Riches Deprimes Graphic Tee — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f39ca1b8f3d4": {
+    "name": "Футболка — Green Layered Effect Graphic Tee",
+    "q_name": "Футболка — Green Layered Effect Graphic Tee",
+    "q_saved": "Green Layered Effect Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/26 Green Layered Effect Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0b3e8d2e3654": {
+    "name": "Футболка — Levis New York Graphic Tee",
+    "q_name": "Футболка — Levis New York Graphic Tee",
+    "q_saved": "Levis New York Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/13 Levis New York Graphic Tee — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "abbda71b262f": {
+    "name": "Футболка — Olive Red Graphic Tee",
+    "q_name": "Футболка — Olive Red Graphic Tee",
+    "q_saved": "Olive Red Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/12 Olive Red Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "87d841092104": {
+    "name": "Футболка — Olive Script Graphic Tee",
+    "q_name": "Футболка — Olive Script Graphic Tee",
+    "q_saved": "Olive Script Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/04 Olive Script Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f0478181924f": {
+    "name": "Футболка — White Portrait Graphic Tee",
+    "q_name": "Футболка — White Portrait Graphic Tee",
+    "q_saved": "White Portrait Graphic Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/30 White Portrait Graphic Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "53547e67531d": {
+    "name": "Футболка — Yellow Black Abstract Print Tee",
+    "q_name": "Футболка — Yellow Black Abstract Print Tee",
+    "q_saved": "Yellow Black Abstract Print Tee",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/32 Yellow Black Abstract Print Tee.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "549f6d150c33": {
+    "name": "Худи — Grey Printed Vintage Hoodie",
+    "q_name": "Худи — Grey Printed Vintage Hoodie",
+    "q_saved": "Grey Printed Vintage Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/20 Grey Printed Vintage Hoodie.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9b918ac37ebe": {
+    "name": "Худи — Hysteric Glamour Grey Motel Zip Hoodie",
+    "q_name": "Худи — Hysteric Glamour Grey Motel Zip Hoodie",
+    "q_saved": "Hysteric Glamour Grey Motel Zip Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/11 Hysteric Glamour Grey Motel Zip Hoodie — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "09b006a73247": {
+    "name": "Худи — Yellow Spirit Dancer Graphic Hoodie",
+    "q_name": "Худи — Yellow Spirit Dancer Graphic Hoodie",
+    "q_saved": "Yellow Spirit Dancer Graphic Hoodie",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/42 Yellow Spirit Dancer Graphic Hoodie.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "53d2d4af74e2": {
+    "name": "Брюки — Enchanted Woods Flared Pants",
+    "q_name": "Брюки — Enchanted Woods Flared Pants",
+    "q_saved": "Tornado Mart Enchanted Woods Flared Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/21 Tornado Mart Enchanted Woods Flared Pants — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "72a12b667fe1": {
+    "name": "Брюки — Grey Panelled Patchwork Flared Pants",
+    "q_name": "Брюки — Grey Panelled Patchwork Flared Pants",
+    "q_saved": "Grey Panelled Patchwork Flared Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/06 Grey Panelled Patchwork Flared Pants.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90046d55a83e": {
+    "name": "Брюки — Grey Ruched Panel Bell Bottom Pants",
+    "q_name": "Брюки — Grey Ruched Panel Bell Bottom Pants",
+    "q_saved": "Grey Ruched Panel Bell Bottom Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/32 Grey Ruched Panel Bell Bottom Pants.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "18c1bb3d318f": {
+    "name": "Брюки — Upcycled Camo Boro Patchwork Pants",
+    "q_name": "Брюки — Upcycled Camo Boro Patchwork Pants",
+    "q_saved": "Upcycled Camo Boro Patchwork Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/16 Upcycled Camo Boro Patchwork Pants.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "feb98bfdb4e2": {
+    "name": "Брюки — Upcycled Repaired Desert Pants",
+    "q_name": "Брюки — Upcycled Repaired Desert Pants",
+    "q_saved": "Upcycled Repaired Desert Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/14 Upcycled Repaired Desert Pants.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "32ae9aa2da2b": {
+    "name": "Брюки — Upcycled Rusty Python Repaired Pants",
+    "q_name": "Брюки — Upcycled Rusty Python Repaired Pants",
+    "q_saved": "Upcycled Rusty Python Repaired Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/15 Upcycled Rusty Python Repaired Pants.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b4bf29921fbc": {
+    "name": "Брюки — Vaegabond H-Rag Flared Pants",
+    "q_name": "Брюки — Vaegabond H-Rag Flared Pants",
+    "q_saved": "Vaegabond H-Rag Flared Pants",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/02 Vaegabond H-Rag Flared Pants — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a54c2c232608": {
+    "name": "Джинсы — Beige Washed Wide Leg Flare Jeans",
+    "q_name": "Джинсы — Beige Washed Wide Leg Flare Jeans",
+    "q_saved": "Beige Washed Wide Leg Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/41 Beige Washed Wide Leg Flare Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "82af576244d7": {
+    "name": "Джинсы — Black Blue Bandana Patchwork Jeans",
+    "q_name": "Джинсы — Black Blue Bandana Patchwork Jeans",
+    "q_saved": "Black Blue Bandana Patchwork Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/38 Black Blue Bandana Patchwork Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c08a13827424": {
+    "name": "Джинсы — Black Grey Faded Flared Jeans · Vintage · c08a",
+    "q_name": "Джинсы — Black Grey Faded Flared Jeans · Vintage · c08a",
+    "q_saved": "Black Grey Faded Flared Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/08 Black Grey Faded Flared Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7885db3682dd": {
+    "name": "Джинсы — Black Grey Faded Flared Jeans · Vintage · 7885",
+    "q_name": "Джинсы — Black Grey Faded Flared Jeans · Vintage · 7885",
+    "q_saved": "Black Grey Faded Flared Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/35 Black Grey Faded Flared Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b01f94d91b0": {
+    "name": "Джинсы — Blue Beige Faded Baggy Jeans",
+    "q_name": "Джинсы — Blue Beige Faded Baggy Jeans",
+    "q_saved": "Blue Beige Faded Baggy Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/42 Blue Beige Faded Baggy Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f052632d280e": {
+    "name": "Джинсы — Blue Distressed Embroidered Jeans",
+    "q_name": "Джинсы — Blue Distressed Embroidered Jeans",
+    "q_saved": "Blue Distressed Embroidered Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/39 Blue Distressed Embroidered Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "323c54446c84": {
+    "name": "Джинсы — Blue Distressed Stacked Flared Jeans",
+    "q_name": "Джинсы — Blue Distressed Stacked Flared Jeans",
+    "q_saved": "Blue Distressed Stacked Flared Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/29 Blue Distressed Stacked Flared Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1781f0fc8b61": {
+    "name": "Джинсы — Blue Embroidered Back Pocket Jeans",
+    "q_name": "Джинсы — Blue Embroidered Back Pocket Jeans",
+    "q_saved": "Blue Embroidered Back Pocket Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/31 Blue Embroidered Back Pocket Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9cce53b1eb8b": {
+    "name": "Джинсы — Blue Faded Straight Denim Jeans",
+    "q_name": "Джинсы — Blue Faded Straight Denim Jeans",
+    "q_saved": "Blue Faded Straight Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/09 Blue Faded Straight Denim Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ce09e7c60d02": {
+    "name": "Джинсы — Blue Layered Ruched Flared Jeans",
+    "q_name": "Джинсы — Blue Layered Ruched Flared Jeans",
+    "q_saved": "Blue Layered Ruched Flared Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/19 Blue Layered Ruched Flared Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2537d077c72f": {
+    "name": "Джинсы — Blue Washed Slim Straight Jeans",
+    "q_name": "Джинсы — Blue Washed Slim Straight Jeans",
+    "q_saved": "Blue Washed Slim Straight Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/40 Blue Washed Slim Straight Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "13c861d1ed10": {
+    "name": "Джинсы — Blue Whiskered Embroidered Flare Jeans",
+    "q_name": "Джинсы — Blue Whiskered Embroidered Flare Jeans",
+    "q_saved": "Blue Whiskered Embroidered Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/13 Blue Whiskered Embroidered Flare Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a1d93a2655a1": {
+    "name": "Джинсы — Brown Patched Distressed Jeans",
+    "q_name": "Джинсы — Brown Patched Distressed Jeans",
+    "q_saved": "Brown Patched Distressed Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/36 Brown Patched Distressed Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "25b08b7c68a0": {
+    "name": "Джинсы — Dark Blue Distressed Carpenter Jeans",
+    "q_name": "Джинсы — Dark Blue Distressed Carpenter Jeans",
+    "q_saved": "Dark Blue Distressed Carpenter Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/33 Dark Blue Distressed Carpenter Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "44b6babb1c1e": {
+    "name": "Джинсы — Dark Blue Ruched Distressed Jeans",
+    "q_name": "Джинсы — Dark Blue Ruched Distressed Jeans",
+    "q_saved": "Dark Blue Ruched Distressed Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/07 Dark Blue Ruched Distressed Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b64d79d583ea": {
+    "name": "Джинсы — Dark Grey Multi Strap Flared Jeans",
+    "q_name": "Джинсы — Dark Grey Multi Strap Flared Jeans",
+    "q_saved": "Dark Grey Multi Strap Flared Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/22 Dark Grey Multi Strap Flared Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1b0c546a71be": {
+    "name": "Джинсы — Edwin Faded Wide Leg Jeans",
+    "q_name": "Джинсы — Edwin Faded Wide Leg Jeans",
+    "q_saved": "Edwin Faded Wide Leg Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/05 Edwin Faded Wide Leg Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "27edd63928c6": {
+    "name": "Джинсы — Enrage Faded Straight Jeans",
+    "q_name": "Джинсы — Enrage Faded Straight Jeans",
+    "q_saved": "Enrage Faded Straight Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/03 Enrage Faded Straight Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "829b4175c965": {
+    "name": "Джинсы — ETO Custom Patchwork Jeans",
+    "q_name": "Джинсы — ETO Custom Patchwork Jeans",
+    "q_saved": "ETO Custom Patchwork Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/04 ETO Custom Patchwork Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e362606eca10": {
+    "name": "Джинсы — Faded Blue Wide Leg Denim Jeans",
+    "q_name": "Джинсы — Faded Blue Wide Leg Denim Jeans",
+    "q_saved": "Faded Blue Wide Leg Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/01 Faded Blue Wide Leg Denim Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e2492c51dd76": {
+    "name": "Джинсы — Faded Flare Jeans",
+    "q_name": "Джинсы — Faded Flare Jeans",
+    "q_saved": "Tornado Mart Faded Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/20 Tornado Mart Faded Flare Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7dad6050a04a": {
+    "name": "Джинсы — Faded Japanese Style Straight Jeans",
+    "q_name": "Джинсы — Faded Japanese Style Straight Jeans",
+    "q_saved": "Faded Japanese Style Straight Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/18 Faded Japanese Style Straight Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "db3d7e31ae9b": {
+    "name": "Джинсы — Faded Straight Jeans",
+    "q_name": "Джинсы — Faded Straight Jeans",
+    "q_saved": "Vavell Faded Straight Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/25 Vavell Faded Straight Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8064dd462ada": {
+    "name": "Джинсы — Green Floral Distressed Flare Jeans",
+    "q_name": "Джинсы — Green Floral Distressed Flare Jeans",
+    "q_saved": "Green Floral Distressed Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/37 Green Floral Distressed Flare Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "148e5af89b9f": {
+    "name": "Джинсы — Grey Blue Coated Panel Jeans",
+    "q_name": "Джинсы — Grey Blue Coated Panel Jeans",
+    "q_saved": "Grey Blue Coated Panel Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/28 Grey Blue Coated Panel Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f26eead82eda": {
+    "name": "Джинсы — Grey Distressed Lace Up Flare Jeans",
+    "q_name": "Джинсы — Grey Distressed Lace Up Flare Jeans",
+    "q_saved": "Grey Distressed Lace Up Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/34 Grey Distressed Lace Up Flare Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "dd93ccc8af2f": {
+    "name": "Джинсы — Levis Blue Distressed Jeans",
+    "q_name": "Джинсы — Levis Blue Distressed Jeans",
+    "q_saved": "Levis Blue Distressed Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/12 Levis Blue Distressed Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4929e731d7a2": {
+    "name": "Джинсы — LGB Flare Denim",
+    "q_name": "Джинсы — LGB Flare Denim",
+    "q_saved": "LGB Flare Denim",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/11 LGB Flare Denim — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9ce6e1ae3d97": {
+    "name": "Джинсы — Olive Washed Embroidered Flare Jeans",
+    "q_name": "Джинсы — Olive Washed Embroidered Flare Jeans",
+    "q_saved": "Olive Washed Embroidered Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/23 Olive Washed Embroidered Flare Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3001a38d1e06": {
+    "name": "Джинсы — Paisley Pattern Distressed Denim Jeans",
+    "q_name": "Джинсы — Paisley Pattern Distressed Denim Jeans",
+    "q_saved": "Paisley Pattern Distressed Denim Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/10 Paisley Pattern Distressed Denim Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "07f1a9e39c65": {
+    "name": "Джинсы — Rush Hour Dirty Wash Jeans",
+    "q_name": "Джинсы — Rush Hour Dirty Wash Jeans",
+    "q_saved": "Rush Hour Dirty Wash Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/26 Rush Hour Dirty Wash Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d28c98d03b68": {
+    "name": "Джинсы — Spicy Denim Whiskered Flap Jeans",
+    "q_name": "Джинсы — Spicy Denim Whiskered Flap Jeans",
+    "q_saved": "Spicy Denim Whiskered Flap Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/27 Spicy Denim Whiskered Flap Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3af14a39e349": {
+    "name": "Джинсы — Upcycled USA Flag Patchwork Jeans",
+    "q_name": "Джинсы — Upcycled USA Flag Patchwork Jeans",
+    "q_saved": "Upcycled USA Flag Patchwork Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/17 Upcycled USA Flag Patchwork Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0abb1b5125bd": {
+    "name": "Джинсы — Zero by Tornado Mart Flare Jeans",
+    "q_name": "Джинсы — Zero by Tornado Mart Flare Jeans",
+    "q_saved": "Zero by Tornado Mart Flare Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/30 Zero by Tornado Mart Flare Jeans — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a646fc64b191": {
+    "name": "Бомбер — Black Leather Belted Bomber Jacket",
+    "q_name": "Бомбер — Black Leather Belted Bomber Jacket",
+    "q_saved": "Black Leather Belted Bomber Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/24 Black Leather Belted Bomber Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5b28b2687175": {
+    "name": "Бомбер — Black Star Detail Leather Bomber",
+    "q_name": "Бомбер — Black Star Detail Leather Bomber",
+    "q_saved": "Black Star Detail Leather Bomber",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/26 Black Star Detail Leather Bomber.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5c947f4cfd9c": {
+    "name": "Бомбер — Black White Star Stripe Bomber Jacket",
+    "q_name": "Бомбер — Black White Star Stripe Bomber Jacket",
+    "q_saved": "Black White Star Stripe Bomber Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/06 Black White Star Stripe Bomber Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "58f5576ca14e": {
+    "name": "Бомбер — Brown Distressed Leather Bomber Jacket",
+    "q_name": "Бомбер — Brown Distressed Leather Bomber Jacket",
+    "q_saved": "Brown Distressed Leather Bomber Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/01 Brown Distressed Leather Bomber Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aaae3b492656": {
+    "name": "Бомбер — Brown Faux Fur Hood Bomber",
+    "q_name": "Бомбер — Brown Faux Fur Hood Bomber",
+    "q_saved": "Brown Faux Fur Hood Bomber",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/39 Brown Faux Fur Hood Bomber.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f98255a13aa1": {
+    "name": "Бомбер — Brown Vintage Zip Bomber Jacket",
+    "q_name": "Бомбер — Brown Vintage Zip Bomber Jacket",
+    "q_saved": "Brown Vintage Zip Bomber Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/11 Brown Vintage Zip Bomber Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e01253412bf9": {
+    "name": "Бомбер — Dark Brown Distressed Leather Bomber",
+    "q_name": "Бомбер — Dark Brown Distressed Leather Bomber",
+    "q_saved": "Dark Brown Distressed Leather Bomber",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/42 Dark Brown Distressed Leather Bomber.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ee4d6b6b9858": {
+    "name": "Бомбер — Dark Leather Pocket Bomber Jacket",
+    "q_name": "Бомбер — Dark Leather Pocket Bomber Jacket",
+    "q_saved": "Dark Leather Pocket Bomber Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/35 Dark Leather Pocket Bomber Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e00be4f8f52a": {
+    "name": "Бомбер — Grey Brown Contrast Collar Bomber",
+    "q_name": "Бомбер — Grey Brown Contrast Collar Bomber",
+    "q_saved": "Grey Brown Contrast Collar Bomber",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/22 Grey Brown Contrast Collar Bomber.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7f5c0744877b": {
+    "name": "Куртка — Black Belted Leather Biker Jacket",
+    "q_name": "Куртка — Black Belted Leather Biker Jacket",
+    "q_saved": "Black Belted Leather Biker Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/23 Black Belted Leather Biker Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f98dd88c9048": {
+    "name": "Куртка — Black Embellished Cropped Jacket",
+    "q_name": "Куртка — Black Embellished Cropped Jacket",
+    "q_saved": "Black Embellished Cropped Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/14 Black Embellished Cropped Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8c008efc7373": {
+    "name": "Куртка — Black Graphic Back Leather Jacket",
+    "q_name": "Куртка — Black Graphic Back Leather Jacket",
+    "q_saved": "Black Graphic Back Leather Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/13 Black Graphic Back Leather Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cd861759b157": {
+    "name": "Куртка — Black Leather Flight Jacket",
+    "q_name": "Куртка — Black Leather Flight Jacket",
+    "q_saved": "Black Leather Flight Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/21 Black Leather Flight Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a3061bb49157": {
+    "name": "Куртка — Black Red Distressed Leather Jacket",
+    "q_name": "Куртка — Black Red Distressed Leather Jacket",
+    "q_saved": "Black Red Distressed Leather Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/27 Black Red Distressed Leather Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "56bfeeab0295": {
+    "name": "Куртка — Black Toggle Button Denim Jacket",
+    "q_name": "Куртка — Black Toggle Button Denim Jacket",
+    "q_saved": "Black Toggle Button Denim Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/12 Black Toggle Button Denim Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d7f29be57c01": {
+    "name": "Куртка — Black Utility Pocket Jacket",
+    "q_name": "Куртка — Black Utility Pocket Jacket",
+    "q_saved": "Black Utility Pocket Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/34 Black Utility Pocket Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "45764fb42f6f": {
+    "name": "Куртка — Black White Panelled Jacket",
+    "q_name": "Куртка — Black White Panelled Jacket",
+    "q_saved": "Black White Panelled Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/28 Black White Panelled Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "20ac34d76722": {
+    "name": "Куртка — Blue Contrast Seam Denim Jacket",
+    "q_name": "Куртка — Blue Contrast Seam Denim Jacket",
+    "q_saved": "Blue Contrast Seam Denim Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/16 Blue Contrast Seam Denim Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6dc8e2a50d40": {
+    "name": "Куртка — Blue Denim Burgundy Collar Jacket",
+    "q_name": "Куртка — Blue Denim Burgundy Collar Jacket",
+    "q_saved": "Blue Denim Burgundy Collar Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/33 Blue Denim Burgundy Collar Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0bad4c6dd0dd": {
+    "name": "Куртка — Blue Fitted Military Denim Jacket",
+    "q_name": "Куртка — Blue Fitted Military Denim Jacket",
+    "q_saved": "Blue Fitted Military Denim Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/41 Blue Fitted Military Denim Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8699c5602bb6": {
+    "name": "Куртка — Blue Grey Contrast Panel Moto Jacket",
+    "q_name": "Куртка — Blue Grey Contrast Panel Moto Jacket",
+    "q_saved": "Blue Grey Contrast Panel Moto Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/43 Blue Grey Contrast Panel Moto Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c8bb23a574dd": {
+    "name": "Куртка — Blue Vintage Denim Trucker Jacket",
+    "q_name": "Куртка — Blue Vintage Denim Trucker Jacket",
+    "q_saved": "Blue Vintage Denim Trucker Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/02 Blue Vintage Denim Trucker Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d9739d00f62f": {
+    "name": "Куртка — Brown Distressed Leather Zip Jacket",
+    "q_name": "Куртка — Brown Distressed Leather Zip Jacket",
+    "q_saved": "Brown Distressed Leather Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/20 Brown Distressed Leather Zip Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c2778c5682d6": {
+    "name": "Куртка — Brown Faux Fur Hood Cropped Jacket",
+    "q_name": "Куртка — Brown Faux Fur Hood Cropped Jacket",
+    "q_saved": "Brown Faux Fur Hood Cropped Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/40 Brown Faux Fur Hood Cropped Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8576a6305530": {
+    "name": "Куртка — Brown Fur Collar Quilted Jacket",
+    "q_name": "Куртка — Brown Fur Collar Quilted Jacket",
+    "q_saved": "Brown Fur Collar Quilted Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/03 Brown Fur Collar Quilted Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1399e0d3f235": {
+    "name": "Куртка — Brown Leather Cafe Racer Jacket",
+    "q_name": "Куртка — Brown Leather Cafe Racer Jacket",
+    "q_saved": "Brown Leather Cafe Racer Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/19 Brown Leather Cafe Racer Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4ab93a58bbbb": {
+    "name": "Куртка — Brown Red Stripe Track Jacket",
+    "q_name": "Куртка — Brown Red Stripe Track Jacket",
+    "q_saved": "Brown Red Stripe Track Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/25 Brown Red Stripe Track Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "caa8cb9fe75b": {
+    "name": "Куртка — Cream Printed Belted Jacket",
+    "q_name": "Куртка — Cream Printed Belted Jacket",
+    "q_saved": "Cream Printed Belted Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/07 Cream Printed Belted Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ad4aacc8e40a": {
+    "name": "Куртка — Dark Denim Portrait Print Jacket",
+    "q_name": "Куртка — Dark Denim Portrait Print Jacket",
+    "q_saved": "Dark Denim Portrait Print Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/15 Dark Denim Portrait Print Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c497b7cc0530": {
+    "name": "Куртка — Dark Denim Red Stripe Jacket",
+    "q_name": "Куртка — Dark Denim Red Stripe Jacket",
+    "q_saved": "Dark Denim Red Stripe Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/09 Dark Denim Red Stripe Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c22c83b027f1": {
+    "name": "Куртка — Distressed Green Belted Moto Jacket",
+    "q_name": "Куртка — Distressed Green Belted Moto Jacket",
+    "q_saved": "Distressed Green Belted Moto Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/17 Distressed Green Belted Moto Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2b73d5400bfa": {
+    "name": "Куртка — Green Washed Leather Zip Jacket",
+    "q_name": "Куртка — Green Washed Leather Zip Jacket",
+    "q_saved": "Green Washed Leather Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/18 Green Washed Leather Zip Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "da44da15af14": {
+    "name": "Куртка — Grey Brown Washed Cropped Jacket",
+    "q_name": "Куртка — Grey Brown Washed Cropped Jacket",
+    "q_saved": "Grey Brown Washed Cropped Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/29 Grey Brown Washed Cropped Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "24333da8c6c3": {
+    "name": "Куртка — Grey Fur Hood Padded Jacket",
+    "q_name": "Куртка — Grey Fur Hood Padded Jacket",
+    "q_saved": "Grey Fur Hood Padded Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/04 Grey Fur Hood Padded Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "52fd4e9973bd": {
+    "name": "Куртка — Grey Hooded Washed Jacket",
+    "q_name": "Куртка — Grey Hooded Washed Jacket",
+    "q_saved": "Grey Hooded Washed Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/32 Grey Hooded Washed Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "88cb6493f727": {
+    "name": "Куртка — Hysteric Glamour Blue College Zip Jacket",
+    "q_name": "Куртка — Hysteric Glamour Blue College Zip Jacket",
+    "q_saved": "Hysteric Glamour Blue College Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верх/10 Hysteric Glamour Blue College Zip Jacket — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "15d71bf1355c": {
+    "name": "Куртка — Navy Faux Fur Hood Jacket",
+    "q_name": "Куртка — Navy Faux Fur Hood Jacket",
+    "q_saved": "Navy Faux Fur Hood Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/38 Navy Faux Fur Hood Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "693373856edb": {
+    "name": "Куртка — Olive Contrast Lining Cropped Jacket",
+    "q_name": "Куртка — Olive Contrast Lining Cropped Jacket",
+    "q_saved": "Olive Contrast Lining Cropped Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/10 Olive Contrast Lining Cropped Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8bd8687878ba": {
+    "name": "Куртка — Tan Vintage Zip Jacket",
+    "q_name": "Куртка — Tan Vintage Zip Jacket",
+    "q_saved": "Tan Vintage Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/08 Tan Vintage Zip Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0924e3aa19f8": {
+    "name": "Куртка — White Buckle Moto Jacket",
+    "q_name": "Куртка — White Buckle Moto Jacket",
+    "q_saved": "White Buckle Moto Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/05 White Buckle Moto Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "47f398312818": {
+    "name": "Куртка — White Multi Pocket Zip Jacket",
+    "q_name": "Куртка — White Multi Pocket Zip Jacket",
+    "q_saved": "White Multi Pocket Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/30 White Multi Pocket Zip Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "538b1911e6c3": {
+    "name": "Куртка — White Navy Graphic Zip Jacket",
+    "q_name": "Куртка — White Navy Graphic Zip Jacket",
+    "q_saved": "White Navy Graphic Zip Jacket",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/31 White Navy Graphic Zip Jacket.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "79c884811885": {
+    "name": "Пальто — Black Tan Faux Fur Trim Coat",
+    "q_name": "Пальто — Black Tan Faux Fur Trim Coat",
+    "q_saved": "Black Tan Faux Fur Trim Coat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/37 Black Tan Faux Fur Trim Coat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fc567aa896f6": {
+    "name": "Пальто — Olive Faux Fur Lined Denim Coat",
+    "q_name": "Пальто — Olive Faux Fur Lined Denim Coat",
+    "q_saved": "Olive Faux Fur Lined Denim Coat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Верхняя одежда/36 Olive Faux Fur Lined Denim Coat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "031fe1fca250": {
+    "name": "Головной убор — Leopard Print NY Beret",
+    "q_name": "Головной убор — Leopard Print NY Beret",
+    "q_saved": "Leopard Print NY Beret",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/09 Leopard Print NY Beret.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "89dc6bf760a1": {
+    "name": "Кепка — Beige Black Skull Baseball Cap",
+    "q_name": "Кепка — Beige Black Skull Baseball Cap",
+    "q_saved": "Beige Black Skull Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/14 Beige Black Skull Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0eb1c7b6c546": {
+    "name": "Кепка — Black Glossy Graphic Military Cap",
+    "q_name": "Кепка — Black Glossy Graphic Military Cap",
+    "q_saved": "Black Glossy Graphic Military Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/08 Black Glossy Graphic Military Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fd398443ddf0": {
+    "name": "Кепка — Black NY Camo Brim Cap",
+    "q_name": "Кепка — Black NY Camo Brim Cap",
+    "q_saved": "Black NY Camo Brim Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/07 Black NY Camo Brim Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b098c3988695": {
+    "name": "Кепка — Black Velvet Newsboy Cap",
+    "q_name": "Кепка — Black Velvet Newsboy Cap",
+    "q_saved": "Black Velvet Newsboy Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/25 Black Velvet Newsboy Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "74c70d571055": {
+    "name": "Кепка — Brown Blue Floral Brim Patagonia Cap",
+    "q_name": "Кепка — Brown Blue Floral Brim Patagonia Cap",
+    "q_saved": "Brown Blue Floral Brim Patagonia Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/15 Brown Blue Floral Brim Patagonia Cap — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0387a12e638d": {
+    "name": "Кепка — Brown Button Newsboy Cap",
+    "q_name": "Кепка — Brown Button Newsboy Cap",
+    "q_saved": "Brown Button Newsboy Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/10 Brown Button Newsboy Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9cbff3ea7141": {
+    "name": "Кепка — Brown Distressed Letter Patch Baseball Cap",
+    "q_name": "Кепка — Brown Distressed Letter Patch Baseball Cap",
+    "q_saved": "Brown Distressed Letter Patch Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/28 Brown Distressed Letter Patch Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e02490b58e52": {
+    "name": "Кепка — Brown Distressed Military Cap · Vintage · e024",
+    "q_name": "Кепка — Brown Distressed Military Cap · Vintage · e024",
+    "q_saved": "Brown Distressed Military Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/05 Brown Distressed Military Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f59befb2cfe7": {
+    "name": "Кепка — Brown Distressed Military Cap · Vintage · f59b",
+    "q_name": "Кепка — Brown Distressed Military Cap · Vintage · f59b",
+    "q_saved": "Brown Distressed Military Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/12 Brown Distressed Military Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8a6434db1fa0": {
+    "name": "Кепка — Brown Leather Buckle Biker Cap",
+    "q_name": "Кепка — Brown Leather Buckle Biker Cap",
+    "q_saved": "Brown Leather Buckle Biker Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/11 Brown Leather Buckle Biker Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7d93a7e396d2": {
+    "name": "Кепка — Brown Pinstripe Biker Newsboy Cap",
+    "q_name": "Кепка — Brown Pinstripe Biker Newsboy Cap",
+    "q_saved": "Brown Pinstripe Biker Newsboy Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/26 Brown Pinstripe Biker Newsboy Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6ba6388390eb": {
+    "name": "Кепка — Burgundy Distressed Embroidered Baseball Cap",
+    "q_name": "Кепка — Burgundy Distressed Embroidered Baseball Cap",
+    "q_saved": "Burgundy Distressed Embroidered Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/01 Burgundy Distressed Embroidered Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0e6a25714884": {
+    "name": "Кепка — Camo Rhinestone Military Cap",
+    "q_name": "Кепка — Camo Rhinestone Military Cap",
+    "q_saved": "Camo Rhinestone Military Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/18 Camo Rhinestone Military Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f89715828c89": {
+    "name": "Кепка — Cream Graphic Baseball Cap",
+    "q_name": "Кепка — Cream Graphic Baseball Cap",
+    "q_saved": "Cream Graphic Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/16 Cream Graphic Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f28b30c6b480": {
+    "name": "Кепка — Denim NY Faux Shearling Earflap Cap",
+    "q_name": "Кепка — Denim NY Faux Shearling Earflap Cap",
+    "q_saved": "Denim NY Faux Shearling Earflap Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/22 Denim NY Faux Shearling Earflap Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "46c4fea59bf2": {
+    "name": "Кепка — Distressed Beige Brown Embroidered Baseball Cap",
+    "q_name": "Кепка — Distressed Beige Brown Embroidered Baseball Cap",
+    "q_saved": "Distressed Beige Brown Embroidered Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/17 Distressed Beige Brown Embroidered Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d10d1cffbda1": {
+    "name": "Кепка — Faded Black Green Embroidered Baseball Cap",
+    "q_name": "Кепка — Faded Black Green Embroidered Baseball Cap",
+    "q_saved": "Faded Black Green Embroidered Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/04 Faded Black Green Embroidered Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "19194962908f": {
+    "name": "Кепка — Grey Skull Graphic Baseball Cap",
+    "q_name": "Кепка — Grey Skull Graphic Baseball Cap",
+    "q_saved": "Grey Skull Graphic Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/13 Grey Skull Graphic Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1da8d3df884b": {
+    "name": "Кепка — Plaid Horseshoe Logo Distressed Cap",
+    "q_name": "Кепка — Plaid Horseshoe Logo Distressed Cap",
+    "q_saved": "Plaid Horseshoe Logo Distressed Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/20 Plaid Horseshoe Logo Distressed Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "19f402c735c9": {
+    "name": "Кепка — Red Beige Navy Racing Patch Cap",
+    "q_name": "Кепка — Red Beige Navy Racing Patch Cap",
+    "q_saved": "Red Beige Navy Racing Patch Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/19 Red Beige Navy Racing Patch Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cba3b88c27d2": {
+    "name": "Кепка — Tan Distressed Patchwork Baseball Cap",
+    "q_name": "Кепка — Tan Distressed Patchwork Baseball Cap",
+    "q_saved": "Tan Distressed Patchwork Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/02 Tan Distressed Patchwork Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1ea1a071114e": {
+    "name": "Кепка — Tan Handpainted Grunge Baseball Cap",
+    "q_name": "Кепка — Tan Handpainted Grunge Baseball Cap",
+    "q_saved": "Tan Handpainted Grunge Baseball Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/03 Tan Handpainted Grunge Baseball Cap.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c91bd0231cdc": {
+    "name": "Шляпа — Black Earflap Trapper Hat",
+    "q_name": "Шляпа — Black Earflap Trapper Hat",
+    "q_saved": "Black Earflap Trapper Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/24 Black Earflap Trapper Hat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ddf55ed60d8f": {
+    "name": "Шляпа — Brown Faux Fur Trapper Hat",
+    "q_name": "Шляпа — Brown Faux Fur Trapper Hat",
+    "q_saved": "Brown Faux Fur Trapper Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/23 Brown Faux Fur Trapper Hat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bfa5e95b2d64": {
+    "name": "Шляпа — Camo Faux Fur Patchwork Trapper Hat",
+    "q_name": "Шляпа — Camo Faux Fur Patchwork Trapper Hat",
+    "q_saved": "Camo Faux Fur Patchwork Trapper Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/21 Camo Faux Fur Patchwork Trapper Hat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9232d2facfb8": {
+    "name": "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 9232",
+    "q_name": "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 9232",
+    "q_saved": "Plaid Patchwork Fur Trapper Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/06 Plaid Patchwork Fur Trapper Hat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "454c4763f248": {
+    "name": "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 454c",
+    "q_name": "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 454c",
+    "q_saved": "Plaid Patchwork Fur Trapper Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Головные уборы/27 Plaid Patchwork Fur Trapper Hat.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2fac1e5f005c": {
+    "name": "Сумка — Black Betty Boop Graphic Handbag",
+    "q_name": "Сумка — Black Betty Boop Graphic Handbag",
+    "q_saved": "Black Betty Boop Graphic Handbag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/24 Black Betty Boop Graphic Handbag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ffb61229c912": {
+    "name": "Сумка — Black Distressed Studded Shoulder Bag",
+    "q_name": "Сумка — Black Distressed Studded Shoulder Bag",
+    "q_saved": "Black Distressed Studded Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/19 Black Distressed Studded Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cb7d09bc69ae": {
+    "name": "Сумка — Black Fringe Braided Handle Shoulder Bag",
+    "q_name": "Сумка — Black Fringe Braided Handle Shoulder Bag",
+    "q_saved": "Black Fringe Braided Handle Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/20 Black Fringe Braided Handle Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8de4015474ae": {
+    "name": "Сумка — Black Silver Clasp Shoulder Bag",
+    "q_name": "Сумка — Black Silver Clasp Shoulder Bag",
+    "q_saved": "Black Silver Clasp Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/21 Black Silver Clasp Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f59136bc24c6": {
+    "name": "Сумка — Brown Buckle Chain Handbag",
+    "q_name": "Сумка — Brown Buckle Chain Handbag",
+    "q_saved": "Brown Buckle Chain Handbag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/22 Brown Buckle Chain Handbag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "df84167e407f": {
+    "name": "Сумка — Brown Buckle Duffle Shoulder Bag",
+    "q_name": "Сумка — Brown Buckle Duffle Shoulder Bag",
+    "q_saved": "Brown Buckle Duffle Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/17 Brown Buckle Duffle Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "09e145218fa1": {
+    "name": "Сумка — Brown Buckle Messenger Bag",
+    "q_name": "Сумка — Brown Buckle Messenger Bag",
+    "q_saved": "Brown Buckle Messenger Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/11 Brown Buckle Messenger Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b1b1a5fe3209": {
+    "name": "Сумка — Brown Cream Patterned Handbag",
+    "q_name": "Сумка — Brown Cream Patterned Handbag",
+    "q_saved": "Brown Cream Patterned Handbag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/25 Brown Cream Patterned Handbag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "549e55d7d7be": {
+    "name": "Сумка — Brown Croc Embossed Wallet",
+    "q_name": "Сумка — Brown Croc Embossed Wallet",
+    "q_saved": "Tom Ford Brown Croc Embossed Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/03 Tom Ford Brown Croc Embossed Wallet — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "daafcd91d818": {
+    "name": "Сумка — Brown Heart Detail Leather Wallet",
+    "q_name": "Сумка — Brown Heart Detail Leather Wallet",
+    "q_saved": "Brown Heart Detail Leather Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/15 Brown Heart Detail Leather Wallet.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "28f1a5c7e3d2": {
+    "name": "Сумка — Brown Quilted Chain Strap Shoulder Bag",
+    "q_name": "Сумка — Brown Quilted Chain Strap Shoulder Bag",
+    "q_saved": "Brown Quilted Chain Strap Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/16 Brown Quilted Chain Strap Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "87d326a21e7e": {
+    "name": "Сумка — Green Distressed Chain Detail Shoulder Bag",
+    "q_name": "Сумка — Green Distressed Chain Detail Shoulder Bag",
+    "q_saved": "Green Distressed Chain Detail Shoulder Bag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/18 Green Distressed Chain Detail Shoulder Bag.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a6041d649864": {
+    "name": "Сумка — Grey Rose Embossed Clasp Wallet",
+    "q_name": "Сумка — Grey Rose Embossed Clasp Wallet",
+    "q_saved": "Grey Rose Embossed Clasp Wallet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/32 Grey Rose Embossed Clasp Wallet.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "85a9ac663c03": {
+    "name": "Сумка — Leopard Print Card Holder",
+    "q_name": "Сумка — Leopard Print Card Holder",
+    "q_saved": "Leopard Print Card Holder",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/33 Leopard Print Card Holder.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1778daec8787": {
+    "name": "Очки — Gold Oval Dark Lens Sunglasses",
+    "q_name": "Очки — Gold Oval Dark Lens Sunglasses",
+    "q_saved": "Gold Oval Dark Lens Sunglasses",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/31 Gold Oval Dark Lens Sunglasses.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0a372149d75d": {
+    "name": "Очки — Oversized Brown Oval Sunglasses",
+    "q_name": "Очки — Oversized Brown Oval Sunglasses",
+    "q_saved": "Oversized Brown Oval Sunglasses",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/04 Oversized Brown Oval Sunglasses.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e82a301250f8": {
+    "name": "Браслет — Multicolor Stone Heart Charm Bracelet",
+    "q_name": "Браслет — Multicolor Stone Heart Charm Bracelet",
+    "q_saved": "Multicolor Stone Heart Charm Bracelet",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/27 Multicolor Stone Heart Charm Bracelet.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c160950c4483": {
+    "name": "Колье — Antique Gold Sun Pendant Necklace",
+    "q_name": "Колье — Antique Gold Sun Pendant Necklace",
+    "q_saved": "Antique Gold Sun Pendant Necklace",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/02 Antique Gold Sun Pendant Necklace.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "889d03518f9d": {
+    "name": "Колье — Black Guitar Pick Chain Necklace",
+    "q_name": "Колье — Black Guitar Pick Chain Necklace",
+    "q_saved": "Black Guitar Pick Chain Necklace",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/06 Black Guitar Pick Chain Necklace.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "84e16ad3cdc4": {
+    "name": "Колье — Red Guitar Pick Cross Cord Necklace",
+    "q_name": "Колье — Red Guitar Pick Cross Cord Necklace",
+    "q_saved": "Red Guitar Pick Cross Cord Necklace",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/07 Red Guitar Pick Cross Cord Necklace.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d2c191d0bccc": {
+    "name": "Кольцо — Gold Pink Orb Logo Ring",
+    "q_name": "Кольцо — Gold Pink Orb Logo Ring",
+    "q_saved": "Gold Pink Orb Logo Ring",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/05 Gold Pink Orb Logo Ring.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1bbaea4caea8": {
+    "name": "Ремень — Brown Croc Embossed Gold Buckle Belt",
+    "q_name": "Ремень — Brown Croc Embossed Gold Buckle Belt",
+    "q_saved": "Brown Croc Embossed Gold Buckle Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/13 Brown Croc Embossed Gold Buckle Belt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a9f27e5ae25e": {
+    "name": "Ремень — Camo Print Wide Buckle Belt",
+    "q_name": "Ремень — Camo Print Wide Buckle Belt",
+    "q_saved": "Camo Print Wide Buckle Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/29 Camo Print Wide Buckle Belt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cbb65305ed9e": {
+    "name": "Ремень — Distressed Brown Cross Buckle Belt",
+    "q_name": "Ремень — Distressed Brown Cross Buckle Belt",
+    "q_saved": "Distressed Brown Cross Buckle Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/01 Distressed Brown Cross Buckle Belt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f8db01d5dece": {
+    "name": "Ремень — Green Ornate Embossed Belt",
+    "q_name": "Ремень — Green Ornate Embossed Belt",
+    "q_saved": "Green Ornate Embossed Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/28 Green Ornate Embossed Belt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b1f1de4c2d43": {
+    "name": "Ремень — Red Black Orb Buckle Belt",
+    "q_name": "Ремень — Red Black Orb Buckle Belt",
+    "q_saved": "Red Black Orb Buckle Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/30 Red Black Orb Buckle Belt.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f24bb3ad888a": {
+    "name": "Перчатки — Black Leather Knit Cuff Gloves",
+    "q_name": "Перчатки — Black Leather Knit Cuff Gloves",
+    "q_saved": "Black Leather Knit Cuff Gloves",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/12 Black Leather Knit Cuff Gloves.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d58e6ac9a658": {
+    "name": "Перчатки — Brown Skeleton Print Gloves",
+    "q_name": "Перчатки — Brown Skeleton Print Gloves",
+    "q_saved": "Brown Skeleton Print Gloves",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/08 Brown Skeleton Print Gloves.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "931e585f2d22": {
+    "name": "Аксессуары — Gold Oval Dial Black Strap Watch",
+    "q_name": "Аксессуары — Gold Oval Dial Black Strap Watch",
+    "q_saved": "Gold Oval Dial Black Strap Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/09 Gold Oval Dial Black Strap Watch.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f97912cabece": {
+    "name": "Аксессуары — Leopard Strap Round Dial Watch",
+    "q_name": "Аксессуары — Leopard Strap Round Dial Watch",
+    "q_saved": "Leopard Strap Round Dial Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/26 Leopard Strap Round Dial Watch.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "65652a9eca06": {
+    "name": "Аксессуары — Silver Rectangular Dial Blue Strap Watch",
+    "q_name": "Аксессуары — Silver Rectangular Dial Blue Strap Watch",
+    "q_saved": "Silver Rectangular Dial Blue Strap Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/23 Silver Rectangular Dial Blue Strap Watch.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f8dbc95f8870": {
+    "name": "Аксессуары — Silver Rectangular Dial Brown Strap Watch",
+    "q_name": "Аксессуары — Silver Rectangular Dial Brown Strap Watch",
+    "q_saved": "Silver Rectangular Dial Brown Strap Watch",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/10 Silver Rectangular Dial Brown Strap Watch.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d3cf629e98f3": {
+    "name": "Аксессуары — Tobacco Vanille Perfume",
+    "q_name": "Аксессуары — Tobacco Vanille Perfume",
+    "q_saved": "Tom Ford Tobacco Vanille Perfume",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Аксессуары/14 Tom Ford Tobacco Vanille Perfume — возможный вариант.jpg",
+        "style": "vintage"
       }
     ],
     "price_estimated": true,

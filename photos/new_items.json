@@ -1762,10 +1762,12 @@
   "Джинсы — straight fit washed blue jeans": {
     "pid": "fc578709fe29",
     "source_archives": [
-      "archive.zip"
+      "archive.zip",
+      "vintage.zip"
     ],
     "style_labels": [
-      "Archive Fashion"
+      "Archive Fashion",
+      "Vintage"
     ],
     "price_estimated": true
   },
@@ -6896,6 +6898,1876 @@
     ],
     "style_labels": [
       "Streetwear"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Green Satoshi Nakamoto Layered Top": {
+    "pid": "0afdba56298b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Верх — Olive Jersey Top": {
+    "pid": "a53f899b3b49",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Brown Glamour Graphic Long Sleeve Top": {
+    "pid": "793c6ea75b28",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — CDG Junya Watanabe Nothing Compares To You Longsleeve": {
+    "pid": "6cfb168f91ed",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Cream Orb Graphic Long Sleeve": {
+    "pid": "ed6fbf0a54bb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Desigual Fingerprint Long Sleeve": {
+    "pid": "f4cb251f3864",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Green Yellow Raglan Graphic Long Sleeve": {
+    "pid": "068ddf754cfc",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Grey Graphic Spirit Dancer Long Sleeve": {
+    "pid": "e7568f5fad54",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Lilac Sick Puppy Graphic Long Sleeve": {
+    "pid": "adffc297adaa",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Napapijri Grey Vintage Long Sleeve": {
+    "pid": "aa4516a062d9",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Navy Graphic Fitted Long Sleeve": {
+    "pid": "3c6393621281",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Navy Sinful Graphic Long Sleeve": {
+    "pid": "350584db0bd1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Navy Text Graphic Long Sleeve": {
+    "pid": "c2fa0e623ca6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Olive Graphic Fitted Long Sleeve Top": {
+    "pid": "402ada64a2da",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Olive Graphic Henley Long Sleeve": {
+    "pid": "9e28f8c63171",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Pastel Gradient Graphic Long Sleeve": {
+    "pid": "928dd40bfe64",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Purple Glamour Graphic Long Sleeve": {
+    "pid": "78423aead07f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — Versace Navy Longsleeve": {
+    "pid": "50d65b707baf",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Лонгслив — WhiteArmor Upside Down Layered Longsleeve": {
+    "pid": "0ccae0fc455c",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Рубашка — White Printed Button Up Shirt": {
+    "pid": "802e5ac1a314",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитер — Black Distressed Graphic Knit Sweater": {
+    "pid": "55bc67649fdb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитер — Blue Logo Pattern Knit Sweater": {
+    "pid": "b9651a546548",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Black Distressed Portrait Graphic Sweatshirt": {
+    "pid": "d4b1e986408a",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Black Graphic Patch Sweatshirt": {
+    "pid": "f336e989135f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Black Split Logo Graphic Sweatshirt": {
+    "pid": "3f99466c61f6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Black Target Graphic Sweatshirt": {
+    "pid": "4c77d4625deb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Свитшот — Patches Short Sleeve Sweatshirt": {
+    "pid": "328545e951ae",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Brown Sex Pistols Tee": {
+    "pid": "959c01291ff0",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Graphic Oversized Tee": {
+    "pid": "3b75a1163b4b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Grey Spliced Graphic Tee": {
+    "pid": "536dc103c194",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Black Necklace Print Graphic Tee": {
+    "pid": "959ea3836be5",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Brown Enfants Riches Deprimes Graphic Tee": {
+    "pid": "6d8811c8e29d",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Green Layered Effect Graphic Tee": {
+    "pid": "f39ca1b8f3d4",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Levis New York Graphic Tee": {
+    "pid": "0b3e8d2e3654",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Olive Red Graphic Tee": {
+    "pid": "abbda71b262f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Olive Script Graphic Tee": {
+    "pid": "87d841092104",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — White Portrait Graphic Tee": {
+    "pid": "f0478181924f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Футболка — Yellow Black Abstract Print Tee": {
+    "pid": "53547e67531d",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Grey Printed Vintage Hoodie": {
+    "pid": "549f6d150c33",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Hysteric Glamour Grey Motel Zip Hoodie": {
+    "pid": "9b918ac37ebe",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Худи — Yellow Spirit Dancer Graphic Hoodie": {
+    "pid": "09b006a73247",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Enchanted Woods Flared Pants": {
+    "pid": "53d2d4af74e2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Grey Panelled Patchwork Flared Pants": {
+    "pid": "72a12b667fe1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Grey Ruched Panel Bell Bottom Pants": {
+    "pid": "90046d55a83e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Upcycled Camo Boro Patchwork Pants": {
+    "pid": "18c1bb3d318f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Upcycled Repaired Desert Pants": {
+    "pid": "feb98bfdb4e2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Upcycled Rusty Python Repaired Pants": {
+    "pid": "32ae9aa2da2b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Брюки — Vaegabond H-Rag Flared Pants": {
+    "pid": "b4bf29921fbc",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Beige Washed Wide Leg Flare Jeans": {
+    "pid": "a54c2c232608",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Blue Bandana Patchwork Jeans": {
+    "pid": "82af576244d7",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Grey Faded Flared Jeans · Vintage · c08a": {
+    "pid": "c08a13827424",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Black Grey Faded Flared Jeans · Vintage · 7885": {
+    "pid": "7885db3682dd",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Beige Faded Baggy Jeans": {
+    "pid": "3b01f94d91b0",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Distressed Embroidered Jeans": {
+    "pid": "f052632d280e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Distressed Stacked Flared Jeans": {
+    "pid": "323c54446c84",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Embroidered Back Pocket Jeans": {
+    "pid": "1781f0fc8b61",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Faded Straight Denim Jeans": {
+    "pid": "9cce53b1eb8b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Layered Ruched Flared Jeans": {
+    "pid": "ce09e7c60d02",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Washed Slim Straight Jeans": {
+    "pid": "2537d077c72f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Blue Whiskered Embroidered Flare Jeans": {
+    "pid": "13c861d1ed10",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Brown Patched Distressed Jeans": {
+    "pid": "a1d93a2655a1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Dark Blue Distressed Carpenter Jeans": {
+    "pid": "25b08b7c68a0",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Dark Blue Ruched Distressed Jeans": {
+    "pid": "44b6babb1c1e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Dark Grey Multi Strap Flared Jeans": {
+    "pid": "b64d79d583ea",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Edwin Faded Wide Leg Jeans": {
+    "pid": "1b0c546a71be",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Enrage Faded Straight Jeans": {
+    "pid": "27edd63928c6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — ETO Custom Patchwork Jeans": {
+    "pid": "829b4175c965",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Blue Wide Leg Denim Jeans": {
+    "pid": "e362606eca10",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Flare Jeans": {
+    "pid": "e2492c51dd76",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Japanese Style Straight Jeans": {
+    "pid": "7dad6050a04a",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Faded Straight Jeans": {
+    "pid": "db3d7e31ae9b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Green Floral Distressed Flare Jeans": {
+    "pid": "8064dd462ada",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Blue Coated Panel Jeans": {
+    "pid": "148e5af89b9f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Grey Distressed Lace Up Flare Jeans": {
+    "pid": "f26eead82eda",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Levis Blue Distressed Jeans": {
+    "pid": "dd93ccc8af2f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — LGB Flare Denim": {
+    "pid": "4929e731d7a2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Olive Washed Embroidered Flare Jeans": {
+    "pid": "9ce6e1ae3d97",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Paisley Pattern Distressed Denim Jeans": {
+    "pid": "3001a38d1e06",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Rush Hour Dirty Wash Jeans": {
+    "pid": "07f1a9e39c65",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Spicy Denim Whiskered Flap Jeans": {
+    "pid": "d28c98d03b68",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Upcycled USA Flag Patchwork Jeans": {
+    "pid": "3af14a39e349",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Джинсы — Zero by Tornado Mart Flare Jeans": {
+    "pid": "0abb1b5125bd",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Leather Belted Bomber Jacket": {
+    "pid": "a646fc64b191",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black Star Detail Leather Bomber": {
+    "pid": "5b28b2687175",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Black White Star Stripe Bomber Jacket": {
+    "pid": "5c947f4cfd9c",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Brown Distressed Leather Bomber Jacket": {
+    "pid": "58f5576ca14e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Brown Faux Fur Hood Bomber": {
+    "pid": "aaae3b492656",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Brown Vintage Zip Bomber Jacket": {
+    "pid": "f98255a13aa1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Dark Brown Distressed Leather Bomber": {
+    "pid": "e01253412bf9",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Dark Leather Pocket Bomber Jacket": {
+    "pid": "ee4d6b6b9858",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Бомбер — Grey Brown Contrast Collar Bomber": {
+    "pid": "e00be4f8f52a",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Belted Leather Biker Jacket": {
+    "pid": "7f5c0744877b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Embellished Cropped Jacket": {
+    "pid": "f98dd88c9048",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Graphic Back Leather Jacket": {
+    "pid": "8c008efc7373",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Leather Flight Jacket": {
+    "pid": "cd861759b157",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Red Distressed Leather Jacket": {
+    "pid": "a3061bb49157",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Toggle Button Denim Jacket": {
+    "pid": "56bfeeab0295",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black Utility Pocket Jacket": {
+    "pid": "d7f29be57c01",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Black White Panelled Jacket": {
+    "pid": "45764fb42f6f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Blue Contrast Seam Denim Jacket": {
+    "pid": "20ac34d76722",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Blue Denim Burgundy Collar Jacket": {
+    "pid": "6dc8e2a50d40",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Blue Fitted Military Denim Jacket": {
+    "pid": "0bad4c6dd0dd",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Blue Grey Contrast Panel Moto Jacket": {
+    "pid": "8699c5602bb6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Blue Vintage Denim Trucker Jacket": {
+    "pid": "c8bb23a574dd",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Brown Distressed Leather Zip Jacket": {
+    "pid": "d9739d00f62f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Brown Faux Fur Hood Cropped Jacket": {
+    "pid": "c2778c5682d6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Brown Fur Collar Quilted Jacket": {
+    "pid": "8576a6305530",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Brown Leather Cafe Racer Jacket": {
+    "pid": "1399e0d3f235",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Brown Red Stripe Track Jacket": {
+    "pid": "4ab93a58bbbb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Cream Printed Belted Jacket": {
+    "pid": "caa8cb9fe75b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Dark Denim Portrait Print Jacket": {
+    "pid": "ad4aacc8e40a",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Dark Denim Red Stripe Jacket": {
+    "pid": "c497b7cc0530",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Distressed Green Belted Moto Jacket": {
+    "pid": "c22c83b027f1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Green Washed Leather Zip Jacket": {
+    "pid": "2b73d5400bfa",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Grey Brown Washed Cropped Jacket": {
+    "pid": "da44da15af14",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Grey Fur Hood Padded Jacket": {
+    "pid": "24333da8c6c3",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Grey Hooded Washed Jacket": {
+    "pid": "52fd4e9973bd",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Hysteric Glamour Blue College Zip Jacket": {
+    "pid": "88cb6493f727",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Navy Faux Fur Hood Jacket": {
+    "pid": "15d71bf1355c",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Olive Contrast Lining Cropped Jacket": {
+    "pid": "693373856edb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — Tan Vintage Zip Jacket": {
+    "pid": "8bd8687878ba",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — White Buckle Moto Jacket": {
+    "pid": "0924e3aa19f8",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — White Multi Pocket Zip Jacket": {
+    "pid": "47f398312818",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Куртка — White Navy Graphic Zip Jacket": {
+    "pid": "538b1911e6c3",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Пальто — Black Tan Faux Fur Trim Coat": {
+    "pid": "79c884811885",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Пальто — Olive Faux Fur Lined Denim Coat": {
+    "pid": "fc567aa896f6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Головной убор — Leopard Print NY Beret": {
+    "pid": "031fe1fca250",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Beige Black Skull Baseball Cap": {
+    "pid": "89dc6bf760a1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Glossy Graphic Military Cap": {
+    "pid": "0eb1c7b6c546",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black NY Camo Brim Cap": {
+    "pid": "fd398443ddf0",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Black Velvet Newsboy Cap": {
+    "pid": "b098c3988695",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Blue Floral Brim Patagonia Cap": {
+    "pid": "74c70d571055",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Button Newsboy Cap": {
+    "pid": "0387a12e638d",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Distressed Letter Patch Baseball Cap": {
+    "pid": "9cbff3ea7141",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Distressed Military Cap · Vintage · e024": {
+    "pid": "e02490b58e52",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Distressed Military Cap · Vintage · f59b": {
+    "pid": "f59befb2cfe7",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Leather Buckle Biker Cap": {
+    "pid": "8a6434db1fa0",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Brown Pinstripe Biker Newsboy Cap": {
+    "pid": "7d93a7e396d2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Burgundy Distressed Embroidered Baseball Cap": {
+    "pid": "6ba6388390eb",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Camo Rhinestone Military Cap": {
+    "pid": "0e6a25714884",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Cream Graphic Baseball Cap": {
+    "pid": "f89715828c89",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Denim NY Faux Shearling Earflap Cap": {
+    "pid": "f28b30c6b480",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Distressed Beige Brown Embroidered Baseball Cap": {
+    "pid": "46c4fea59bf2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Faded Black Green Embroidered Baseball Cap": {
+    "pid": "d10d1cffbda1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Grey Skull Graphic Baseball Cap": {
+    "pid": "19194962908f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Plaid Horseshoe Logo Distressed Cap": {
+    "pid": "1da8d3df884b",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Red Beige Navy Racing Patch Cap": {
+    "pid": "19f402c735c9",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Tan Distressed Patchwork Baseball Cap": {
+    "pid": "cba3b88c27d2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кепка — Tan Handpainted Grunge Baseball Cap": {
+    "pid": "1ea1a071114e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Black Earflap Trapper Hat": {
+    "pid": "c91bd0231cdc",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Brown Faux Fur Trapper Hat": {
+    "pid": "ddf55ed60d8f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Camo Faux Fur Patchwork Trapper Hat": {
+    "pid": "bfa5e95b2d64",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 9232": {
+    "pid": "9232d2facfb8",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 454c": {
+    "pid": "454c4763f248",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Black Betty Boop Graphic Handbag": {
+    "pid": "2fac1e5f005c",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Black Distressed Studded Shoulder Bag": {
+    "pid": "ffb61229c912",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Black Fringe Braided Handle Shoulder Bag": {
+    "pid": "cb7d09bc69ae",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Black Silver Clasp Shoulder Bag": {
+    "pid": "8de4015474ae",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Buckle Chain Handbag": {
+    "pid": "f59136bc24c6",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Buckle Duffle Shoulder Bag": {
+    "pid": "df84167e407f",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Buckle Messenger Bag": {
+    "pid": "09e145218fa1",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Cream Patterned Handbag": {
+    "pid": "b1b1a5fe3209",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Croc Embossed Wallet": {
+    "pid": "549e55d7d7be",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Heart Detail Leather Wallet": {
+    "pid": "daafcd91d818",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Brown Quilted Chain Strap Shoulder Bag": {
+    "pid": "28f1a5c7e3d2",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Green Distressed Chain Detail Shoulder Bag": {
+    "pid": "87d326a21e7e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Grey Rose Embossed Clasp Wallet": {
+    "pid": "a6041d649864",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Сумка — Leopard Print Card Holder": {
+    "pid": "85a9ac663c03",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Очки — Gold Oval Dark Lens Sunglasses": {
+    "pid": "1778daec8787",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Очки — Oversized Brown Oval Sunglasses": {
+    "pid": "0a372149d75d",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Браслет — Multicolor Stone Heart Charm Bracelet": {
+    "pid": "e82a301250f8",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Колье — Antique Gold Sun Pendant Necklace": {
+    "pid": "c160950c4483",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Колье — Black Guitar Pick Chain Necklace": {
+    "pid": "889d03518f9d",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Колье — Red Guitar Pick Cross Cord Necklace": {
+    "pid": "84e16ad3cdc4",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Кольцо — Gold Pink Orb Logo Ring": {
+    "pid": "d2c191d0bccc",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Brown Croc Embossed Gold Buckle Belt": {
+    "pid": "1bbaea4caea8",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Camo Print Wide Buckle Belt": {
+    "pid": "a9f27e5ae25e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Distressed Brown Cross Buckle Belt": {
+    "pid": "cbb65305ed9e",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Green Ornate Embossed Belt": {
+    "pid": "f8db01d5dece",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Ремень — Red Black Orb Buckle Belt": {
+    "pid": "b1f1de4c2d43",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Перчатки — Black Leather Knit Cuff Gloves": {
+    "pid": "f24bb3ad888a",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Перчатки — Brown Skeleton Print Gloves": {
+    "pid": "d58e6ac9a658",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Gold Oval Dial Black Strap Watch": {
+    "pid": "931e585f2d22",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Leopard Strap Round Dial Watch": {
+    "pid": "f97912cabece",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Silver Rectangular Dial Blue Strap Watch": {
+    "pid": "65652a9eca06",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Silver Rectangular Dial Brown Strap Watch": {
+    "pid": "f8dbc95f8870",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "price_estimated": true
+  },
+  "Аксессуары — Tobacco Vanille Perfume": {
+    "pid": "d3cf629e98f3",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
     ],
     "price_estimated": true
   }

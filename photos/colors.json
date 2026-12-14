@@ -4765,5 +4765,1314 @@
     "share": 0.75,
     "confident": true,
     "estimated_from": "filename color words"
+  },
+  "Верх — Green Satoshi Nakamoto Layered Top": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Верх — Olive Jersey Top": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Brown Glamour Graphic Long Sleeve Top": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — CDG Junya Watanabe Nothing Compares To You Longsleeve": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.763,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Cream Orb Graphic Long Sleeve": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Desigual Fingerprint Long Sleeve": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.964,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Green Yellow Raglan Graphic Long Sleeve": {
+    "c": "зелёный",
+    "accent": "жёлтый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Grey Graphic Spirit Dancer Long Sleeve": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Lilac Sick Puppy Graphic Long Sleeve": {
+    "c": "фиолетовый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Napapijri Grey Vintage Long Sleeve": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Navy Graphic Fitted Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Navy Sinful Graphic Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Navy Text Graphic Long Sleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Olive Graphic Fitted Long Sleeve Top": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Olive Graphic Henley Long Sleeve": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Pastel Gradient Graphic Long Sleeve": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.275,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Purple Glamour Graphic Long Sleeve": {
+    "c": "фиолетовый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Versace Navy Longsleeve": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — WhiteArmor Upside Down Layered Longsleeve": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.591,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — White Printed Button Up Shirt": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитер — Black Distressed Graphic Knit Sweater": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитер — Blue Logo Pattern Knit Sweater": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Black Distressed Portrait Graphic Sweatshirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Black Graphic Patch Sweatshirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Black Split Logo Graphic Sweatshirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Black Target Graphic Sweatshirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитшот — Patches Short Sleeve Sweatshirt": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.834,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Футболка — Black Brown Sex Pistols Tee": {
+    "c": "чёрный",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Black Graphic Oversized Tee": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Black Grey Spliced Graphic Tee": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Black Necklace Print Graphic Tee": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Brown Enfants Riches Deprimes Graphic Tee": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Green Layered Effect Graphic Tee": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Levis New York Graphic Tee": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.851,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Футболка — Olive Red Graphic Tee": {
+    "c": "оливковый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Olive Script Graphic Tee": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — White Portrait Graphic Tee": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Футболка — Yellow Black Abstract Print Tee": {
+    "c": "жёлтый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Grey Printed Vintage Hoodie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Hysteric Glamour Grey Motel Zip Hoodie": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Худи — Yellow Spirit Dancer Graphic Hoodie": {
+    "c": "жёлтый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Enchanted Woods Flared Pants": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.629,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Grey Panelled Patchwork Flared Pants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Grey Ruched Panel Bell Bottom Pants": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Upcycled Camo Boro Patchwork Pants": {
+    "c": "зелёный",
+    "accent": "синий",
+    "share": 0.235,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Upcycled Repaired Desert Pants": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.933,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Upcycled Rusty Python Repaired Pants": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.58,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Vaegabond H-Rag Flared Pants": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.847,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Beige Washed Wide Leg Flare Jeans": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Black Blue Bandana Patchwork Jeans": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Black Grey Faded Flared Jeans · Vintage · c08a": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Black Grey Faded Flared Jeans · Vintage · 7885": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Beige Faded Baggy Jeans": {
+    "c": "синий",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Distressed Embroidered Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Distressed Stacked Flared Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Embroidered Back Pocket Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Faded Straight Denim Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Layered Ruched Flared Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Washed Slim Straight Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Blue Whiskered Embroidered Flare Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Brown Patched Distressed Jeans": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Dark Blue Distressed Carpenter Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Dark Blue Ruched Distressed Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Dark Grey Multi Strap Flared Jeans": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Edwin Faded Wide Leg Jeans": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.62,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Enrage Faded Straight Jeans": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.625,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — ETO Custom Patchwork Jeans": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.426,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Faded Blue Wide Leg Denim Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Faded Flare Jeans": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.341,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Faded Japanese Style Straight Jeans": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.743,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Faded Straight Jeans": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.502,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Green Floral Distressed Flare Jeans": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Grey Blue Coated Panel Jeans": {
+    "c": "серый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Grey Distressed Lace Up Flare Jeans": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Levis Blue Distressed Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — LGB Flare Denim": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.72,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Olive Washed Embroidered Flare Jeans": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Джинсы — Paisley Pattern Distressed Denim Jeans": {
+    "c": "коричневый",
+    "accent": "красный",
+    "share": 0.471,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Rush Hour Dirty Wash Jeans": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.417,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Spicy Denim Whiskered Flap Jeans": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.434,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Upcycled USA Flag Patchwork Jeans": {
+    "c": "синий",
+    "accent": "красный",
+    "share": 0.608,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Zero by Tornado Mart Flare Jeans": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.654,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Бомбер — Black Leather Belted Bomber Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Black Star Detail Leather Bomber": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Black White Star Stripe Bomber Jacket": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Brown Distressed Leather Bomber Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Brown Faux Fur Hood Bomber": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Brown Vintage Zip Bomber Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Dark Brown Distressed Leather Bomber": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Бомбер — Dark Leather Pocket Bomber Jacket": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.643,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Бомбер — Grey Brown Contrast Collar Bomber": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Belted Leather Biker Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Embellished Cropped Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Graphic Back Leather Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Leather Flight Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Red Distressed Leather Jacket": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Toggle Button Denim Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black Utility Pocket Jacket": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Black White Panelled Jacket": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Contrast Seam Denim Jacket": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Denim Burgundy Collar Jacket": {
+    "c": "синий",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Fitted Military Denim Jacket": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Grey Contrast Panel Moto Jacket": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Blue Vintage Denim Trucker Jacket": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Brown Distressed Leather Zip Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Brown Faux Fur Hood Cropped Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Brown Fur Collar Quilted Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Brown Leather Cafe Racer Jacket": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Brown Red Stripe Track Jacket": {
+    "c": "коричневый",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Cream Printed Belted Jacket": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Dark Denim Portrait Print Jacket": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.344,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Куртка — Dark Denim Red Stripe Jacket": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Distressed Green Belted Moto Jacket": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Green Washed Leather Zip Jacket": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Grey Brown Washed Cropped Jacket": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Grey Fur Hood Padded Jacket": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Grey Hooded Washed Jacket": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Hysteric Glamour Blue College Zip Jacket": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Navy Faux Fur Hood Jacket": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Olive Contrast Lining Cropped Jacket": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Tan Vintage Zip Jacket": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — White Buckle Moto Jacket": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — White Multi Pocket Zip Jacket": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — White Navy Graphic Zip Jacket": {
+    "c": "белый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Black Tan Faux Fur Trim Coat": {
+    "c": "чёрный",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Olive Faux Fur Lined Denim Coat": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Головной убор — Leopard Print NY Beret": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.83,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Beige Black Skull Baseball Cap": {
+    "c": "бежевый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Black Glossy Graphic Military Cap": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Black NY Camo Brim Cap": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Black Velvet Newsboy Cap": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Blue Floral Brim Patagonia Cap": {
+    "c": "коричневый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Button Newsboy Cap": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Distressed Letter Patch Baseball Cap": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Distressed Military Cap · Vintage · e024": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Distressed Military Cap · Vintage · f59b": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Leather Buckle Biker Cap": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Brown Pinstripe Biker Newsboy Cap": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Burgundy Distressed Embroidered Baseball Cap": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Camo Rhinestone Military Cap": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.374,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Cream Graphic Baseball Cap": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Denim NY Faux Shearling Earflap Cap": {
+    "c": "серый",
+    "accent": "белый",
+    "share": 0.277,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Distressed Beige Brown Embroidered Baseball Cap": {
+    "c": "бежевый",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Faded Black Green Embroidered Baseball Cap": {
+    "c": "чёрный",
+    "accent": "зелёный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Grey Skull Graphic Baseball Cap": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Plaid Horseshoe Logo Distressed Cap": {
+    "c": "красный",
+    "accent": "коричневый",
+    "share": 0.33,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Red Beige Navy Racing Patch Cap": {
+    "c": "красный",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Tan Distressed Patchwork Baseball Cap": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Tan Handpainted Grunge Baseball Cap": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шляпа — Black Earflap Trapper Hat": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шляпа — Brown Faux Fur Trapper Hat": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шляпа — Camo Faux Fur Patchwork Trapper Hat": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.321,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 9232": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.444,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шляпа — Plaid Patchwork Fur Trapper Hat · Vintage · 454c": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.322,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Black Betty Boop Graphic Handbag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Distressed Studded Shoulder Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Fringe Braided Handle Shoulder Bag": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Black Silver Clasp Shoulder Bag": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Buckle Chain Handbag": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Buckle Duffle Shoulder Bag": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Buckle Messenger Bag": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Cream Patterned Handbag": {
+    "c": "коричневый",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Croc Embossed Wallet": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Heart Detail Leather Wallet": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Brown Quilted Chain Strap Shoulder Bag": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Green Distressed Chain Detail Shoulder Bag": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Grey Rose Embossed Clasp Wallet": {
+    "c": "серый",
+    "accent": "розовый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Leopard Print Card Holder": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.84,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Очки — Gold Oval Dark Lens Sunglasses": {
+    "c": "чёрный",
+    "accent": "коричневый",
+    "share": 0.598,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Очки — Oversized Brown Oval Sunglasses": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Браслет — Multicolor Stone Heart Charm Bracelet": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Колье — Antique Gold Sun Pendant Necklace": {
+    "c": "серый",
+    "accent": "жёлтый",
+    "share": 0.388,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Колье — Black Guitar Pick Chain Necklace": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Колье — Red Guitar Pick Cross Cord Necklace": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кольцо — Gold Pink Orb Logo Ring": {
+    "c": "розовый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ремень — Brown Croc Embossed Gold Buckle Belt": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ремень — Camo Print Wide Buckle Belt": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.717,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Ремень — Distressed Brown Cross Buckle Belt": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ремень — Green Ornate Embossed Belt": {
+    "c": "зелёный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ремень — Red Black Orb Buckle Belt": {
+    "c": "красный",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Перчатки — Black Leather Knit Cuff Gloves": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Перчатки — Brown Skeleton Print Gloves": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Gold Oval Dial Black Strap Watch": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Leopard Strap Round Dial Watch": {
+    "c": "коричневый",
+    "accent": "чёрный",
+    "share": 0.402,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Silver Rectangular Dial Blue Strap Watch": {
+    "c": "белый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Silver Rectangular Dial Brown Strap Watch": {
+    "c": "белый",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Аксессуары — Tobacco Vanille Perfume": {
+    "c": "чёрный",
+    "accent": "коричневый",
+    "share": 0.399,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
   }
 }

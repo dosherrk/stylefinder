@@ -79,6 +79,13 @@ public class EngineTest {
         return false;
     }
 
+    private static boolean catalogHasCategory(List<OutfitEngine.Item> catalog, String styleId, String category) {
+        for (OutfitEngine.Item item : catalog) {
+            if (category.equals(item.cat) && hasStyleTag(item.tags, styleId)) return true;
+        }
+        return false;
+    }
+
     private static boolean allItemsHaveStyle(OutfitEngine.Outfit outfit, String styleId) {
         for (OutfitEngine.Item item : outfit.items) {
             if (!hasStyleTag(item.tags, styleId)) return false;
@@ -112,15 +119,31 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 681) {
-            System.out.println("RESULT: FAIL (size)");
+        if (items.size() != 868) {
+            System.out.println("RESULT: FAIL (size; expected the 868-item catalog)");
             System.exit(1);
         }
+        int vintageCount = 0;
+        int vintageOnlyCount = 0;
+        int archiveVintageMergeCount = 0;
         for (OutfitEngine.Item item : items) {
             if ("C".equals(item.cat)) {
                 System.out.println("RESULT: FAIL (removed socks category C is still present)");
                 System.exit(1);
             }
+            if (hasStyleTag(item.tags, "vintage")) {
+                vintageCount++;
+                if ("vi".equals(item.tags)) vintageOnlyCount++;
+                else if ("arvi".equals(item.tags) && "fc578709fe29".equals(item.pid)) archiveVintageMergeCount++;
+                else {
+                    System.out.println("RESULT: FAIL (Vintage tag is not source-isolated or exact-duplicate merge is unexpected)");
+                    System.exit(1);
+                }
+            }
+        }
+        if (vintageCount != 188 || vintageOnlyCount != 187 || archiveVintageMergeCount != 1) {
+            System.out.println("RESULT: FAIL (Vintage membership counts: " + vintageCount + "/" + vintageOnlyCount + "/" + archiveVintageMergeCount + ")");
+            System.exit(1);
         }
         String[] accessoryCodes = {"G", "Y", "J", "R", "F", "K", "P", "W", "X"};
         boolean mappingOk = !OutfitEngine.CAT_NAME.containsKey("C")
@@ -229,6 +252,9 @@ public class EngineTest {
         System.out.println(String.format("archive budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
                 15000, lowBudget.total(), lowBudget.minimumCost, lowBudgetAccessories,
                 lowBudget.budgetTooLow, lowBudgetOk ? "ok" : "BAD"));
+        if (!catalogHasCategory(items, "vintage", "S")) {
+            System.out.println("Vintage source coverage: no footwear in vintage.zip; outfit selection remains source-isolated.");
+        }
         String[] matrixStyles = {"archive", "indie", "casual", "oldmoney", "vintage", "y2k", "streetwear"};
         String[] genders = {"any", "m", "f"};
         String[] seasons = {"all", "summer", "winter", "demi"};
@@ -251,8 +277,14 @@ public class EngineTest {
                 if ("Головной убор".equals(role)
                         && (!"H".equals(item.cat) || !"Головной убор".equals(item.catName()))) labelsOk = false;
             }
+            boolean feminineRequest = "any".equals(gender) || "f".equals(gender);
+            boolean coldRequest = "winter".equals(season) || "demi".equals(season);
+            boolean completeBaseCoverage = catalogHasCategory(items, style, "S")
+                    && ((catalogHasCategory(items, style, "T") && catalogHasCategory(items, style, "B"))
+                        || (feminineRequest && catalogHasCategory(items, style, "D")))
+                    && (!coldRequest || catalogHasCategory(items, style, "O"));
             boolean tooLowConsistent = budget <= 0 || !outfit.budgetTooLow
-                    || outfit.minimumCost > budget;
+                    || outfit.minimumCost > budget || !completeBaseCoverage;
             boolean budgetOk = budget <= 0 || outfit.budgetTooLow || outfit.total() <= budget;
             boolean sourceStyleExists = catalogHasStyle(items, style);
             boolean strictTagsOk = allItemsHaveStyle(outfit, style) && !outfit.adapted;
@@ -260,7 +292,13 @@ public class EngineTest {
                     ? accessoryCount >= 1 && accessoryCount <= 3 && labelsOk
                         && outfit.items.size() >= 3 && tooLowConsistent && budgetOk && strictTagsOk
                     : outfit.items.isEmpty() && strictTagsOk;
-            if (!good) matrixErrors++;
+            if (!good) {
+                matrixErrors++;
+                System.out.println("MATRIX FAIL: " + style + " / " + gender + " / " + season + " / " + budget
+                        + " => items=" + outfit.items.size() + ", accessories=" + accessoryCount
+                        + ", tooLow=" + outfit.budgetTooLow + ", minimum=" + outfit.minimumCost
+                        + ", total=" + outfit.total() + ", labels=" + labelsOk + ", strict=" + strictTagsOk);
+            }
             if (outfit.budgetTooLow) tooLowCases++;
             matrixCases++;
         }
