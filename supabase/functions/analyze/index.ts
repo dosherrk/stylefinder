@@ -36,6 +36,8 @@ const MODELS = [
   "gemini-3.1-flash-lite",
 ];
 const TRANSIENT_RETRIES = 1;
+const MODEL_TIMEOUT_MS = 15_000;
+const REQUEST_TIMEOUT_MS = 60_000;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const SCHEMA = {
@@ -153,12 +155,13 @@ function jsonResponse(value, status = 200) {
   });
 }
 
-async function callGemini(model, key, prompt, mime, base64Image, responseSchema = SCHEMA) {
+async function callGemini(model, key, prompt, mime, base64Image, responseSchema = SCHEMA, timeoutMs = MODEL_TIMEOUT_MS) {
   return await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64Image } }] }],
         generationConfig: {
@@ -286,11 +289,15 @@ async function handleOutfitSelection(body, key, mime, image) {
   let invalidAnswers = 0;
 
   for (const model of models) {
+    if (Date.now() - started >= REQUEST_TIMEOUT_MS) break;
     let nextModel = false;
     for (let attempt = 0; attempt <= TRANSIENT_RETRIES; attempt++) {
       if (nextModel) break;
+      const remainingMs = REQUEST_TIMEOUT_MS - (Date.now() - started);
+      if (remainingMs <= 0) break;
       try {
-        const response = await callGemini(model, key, prompt, mime, image, OUTFIT_SCHEMA);
+        const response = await callGemini(
+          model, key, prompt, mime, image, OUTFIT_SCHEMA, Math.min(MODEL_TIMEOUT_MS, remainingMs));
         if (!response.ok) {
           const rawError = (await response.text()).slice(0, 400);
           errors.push(`${model}: ${response.status} ${rawError.slice(0, 160)}`);
@@ -403,11 +410,15 @@ Deno.serve(async (req: Request) => {
   let transient = 0;
 
   for (const model of MODELS) {
+    if (Date.now() - started >= REQUEST_TIMEOUT_MS) break;
     let nextModel = false;
     for (let attempt = 0; attempt <= TRANSIENT_RETRIES; attempt++) {
       if (nextModel) break;
+      const remainingMs = REQUEST_TIMEOUT_MS - (Date.now() - started);
+      if (remainingMs <= 0) break;
       try {
-        const response = await callGemini(model, key, prompt, mime, image);
+        const response = await callGemini(
+          model, key, prompt, mime, image, SCHEMA, Math.min(MODEL_TIMEOUT_MS, remainingMs));
         if (!response.ok) {
           const rawError = (await response.text()).slice(0, 400);
           errors.push(`${model}: ${response.status} ${rawError.slice(0, 160)}`);
