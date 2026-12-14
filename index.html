@@ -576,6 +576,7 @@ html.i18n-swapping .res-desc,html.i18n-swapping .fit-note,html.i18n-swapping .f-
 <link rel="icon" type="image/svg+xml" href="/stylesense-icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/stylesense-icon.png">
 <link rel="apple-touch-icon" href="/stylesense-icon.png">
+<link rel="stylesheet" href="/mobile.css">
 </head>
 <body>
 <div id="sfAuthGate" hidden>
@@ -2763,37 +2764,60 @@ function prepareForAPI(sourceImage){
 
 /* --- вызов нейросети --- */
 async function analyzeWithAI(){
-  const dataUrl=await prepareForAPI();
-  const headers={'Content-Type':'application/json'};
-  const accessToken=window.StyleSenseAuth ? await window.StyleSenseAuth.getAccessToken() : null;
-  if(!accessToken){
-    if(window.StyleSenseAuth && window.StyleSenseAuth.requireLogin) window.StyleSenseAuth.requireLogin(t('Сессия входа истекла. Войдите снова, затем попробуйте продолжить.'), 'login');
-    const authErr=new Error('auth_required'); authErr.status=401; throw authErr;
-  }
-  headers['Authorization']='Bearer '+accessToken;
-  headers['apikey']=SUPABASE_ANON_KEY;
-  const res=await fetch(ANALYZE_ENDPOINT,{
-    method:'POST',
-    headers,
-    body:JSON.stringify({
-      image:dataUrl,
-      mimeType:'image/jpeg',
-      tags:[...selectedTags],
-      gender:gender
-    })
+  const controller=typeof AbortController==='function'?new AbortController():null;
+  let timeoutId=0, timeoutError=null;
+  const timeoutPromise=new Promise((_,reject)=>{
+    timeoutId=setTimeout(()=>{
+      timeoutError=new Error('analysis_timeout');
+      timeoutError.code='analysis_timeout';
+      timeoutError.status=504;
+      if(controller) controller.abort();
+      reject(timeoutError);
+    },90000);
   });
-  let data=null;
-  try{ data=await res.json(); }catch(_){}
-  if(res.status===401){
-    if(window.StyleSenseAuth && window.StyleSenseAuth.requireLogin) window.StyleSenseAuth.requireLogin(t('Сессия входа истекла. Войдите снова, затем попробуйте продолжить.'));
-    const authErr=new Error('auth_required'); authErr.status=401; throw authErr;
-  }
-  if(!res.ok || !data || data.error){
-    const msg=(data&&data.message)?data.message:'Нейросеть недоступна (HTTP '+res.status+')';
-    const err=new Error(msg); err.status=res.status; err.details=data&&data.details;
+  const request=(async()=>{
+    const dataUrl=await prepareForAPI();
+    const headers={'Content-Type':'application/json'};
+    const auth=window.StyleSenseAuth;
+    const accessToken=auth&&typeof auth.getAccessToken==='function' ? await auth.getAccessToken() : null;
+    if(!accessToken){
+      if(auth && auth.requireLogin) auth.requireLogin(t('Сессия входа истекла. Войдите снова, затем попробуйте продолжить.'), 'login');
+      const authErr=new Error('auth_required'); authErr.status=401; throw authErr;
+    }
+    headers['Authorization']='Bearer '+accessToken;
+    headers['apikey']=SUPABASE_ANON_KEY;
+    const res=await fetch(ANALYZE_ENDPOINT,{
+      method:'POST',
+      headers,
+      body:JSON.stringify({
+        image:dataUrl,
+        mimeType:'image/jpeg',
+        tags:[...selectedTags],
+        gender:gender
+      }),
+      signal:controller?controller.signal:undefined
+    });
+    let data=null;
+    try{ data=await res.json(); }catch(_){}
+    if(res.status===401){
+      if(auth && auth.requireLogin) auth.requireLogin(t('Сессия входа истекла. Войдите снова, затем попробуйте продолжить.'));
+      const authErr=new Error('auth_required'); authErr.status=401; throw authErr;
+    }
+    if(!res.ok || !data || data.error){
+      const msg=(data&&data.message)?data.message:'Нейросеть недоступна (HTTP '+res.status+')';
+      const err=new Error(msg); err.status=res.status; err.details=data&&data.details;
+      throw err;
+    }
+    return normalizeAIResponse({...data,gender:gender});
+  })();
+  try{
+    return await Promise.race([request,timeoutPromise]);
+  }catch(err){
+    if(timeoutError) throw timeoutError;
     throw err;
+  }finally{
+    clearTimeout(timeoutId);
   }
-  return normalizeAIResponse({...data,gender:gender});
 }
 
 /* --- анимация сканирования (бесконечная, до ответа) --- */
@@ -2804,7 +2828,7 @@ function runScanAnimation(){
   $('scanPct').textContent='0%';
   const chips=[...document.querySelectorAll('.achip')];
   chips.forEach(c=>c.classList.remove('active'));
-  let i=0, p=0, stopped=false;
+  let i=0, p=0, stopped=false, timer=0;
   const step=()=>{
     if(stopped) return;
     if(i<STEPS.length){
@@ -2818,19 +2842,23 @@ function runScanAnimation(){
     p=Math.min(90, p + Math.max(1, (90-p)*0.12));
     $('scanBar').style.width=p+'%';
     $('scanPct').textContent=Math.round(p)+'%';
-    setTimeout(step, 320);
+    timer=setTimeout(step, 320);
   };
   step();
   return {
-    finish(){ stopped=true; $('scanBar').style.width='100%'; $('scanPct').textContent='100%'; },
-    hide(){ overlay.hidden=true; chips.forEach(c=>c.classList.remove('active')); }
+    finish(){ stopped=true; clearTimeout(timer); $('scanBar').style.width='100%'; $('scanPct').textContent='100%'; },
+    hide(){ stopped=true; clearTimeout(timer); overlay.hidden=true; chips.forEach(c=>c.classList.remove('active')); }
   };
 }
 
 $('analyzeBtn').addEventListener('click', async ()=>{
   if(!requireAccountForAction()) return;
   if(!imgEl) return;
+  const button=$('analyzeBtn');
+  if(button.disabled) return;
   const sourceImage=imgEl, requestId=++aiAnalysisRequestId;
+  button.disabled=true;
+  button.dataset.busyRequest=String(requestId);
   const anim=runScanAnimation();
   const t0=Date.now();
   try{
@@ -2847,6 +2875,11 @@ $('analyzeBtn').addEventListener('click', async ()=>{
       anim.hide();
       if(requestId===aiAnalysisRequestId&&imgEl===sourceImage) renderAIError(err);
     }, Math.max(0,900-(Date.now()-t0)));
+  }finally{
+    if(button.dataset.busyRequest===String(requestId)){
+      button.disabled=false;
+      delete button.dataset.busyRequest;
+    }
   }
 });
 
@@ -2976,6 +3009,8 @@ function renderAIError(err){
   const details=(err.details&&Array.isArray(err.details))?err.details:null;
   const hint = err.code==='unsupported_style'
     ? (LANG==='ru' ? 'Нейросеть вернула стиль, которого нет в каталоге. Повтори анализ.' : 'The AI returned a style outside the catalog. Please run the analysis again.')
+    : err.code==='analysis_timeout'
+      ? (LANG==='ru' ? 'Анализ занял слишком много времени — сервер не ответил за 90 секунд. Проверь подключение и попробуй ещё раз.' : 'The analysis took too long — the server did not respond within 90 seconds. Check your connection and try again.')
     : err.status===429
       ? t('Бесплатная квота на сегодня закончилась — все 5 моделей отработали свой лимит (20 запросов каждая). Лимит сбрасывается в 00:00 по Тихоокеанскому времени, это около 10:00 МСК. Чтобы снять ограничение совсем, нужен платный ключ Gemini.')
     : err.status===503

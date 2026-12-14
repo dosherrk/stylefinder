@@ -1,0 +1,362 @@
+/* Narrow-screen layout fixes for the mobile browser UI. */
+@media (max-width: 720px) {
+  html {
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .wrap {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 14px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    padding: 18px 0 4px;
+  }
+
+  .logo {
+    margin-top: 19px;
+  }
+
+  .logo .thin {
+    margin-top: 15px;
+  }
+
+  .subtitle {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .howto {
+    gap: 7px;
+    margin-top: 22px;
+  }
+
+  .how {
+    gap: 7px;
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .card,
+  .res-top,
+  .res-grid,
+  .res-grid > *,
+  .fitter,
+  .f-opts,
+  .f-field,
+  .f-total,
+  .f-grid,
+  .f-card,
+  .tryon-scene-controls,
+  .tryon-scene-grid,
+  .tryon-scene-field {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .card {
+    margin-top: 16px;
+    padding: clamp(16px, 4.5vw, 22px);
+  }
+
+  .card h2 {
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+
+  .dropzone {
+    padding: clamp(28px, 8vw, 40px) 14px;
+    border-radius: 16px;
+  }
+
+  .dropzone svg {
+    margin-bottom: 11px;
+  }
+
+  .segmented,
+  .f-seg {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .segmented button,
+  .f-seg button {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
+    padding: 10px 9px;
+    font-size: 11px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .f-opts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .f-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .f-card {
+    padding: 10px;
+  }
+
+  .f-brand {
+    gap: 4px;
+  }
+
+  .f-brand-name {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .f-brand-logo {
+    max-width: min(100%, 80px);
+  }
+
+  .f-slider {
+    min-width: 0;
+  }
+
+  .f-brand,
+  .f-actions,
+  .f-total {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .f-brand-name,
+  .f-name,
+  .res-desc,
+  .res-vibe,
+  .ai-note,
+  .error-box,
+  .tryon-consent span {
+    overflow-wrap: anywhere;
+  }
+
+  .f-total .fit-note {
+    max-width: 100%;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0;
+  }
+
+  .sheet-box {
+    width: 100%;
+    min-width: 0;
+    max-width: 100vw;
+    max-height: calc(100vh - env(safe-area-inset-top));
+    max-height: calc(100dvh - env(safe-area-inset-top));
+  }
+
+  .sheet-head,
+  .sheet-head > div,
+  .sheet-body,
+  #result,
+  #result > .card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sheet-head {
+    padding: 12px 14px;
+  }
+
+  .sheet-head > div {
+    flex: 1 1 auto;
+  }
+
+  .sheet-head h2 {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .sheet-body {
+    padding: 14px 14px calc(20px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  .res-top {
+    gap: 14px;
+  }
+
+  .res-pct {
+    min-width: 0;
+    padding: 13px 15px;
+  }
+
+  .res-name {
+    font-size: clamp(28px, 9vw, 44px);
+    overflow-wrap: anywhere;
+  }
+
+  .res-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .res-actions .btn {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: .08em;
+    padding: 13px 14px;
+  }
+
+  .top-row {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .top-row .tn {
+    width: min(34vw, 128px);
+    min-width: 0;
+    flex-shrink: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .top-row .tp {
+    width: auto;
+    min-width: 30px;
+    flex: 0 0 auto;
+  }
+
+  .bar {
+    min-width: 0;
+  }
+
+  .btn,
+  .btn.big {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: .08em;
+  }
+
+  .btn.big {
+    padding: 15px 12px;
+    font-size: 12px;
+  }
+
+  .tryon-scene-controls {
+    padding: 13px;
+  }
+
+  .tryon-scene-heading,
+  .tryon-consent {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The auth gate is fixed to the visual viewport and never wider than the phone. */
+  #sfAuthGate,
+  .sf-auth-notice {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    padding: max(12px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .sf-auth-card,
+  .sf-auth-notice-card {
+    width: 100%;
+    min-width: 0;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: clamp(16px, 4.8vw, 22px);
+  }
+
+  .sf-auth-card {
+    max-width: 440px;
+  }
+
+  .sf-auth-notice-card {
+    max-width: 390px;
+  }
+
+  .sf-auth-top {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .sf-auth-brand {
+    min-width: 0;
+    white-space: normal;
+    font-size: 10px;
+    letter-spacing: .14em;
+  }
+
+  .sf-auth-card h1 {
+    font-size: clamp(20px, 5.8vw, 23px);
+    overflow-wrap: anywhere;
+  }
+
+  .sf-auth-card p,
+  .sf-auth-tabs button,
+  .sf-auth-field,
+  .sf-auth-field input,
+  #sfAuthSubmit {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  #sfAuthLang {
+    min-width: 86px;
+  }
+
+  #sfAuthActions {
+    right: max(10px, env(safe-area-inset-right));
+    max-width: calc(100vw - 20px);
+    flex-wrap: wrap;
+  }
+
+  #sfAccountBar {
+    right: max(10px, env(safe-area-inset-right));
+    max-width: calc(100vw - 20px);
+  }
+
+  .lang-fab {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 420px) {
+  .f-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
