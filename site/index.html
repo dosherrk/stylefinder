@@ -425,32 +425,8 @@ body.sheet-open{overflow:hidden}
 .f-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .f-cat .f-season{letter-spacing:.06em;opacity:.7;text-transform:none}
 .f-brand{display:flex;align-items:center;gap:6px;min-height:15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9a9b4;margin-bottom:3px}.f-brand-name{flex:0 0 auto;white-space:nowrap}.f-brand-logo{display:block;flex:0 1 auto;min-width:0;width:auto;height:14px;max-width:112px;object-fit:contain;opacity:.82}.f-brand-logo--mono{filter:brightness(0) invert(1)}.f-brand-logo--white{opacity:.76}.f-brand-logo--color{opacity:.92}.f-brand-logo--bw{filter:none;opacity:1}
-/* Muted outfit photos sit in the side gutters and never compete with the central subject. */
-.outfit-photo-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:visible}
-.outfit-photo-constellation::before{content:"";position:absolute;z-index:0;top:var(--photo-start,0px);right:0;bottom:0;left:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,10,.99) 0,rgba(7,7,10,.99) var(--photo-left-width,0px),transparent calc(var(--photo-left-width,0px) + 96px),transparent calc(100% - var(--photo-right-width,0px) - 96px),rgba(7,7,10,.99) calc(100% - var(--photo-right-width,0px)),rgba(7,7,10,.99) 100%)}
-.outfit-photo-list{position:absolute;z-index:1;inset:0;list-style:none;margin:0;padding:0}
-.outfit-photo-floater{position:absolute;top:var(--photo-top,0px);display:block;box-sizing:border-box;width:var(--photo-width,120px);height:var(--photo-height,220px);margin:0;padding:0;border:0;background:#09090c;overflow:hidden;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.94);filter:blur(4px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s linear .78s}
-.outfit-photo-floater--left{left:var(--photo-x,12px);border-radius:0 26px 26px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18px,#000 calc(100% - 18px),transparent 100%)}
-.outfit-photo-floater--right{right:var(--photo-x,12px);border-radius:26px 0 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18px,#000 calc(100% - 18px),transparent 100%);transform:translate3d(115vw,0,0) scale(.94)}
-.outfit-photo-floater img{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:cover;opacity:.9;filter:brightness(.62) saturate(.48) contrast(.9) blur(.55px)}
-.outfit-photo-floater::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(5,6,8,.34) 0%,transparent 14%,transparent 86%,rgba(5,6,8,.44) 100%),linear-gradient(90deg,rgba(5,6,8,.08) 0%,transparent 16%,transparent 84%,rgba(5,6,8,.22) 100%);filter:blur(8px)}
-.outfit-photo-floater:nth-child(-n+2)::after{background:linear-gradient(180deg,rgba(7,7,10,.99) 0,rgba(7,7,10,.82) 18px,rgba(7,7,10,.42) 52px,transparent 96px,transparent 100%),linear-gradient(90deg,rgba(7,7,10,.26) 0%,transparent 24%,transparent 76%,rgba(7,7,10,.26) 100%);filter:blur(12px)}
-.outfit-photo-floater:nth-last-child(-n+2)::after{background:linear-gradient(180deg,transparent 0%,transparent calc(100% - 96px),rgba(7,7,10,.42) calc(100% - 52px),rgba(7,7,10,.82) calc(100% - 18px),rgba(7,7,10,.99) 100%),linear-gradient(90deg,rgba(7,7,10,.26) 0%,transparent 24%,transparent 76%,rgba(7,7,10,.26) 100%);filter:blur(12px)}
-.outfit-photo-floater.is-visible{visibility:visible;opacity:.34;transform:translate3d(0,0,0) scale(1);filter:blur(0);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity,filter}
-.outfit-photo-floater.is-exiting{visibility:visible;animation:outfitPhotoFlyOutLeft .62s cubic-bezier(.4,0,.8,.4) both;will-change:transform,opacity,filter}
-.outfit-photo-floater--right.is-exiting{animation-name:outfitPhotoFlyOutRight}
-@keyframes outfitPhotoFlyOutLeft{0%{opacity:.34;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.18;filter:blur(2px);transform:translate3d(-10px,0,0) scale(.97)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(-115vw,0,0) scale(.92)}}
-@keyframes outfitPhotoFlyOutRight{0%{opacity:.34;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.18;filter:blur(2px);transform:translate3d(10px,0,0) scale(.97)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(115vw,0,0) scale(.92)}}
-@media(max-width:1359px){
-  .outfit-photo-constellation{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .outfit-photo-floater,.outfit-photo-floater.is-visible,.outfit-photo-floater.is-exiting{transition:none!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto}
-  .outfit-photo-floater.is-visible{visibility:visible;opacity:.34}
-  .outfit-photo-floater.is-exiting{visibility:hidden;opacity:0}
-}
 /* Standalone brand marks are positioned in page gutters and scroll with the document. */
-.brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:5;pointer-events:none}
+.brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none}
 .brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 .brand-constellation-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
 .brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;min-height:50px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.82);filter:blur(6px);transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .62s cubic-bezier(.2,.7,.2,1),visibility 0s linear .75s}
@@ -2127,142 +2103,6 @@ window.CATALOG=CATALOG;
     </div>
   </section>
 
-  <aside class="outfit-photo-constellation" id="outfitPhotoConstellation" aria-hidden="true">
-    <ul class="outfit-photo-list" id="outfitPhotoList"></ul>
-  </aside>
-  <script>
-  var OUTFIT_FLOATING_PHOTOS = [
-    {"src":"/photos/outfit-floaters/look-01.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-02.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-03.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-04.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-05.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-06.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-07.jpg","width":720,"height":900},
-    {"src":"/photos/outfit-floaters/look-08.jpg","width":720,"height":900}
-  ];
-  function outfitPhotoItemHtml(photo,index){
-    var side=index%2===0?'left':'right';
-    return '<li class="outfit-photo-floater outfit-photo-floater--'+side+'" data-photo-index="'+index+'"><img src="'+photo.src+'" width="'+photo.width+'" height="'+photo.height+'" alt="" loading="lazy" decoding="async"></li>';
-  }
-  function outfitPhotoListHtml(photos){
-    return photos.map(function(photo,index){return outfitPhotoItemHtml(photo,index);}).join('');
-  }
-  function outfitPhotoInViewport(top,bottom,viewportHeight,viewportInset){
-    var height=Number(viewportHeight)||0,inset=Math.max(0,Number(viewportInset)||0);
-    return height>inset*2&&Number(bottom)>inset&&Number(top)<height-inset;
-  }
-  function outfitPhotoPairInViewport(first,second,viewportHeight,viewportInset){
-    return !!first&&outfitPhotoInViewport(first.top,first.bottom,viewportHeight,viewportInset)
-      &&(!second||outfitPhotoInViewport(second.top,second.bottom,viewportHeight,viewportInset));
-  }
-  function outfitPhotoLayout(items,wrap,layer){
-    var compact=window.matchMedia&&window.matchMedia('(max-width:1359px)').matches;
-    if(compact){
-      layer.style.height='';
-      layer.style.removeProperty('--photo-start');
-      layer.style.removeProperty('--photo-left-width');
-      layer.style.removeProperty('--photo-right-width');
-      items.forEach(function(item){item.style.removeProperty('top');item.style.removeProperty('left');item.style.removeProperty('right');item.style.removeProperty('width');item.style.removeProperty('height');});
-      return;
-    }
-    var viewportWidth=window.innerWidth||document.documentElement.clientWidth||1280;
-    var frame=wrap.getBoundingClientRect();
-    var sideNudge=Math.min(12,Math.max(8,Math.round(viewportWidth*.006)));
-    var contentLeft=Math.max(0,frame.left+22+sideNudge);
-    var contentRight=Math.min(viewportWidth,frame.right-22+sideNudge);
-    var leftGutter=contentLeft,rightGutter=Math.max(0,viewportWidth-contentRight);
-    var firstCard=wrap.querySelector('#step1')||wrap.querySelector('.card');
-    var photoStart=firstCard?Math.max(0,Math.round(firstCard.offsetTop)):0;
-    var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
-    photoStart=Math.min(pageHeight,photoStart);
-    var photoSpace=Math.max(0,pageHeight-photoStart);
-    layer.style.height=pageHeight+'px';
-    var rowCount=Math.max(1,Math.ceil(items.length/2));
-    var leftWidth=Math.max(0,Math.round(leftGutter));
-    var rightWidth=Math.max(0,Math.round(rightGutter));
-    layer.style.setProperty('--photo-start',photoStart+'px');
-    layer.style.setProperty('--photo-left-width',leftWidth+'px');
-    layer.style.setProperty('--photo-right-width',rightWidth+'px');
-    items.forEach(function(item,index){
-      var row=Math.floor(index/2);
-      var top=Math.round(photoStart+row*photoSpace/rowCount);
-      var bottom=Math.round(photoStart+(row+1)*photoSpace/rowCount);
-      item.style.top=top+'px';
-      item.style.height=Math.max(0,bottom-top)+'px';
-      if(item.classList.contains('outfit-photo-floater--left')){
-        item.style.width=leftWidth+'px';
-        item.style.left='0px';
-        item.style.right='auto';
-      } else {
-        item.style.width=rightWidth+'px';
-        item.style.right='0px';
-        item.style.left='auto';
-      }
-    });
-  }
-  (function initOutfitPhotoFloaters(){
-    var list=document.getElementById('outfitPhotoList');
-    var layer=document.getElementById('outfitPhotoConstellation');
-    var wrap=document.querySelector('.wrap');
-    if(!list||!layer||!wrap) return;
-    list.innerHTML=outfitPhotoListHtml(OUTFIT_FLOATING_PHOTOS.slice(2));
-    var items=[].slice.call(list.querySelectorAll('.outfit-photo-floater'));
-    outfitPhotoLayout(items,wrap,layer);
-    var scheduled=false,layoutScheduled=false;
-    function setOutfitPhotoVisible(item,visible){
-      if(visible){
-        if(item.classList.contains('is-visible')&&!item.classList.contains('is-exiting')) return;
-        item.classList.remove('is-exiting');
-        item.classList.add('is-visible');
-        return;
-      }
-      if(item.classList.contains('is-exiting')||!item.classList.contains('is-visible')) return;
-      item.classList.remove('is-visible');
-      item.classList.add('is-exiting');
-    }
-    list.addEventListener('animationend',function(event){
-      var item=event.target;
-      if(!item||!item.classList||!item.classList.contains('is-exiting')) return;
-      if(event.animationName==='outfitPhotoFlyOutLeft'||event.animationName==='outfitPhotoFlyOutRight') item.classList.remove('is-exiting');
-    });
-    function syncVisibility(){
-      if(scheduled) return;
-      scheduled=true;
-      window.requestAnimationFrame(function(){
-        scheduled=false;
-        var viewportHeight=window.innerHeight||document.documentElement.clientHeight||720;
-        var viewportInset=Math.min(120,Math.round(viewportHeight*.15));
-        for(var index=0;index<items.length;index+=2){
-          var item=items[index],partner=items[index+1];
-          var firstRect=item.getBoundingClientRect();
-          var secondRect=partner?partner.getBoundingClientRect():null;
-          var visible=outfitPhotoPairInViewport(firstRect,secondRect,viewportHeight,viewportInset);
-          setOutfitPhotoVisible(item,visible);
-          if(partner) setOutfitPhotoVisible(partner,visible);
-        }
-      });
-    }
-    function handleScroll(){syncVisibility();}
-    function scheduleLayout(){
-      if(layoutScheduled) return;
-      layoutScheduled=true;
-      window.requestAnimationFrame(function(){
-        layoutScheduled=false;
-        outfitPhotoLayout(items,wrap,layer);
-        syncVisibility();
-      });
-    }
-    window.addEventListener('scroll',handleScroll,{passive:true});
-    window.addEventListener('resize',scheduleLayout,{passive:true});
-    if('ResizeObserver' in window){
-      var observer=new ResizeObserver(scheduleLayout);
-      observer.observe(wrap);
-    }
-    syncVisibility();
-  })();
-  </script>
-
   <aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">
     <h2 class="brand-constellation-heading" id="brandConstellationHeading" data-i18n="Популярные бренды">Популярные бренды</h2>
     <ul class="brand-constellation-list" id="brandFloaterList"></ul>
@@ -2321,9 +2161,8 @@ window.CATALOG=CATALOG;
     var viewportWidth=window.innerWidth||document.documentElement.clientWidth||1280;
     var viewportHeight=window.innerHeight||720;
     var frame=wrap.getBoundingClientRect();
-    var sideNudge=Math.min(12,Math.max(8,Math.round(viewportWidth*.006)));
-    var contentLeft=Math.max(0,frame.left+22+sideNudge);
-    var contentRight=Math.min(viewportWidth,frame.right-22+sideNudge);
+    var contentLeft=Math.max(0,frame.left+22);
+    var contentRight=Math.min(viewportWidth,frame.right-22);
     var leftGutter=contentLeft,rightGutter=Math.max(0,viewportWidth-contentRight);
     var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
@@ -2359,7 +2198,7 @@ window.CATALOG=CATALOG;
     list.innerHTML=brandFloaterListHtml(groups);
     var items=[].slice.call(list.querySelectorAll('.brand-floater'));
     brandFloaterLayout(items,wrap,layer);
-    var scheduled=false,layoutScheduled=false;
+    var scheduled=false,layoutScheduled=false,hasScrolled=false;
     function setBrandFloaterVisible(item,visible){
       if(visible){
         if(item.classList.contains('is-visible')&&!item.classList.contains('is-exiting')) return;
@@ -2379,7 +2218,7 @@ window.CATALOG=CATALOG;
       if(event.animationName==='brandFlyOutLeft'||event.animationName==='brandFlyOutRight') item.classList.remove('is-exiting');
     });
     function syncVisibility(){
-      if(scheduled) return;
+      if(!hasScrolled||scheduled) return;
       scheduled=true;
       window.requestAnimationFrame(function(){
         scheduled=false;
@@ -2395,7 +2234,11 @@ window.CATALOG=CATALOG;
         }
       });
     }
-    function handleScroll(){syncVisibility();}
+    function handleScroll(){
+      var scrollTop=Number(window.scrollY||window.pageYOffset||0);
+      if(scrollTop>0) hasScrolled=true;
+      syncVisibility();
+    }
     function scheduleLayout(){
       if(layoutScheduled) return;
       layoutScheduled=true;
@@ -2411,7 +2254,6 @@ window.CATALOG=CATALOG;
       var observer=new ResizeObserver(scheduleLayout);
       observer.observe(wrap);
     }
-    syncVisibility();
   })();
   </script>
 
