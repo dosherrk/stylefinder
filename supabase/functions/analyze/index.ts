@@ -90,7 +90,8 @@ function stringArray(value, max) {
 }
 
 function normalize(raw) {
-  const style = normalizeStyle(raw?.style) || "Casual";
+  const style = normalizeStyle(raw?.style);
+  if (!style) throw new Error("unsupported_primary_style");
   const seen = new Set([normalizeKey(style)]);
   const alternatives = [];
   if (Array.isArray(raw?.alternatives)) {

@@ -115,16 +115,21 @@ assert.deepStrictEqual(Array.from(server.STYLES), expected.map((entry) => entry[
   "Supabase analysis function must use only current display names");
 assert.strictEqual(server.normalizeStyle("Goth"), null, "Supabase must reject a retired style");
 assert.strictEqual(server.normalizeStyle("oldmoney"), "Old Money", "Supabase accepts current IDs");
-const serverResult = server.normalize({
+assert.throws(() => server.normalize({
   style: "Goth",
+  alternatives: [{ style: "Archive Fashion", match: 0.86 }],
+}), /unsupported_primary_style/, "Supabase rejects an unknown primary instead of silently relabeling it");
+const serverResult = server.normalize({
+  style: "Indie Sleaze",
   alternatives: [
     { style: "Grunge", match: 0.99 },
     { style: "Archive Fashion", match: 0.86 },
     { style: "archive", match: 0.4 },
+    { style: "Indie", match: 0.51 },
     { style: "Y2K", match: 0.73 },
   ],
 });
-assert.strictEqual(serverResult.style, "Casual", "unknown server primary falls back to supported Casual");
+assert.strictEqual(serverResult.style, "Indie Sleaze", "supported server primary is preserved");
 assert.deepStrictEqual(Array.from(serverResult.alternatives, (style) => style.style),
   ["Archive Fashion", "Y2K"], "Supabase removes unknown, duplicate, and primary alternatives");
 assert(serverSource.includes('style: { type: "STRING", enum: STYLES }'),
