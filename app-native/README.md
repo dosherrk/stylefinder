@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 28 / versionName 2.6.9 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 29 / versionName 2.7.0 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -22,10 +22,8 @@ When an external provider is selected, photo requests go directly from the app t
 
 Favorites, saved outfits, the latest analysis result (JSON only), and the selected style/season/gender are account-scoped in the app and sync through Supabase Auth to `public.app_user_data`, protected by row-level security. Guest changes stay on-device until sign-in; the first successful sign-in merges them into that account. The catalog and style definitions remain bundled shared data. Source photos, provider API keys, theme, language, and update settings are not uploaded.
 
-The schema and least-privilege migrations are `../supabase/migrations/20261214032506_create_app_user_data.sql` and `../supabase/migrations/20261214032546_restrict_app_user_data_grants.sql`; both are applied to the hosted Supabase project. The app keeps an account-specific local cache for offline use and retries failed uploads later. The APK has not been rebuilt or published, so the cloud-sync client will reach users only in a separately approved app release.
+The schema and least-privilege migrations are `../supabase/migrations/20261214032506_create_app_user_data.sql` and `../supabase/migrations/20261214032546_restrict_app_user_data_grants.sql`; both are applied to the hosted Supabase project. The app keeps an account-specific local cache for offline use and retries failed uploads later. This client ships in 2.7.0.
 
 ## Release
 
-The latest signed Android release is 2.6.9 (versionCode 28). It adds AI outfit selection while enforcing source-archive-only membership in the native catalog and outfit builder. Heuristic fit hints and neighboring styles do not add items; the 45 exact Archive/Indie duplicates remain in both source styles. Paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.6.9.md` for the release details.
-
-The next source target is 2.7.0 (versionCode 29). It contains the Profile tab fix, account sync for favorites, saved outfits, latest analysis JSON, and style/season/gender selections, plus the already-published seasonal filtering changes. The catalog and style reference remain bundled; photos and provider API keys are not synced. Its signed APK and update metadata will be prepared only after release signing is available.
+The 2.7.0 release includes the Profile tab fix, account data synchronization, and seasonal filtering updates. The signed APK updates 2.6.9 in place using the same signing certificate. It also carries forward AI outfit selection with source-archive-only catalog membership; paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.7.0.md` for release details.
