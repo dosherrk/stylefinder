@@ -305,6 +305,21 @@ assert.equal(clientFetchCalls, 1, "oversized and over-limit inputs never reach t
 const uiSource = await readFile(new URL("../site/tryon-ui.js", import.meta.url), "utf8");
 assert.match(uiSource, /function initialSelection\(entries\)\s*\{\s*return new Set\(entries\.map\(\(entry\) => entry\.index\)\);/);
 assert.doesNotMatch(uiSource, /selected\.size\s*>=\s*2|selected\.size\s*<\s*2/, "the old two-item UI cap is removed");
+assert.match(uiSource, /function beginProgress\(/, "the try-on UI starts a live progress display");
+assert.match(uiSource, /function completeProgress\(/, "the progress display reaches 100% only after a result is received");
+assert.match(uiSource, /MAX_IN_FLIGHT_PROGRESS = 94/, "the estimated bar stays below 100% until completion is confirmed");
+assert.match(uiSource, /onProgress: \(\{ progress \}\) => updateProgress\(progress\)/, "provider progress is merged into the live estimate");
+const progressPages = await Promise.all([
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../site/index.html", import.meta.url), "utf8"),
+]);
+for (const markup of progressPages) {
+  assert.match(markup, /id="tryonProgress" class="tryon-progress" hidden/, "both web routes include the animated progress card");
+  assert.match(markup, /role="progressbar"[^>]*aria-valuenow="0"/, "the progress bar exposes accessible status");
+  assert.match(markup, /id="tryonProgressEta"/, "the user sees an estimated remaining time");
+  assert.match(markup, /@keyframes tryonProgressShimmer/, "the progress bar has a shimmer animation");
+  assert.ok(markup.includes("prefers-reduced-motion:reduce){.tryon-progress:not([hidden])"), "the animation respects reduced-motion preferences");
+}
 
 assert.equal(fetchCalls(), 3, "only three mocked Auth lookups ran; no Turnstile, GenAPI or external request was made");
-console.log("try-on offline tests passed (15-item selection, 16-reference boundary, 12 MiB payload, web/native auth, closed gate, CORS; zero provider calls)");
+console.log("try-on offline tests passed (15-item selection, 16-reference boundary, 12 MiB payload, auth, quota date, animated ETA progress, zero provider calls)");

@@ -4,6 +4,8 @@
 
   const SUPABASE_FUNCTION = 'tryon-gpt-image';
   const MAX_CATALOG_ITEMS = 15; // GenAPI allows 1–16 image_urls; one reference is the person photo
+  const ESTIMATED_GENERATION_MS = 80000;
+  const MAX_IN_FLIGHT_PROGRESS = 94;
   const ROLE_BY_CATEGORY = {
     T: 'top', B: 'bottom', D: 'one_piece', Q: 'one_piece', O: 'outerwear',
     S: 'shoes', G: 'bag', H: 'accessory', Y: 'accessory', J: 'accessory',
@@ -17,6 +19,11 @@
   let turnstileWidget = null;
   let turnstileLoadPromise = null;
   let tryonClientPromise = null;
+  let progressTicker = null;
+  let progressStartedAt = 0;
+  let progressServerValue = 0;
+  let progressShownValue = 0;
+  let progressStage = 'preparing';
 
   const $ = (id) => document.getElementById(id);
   const config = window.StyleSenseTryOnConfig || { enabled: false, turnstileSiteKey: '' };
@@ -42,6 +49,162 @@
   function setText(element, value) {
     const text = String(value);
     if (element && element.textContent !== text) element.textContent = text;
+  }
+
+  function stopProgressTicker() {
+    if (progressTicker !== null) {
+      window.clearInterval(progressTicker);
+      progressTicker = null;
+    }
+  }
+
+  function formatElapsed(ms) {
+    const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+    const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+    const seconds = String(totalSeconds % 60).padStart(2, '0');
+    return `${minutes}:${seconds} ${tr('прошло', 'elapsed')}`;
+  }
+
+  function formatProgressEta(elapsedMs, percent) {
+    if (elapsedMs >= ESTIMATED_GENERATION_MS) {
+      return tr('Дольше оценки — продолжаем…', 'Taking longer than estimated — still working…');
+    }
+    const timeRemaining = ESTIMATED_GENERATION_MS - elapsedMs;
+    const progressRemaining = ESTIMATED_GENERATION_MS * (1 - Math.min(90, Math.max(0, percent)) / 100);
+    const remainingMs = Math.max(5000, Math.min(timeRemaining, progressRemaining));
+    if (remainingMs >= 60000) {
+      const minutes = Math.max(1, Math.round(remainingMs / 60000));
+      return tr(`Осталось около ${minutes} мин`, `About ${minutes} min left`);
+    }
+    if (remainingMs >= 10000) {
+      const seconds = Math.max(10, Math.ceil(remainingMs / 10000) * 10);
+      return tr(`Осталось примерно ${seconds} сек`, `About ${seconds}s left`);
+    }
+    return tr('Осталось меньше 10 сек', 'Less than 10 seconds left');
+  }
+
+  function progressDetail(elapsedMs, percent) {
+    if (progressStage === 'preparing') {
+      return tr('Подготавливаем фото и выбранные вещи…', 'Preparing your photo and selected pieces…');
+    }
+    if (progressStage === 'starting') {
+      return tr('Запускаем генерацию изображения…', 'Starting image generation…');
+    }
+    if (elapsedMs >= ESTIMATED_GENERATION_MS) {
+      return tr('Обработка занимает дольше оценки — не закрывайте страницу…', 'This is taking longer than estimated — keep this page open…');
+    }
+    if (percent >= 82) {
+      return tr('Почти готово — подготавливаем результат…', 'Almost there — preparing your result…');
+    }
+    return tr('Модель формирует образ из выбранных вещей…', 'Creating your look from the selected pieces…');
+  }
+
+  function resetProgress() {
+    stopProgressTicker();
+    progressStartedAt = 0;
+    progressServerValue = 0;
+    progressShownValue = 0;
+    progressStage = 'preparing';
+    const card = $('tryonProgress');
+    if (!card) return;
+    card.hidden = true;
+    card.classList.remove('is-complete');
+    card.setAttribute('aria-busy', 'false');
+    setText($('tryonProgressTitle'), tr('Создаём примерку', 'Creating your try-on'));
+    setText($('tryonProgressDetail'), tr('Подготавливаем фото и выбранные вещи…', 'Preparing your photo and selected pieces…'));
+    setText($('tryonProgressValue'), '0');
+    setText($('tryonProgressEta'), tr('Осталось около 1 мин', 'About 1 min left'));
+    setText($('tryonProgressElapsed'), `00:00 ${tr('прошло', 'elapsed')}`);
+    setText($('tryonProgressCaption'), tr('Прогресс и время — ориентировочные', 'Progress and timing are estimates'));
+    const fill = $('tryonProgressFill');
+    if (fill) fill.style.width = '0%';
+    const bar = $('tryonProgressBar');
+    if (bar) {
+      bar.setAttribute('aria-label', tr('Примерный прогресс генерации', 'Estimated generation progress'));
+      bar.setAttribute('aria-valuenow', '0');
+      bar.setAttribute('aria-valuetext', tr('Подготавливаем генерацию', 'Preparing generation'));
+    }
+  }
+
+  function updateProgress(serverValue = null) {
+    const reported = Number(serverValue);
+    if (Number.isFinite(reported) && reported > 0) {
+      progressServerValue = Math.max(progressServerValue, Math.min(100, reported));
+    }
+    const card = $('tryonProgress');
+    if (!card || card.hidden || !progressStartedAt) return;
+
+    const elapsedMs = Math.max(0, Date.now() - progressStartedAt);
+    const ratio = Math.min(1, elapsedMs / ESTIMATED_GENERATION_MS);
+    const eased = 1 - Math.pow(1 - ratio, 1.2);
+    const timelineEstimate = 5 + 88 * eased;
+    const target = Math.min(MAX_IN_FLIGHT_PROGRESS, Math.max(timelineEstimate, progressServerValue));
+    const percent = Math.max(progressShownValue, Math.floor(target));
+    progressShownValue = percent;
+
+    const title = progressStage === 'preparing'
+      ? tr('Готовим примерку', 'Preparing your try-on')
+      : progressStage === 'starting'
+        ? tr('Запускаем генерацию', 'Starting generation')
+        : tr('Создаём ваш образ', 'Creating your look');
+    const eta = formatProgressEta(elapsedMs, Math.max(percent, progressServerValue));
+    setText($('tryonProgressTitle'), title);
+    setText($('tryonProgressDetail'), progressDetail(elapsedMs, percent));
+    setText($('tryonProgressValue'), String(percent));
+    setText($('tryonProgressEta'), eta);
+    setText($('tryonProgressElapsed'), formatElapsed(elapsedMs));
+    setText($('tryonProgressCaption'), tr('Прогресс и время — ориентировочные', 'Progress and timing are estimates'));
+
+    const fill = $('tryonProgressFill');
+    if (fill) fill.style.width = `${percent}%`;
+    const bar = $('tryonProgressBar');
+    if (bar) {
+      bar.setAttribute('aria-label', tr('Примерный прогресс генерации', 'Estimated generation progress'));
+      bar.setAttribute('aria-valuenow', String(percent));
+      bar.setAttribute('aria-valuetext', tr(`Около ${percent} процентов. ${eta}.`, `About ${percent} percent. ${eta}.`));
+    }
+  }
+
+  function beginProgress(stage = 'preparing') {
+    resetProgress();
+    const card = $('tryonProgress');
+    if (!card) return;
+    progressStartedAt = Date.now();
+    progressStage = stage;
+    card.hidden = false;
+    card.setAttribute('aria-busy', 'true');
+    updateProgress();
+    progressTicker = window.setInterval(() => updateProgress(), 1000);
+  }
+
+  function setProgressStage(stage) {
+    progressStage = stage;
+    updateProgress();
+  }
+
+  function completeProgress() {
+    stopProgressTicker();
+    const card = $('tryonProgress');
+    if (!card) return;
+    const elapsedMs = progressStartedAt ? Date.now() - progressStartedAt : 0;
+    progressShownValue = 100;
+    card.hidden = false;
+    card.classList.add('is-complete');
+    card.setAttribute('aria-busy', 'false');
+    setText($('tryonProgressTitle'), tr('Примерка готова', 'Try-on is ready'));
+    setText($('tryonProgressDetail'), tr('Результат уже ниже — можно открыть или сохранить изображение.', 'Your result is below — open or save the image.'));
+    setText($('tryonProgressValue'), '100');
+    setText($('tryonProgressEta'), tr('Готово', 'Complete'));
+    setText($('tryonProgressElapsed'), formatElapsed(elapsedMs));
+    setText($('tryonProgressCaption'), tr('Прогресс и время — ориентировочные', 'Progress and timing are estimates'));
+    const fill = $('tryonProgressFill');
+    if (fill) fill.style.width = '100%';
+    const bar = $('tryonProgressBar');
+    if (bar) {
+      bar.setAttribute('aria-label', tr('Прогресс генерации', 'Generation progress'));
+      bar.setAttribute('aria-valuenow', '100');
+      bar.setAttribute('aria-valuetext', tr('Генерация завершена', 'Generation complete'));
+    }
   }
 
   function setI18nText(element, key) {
@@ -249,6 +412,7 @@
     const entries = supportedItems();
     const nextSignature = signatureOf(entries);
     if (nextSignature !== currentSignature) {
+      if (!busy) resetProgress();
       currentSignature = nextSignature;
       selected.clear();
       for (const index of initialSelection(entries)) selected.add(index);
@@ -278,7 +442,7 @@
       const isSelected = selected.has(index);
       button.setAttribute('aria-pressed', String(isSelected));
       setText(button, tr(isSelected ? 'Убрать из примерки' : 'Добавить в примерку', isSelected ? 'Remove from try-on' : 'Add to try-on'));
-      button.disabled = !entry || (!isSelected && selected.size >= MAX_CATALOG_ITEMS);
+      button.disabled = busy || !entry || (!isSelected && selected.size >= MAX_CATALOG_ITEMS);
     });
 
     const summary = $('tryonSelectionSummary');
@@ -473,7 +637,8 @@
     turnstileToken = '';
     const output = $('tryonResult');
     if (output) output.hidden = true;
-    setStatus(tr('Подготавливаем изображения и проверяем сессию…', 'Preparing images and checking the session…'), 'info');
+    beginProgress('preparing');
+    setStatus('', 'info');
     syncUi();
 
     try {
@@ -486,7 +651,7 @@
       })));
       const scene = page.getScene();
       const client = await getClient();
-      setStatus(tr('Отправляем один запрос в GenAPI через Supabase…', 'Sending one request to GenAPI through Supabase…'), 'info');
+      setProgressStage('starting');
       const started = await client.start({
         personImage,
         items,
@@ -506,19 +671,19 @@
         throw unknown;
       }
 
-      setStatus(tr('Генерация выполняется. Не закрывайте страницу…', 'Generation is processing. Keep this page open…'), 'info');
+      setProgressStage('generating');
       const completed = await client.waitForResult({
         jobId: started.jobId,
         jobToken: started.jobToken,
         intervalMs: 4500,
         timeoutMs: 120000,
-        onProgress: ({ progress }) => {
-          if (progress > 0) setStatus(`${tr('Генерация выполняется', 'Generating')}: ${progress}%`, 'info');
-        },
+        onProgress: ({ progress }) => updateProgress(progress),
       });
+      completeProgress();
       showResult(completed.resultUrl);
       setStatus(tr('Готово. Временная ссылка действует 15 минут; откройте или сохраните изображение.', 'Done. The temporary link is valid for 15 minutes; open or save the image.'), 'success');
     } catch (error) {
+      resetProgress();
       setStatus(readableError(error), 'error');
     } finally {
       busy = false;
@@ -539,6 +704,7 @@
     else selected.add(index);
     const output = $('tryonResult');
     if (output) output.hidden = true;
+    resetProgress();
     syncSelectionUi(entries);
   });
 
@@ -546,6 +712,9 @@
   window.addEventListener('stylesense-auth-change', syncUi);
   window.addEventListener('stylesense-language-change', () => {
     refreshSceneSelects();
+    const progressCard = $('tryonProgress');
+    if (progressCard && progressCard.classList.contains('is-complete')) completeProgress();
+    else if (progressStartedAt) updateProgress();
     syncUi();
   });
   document.addEventListener('DOMContentLoaded', syncUi, { once: true });
