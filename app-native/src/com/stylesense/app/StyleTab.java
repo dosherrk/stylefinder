@@ -31,10 +31,18 @@ final class StyleTab {
     private String season = "all";
     private String gender = "any";
     private int variation = 0;
+    private int selectionGeneration = 0;
+    private boolean currentOutfitFromAi;
+    private String currentOutfitModel = "";
+    private String currentOutfitRationale = "";
+    private Bitmap observedPhoto;
+    private JSONObject observedAnalysis;
+    private boolean photoContextInitialized;
 
     private LinearLayout chipsRow;
     private LinearLayout outfitBox;
     private LinearLayout photoSlot;
+    private TextView outfitBuildButton;
     private OutfitEngine.Outfit currentOutfit;
     private TextView outfitFavoriteButton;
     private List<OutfitEngine.Item> catalog = new ArrayList<>();
@@ -124,7 +132,10 @@ final class StyleTab {
                 {"winter", "Зима"}, {"demi", "Демисезон"}};
         for (String[] s : ss) {
             TextView c = chip(s[1], s[0].equals(season));
-            c.setOnClickListener(v -> { season = s[0]; variation = 0; build(); });
+            c.setOnClickListener(v -> {
+                if (season.equals(s[0])) return;
+                season = s[0]; variation = 0; invalidateCurrentOutfit(); build(); buildOutfit(false);
+            });
             seasons.addView(c, chipMargin());
         }
         root.addView(seasons);
@@ -136,12 +147,16 @@ final class StyleTab {
         String[][] gg = {{"any", "Любой"}, {"f", "Женский"}, {"m", "Мужской"}};
         for (String[] g : gg) {
             TextView c = chip(g[1], g[0].equals(gender));
-            c.setOnClickListener(v -> { gender = g[0]; variation = 0; build(); });
+            c.setOnClickListener(v -> {
+                if (gender.equals(g[0])) return;
+                gender = g[0]; variation = 0; invalidateCurrentOutfit(); build(); buildOutfit(false);
+            });
             genders.addView(c, chipMargin());
         }
         root.addView(genders);
 
         TextView go = new TextView(a);
+        outfitBuildButton = go;
         go.setText(a.t("Собрать образ  →"));
         go.setTextSize(15);
         go.setTextColor(MainActivity.ACCENT_INK);
@@ -163,7 +178,8 @@ final class StyleTab {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         olp.topMargin = a.dp(22);
         root.addView(outfitBox, olp);
-        buildOutfit(false);
+        renderOutfitState(a.t("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога."),
+                false, false, false, false);
 
         if (animate) {
             root.setAlpha(0.9f);
@@ -179,8 +195,10 @@ final class StyleTab {
             TextView c = chip(stripName(s.name), s.id.equals(styleId));
             final String id = s.id;
             c.setOnClickListener(v -> {
+                if (styleId.equals(id)) return;
                 styleId = id;
                 variation = 0;
+                invalidateCurrentOutfit();
                 renderStyleChips();
                 buildOutfit(false);
             });
@@ -193,12 +211,13 @@ final class StyleTab {
         if (match != null) styleId = match;
         if ("m".equals(resultGender) || "f".equals(resultGender)) gender = resultGender;
         variation = 0;
+        invalidateCurrentOutfit();
         if (root.getChildCount() == 0) build();
         else {
-            int y = scroll.getScrollY();
             build();
             scroll.post(() -> scroll.scrollTo(0, 0));
         }
+        buildOutfit(false);
     }
 
     private String matchStyle(String name) {
@@ -281,7 +300,36 @@ final class StyleTab {
 
     // ---- фото на главном экране -----------------------------------------
 
+    private void syncPhotoContext() {
+        if (!photoContextInitialized) {
+            observedPhoto = a.selectedPhoto;
+            observedAnalysis = a.analysisResult;
+            photoContextInitialized = true;
+            return;
+        }
+        if (observedPhoto == a.selectedPhoto && observedAnalysis == a.analysisResult) return;
+        observedPhoto = a.selectedPhoto;
+        observedAnalysis = a.analysisResult;
+        selectionGeneration++;
+        if (currentOutfitFromAi) {
+            currentOutfit = null;
+            currentOutfitFromAi = false;
+            currentOutfitModel = "";
+            currentOutfitRationale = "";
+            a.onOutfitChanged();
+        }
+        if (outfitBox != null) {
+            String message = currentOutfit == null
+                    ? (a.analysisResult == null
+                        ? "Фото или анализ изменились. Выполни анализ стиля перед AI-подбором."
+                        : "Анализ обновлён. Нажми «Собрать образ», чтобы запустить AI-подбор.")
+                    : null;
+            renderOutfitState(message, false, false, false, false);
+        }
+    }
+
     void refreshPhotoPanel() {
+        syncPhotoContext();
         if (photoSlot == null) return;
         photoSlot.removeAllViews();
         LinearLayout panel = new LinearLayout(a);
@@ -439,8 +487,71 @@ final class StyleTab {
 
     private void buildOutfit(boolean reroll) {
         if (outfitBox == null) return;
-        outfitBox.removeAllViews();
+        final int requestId = ++selectionGeneration;
+        final Bitmap sourcePhoto = a.selectedPhoto;
+        final JSONObject sourceAnalysis = a.analysisResult;
+        final String requestedStyle = styleId, requestedGender = gender, requestedSeason = season;
 
+        if (a.photoLoading || a.photoAnalyzing || sourcePhoto == null || sourceAnalysis == null) {
+            String message = a.photoAnalyzing || a.photoLoading
+                    ? "Анализ фото ещё выполняется. Дождись результата или выбери локальный алгоритм."
+                    : sourcePhoto == null
+                        ? "Для AI-подбора сначала загрузи фото и выполни анализ стиля."
+                        : "Для AI-подбора сначала выполни анализ стиля.";
+            renderOutfitState(message, false, true, false, reroll);
+            return;
+        }
+
+        final Set<String> excludedIds = new HashSet<>();
+        if (reroll && currentOutfit != null) {
+            for (OutfitEngine.Item item : currentOutfit.items) {
+                int index = catalog.indexOf(item);
+                if (index >= 0) excludedIds.add(String.valueOf(index));
+            }
+        }
+        renderOutfitState("AI сейчас подбирает комплект из разрешённых карточек каталога.",
+                true, false, false, reroll);
+
+        a.executePhotoTask(() -> {
+            PhotoAnalyzer.OutfitSelectionResult selected = null;
+            String errorMessage = null;
+            try {
+                selected = PhotoAnalyzer.selectOutfit(a, sourcePhoto, sourceAnalysis,
+                        requestedStyle, requestedGender, requestedSeason, catalog, excludedIds);
+            } catch (Exception error) {
+                errorMessage = error instanceof PhotoAnalyzer.ApiException && error.getMessage() != null
+                        ? error.getMessage()
+                        : "Не удалось подключиться к AI-провайдеру. Проверь интернет и попробуй ещё раз.";
+            }
+            final PhotoAnalyzer.OutfitSelectionResult selectionResult = selected;
+            final String selectionError = errorMessage;
+            a.runOnUiThread(() -> {
+                if (requestId != selectionGeneration || a.selectedPhoto != sourcePhoto
+                        || a.analysisResult != sourceAnalysis || !styleId.equals(requestedStyle)
+                        || !gender.equals(requestedGender) || !season.equals(requestedSeason)) return;
+                if (selectionResult == null) {
+                    renderOutfitState("Нейросеть не смогла подобрать допустимый комплект.",
+                            false, true, true, reroll,
+                            selectionError == null ? "Попробуй ещё раз." : selectionError);
+                    return;
+                }
+                OutfitEngine.Outfit next = new OutfitEngine.Outfit();
+                next.items.addAll(selectionResult.items);
+                for (OutfitEngine.Item item : selectionResult.items) next.roles.add(roleFor(item));
+                currentOutfit = next;
+                currentOutfitFromAi = true;
+                currentOutfitModel = selectionResult.model;
+                currentOutfitRationale = selectionResult.rationale;
+                a.onOutfitChanged();
+                renderOutfitState("AI выбрал комплект только из разрешённых карточек исходного архива.",
+                        false, false, false, reroll);
+            });
+        });
+    }
+
+    private void buildOutfitLocal(boolean reroll) {
+        if (outfitBox == null) return;
+        selectionGeneration++;
         Set<String> excluded = null;
         if (reroll && currentOutfit != null) {
             excluded = new HashSet<>();
@@ -449,23 +560,54 @@ final class StyleTab {
         } else {
             variation = 0;
         }
-
         OutfitEngine.Outfit next = OutfitEngine.build(styleId, gender, season, 0,
                 catalog, variation, excluded);
         if (reroll && next.items.size() < 3) {
             next = OutfitEngine.build(styleId, gender, season, 0, catalog, variation, null);
         }
         currentOutfit = next;
+        currentOutfitFromAi = false;
+        currentOutfitModel = "";
+        currentOutfitRationale = "";
         a.onOutfitChanged();
+        String message = next.items.isEmpty()
+                ? "Локальный алгоритм не нашёл полный комплект в исходном архиве."
+                : "Локальный алгоритм запущен по твоему выбору; AI-подбор не использовался.";
+        renderOutfitState(message, false, false, false, false);
+    }
 
+    private void invalidateCurrentOutfit() {
+        selectionGeneration++;
+        currentOutfit = null;
+        currentOutfitFromAi = false;
+        currentOutfitModel = "";
+        currentOutfitRationale = "";
+        a.onOutfitChanged();
+    }
+
+    private String roleFor(OutfitEngine.Item item) {
+        if (OutfitEngine.isAccessoryCode(item.cat)) return a.t("Аксессуары");
+        return a.t(item.catName());
+    }
+
+    private void renderOutfitState(String status, boolean loading, boolean showLocal,
+                                   boolean showRetry, boolean retryReroll) {
+        renderOutfitState(status, loading, showLocal, showRetry, retryReroll, null);
+    }
+
+    private void renderOutfitState(String status, boolean loading, boolean showLocal,
+                                   boolean showRetry, boolean retryReroll, String errorDetail) {
+        if (outfitBox == null) return;
+        outfitBox.removeAllViews();
         LinearLayout heading = new LinearLayout(a);
         heading.setOrientation(LinearLayout.HORIZONTAL);
         heading.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = a.label("Твой образ", 12, MainActivity.MUTED2);
+        TextView title = a.label(a.t("Твой образ"), 12, MainActivity.MUTED2);
         title.setLetterSpacing(0.18f);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         heading.addView(title, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
         outfitFavoriteButton = a.label("♡", 21, MainActivity.MUTED);
         outfitFavoriteButton.setGravity(Gravity.CENTER);
         outfitFavoriteButton.setBackground(a.outlined(MainActivity.SOFT_FILL,
@@ -483,35 +625,102 @@ final class StyleTab {
         heading.addView(outfitFavoriteButton, favoriteLp);
         a.addPressEffect(outfitFavoriteButton);
 
-        TextView rebuild = a.label("↻  Пересобрать", 11.5f, MainActivity.ACCENT);
+        TextView rebuild = a.label(a.t("↻  Пересобрать"), 11.5f, MainActivity.ACCENT);
         rebuild.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         rebuild.setPadding(a.dp(11), a.dp(8), a.dp(11), a.dp(8));
         rebuild.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(99)));
         rebuild.setClickable(true);
+        rebuild.setEnabled(!loading);
         rebuild.setOnClickListener(v -> buildOutfit(true));
         a.addPressEffect(rebuild);
         heading.addView(rebuild);
         renderFavoriteButton();
         outfitBox.addView(heading);
 
-        if (next.items.isEmpty()) {
-            TextView empty = a.label("Не удалось собрать образ под эти параметры. Попробуй другой стиль, сезон или пол.",
-                    13, MainActivity.MUTED);
-            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(
+        if (outfitBuildButton != null) outfitBuildButton.setEnabled(!loading);
+        if (status != null && !status.trim().isEmpty()) {
+            TextView message = a.label(a.t(status), 11.5f,
+                    showLocal ? MainActivity.ERROR : loading ? MainActivity.ACCENT : MainActivity.MUTED);
+            message.setMaxLines(6);
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            elp.topMargin = a.dp(12);
-            outfitBox.addView(empty, elp);
+            mlp.topMargin = a.dp(9);
+            outfitBox.addView(message, mlp);
+        }
+        if (errorDetail != null && !errorDetail.trim().isEmpty()) {
+            TextView detail = a.label(a.t(errorDetail), 10.5f, MainActivity.MUTED2);
+            detail.setMaxLines(4);
+            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            dlp.topMargin = a.dp(5);
+            outfitBox.addView(detail, dlp);
+        }
+        if (loading) {
+            ProgressBar progress = new ProgressBar(a);
+            progress.setIndeterminate(true);
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(a.dp(28), a.dp(28));
+            pp.gravity = Gravity.CENTER_HORIZONTAL;
+            pp.topMargin = a.dp(8);
+            outfitBox.addView(progress, pp);
+        }
+        if (showLocal || showRetry) {
+            if (showLocal) {
+                TextView local = button(a.t("Использовать локальный алгоритм"), false,
+                        () -> buildOutfitLocal(retryReroll));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = a.dp(10);
+                outfitBox.addView(local, lp);
+            }
+            if (showRetry) {
+                TextView retry = button(a.t("Повторить AI-подбор"), true,
+                        () -> buildOutfit(retryReroll));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = a.dp(8);
+                outfitBox.addView(retry, lp);
+            }
+        }
+
+        if (currentOutfit == null || currentOutfit.items.isEmpty()) {
+            outfitFavoriteButton.setEnabled(false);
+            outfitFavoriteButton.setAlpha(0.45f);
+            if (status == null || status.trim().isEmpty()) {
+                TextView empty = a.label(a.t("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога."),
+                        12.5f, MainActivity.MUTED);
+                LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                elp.topMargin = a.dp(10);
+                outfitBox.addView(empty, elp);
+            }
             return;
         }
 
-        for (int i = 0; i < next.items.size(); i++) {
-            OutfitEngine.Item item = next.items.get(i);
-            String role = i < next.roles.size() ? next.roles.get(i) : item.catName();
+        String source = currentOutfitFromAi
+                ? "AI использовал только карточки исходного архива выбранного стиля. Фото и анализ отправлены тому же провайдеру вместе со списком допустимых карточек."
+                : "Результат выбран локальным алгоритмом по твоему явному запросу; AI не использовался.";
+        StringBuilder disclosure = new StringBuilder(a.t(source));
+        if (currentOutfitFromAi && !currentOutfitModel.isEmpty()) {
+            disclosure.append(" · ").append(a.t("Модель: ")).append(currentOutfitModel);
+        }
+        if (currentOutfitFromAi && !currentOutfitRationale.isEmpty()) {
+            disclosure.append("\n").append(currentOutfitRationale);
+        }
+        TextView sourceLabel = a.label(disclosure.toString(), 10.5f, MainActivity.MUTED2);
+        sourceLabel.setMaxLines(6);
+        LinearLayout.LayoutParams sourceLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sourceLp.topMargin = a.dp(10);
+        outfitBox.addView(sourceLabel, sourceLp);
+
+        for (int i = 0; i < currentOutfit.items.size(); i++) {
+            OutfitEngine.Item item = currentOutfit.items.get(i);
+            String role = i < currentOutfit.roles.size() ? currentOutfit.roles.get(i) : roleFor(item);
             View row = itemRow(item, role);
             outfitBox.addView(row);
             a.animateIn(row, Math.min(280, i * 34L));
         }
-        TextView tryOn = button("Примерить этот образ →", true,
+        TextView tryOn = button(a.t("Примерить этот образ →"), true,
                 () -> a.selectTab(MainActivity.TAB_TRYON));
         LinearLayout.LayoutParams tryOnLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

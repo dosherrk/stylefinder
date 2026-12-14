@@ -566,6 +566,10 @@ public class MainActivity extends Activity implements Store.Ready {
         if (tryOnTab != null) tryOnTab.refresh();
     }
 
+    void executePhotoTask(Runnable task) {
+        if (task != null && !photoWorker.isShutdown()) photoWorker.execute(task);
+    }
+
     void onOutfitChanged() {
         if (tryOnTab != null) tryOnTab.onOutfitChanged();
     }

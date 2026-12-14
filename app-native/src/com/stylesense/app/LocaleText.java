@@ -40,10 +40,10 @@ final class LocaleText {
         add("Загрузи фото в полный рост — нейросеть прочитает силуэт, палитру и детали образа.",
                 "Upload a full-length photo — AI will read the silhouette, palette, and outfit details.");
         add("Кому подобрать анализ", "Analyze for");
-        add("Каталог и фото вещей находятся в приложении. Фото пользователя отправляется в Supabase только при запуске анализа; нужен интернет.",
-                "The catalog and item photos are stored in the app. Your photo is sent to Supabase only when you start an analysis; an internet connection is required.");
-        add("Фото отправляется напрямую выбранному AI-провайдеру только при запуске анализа; API-ключ не проходит через StyleSense или Supabase.",
-                "Your photo is sent directly to the selected AI provider only when you start an analysis; the API key never passes through StyleSense or Supabase.");
+        add("Каталог и фото вещей находятся в приложении. Фото отправляется через Supabase выбранному AI для анализа и повторно только при запуске AI-подбора вместе со списком допустимых карточек; StyleSense фото не сохраняет.",
+                "The catalog and item photos are stored in the app. Your photo is sent through Supabase to the selected AI for analysis and sent again only when you start AI outfit selection with the eligible-card list; StyleSense does not store it.");
+        add("Фото отправляется напрямую выбранному AI-провайдеру для анализа и повторно только при запуске AI-подбора вместе со списком допустимых карточек; API-ключ не проходит через StyleSense или Supabase.",
+                "Your photo is sent directly to the selected AI provider for analysis and sent again only when you start AI outfit selection with the eligible-card list; the API key never passes through StyleSense or Supabase.");
         add("Подготавливаем фото…", "Preparing photo…");
         add("Выбери фото образа", "Choose an outfit photo");
         add("JPG, PNG или WebP · анализ прямо в приложении", "JPG, PNG, or WebP · analysis runs in the app");
@@ -78,6 +78,51 @@ final class LocaleText {
         add("Определить стиль →", "Identify style →");
         add("Твой образ", "Your outfit");
         add("Пересобрать", "Regenerate");
+        add("↻  Пересобрать", "↻  Regenerate");
+        add("Нажми «Собрать образ», чтобы AI выбрал вещи из допустимого каталога.",
+                "Tap Build outfit to let AI choose from eligible catalogue items.");
+        add("Для AI-подбора сначала загрузи фото и выполни анализ стиля.",
+                "Upload a photo and analyze your style before using AI outfit selection.");
+        add("Для AI-подбора сначала выполни анализ стиля.",
+                "Analyze your style before using AI outfit selection.");
+        add("Анализ фото ещё выполняется. Дождись результата или выбери локальный алгоритм.",
+                "Photo analysis is still running. Wait for the result or choose the local algorithm.");
+        add("Фото или анализ изменились. Выполни анализ стиля перед AI-подбором.",
+                "The photo or analysis changed. Run style analysis before AI outfit selection.");
+        add("Анализ обновлён. Нажми «Собрать образ», чтобы запустить AI-подбор.",
+                "Analysis updated. Tap Build outfit to start AI selection.");
+        add("AI сейчас подбирает комплект из разрешённых карточек каталога.",
+                "AI is selecting an outfit from eligible catalogue cards.");
+        add("Нейросеть не смогла подобрать допустимый комплект.",
+                "AI could not select a valid outfit.");
+        add("Попробуй ещё раз.", "Please try again.");
+        add("Сначала выбери фото для AI-подбора.", "Choose a photo before starting AI outfit selection.");
+        add("Сначала выполни анализ стиля. Можно использовать локальный алгоритм.",
+                "Run style analysis first. You can choose the local algorithm.");
+        add("Слишком много допустимых карточек для AI-подбора.",
+                "There are too many eligible cards for AI outfit selection.");
+        add("Выбранный AI-провайдер не поддерживает подбор.",
+                "The selected AI provider does not support outfit selection.");
+        add("Нейросеть вернула некорректный JSON для комплекта.",
+                "AI returned invalid outfit-selection JSON.");
+        add("AI вернул пустой ответ при подборе.", "AI returned an empty outfit-selection response.");
+        add("Не удалось подключиться к AI-провайдеру. Проверь интернет и попробуй ещё раз.",
+                "Couldn't connect to the AI provider. Check your connection and try again.");
+        add("В исходном архиве выбранного стиля недостаточно подходящих вещей для комплекта.",
+                "There are not enough eligible items in the selected style's source archive.");
+        add("Локальный алгоритм не нашёл полный комплект в исходном архиве.",
+                "The local algorithm could not find a complete outfit in the source archive.");
+        add("Локальный алгоритм запущен по твоему выбору; AI-подбор не использовался.",
+                "The local algorithm ran at your request; AI selection was not used.");
+        add("AI выбрал комплект только из разрешённых карточек исходного архива.",
+                "AI selected an outfit only from eligible source-archive cards.");
+        add("AI использовал только карточки исходного архива выбранного стиля. Фото и анализ отправлены тому же провайдеру вместе со списком допустимых карточек.",
+                "AI used only cards from the selected style's source archive. The photo and analysis were sent to the same provider with the eligible-card list.");
+        add("Результат выбран локальным алгоритмом по твоему явному запросу; AI не использовался.",
+                "This outfit was selected by the local algorithm at your explicit request; AI was not used.");
+        add("Использовать локальный алгоритм", "Use local algorithm");
+        add("Повторить AI-подбор", "Retry AI selection");
+        add("Модель: ", "Model: ");
         add("Не удалось собрать образ под эти параметры. Попробуй другой стиль, сезон или пол.",
                 "Couldn't build an outfit with these settings. Try a different style, season, or gender.");
         add("НАЙТИ ПО НАЗВАНИЮ", "SEARCH BY NAME");

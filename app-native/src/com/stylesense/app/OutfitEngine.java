@@ -142,6 +142,24 @@ public final class OutfitEngine {
         return false;
     }
 
+    /** Exact source-archive membership check; descriptive/estimated style fields are never read. */
+    public static boolean hasStyleTag(String itemTags, String styleId) {
+        String tag = STYLE_TAGS.get(styleId);
+        return tag != null && hasTag(itemTags, tag);
+    }
+
+    public static boolean isGenderEligible(String itemGender, String requestedGender) {
+        return itemGender != null && requestedGender != null && genderOk(itemGender, requestedGender);
+    }
+
+    public static boolean isSeasonEligible(String itemSeason, String requestedSeason) {
+        return itemSeason != null && requestedSeason != null && seasonOk(itemSeason, requestedSeason);
+    }
+
+    public static boolean isAccessoryCode(String code) {
+        return ACCESSORY_CODE_SET.contains(code);
+    }
+
     private static int score(Item it, List<String> tags, String gender, String season) {
         int inter = 0;
         for (String t : tags) if (hasTag(it.tags, t)) inter++;
@@ -541,6 +559,10 @@ public final class OutfitEngine {
             return candidates.get(index).item;
         }
         return null;
+    }
+
+    public static String accessorySubtypeCode(Item item) {
+        return accessorySubtype(item);
     }
 
     private static String accessorySubtype(Item item) {

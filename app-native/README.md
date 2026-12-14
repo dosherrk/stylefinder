@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 27 / versionName 2.6.8 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 28 / versionName 2.6.9 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -20,4 +20,4 @@ When an external provider is selected, photo requests go directly from the app t
 
 ## Release
 
-The 2.6.8 release enforces source-archive-only style membership in the native catalog and outfit builder. Heuristic fit hints and neighboring styles do not add items; the 45 exact Archive/Indie duplicates remain in both source styles. Paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.6.8.md` for the release details.
+The 2.6.9 release adds AI outfit selection while enforcing source-archive-only membership in the native catalog and outfit builder. Heuristic fit hints and neighboring styles do not add items; the 45 exact Archive/Indie duplicates remain in both source styles. Paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.6.9.md` for the release details.
