@@ -177,6 +177,27 @@ response = await handler(new Request("https://edge.example/tryon", {
 assert.equal(response.status, 401, "invalid bearer token is rejected");
 
 response = await handler(new Request("https://edge.example/tryon", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "x-stylesense-client": "android",
+    authorization: "Bearer valid-test-token",
+    apikey: "offline-public-key",
+  },
+  body: JSON.stringify({ action: "start" }),
+}));
+assert.equal(response.status, 503, "native Android can reach the closed server gate without a browser Origin");
+assert.equal((await response.json()).error, "feature_disabled");
+assert.equal(authCalls(), 3, "native user tokens are also verified through Supabase Auth");
+
+response = await handler(new Request("https://edge.example/tryon", {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: "Bearer valid-test-token" },
+  body: JSON.stringify({ action: "start" }),
+}));
+assert.equal(response.status, 403, "non-browser requests without the explicit Android client marker are rejected");
+
+response = await handler(new Request("https://edge.example/tryon", {
   method: "OPTIONS",
   headers: { origin: "https://stylesense-eight.vercel.app" },
 }));
@@ -285,5 +306,5 @@ const uiSource = await readFile(new URL("../site/tryon-ui.js", import.meta.url),
 assert.match(uiSource, /function initialSelection\(entries\)\s*\{\s*return new Set\(entries\.map\(\(entry\) => entry\.index\)\);/);
 assert.doesNotMatch(uiSource, /selected\.size\s*>=\s*2|selected\.size\s*<\s*2/, "the old two-item UI cap is removed");
 
-assert.equal(fetchCalls(), 2, "only two mocked Auth lookups ran; no GenAPI or external request was made");
-console.log("try-on offline tests passed (15-item selection, 16-reference boundary, 12 MiB payload, auth, gate, CORS; zero provider calls)");
+assert.equal(fetchCalls(), 3, "only three mocked Auth lookups ran; no Turnstile, GenAPI or external request was made");
+console.log("try-on offline tests passed (15-item selection, 16-reference boundary, 12 MiB payload, web/native auth, closed gate, CORS; zero provider calls)");

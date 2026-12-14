@@ -1,5 +1,5 @@
 // Frontend adapter for the authenticated Supabase Edge Function.
-// The server gate remains OFF until production protections are configured.
+// The server-side feature gate is controlled only by Supabase Edge Function secrets.
 
 const MAX_CATALOG_ITEMS = 15; // GenAPI allows 1–16 image_urls; one reference is the person photo
 const MAX_REQUEST_BYTES = 12 * 1024 * 1024; // keep in sync with TRYON_MAX_REQUEST_BYTES on the Edge Function

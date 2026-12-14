@@ -52,7 +52,7 @@ function makeHeaders(req, isPreflight = false) {
   if (origin && allowedOrigins().includes(origin)) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "POST, OPTIONS";
-    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info, x-tryon-cleanup-secret";
+    headers["Access-Control-Allow-Headers"] = "authorization, apikey, content-type, x-client-info, x-tryon-cleanup-secret, x-stylesense-client";
     headers["Access-Control-Max-Age"] = "86400";
   }
   return headers;
@@ -64,7 +64,14 @@ function json(req, body, status = 200) {
 
 function allowedOrigin(req) {
   const origin = req.headers.get("origin") ?? "";
-  return Boolean(origin && allowedOrigins().includes(origin));
+  if (origin) return allowedOrigins().includes(origin);
+  // Native clients have no browser Origin. This public marker is not an auth control;
+  // every user action still requires a verified Supabase user and Turnstile token.
+  return req.headers.get("x-stylesense-client") === "android";
+}
+
+function isNativeAndroidRequest(req) {
+  return !req.headers.get("origin") && req.headers.get("x-stylesense-client") === "android";
 }
 
 function enabled() {
@@ -271,7 +278,7 @@ function outputMime(bytes, header) {
   return "";
 }
 
-async function verifyTurnstile(token, ip, origin) {
+async function verifyTurnstile(token, ip, origin, nativeAndroid) {
   const secret = env("TRYON_TURNSTILE_SECRET_KEY");
   if (!secret || !token || token.length > 4096) return false;
   const form = new URLSearchParams({ secret, response: token });
@@ -281,12 +288,15 @@ async function verifyTurnstile(token, ip, origin) {
   const data = await res.json();
   if (data.success !== true) return false;
   if (data.action && data.action !== "tryon_start") return false;
+  let expectedHost = "";
   try {
-    const expectedHost = new URL(origin).hostname;
-    if (data.hostname && data.hostname !== expectedHost) return false;
+    expectedHost = nativeAndroid
+      ? env("TRYON_ANDROID_TURNSTILE_HOST", "stylesense-eight.vercel.app")
+      : new URL(origin).hostname;
   } catch {
     return false;
   }
+  if (!expectedHost || (data.hostname && data.hostname !== expectedHost)) return false;
   return true;
 }
 
@@ -454,7 +464,9 @@ async function startAction(req, body, userId) {
 
   const origin = req.headers.get("origin") ?? "";
   const ip = clientIp(req);
-  if (!(await verifyTurnstile(body.turnstileToken, ip, origin))) return json(req, { error: "human_check_failed" }, 403);
+  if (!(await verifyTurnstile(body.turnstileToken, ip, origin, isNativeAndroidRequest(req)))) {
+    return json(req, { error: "human_check_failed" }, 403);
+  }
 
   let items;
   let image;
