@@ -319,12 +319,14 @@ function testWebBuild(file, label) {
   assert.deepStrictEqual(photos.map((photo) => photo.src),
     expectedPhotoFiles.map((file) => `/photos/outfit-floaters/${file}`),
     `${label}: the floating set should use all eight uploaded outfit photos in order`);
+  assert.deepStrictEqual([...new Set(photos.map((photo) => `${photo.width}x${photo.height}`))], ["720x900"],
+    `${label}: all outfit photos should use the same 720-by-900 resolution`);
   assert.deepStrictEqual(fs.readdirSync(path.join(ROOT, "photos", "outfit-floaters")).sort(), expectedPhotoFiles.sort(),
     `${label}: outfit-photo asset directory should contain exactly the eight selected images`);
   for (const photo of photos) {
-    assert(Number.isInteger(photo.width) && photo.width > 0
-      && Number.isInteger(photo.height) && photo.height > photo.width * 0.7,
-      `${label}: ${photo.src} should preserve a portrait aspect ratio`);
+    assert(Number.isInteger(photo.width) && photo.width === 720
+      && Number.isInteger(photo.height) && photo.height === 900,
+      `${label}: ${photo.src} should use the common 720-by-900 resolution`);
     const assetPath = path.join(ROOT, photo.src.replace(/^\//, ""));
     const bytes = fs.readFileSync(assetPath);
     assert(bytes[0] === 0xff && bytes[1] === 0xd8,
@@ -381,11 +383,11 @@ function testWebBuild(file, label) {
   assert(photoCssBlock
     && /\.outfit-photo-constellation\{position:absolute/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\{position:absolute/.test(photoCssBlock[0])
-    && /border:0[^}]*background:transparent/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.62\) saturate\(\.48\) contrast\(\.9\) blur\(\.75px\)/.test(photoCssBlock[0])
-    && /-webkit-mask-image:radial-gradient\(/.test(photoCssBlock[0])
-    && /mask-image:radial-gradient\(/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater::after\{[^}]*filter:blur\(12px\)/.test(photoCssBlock[0])
+    && /border:0[^}]*background:#09090c;overflow:hidden/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.62\) saturate\(\.48\) contrast\(\.9\) blur\(\.55px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater img\{[^}]*width:100%;height:100%;object-fit:cover/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater::after\{[^}]*filter:blur\(8px\)/.test(photoCssBlock[0])
+    && !/mask-image/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34/.test(photoCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.outfit-photo-constellation\{display:none!important\}/.test(photoCssBlock[0])
     && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34\}/.test(photoCssBlock[0]),
@@ -395,11 +397,14 @@ function testWebBuild(file, label) {
     && /var rightWidth=Math\.max\(0,Math\.round\(rightGutter\)\)/.test(html)
     && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
     && /var row=Math\.floor\(index\/2\)/.test(html)
+    && /var top=Math\.round\(row\*pageHeight\/rowCount\)/.test(html)
+    && /var bottom=Math\.round\(\(row\+1\)\*pageHeight\/rowCount\)/.test(html)
+    && /item\.style\.height=Math\.max\(0,bottom-top\)\+'px'/.test(html)
     && /item\.style\.width=leftWidth\+'px'/.test(html)
     && /item\.style\.width=rightWidth\+'px'/.test(html)
     && /item\.style\.left='0px'/.test(html)
     && /item\.style\.right='0px'/.test(html),
-    `${label}: outfit photos should fill both gutters from screen edge to interface`);
+    `${label}: equal photo tiles should fill both gutters in non-overlapping rows`);
   const photoInitBlock = html.match(/\(function initOutfitPhotoFloaters\(\)\{[\s\S]*?\n  \}\)\(\);/);
   assert(photoInitBlock
     && /var scheduled=false,layoutScheduled=false/.test(photoInitBlock[0])
