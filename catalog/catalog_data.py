@@ -28,8 +28,7 @@ BRANDS_RU = {
 }
 _ALL = [
     (CAT_NAMES[item["category"]], item["name"], item["brand"], item["price_rub"],
-     tuple(dict.fromkeys(style for style in item["styles"] + item.get("fit_styles_estimate", [])
-                         if style in STYLE_IDS)),
+     tuple(dict.fromkeys(style for style in item["styles"] if style in STYLE_IDS)),
      item["gender"], item["season"], item["query"])
     for item in _DATA["items"]
 ]

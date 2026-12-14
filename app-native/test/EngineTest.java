@@ -63,6 +63,51 @@ public class EngineTest {
         return false;
     }
 
+    private static boolean hasStyleTag(String tags, String styleId) {
+        String target = OutfitEngine.STYLE_TAGS.get(styleId);
+        if (tags == null || target == null) return false;
+        for (int i = 0; i + 1 < tags.length(); i += 2) {
+            if (target.equals(tags.substring(i, i + 2))) return true;
+        }
+        return false;
+    }
+
+    private static boolean catalogHasStyle(List<OutfitEngine.Item> catalog, String styleId) {
+        for (OutfitEngine.Item item : catalog) {
+            if (hasStyleTag(item.tags, styleId)) return true;
+        }
+        return false;
+    }
+
+    private static boolean allItemsHaveStyle(OutfitEngine.Outfit outfit, String styleId) {
+        for (OutfitEngine.Item item : outfit.items) {
+            if (!hasStyleTag(item.tags, styleId)) return false;
+        }
+        return true;
+    }
+
+    private static boolean strictSourceIsolationProbe() {
+        List<OutfitEngine.Item> probe = new ArrayList<>();
+        probe.add(new OutfitEngine.Item("T", "Rick Owens Archive Leather Jacket", "Rick Owens",
+                1000, "ar", "u", "all", "source-top", "black"));
+        probe.add(new OutfitEngine.Item("T", "Indie Sleaze Neighbor Jacket", "Other",
+                900, "in", "u", "all", "neighbor-top", "black"));
+        probe.add(new OutfitEngine.Item("B", "Indie Sleaze Neighbor Trousers", "Other",
+                900, "in", "u", "all", "neighbor-bottom", "black"));
+        probe.add(new OutfitEngine.Item("S", "Indie Sleaze Neighbor Boots", "Other",
+                900, "in", "u", "all", "neighbor-shoes", "black"));
+        probe.add(new OutfitEngine.Item("G", "Indie Sleaze Neighbor Bag", "Other",
+                50, "in", "u", "all", "neighbor-bag", "black"));
+
+        OutfitEngine.Outfit archive = OutfitEngine.build("archive", "any", "all", 0, probe);
+        if (archive.items.size() != 1 || !"source-top".equals(archive.items.get(0).pid)
+                || !allItemsHaveStyle(archive, "archive")) return false;
+        List<OutfitEngine.Item> neighborOnly = new ArrayList<>();
+        for (OutfitEngine.Item item : probe) if ("in".equals(item.tags)) neighborOnly.add(item);
+        OutfitEngine.Outfit empty = OutfitEngine.build("archive", "any", "all", 0, neighborOnly);
+        return empty.items.isEmpty();
+    }
+
     public static void main(String[] a) throws Exception {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
@@ -104,6 +149,11 @@ public class EngineTest {
             System.out.println("RESULT: FAIL (retired style silently accepted)");
             System.exit(1);
         }
+        if (!strictSourceIsolationProbe()) {
+            System.out.println("RESULT: FAIL (outfit crossed the source-archive boundary)");
+            System.exit(1);
+        }
+        System.out.println("strict source-archive probe: neighbor-only slots remain empty");
 
         OutfitEngine.Outfit coldLayerProbe = OutfitEngine.build("casual", "any", "all", 0,
                 headwearProbeCatalog("winter", "winter"));
@@ -147,21 +197,26 @@ public class EngineTest {
                         && (!"H".equals(it.cat) || !"Головной убор".equals(it.catName()))) categoryLabelsOk = false;
             }
             boolean within = budget == 0 || o.budgetTooLow || o.total() <= budget;
+            boolean sourceStyleExists = catalogHasStyle(items, c[0]);
+            boolean strictTagsOk = allItemsHaveStyle(o, c[0]);
             boolean nonEmpty = o.items.size() >= 3;
             boolean accessoriesOk = accessoryCount >= 1 && accessoryCount <= 3;
-            boolean good = within && nonEmpty && accessoriesOk && categoryLabelsOk;
+            boolean good = sourceStyleExists
+                    ? within && nonEmpty && accessoriesOk && categoryLabelsOk && strictTagsOk && !o.adapted
+                    : o.items.isEmpty() && !o.adapted;
             if (good) ok++;
             System.out.println(String.format("%-12s %-4s %-7s %7d -> %d items (%d accessories), %8d RUB %s [%s]",
                     c[0], c[1], c[2], budget, o.items.size(), accessoryCount, o.total(),
                     good ? "ok" : "BAD", ids));
         }
-        OutfitEngine.Outfit lowBudget = OutfitEngine.build("oldmoney", "f", "summer", 15000, items);
+        OutfitEngine.Outfit lowBudget = OutfitEngine.build("archive", "f", "summer", 15000, items);
         int lowBudgetAccessories = 0;
         for (String role : lowBudget.roles) if ("Аксессуары".equals(role)) lowBudgetAccessories++;
         boolean lowBudgetOk = lowBudget.budgetTooLow
                 && lowBudget.minimumCost > 15000
-                && lowBudgetAccessories >= 1 && lowBudgetAccessories <= 3;
-        System.out.println(String.format("oldmoney budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
+                && lowBudgetAccessories >= 1 && lowBudgetAccessories <= 3
+                && allItemsHaveStyle(lowBudget, "archive") && !lowBudget.adapted;
+        System.out.println(String.format("archive budget stress: %d RUB -> %d RUB, minimum %d RUB, %d accessories, tooLow=%s %s",
                 15000, lowBudget.total(), lowBudget.minimumCost, lowBudgetAccessories,
                 lowBudget.budgetTooLow, lowBudgetOk ? "ok" : "BAD"));
         String[] matrixStyles = {"archive", "indie", "casual", "oldmoney", "vintage", "y2k", "streetwear"};
@@ -189,22 +244,27 @@ public class EngineTest {
             boolean tooLowConsistent = budget <= 0 || !outfit.budgetTooLow
                     || outfit.minimumCost > budget;
             boolean budgetOk = budget <= 0 || outfit.budgetTooLow || outfit.total() <= budget;
-            boolean good = accessoryCount >= 1 && accessoryCount <= 3 && labelsOk
-                    && outfit.items.size() >= 3 && tooLowConsistent && budgetOk;
+            boolean sourceStyleExists = catalogHasStyle(items, style);
+            boolean strictTagsOk = allItemsHaveStyle(outfit, style) && !outfit.adapted;
+            boolean good = sourceStyleExists
+                    ? accessoryCount >= 1 && accessoryCount <= 3 && labelsOk
+                        && outfit.items.size() >= 3 && tooLowConsistent && budgetOk && strictTagsOk
+                    : outfit.items.isEmpty() && strictTagsOk;
             if (!good) matrixErrors++;
             if (outfit.budgetTooLow) tooLowCases++;
             matrixCases++;
         }
 
         java.util.Set<String> previousNames = new java.util.HashSet<>();
-        OutfitEngine.Outfit original = OutfitEngine.build("oldmoney", "any", "all", 150000, items);
+        OutfitEngine.Outfit original = OutfitEngine.build("archive", "any", "all", 150000, items);
         for (OutfitEngine.Item item : original.items) previousNames.add(item.name);
-        OutfitEngine.Outfit rebuilt = OutfitEngine.build("oldmoney", "any", "all", 150000,
+        OutfitEngine.Outfit rebuilt = OutfitEngine.build("archive", "any", "all", 150000,
                 items, 2, previousNames);
         int rebuiltAccessories = 0;
         for (String role : rebuilt.roles) if ("Аксессуары".equals(role)) rebuiltAccessories++;
         boolean rebuildOk = (rebuilt.budgetTooLow || rebuilt.total() <= 150000)
-                && rebuiltAccessories >= 1 && rebuiltAccessories <= 3;
+                && rebuiltAccessories >= 1 && rebuiltAccessories <= 3
+                && allItemsHaveStyle(rebuilt, "archive") && !rebuilt.adapted;
 
         System.out.println("MATRIX: " + matrixCases + " combinations, " + tooLowCases
                 + " explicitly flagged too-low, " + matrixErrors + " failures");

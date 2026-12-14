@@ -19,7 +19,6 @@ public final class OutfitEngine {
 
     public static final Map<String, String> CAT_NAME = new HashMap<>();
     public static final Map<String, String> STYLE_TAGS = new HashMap<>();
-    private static final Map<String, String> NEIGHBOURS = new HashMap<>();
 
     static {
         CAT_NAME.put("T", "Верх");
@@ -45,11 +44,6 @@ public final class OutfitEngine {
         };
         for (String[] p : st) STYLE_TAGS.put(p[0], p[1]);
 
-        String[][] nb = {
-            {"ar", "inst"}, {"in", "vi"}, {"ca", "st"}, {"om", ""},
-            {"vi", "ca"}, {"y2", "stvi"}, {"st", "cay2"},
-        };
-        for (String[] p : nb) NEIGHBOURS.put(p[0], p[1]);
     }
 
     private static final Set<String> GARMENT = new HashSet<>(Arrays.asList("T", "B", "D", "S", "O"));
@@ -176,16 +170,14 @@ public final class OutfitEngine {
         String tag = STYLE_TAGS.get(styleId);
         if (tag == null) return result;
 
-        List<String> tags = new ArrayList<>();
-        tags.add(tag);
-        List<String> soft = new ArrayList<>();
-        String neighbours = NEIGHBOURS.get(tag);
-        if (neighbours != null) {
-            for (int i = 0; i + 1 < neighbours.length(); i += 2) {
-                String neighbour = neighbours.substring(i, i + 2);
-                if (!tag.equals(neighbour)) soft.add(neighbour);
-            }
+        List<String> tags = Collections.singletonList(tag);
+        // Catalog membership is archive-only: related styles never fill an outfit.
+        List<String> soft = Collections.emptyList();
+        boolean hasSourceItems = false;
+        for (Item item : catalog) {
+            if (item != null && hasTag(item.tags, tag)) { hasSourceItems = true; break; }
         }
+        if (!hasSourceItems) return result;
 
         Set<String> avoid = excludedNames == null ? Collections.<String>emptySet() : excludedNames;
         Set<String> noNames = new HashSet<>();
@@ -239,10 +231,10 @@ public final class OutfitEngine {
             minimumNames.add(cheapest.name);
             minimumBase += cheapest.price;
         }
-        Item cheapestAccessory = cheapestAccessory(catalog, gender, season, minimumNames,
+        Item cheapestAccessory = cheapestAccessory(catalog, tag, gender, season, minimumNames,
                 avoid, null, null);
         if (cheapestAccessory == null) {
-            cheapestAccessory = cheapestAccessory(catalog, gender, season, minimumNames,
+            cheapestAccessory = cheapestAccessory(catalog, tag, gender, season, minimumNames,
                     Collections.<String>emptySet(), null, null);
         }
         if (cheapestAccessory == null) completeMinimum = false;
@@ -263,7 +255,7 @@ public final class OutfitEngine {
                 }
             }
             if (cheapestAccessory == null) {
-                cheapestAccessory = cheapestAccessory(catalog, gender, season, usedNames,
+                cheapestAccessory = cheapestAccessory(catalog, tag, gender, season, usedNames,
                         Collections.<String>emptySet(), null, null);
             }
             if (cheapestAccessory != null && usedNames.add(cheapestAccessory.name)) {
@@ -354,7 +346,7 @@ public final class OutfitEngine {
         // so reaching this path indicates a type/exclusion edge case; use it.
         if (accessoryCount(result) == 0) {
             int remaining = budget > 0 ? Math.max(budget - spent, 0) : -1;
-            Item fallback = cheapestAccessory(catalog, gender, season, usedNames,
+            Item fallback = cheapestAccessory(catalog, tag, gender, season, usedNames,
                     Collections.<String>emptySet(), null, remaining);
             if (fallback != null) {
                 usedNames.add(fallback.name);
@@ -440,21 +432,13 @@ public final class OutfitEngine {
                                          String gender, String season,
                                          Set<String> usedNames, Set<String> excludedNames, int cap) {
         List<Item> candidates = new ArrayList<>();
-        for (int pass = 0; pass < 3; pass++) {
-            candidates.clear();
-            for (Item item : catalog) {
-                if (!category.equals(item.cat) || usedNames.contains(item.name)) continue;
-                if (excludedNames != null && excludedNames.contains(item.name)) continue;
-                if (!genderOk(item.gender, gender) || !seasonOk(item.season, season)) continue;
-                if (cap >= 0 && item.price > cap) continue;
-                boolean mainMatch = hasAnyTag(item.tags, tags);
-                boolean softMatch = hasAnyTag(item.tags, soft);
-                if (pass == 0 && !mainMatch) continue;
-                if (pass == 1 && (mainMatch || !softMatch)) continue;
-                if (pass == 2 && (mainMatch || softMatch)) continue;
-                candidates.add(item);
-            }
-            if (!candidates.isEmpty()) break;
+        for (Item item : catalog) {
+            if (!category.equals(item.cat) || usedNames.contains(item.name)) continue;
+            if (excludedNames != null && excludedNames.contains(item.name)) continue;
+            if (!genderOk(item.gender, gender) || !seasonOk(item.season, season)) continue;
+            if (cap >= 0 && item.price > cap) continue;
+            if (!hasAnyTag(item.tags, tags)) continue;
+            candidates.add(item);
         }
         Collections.sort(candidates, new Comparator<Item>() {
             @Override public int compare(Item a, Item b) {
@@ -466,12 +450,14 @@ public final class OutfitEngine {
         return candidates.isEmpty() ? null : candidates.get(0);
     }
 
-    private static Item cheapestAccessory(List<Item> catalog, String gender, String season,
+    private static Item cheapestAccessory(List<Item> catalog, String tag,
+                                          String gender, String season,
                                           Set<String> usedNames, Set<String> excludedNames,
                                           Set<String> excludedTypes, Integer cap) {
         List<Item> candidates = new ArrayList<>();
         for (Item item : catalog) {
             if (!ACCESSORY_CODE_SET.contains(item.cat) || usedNames.contains(item.name)) continue;
+            if (!hasTag(item.tags, tag)) continue;
             if (excludedNames != null && excludedNames.contains(item.name)) continue;
             if (excludedTypes != null && excludedTypes.contains(accessorySubtype(item))) continue;
             if (!genderOk(item.gender, gender) || !seasonOk(item.season, season)) continue;
@@ -509,7 +495,7 @@ public final class OutfitEngine {
                     cap, excludedNames, Collections.<String>emptySet());
         }
         if (item == null) {
-            item = cheapestAccessory(catalog, gender, season, usedNames, excludedNames,
+            item = cheapestAccessory(catalog, tag, gender, season, usedNames, excludedNames,
                     excludedTypes, cap < 0 ? null : Integer.valueOf(cap));
         }
         return item;
@@ -520,12 +506,12 @@ public final class OutfitEngine {
                                                 List<String> soft, String gender, String season,
                                                 int cap, String tag, int variation,
                                                 Set<String> excludedNames, Set<String> excludedTypes) {
-        for (int pass = 0; pass < 2; pass++) {
-            List<String> useTags = new ArrayList<>(tags);
-            if (pass == 1) useTags.addAll(soft);
+        for (int pass = 0; pass < 1; pass++) {
+            List<String> useTags = tags;
             List<ScoredItem> candidates = new ArrayList<>();
             for (Item item : catalog) {
                 if (!ACCESSORY_CODE_SET.contains(item.cat)) continue;
+                if (!hasTag(item.tags, tag)) continue;
                 if (excludedTypes != null && excludedTypes.contains(accessorySubtype(item))) continue;
                 if (usedNames.contains(item.name)) continue;
                 if (excludedNames != null && excludedNames.contains(item.name)) continue;
@@ -582,8 +568,6 @@ public final class OutfitEngine {
                                            Set<String> excludedNames, Set<String> excludedTypes) {
         Item best = null;
         int bestScore = Integer.MIN_VALUE;
-        List<String> allTags = new ArrayList<>(tags);
-        allTags.addAll(soft);
         for (Item item : catalog) {
             if (!ACCESSORY_CODE_SET.contains(item.cat)) continue;
             if (excludedTypes != null && excludedTypes.contains(accessorySubtype(item))) continue;
@@ -591,7 +575,9 @@ public final class OutfitEngine {
             if (excludedNames != null && excludedNames.contains(item.name)) continue;
             if (!genderOk(item.gender, gender) || !seasonOk(item.season, season)) continue;
             if (cap >= 0 && item.price > cap) continue;
-            int itemScore = score(item, allTags, gender, season);
+            if (!hasAnyTag(item.tags, tags)) continue;
+            int itemScore = score(item, tags, gender, season);
+            if (itemScore <= 0) continue;
             if (best == null || itemScore > bestScore
                     || (itemScore == bestScore && item.price < best.price)
                     || (itemScore == bestScore && item.price == best.price
@@ -624,9 +610,6 @@ public final class OutfitEngine {
                                String gender, String season, int cap, String tag,
                                boolean strict, boolean softMode, int variation,
                                Set<String> excludedNames) {
-        List<String> useTags = new ArrayList<>(tags);
-        if (softMode) useTags.addAll(soft);
-
         List<ScoredItem> candidates = new ArrayList<>();
         for (Item it : catalog) {
             if (!it.cat.equals(cat)) continue;
@@ -636,16 +619,9 @@ public final class OutfitEngine {
             if (!seasonOk(it.season, season)) continue;
             if (cap >= 0 && it.price > cap) continue;
 
-            int sc = score(it, useTags, gender, season);
+            if (!hasTag(it.tags, tag)) continue;
+            int sc = score(it, tags, gender, season);
             if (sc <= 0) continue;
-
-            if (strict && GARMENT.contains(it.cat) && !hasTag(it.tags, tag)) {
-                boolean ok = false;
-                if (softMode) {
-                    for (String s : soft) if (hasTag(it.tags, s)) { ok = true; break; }
-                }
-                if (!ok) continue;
-            }
             if ("all".equals(season) && "all".equals(it.season)) sc += 3;
             if (usedBrands.contains(it.brand)) sc -= 8;
             candidates.add(new ScoredItem(it, sc));
@@ -661,11 +637,7 @@ public final class OutfitEngine {
             }
         });
 
-        // если в категории ничего не нашлось — пробуем ближайшие стили
-        if (candidates.isEmpty() && strict) {
-            return choose(catalog, usedNames, usedBrands, tags, soft, cat,
-                    gender, season, cap, tag, false, true, variation, excludedNames);
-        }
+        // No neighboring-style or untagged fallback: an empty source-style slot stays empty.
         if (candidates.isEmpty()) return null;
 
         int max = candidates.get(0).score;

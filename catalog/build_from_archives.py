@@ -177,7 +177,7 @@ FIT_BRANDS = {
 }
 
 def infer_fit_styles(title: str, brand: str) -> list[str]:
-    """Heuristic style-fit hints for outfit matching; never verified product attributes."""
+    """Unverified descriptive hints only; never a catalog membership or outfit-selection signal."""
     text = f" {title} {brand} "
     found = {style for style, pattern in FIT_RULES.items() if pattern.search(text)}
     brand_key = re.sub(r"[^a-z0-9]+", " ", brand.casefold()).strip()
@@ -672,9 +672,10 @@ def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str
     ]
     style_labels = [STYLE_LABELS[style] for style in styles]
     fit_styles = infer_fit_styles(title, brand)
-    tag_styles = set(styles) | set(fit_styles)
+    # Source-archive membership is authoritative. Heuristic fit hints are kept
+    # separately for audit/export and must never become filter or outfit tags.
     tags = "".join(
-        STYLE_CODE_MAP[style] for style in FIT_STYLE_ORDER if style in tag_styles
+        STYLE_CODE_MAP[style] for style in FIT_STYLE_ORDER if style in styles
     )
     sha = canonical.digest
     pid = sha[:12]
@@ -748,7 +749,7 @@ def write_estimates_csv(items: list[dict], path: Path):
         "source_markers", "source_files",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for item in items:
             writer.writerow({
@@ -768,8 +769,65 @@ def write_estimates_csv(items: list[dict], path: Path):
             })
 
 
+def source_membership(item: dict) -> tuple[list[str], list[str], str, list[str]]:
+    """Return the source-only style fields derived from the recorded archive files."""
+    archive_styles = {source["name"]: source["style"] for source in SOURCES}
+    files = item.get("source_files")
+    if not isinstance(files, list) or not files:
+        raise ValueError(f"Photo {item.get('pid')} has no source-file provenance.")
+    styles_seen = set()
+    archives_seen = set()
+    for source_file in files:
+        archive_name = source_file.get("archive")
+        style_id = source_file.get("style")
+        if archive_name not in archive_styles or archive_styles[archive_name] != style_id:
+            raise ValueError(f"Photo {item.get('pid')} has a source archive/style mismatch.")
+        archives_seen.add(archive_name)
+        styles_seen.add(style_id)
+    styles = [style_id for style_id in STYLE_IDS if style_id in styles_seen]
+    archives = [source["name"] for source in SOURCES if source["name"] in archives_seen]
+    labels = [STYLE_LABELS[style_id] for style_id in styles]
+    tags = "".join(STYLE_CODE_MAP[style_id] for style_id in styles)
+    if not styles:
+        raise ValueError(f"Photo {item.get('pid')} has no supported source style.")
+    return styles, labels, tags, archives
+
+
+def validate_source_membership(items: list[dict]) -> None:
+    """Fail closed if any filter/outfit style tag is not backed by an archive."""
+    for item in items:
+        styles, labels, tags, archives = source_membership(item)
+        row = item.get("row", [])
+        if item.get("styles") != styles:
+            raise ValueError(f"Photo {item.get('pid')} styles are not derived from its source archives.")
+        if item.get("style_labels") != labels:
+            raise ValueError(f"Photo {item.get('pid')} style labels do not match its source archives.")
+        if item.get("source_archives") != archives:
+            raise ValueError(f"Photo {item.get('pid')} source_archives do not match source_files.")
+        if item.get("tags") != tags or len(row) <= 4 or row[4] != tags:
+            raise ValueError(f"Photo {item.get('pid')} has a non-source style tag.")
+
+
+def preserve_source_membership(existing: dict, rebuilt: dict) -> dict:
+    """Keep existing product metadata but normalize membership from fresh provenance."""
+    validate_source_membership([rebuilt])
+    styles, labels, tags, archives = source_membership(rebuilt)
+    out = dict(existing)
+    out["styles"] = styles
+    out["style_labels"] = labels
+    out["tags"] = tags
+    out["source_archives"] = archives
+    out["source_files"] = rebuilt["source_files"]
+    row = list(out.get("row", []))
+    if len(row) <= 4:
+        raise ValueError(f"Existing photo {out.get('pid')} has a malformed compact row.")
+    row[4] = tags
+    out["row"] = row
+    return out
+
+
 def preserve_and_extend_current_manifest(manifest: dict) -> dict:
-    """Keep active item records verbatim and append only genuinely new Streetwear items."""
+    """Preserve catalog metadata, normalize source-only membership, and append Streetwear items."""
     current_path = ROOT / "catalog" / MANIFEST_NAME
     if not current_path.is_file():
         raise FileNotFoundError(
@@ -804,17 +862,20 @@ def preserve_and_extend_current_manifest(manifest: dict) -> dict:
         added_items = [item for item in generated_items if item["pid"] not in current_by_pid]
         if len(added_items) != 244:
             raise ValueError(f"Expected 244 genuinely new Streetwear items; found {len(added_items)}.")
+        normalized_existing = [
+            preserve_source_membership(item, generated_by_pid[item["pid"]])
+            for item in current_items
+        ]
         for item in added_items:
             if item.get("styles") != ["streetwear"] or item.get("source_archives") != ["streetwear.zip"]:
                 raise ValueError(f"New photo {item.get('pid')} is not exclusively from Streetwear.")
-            row = item.get("row", [])
-            if len(row) <= 4 or "st" not in row[4]:
-                raise ValueError(f"New Streetwear photo {item.get('pid')} is missing its style tag.")
-        merged_items = list(current_items) + added_items
+            if item.get("tags") != "st" or item.get("row", [None] * 5)[4] != "st":
+                raise ValueError(f"New Streetwear photo {item.get('pid')} has a non-source style tag.")
+        merged_items = normalized_existing + added_items
         summary = {
             "existing_items_preserved": len(current_items),
             "streetwear_items_added": len(added_items),
-            "strategy": "append-only; existing manifest records retained verbatim",
+            "strategy": "append-only; existing metadata preserved except source-only style membership",
         }
     elif len(current_items) == 681:
         expected_pids = set(generated_by_pid)
@@ -826,13 +887,17 @@ def preserve_and_extend_current_manifest(manifest: dict) -> dict:
         expected_sources = {"archive.zip": 268, "indie sleaze.zip": 214, "streetwear.zip": 244}
         if current_source_counts != expected_sources:
             raise ValueError(f"Unexpected expanded catalog sources: {current_source_counts}.")
-        # Re-running prepare/apply is idempotent; keep all current metadata untouched.
-        merged_items = list(current_items)
-        summary = current.get("incremental_import", {
+        # Preserve descriptive item data while refreshing every style field from
+        # the rebuilt source provenance (including the 45 shared Archive/Indie items).
+        merged_items = [
+            preserve_source_membership(item, generated_by_pid[item["pid"]])
+            for item in current_items
+        ]
+        summary = dict(current.get("incremental_import", {
             "existing_items_preserved": 437,
             "streetwear_items_added": 244,
-            "strategy": "append-only; existing manifest records retained verbatim",
-        })
+        }))
+        summary["strategy"] = "append-only; existing metadata preserved except source-only style membership"
     else:
         raise ValueError(
             "Refusing to merge: expected the existing 437-item catalog or a previously expanded "
@@ -845,8 +910,10 @@ def preserve_and_extend_current_manifest(manifest: dict) -> dict:
         raise ValueError(f"Merged display names must be unique; conflicts include {duplicates[:8]}.")
     if len(merged_items) != 681:
         raise ValueError(f"Additive Streetwear merge must contain 681 items; found {len(merged_items)}.")
+    validate_source_membership(merged_items)
     manifest["items"] = merged_items
     manifest["unique_item_count"] = len(merged_items)
+    manifest["style_membership_policy"] = "source_archive_only; fit_styles_estimate is descriptive metadata and does not affect filters or outfit selection"
     manifest["incremental_import"] = summary
     return manifest
 
@@ -936,6 +1003,7 @@ def prepare(archive_path: Path, indie_path: Path, streetwear_path: Path):
         "within_archive_duplicate_count": within_archive_duplicate_count,
         "unique_item_count": len(items),
         "style_labels": STYLE_LABELS,
+        "style_membership_policy": "source_archive_only; fit_styles_estimate is descriptive metadata and does not affect filters or outfit selection",
         "items": items,
     }
     manifest = preserve_and_extend_current_manifest(manifest)
@@ -972,7 +1040,7 @@ def write_report(manifest: dict, path: Path):
         "",
         "## Что добавлено",
         "",
-        f"- Сохранено без изменений: **{preserved_count}** прежних карточек; добавлено: **{added_count}** новых вещей Streetwear.",
+        f"- Сохранено **{preserved_count}** прежних карточек (стилевые поля сверены с исходными ZIP-архивами); добавлено: **{added_count}** новых вещей Streetwear.",
         "- Точных SHA-256-дубликатов Streetwear с прежним каталогом не обнаружено.",
         "",
         "## Визуальная проверка",
@@ -1002,10 +1070,11 @@ def write_report(manifest: dict, path: Path):
         "- 4 отдельно проверенных блейзера оставлены в `T` (Верх): "
         + ", ".join(f"`{pid}`" for pid in manual_tops) + ".",
     ]
-    lines += ["", "## Стилевые метки", ""]
+    lines += ["", "## Стилевые метки", "",
+              "Принадлежность определяется только исходным ZIP-архивом. Точные дубли остаются одной карточкой и видны в каждом исходном стиле, где встречаются. Эвристические fit-подсказки не добавляются в фильтры и не используются для подбора образов."]
     lines.extend(f"- {name}: {count} карточек" for name, count in sorted(by_style.items()))
-    lines += ["", "## Эвристические подсказки для подбора образа", "",
-              "Число карточек с каждой подсказкой; это внутренний скоринг рекомендаций, а не подтверждённая продавцом стилевая атрибуция."]
+    lines += ["", "## Эвристические fit-подсказки (только справочные данные)", "",
+              "Число карточек с каждой неподтверждённой подсказкой по названию/бренду. Эти значения сохранены как metadata и не являются стилевой принадлежностью или сигналом для фильтрации и сборки образов."]
     lines.extend(f"- {name}: {count}" for name, count in sorted(by_fit_style.items()))
     lines += [
         "", "## Проверки и оценки", "",
@@ -1013,7 +1082,7 @@ def write_report(manifest: dict, path: Path):
         f"- В исходных именах сохранены маркеры неопределённости у {qualifiers} карточек; в manifest записаны `source_markers`.",
         f"- Числовой диапазон оценки: {price_values[0]:,}–{price_values[-1]:,}; медиана {price_values[len(price_values)//2]:,}. ₽ предполагается по прежнему каталогу, валюта не подтверждена.",
         f"- Повторяющихся SHA-256 внутри одного архива: {manifest['within_archive_duplicate_count']}; между архивами: {manifest['cross_archive_duplicate_hashes']}.",
-        "- Точные дубли объединены в одну карточку; все исходные стилевые метки сохранены.",
+        "- Точные дубли объединены в одну карточку; стилевые теги отражают все исходные ZIP-архивы, а не эвристические совпадения.",
         "- Персональные гардеробы, аккаунты, Supabase Auth и пользовательские данные не включены в замену.",
         "", "## Бренды с наибольшим числом карточек", "",
     ]
@@ -1211,8 +1280,7 @@ BRANDS_RU = {
 }
 _ALL = [
     (CAT_NAMES[item["category"]], item["name"], item["brand"], item["price_rub"],
-     tuple(dict.fromkeys(style for style in item["styles"] + item.get("fit_styles_estimate", [])
-                         if style in STYLE_IDS)),
+     tuple(dict.fromkeys(style for style in item["styles"] if style in STYLE_IDS)),
      item["gender"], item["season"], item["query"])
     for item in _DATA["items"]
 ]
@@ -1242,6 +1310,7 @@ def apply_catalog():
         raise FileNotFoundError("Run the non-destructive 'prepare' command first.")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     items = manifest["items"]
+    validate_source_membership(items)
     rows = [item["row"] for item in items]
     new_pids = {item["pid"] for item in items}
     expected_items = int(manifest.get("unique_item_count", -1))
@@ -1264,15 +1333,25 @@ def apply_catalog():
     if len(old_rows) in (437, expected_items):
         if not old_pids.issubset(staged_by_pid):
             raise ValueError("Staged catalog would drop one or more existing item IDs.")
-        changed = [str(row[8]) for row in old_rows if staged_by_pid.get(str(row[8])) != row]
+        def without_style_tag(row):
+            comparable = list(row)
+            if len(comparable) > 4:
+                comparable[4] = "<source-style-tag>"
+            return comparable
+
+        changed = []
+        for old_row in old_rows:
+            staged_row = staged_by_pid.get(str(old_row[8]))
+            if staged_row is None or without_style_tag(staged_row) != without_style_tag(old_row):
+                changed.append(str(old_row[8]))
         if changed:
-            raise ValueError(f"Staged catalog would modify existing item rows: {changed[:8]}")
+            raise ValueError(f"Staged catalog would modify existing non-style item fields: {changed[:8]}")
         if len(old_rows) == 437 and len(new_pids - old_pids) != 244:
             raise ValueError(f"Expected 244 additions to the current catalog; found {len(new_pids - old_pids)}.")
         if len(old_rows) == expected_items and old_pids != new_pids:
             raise ValueError("Idempotent apply refused: current and staged photo ID sets differ.")
     if len(old_rows) == expected_items and old_pids == new_pids:
-        print("Catalog rows already match the staged replacement; continuing idempotent asset sync.")
+        print("Catalog IDs match; source-only style-tag normalization and asset sync will be applied.")
 
     # Install new images first and verify them; old images are not removed until
     # all new assets and data files have been written successfully.

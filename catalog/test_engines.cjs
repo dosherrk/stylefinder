@@ -15,6 +15,11 @@ const EXPECTED_NEIGHBOURS = Object.fromEntries(STYLES.map((id) => [
   TAG_CODES[id], STYLE_CONTRACT.neighbors[id].map((neighbor) => TAG_CODES[neighbor]),
 ]));
 const TAG_CODE_SET = new Set(Object.values(TAG_CODES));
+const SOURCE_ARCHIVE_STYLES = {
+  "archive.zip": "archive",
+  "indie sleaze.zip": "indie",
+  "streetwear.zip": "streetwear",
+};
 const ACCESSORY_TYPES = new Set(["G", "Y", "J", "R", "F", "K", "P", "W", "X"]);
 const REVIEWED_OUTERWEAR = {
   "13b96e89cbb6": "Парка",
@@ -389,6 +394,19 @@ function testWebBuild(file, label) {
           ? outfitEngine.build(style, gender, season)
           : outfitEngine.rebuild(style, gender, season, 20261210 + cases, []);
         const items = result.items || [];
+        const sourceTag = TAG_CODES[style];
+        const styleExistsInSources = catalog.some((row) => row[4].includes(sourceTag));
+        if (!styleExistsInSources) {
+          assert.strictEqual(items.length, 0,
+            `${label} ${style}/${season}/${mode}: absent source archive must not borrow a neighboring style`);
+          assert.strictEqual(result.adapted, false, `${label} ${style}: strict selection cannot be marked adapted`);
+          cases++;
+          continue;
+        }
+        assert(items.every((item) => {
+          const row = byPid.get(item.pid);
+          return row && row[4].includes(sourceTag);
+        }), `${label} ${style}/${season}/${mode}: outfit item is not backed by its source archive tag`);
         assert(!items.some((item) => {
           if (item.cat !== "T") return false;
           const source = byPid.get(item.pid);
@@ -412,12 +430,43 @@ function testWebBuild(file, label) {
             assert(replacement && replacement.cat === "X" && replacement.catName === "Аксессуары"
               && replacement.name !== item.name,
             `${label} ${style}: accessory replacement failed`);
+            const replacementRow = byPid.get(replacement.pid);
+            assert(replacementRow && replacementRow[4].includes(sourceTag),
+              `${label} ${style}: accessory replacement crossed the source-archive boundary`);
           }
         }
         cases++;
       }
     }
   }
+  const originalCatalog = context.CATALOG;
+  const sourceProbe = [
+    ["T", "Rick Owens archive leather jacket", "Rick Owens", 1000, TAG_CODES.archive, "u", "all", "probe", "source-top", "black", ""],
+    ["T", "Indie Sleaze neighbor jacket", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-top", "black", ""],
+    ["B", "Indie Sleaze neighbor trousers", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-bottom", "black", ""],
+    ["S", "Indie Sleaze neighbor boots", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-shoes", "black", ""],
+    ["G", "Indie Sleaze neighbor bag", "Other brand", 50, TAG_CODES.indie, "u", "all", "probe", "neighbor-bag", "black", ""],
+  ];
+  context.CATALOG = sourceProbe;
+  const sourceProbeOutfit = outfitEngine.build("archive", "any", "all");
+  assert(sourceProbeOutfit.items.every((item) => {
+    const row = sourceProbe.find((entry) => entry[8] === item.pid);
+    return row && row[4].includes(TAG_CODES.archive);
+  }), `${label}: synthetic outfit borrowed an item from the Indie Sleaze archive`);
+  const sourceProbeTop = { cat: "T", name: "Rick Owens archive leather jacket" };
+  const sourceProbeReplacement = outfitEngine.replace(
+    "archive", "any", "all", [sourceProbeTop], "T", sourceProbeTop.name);
+  if (sourceProbeReplacement) {
+    const row = sourceProbe.find((entry) => entry[8] === sourceProbeReplacement.pid);
+    assert(row && row[4].includes(TAG_CODES.archive),
+      `${label}: synthetic replacement borrowed from a neighboring archive`);
+  }
+  context.CATALOG = sourceProbe.filter((entry) => !entry[4].includes(TAG_CODES.archive));
+  const noArchiveItems = outfitEngine.build("archive", "any", "all");
+  assert.strictEqual(noArchiveItems.items.length, 0,
+    `${label}: neighbor-only catalog must stay empty for Archive Fashion`);
+  context.CATALOG = originalCatalog;
+
   for (const mode of ["build", "rebuild"]) {
     const result = mode === "build"
       ? outfitEngine.build("archive", "any", "all")
@@ -443,6 +492,7 @@ function testStandaloneEngine() {
   const catalog = readJsonAssignment(catalogSource, "const CATALOG=");
   assert.strictEqual(catalog.length, 681);
   assert(!catalog.some((item) => item[0] === "C"), "utility catalog contains removed category C");
+  const byName = new Map(catalog.map((row) => [row[1], row]));
 
   const root = { CATALOG: catalog };
   const context = { window: root, console, Math, Date };
@@ -473,6 +523,19 @@ function testStandaloneEngine() {
       for (const season of ["all", "summer", "winter", "demi"]) {
         for (const budget of budgets) {
           const result = engine.build(style, gender, season, budget, catalog);
+          const sourceTag = TAG_CODES[style];
+          const styleExistsInSources = catalog.some((row) => row[4].includes(sourceTag));
+          if (!styleExistsInSources) {
+            assert.strictEqual(result.items.length, 0,
+              `${style}/${gender}/${season}/${budget}: absent archive must not fall back to a neighboring style`);
+            assert.strictEqual(result.adapted, false, `${style}: strict selection cannot be marked adapted`);
+            cases++;
+            continue;
+          }
+          assert(result.items.every((item) => {
+            const row = byName.get(item.name);
+            return row && row[4].includes(sourceTag);
+          }), `${style}/${gender}/${season}/${budget}: outfit contains an item from another source archive`);
           const accessories = result.items.filter((item) => item.cat === "X");
           const headwear = result.items.filter((item) => item.cat === "H");
           assert(accessories.length >= 1 && accessories.length <= 3,
@@ -498,6 +561,33 @@ function testStandaloneEngine() {
       }
     }
   }
+
+  const originalCatalog = root.CATALOG;
+  const sourceProbe = [
+    ["T", "Rick Owens archive leather jacket", "Rick Owens", 1000, TAG_CODES.archive, "u", "all", "probe", "source-top", "black", ""],
+    ["T", "Indie Sleaze neighbor jacket", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-top", "black", ""],
+    ["B", "Indie Sleaze neighbor trousers", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-bottom", "black", ""],
+    ["S", "Indie Sleaze neighbor boots", "Other brand", 900, TAG_CODES.indie, "u", "all", "probe", "neighbor-shoes", "black", ""],
+    ["G", "Indie Sleaze neighbor bag", "Other brand", 50, TAG_CODES.indie, "u", "all", "probe", "neighbor-bag", "black", ""],
+  ];
+  root.CATALOG = sourceProbe;
+  const sourceProbeOutfit = engine.build("archive", "any", "all", 0, sourceProbe);
+  assert(sourceProbeOutfit.items.every((item) => {
+    const row = sourceProbe.find((entry) => entry[1] === item.name);
+    return row && row[4].includes(TAG_CODES.archive);
+  }), "standalone: synthetic outfit borrowed an item from the Indie Sleaze archive");
+  const sourceProbeTop = { cat: "T", name: "Rick Owens archive leather jacket" };
+  const sourceProbeReplacement = engine.replace(
+    "archive", "any", "all", 0, [sourceProbeTop], "T", sourceProbeTop.name);
+  if (sourceProbeReplacement) {
+    const row = sourceProbe.find((entry) => entry[1] === sourceProbeReplacement.name);
+    assert(row && row[4].includes(TAG_CODES.archive),
+      "standalone: synthetic replacement borrowed from a neighboring archive");
+  }
+  root.CATALOG = sourceProbe.filter((entry) => !entry[4].includes(TAG_CODES.archive));
+  assert.strictEqual(engine.build("archive", "any", "all", 0, root.CATALOG).items.length, 0,
+    "standalone: neighbor-only catalog must stay empty for Archive Fashion");
+  root.CATALOG = originalCatalog;
 
   function headwearProbeCatalog(topSeason) {
     return [
@@ -530,6 +620,9 @@ function testStandaloneEngine() {
             `${style}: accessory replacement exceeds budget (${replacementTotal} > ${budget})`);
           assert(replacement.cat === "X" && replacement.catName === "Аксессуары",
             `${style}: replacement left the unified accessory group`);
+          const replacementRow = byName.get(replacement.name);
+          assert(replacementRow && replacementRow[4].includes(TAG_CODES[style]),
+            `${style}: replacement crossed the source-archive boundary`);
           replacements++;
         }
       }
@@ -542,11 +635,41 @@ function testCatalogContractParity() {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "catalog/catalog_items.json"), "utf8"));
   assert.deepStrictEqual(manifest.style_labels, DISPLAY_NAMES, "manifest display-name map differs from contract");
   assert.strictEqual(manifest.items.length, 681, "manifest item count changed");
+  assert.strictEqual(manifest.style_membership_policy,
+    "source_archive_only; fit_styles_estimate is descriptive metadata and does not affect filters or outfit selection");
+  const sharedSourceItems = [];
   const manifestRows = manifest.items.map((item) => {
     assert(item.styles.every((id) => STYLES.includes(id)), `${item.pid}: unsupported source style`);
     assert(item.fit_styles_estimate.every((id) => STYLES.includes(id)), `${item.pid}: unsupported fit style`);
+    const sourceFiles = item.source_files || [];
+    assert(sourceFiles.length > 0, `${item.pid}: source-file provenance missing`);
+    const sourceArchives = new Set(sourceFiles.map((file) => file.archive));
+    const sourceStyles = new Set(sourceFiles.map((file) => {
+      assert(SOURCE_ARCHIVE_STYLES[file.archive], `${item.pid}: unknown source archive ${file.archive}`);
+      assert.strictEqual(file.style, SOURCE_ARCHIVE_STYLES[file.archive],
+        `${item.pid}: source archive/style mismatch`);
+      return file.style;
+    }));
+    const expectedStyles = STYLES.filter((id) => sourceStyles.has(id));
+    const expectedArchives = Object.keys(SOURCE_ARCHIVE_STYLES).filter((name) => sourceArchives.has(name));
+    const expectedTags = expectedStyles.map((id) => TAG_CODES[id]).join("");
+    assert.deepStrictEqual(item.styles, expectedStyles, `${item.pid}: style membership must follow source archives only`);
+    assert.deepStrictEqual(item.style_labels, expectedStyles.map((id) => DISPLAY_NAMES[id]),
+      `${item.pid}: display labels must follow source archives only`);
+    assert.deepStrictEqual(item.source_archives, expectedArchives,
+      `${item.pid}: source archive list differs from file provenance`);
+    assert.strictEqual(item.tags, expectedTags, `${item.pid}: heuristic styles leaked into compact tags`);
+    assert.strictEqual(item.row[4], expectedTags, `${item.pid}: compact catalog tag differs from source archives`);
+    if (expectedStyles.length > 1) sharedSourceItems.push(item);
     return item.row;
   });
+  assert.strictEqual(sharedSourceItems.length, 45, "the 45 exact cross-archive duplicates should remain shared");
+  assert(sharedSourceItems.every((item) => item.styles.join("/") === "archive/indie"
+    && item.source_archives.join("/") === "archive.zip/indie sleaze.zip"),
+  "only items present in both Archive and Indie Sleaze archives may carry both style tags");
+  assert(manifest.items.some((item) => item.fit_styles_estimate.includes("oldmoney")
+    && !item.styles.includes("oldmoney") && !item.tags.includes(TAG_CODES.oldmoney)),
+  "heuristic fit estimates must remain descriptive and must not create style membership");
   const categoryCounts = manifestRows.reduce((counts, row) => {
     counts[row[0]] = (counts[row[0]] || 0) + 1;
     return counts;
@@ -561,8 +684,8 @@ function testCatalogContractParity() {
   assert.deepStrictEqual(manifest.incremental_import, {
     existing_items_preserved: 437,
     streetwear_items_added: 244,
-    strategy: "append-only; existing manifest records retained verbatim",
-  }, "incremental import metadata should document the additive update");
+    strategy: "append-only; existing metadata preserved except source-only style membership",
+  }, "incremental import metadata should document the additive update and tag normalization");
   const sourceStyleCounts = manifest.items.reduce((counts, item) => {
     for (const style of item.styles) counts[style] = (counts[style] || 0) + 1;
     return counts;

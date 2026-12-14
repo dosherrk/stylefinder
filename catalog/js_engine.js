@@ -35,7 +35,6 @@
     zalando: ["Zalando", "https://www.zalando.ru/catalog/?q="]
   };
 
-  var GARMENT = { T: 1, B: 1, D: 1, S: 1, O: 1 };
   var ACCESSORY_CODES = ["G", "Y", "J", "R", "F", "K", "P", "W", "X"];
   function isAccessoryCode(code) { return ACCESSORY_CODES.indexOf(code) !== -1; }
 
@@ -90,26 +89,30 @@
     catalog = catalog || root.CATALOG || [];
     var tag = STYLE_TAGS[styleId];
     var tags = [tag];
-    var soft = NEIGHBOURS[tag] ? NEIGHBOURS[tag].match(/.{2}/g) : [];
-    soft = soft.filter(function (t) { return t !== tag; });
+    // The archive's style tag is the only membership boundary; never borrow neighbors.
+    if (!catalog.some(function (it) { return it[4] && it[4].indexOf(tag) !== -1; })) {
+      return {
+        style: styleId, gender: gender, season: season, budget: budget || null,
+        items: [], total: 0, withinBudget: true,
+        minCost: null, tooLow: false, adapted: false
+      };
+    }
 
     var usedNames = {}, usedBrands = {}, chosen = {}, selectedAccessoryTypes = {};
 
-    function cands(catCodes, strict, cap, softMode, excludedTypes) {
-      var useTags = softMode ? tags.concat(soft) : tags;
+    function cands(catCodes, cap, excludedTypes) {
       var out = [];
       for (var i = 0; i < catalog.length; i++) {
         var it = catalog[i];
         if (catCodes.indexOf(it[0]) === -1) continue;
+        if (!it[4] || it[4].indexOf(tag) === -1) continue;
         if (excludedTypes && excludedTypes[it[0]]) continue;
         if (usedNames[it[1]]) continue;
         if (!genderOk(it[5], gender)) continue;
         if (!seasonOk(it[6], season)) continue;
         if (cap != null && it[3] > cap) continue;
-        var sc = score(it, useTags, gender, season);
+        var sc = score(it, tags, gender, season);
         if (sc <= 0) continue;
-        if (strict && GARMENT[it[0]] && it[4].indexOf(tag) === -1 &&
-            !(softMode && soft.some(function (t) { return it[4].indexOf(t) !== -1; }))) continue;
         if (season === "all" && it[6] === "all") sc += 3;
         if (usedBrands[it[2]]) sc -= 8;
         out.push([sc, it]);
@@ -118,8 +121,8 @@
       return out;
     }
 
-    function take(catCodes, strict, cap, softMode, key, excludedTypes) {
-      var cs = cands(catCodes, strict, cap, softMode, excludedTypes);
+    function take(catCodes, cap, key, excludedTypes) {
+      var cs = cands(catCodes, cap, excludedTypes);
       if (!cs.length) return null;
       var it = cs[0][1];
       chosen[key || catCodes[0]] = it;
@@ -132,7 +135,7 @@
     // платье или верх+низ
     var useDress = false;
     if (gender === "f" || gender === "any") {
-      var d = cands(["D"], true), t = cands(["T"], true), b = cands(["B"], true);
+      var d = cands(["D"]), t = cands(["T"]), b = cands(["B"]);
       if (d.length && !(t.length && b.length)) useDress = true;
       else if (d.length && t.length && b.length) {
         useDress = d[0][0] >= Math.min(t[0][0], b[0][0]) + 6;
@@ -160,28 +163,11 @@
     }
     var minBaseCost = minItems.length ? minItems.reduce(function (s, i) { return s + i[3]; }, 0) : null;
 
-    var softUsed = false;
-    if (minItems.length < plan.length && soft.length) {
-      softUsed = true;
-      seenMin = {}; minItems = []; minByCategory = {};
-      var allTags = tags.concat(soft);
-      for (var q = 0; q < plan.length; q++) {
-        var best2 = null;
-        for (var j = 0; j < catalog.length; j++) {
-          var it2 = catalog[j];
-          if (it2[0] !== plan[q] || seenMin[it2[1]] || !genderOk(it2[5], gender) || !seasonOk(it2[6], season)) continue;
-          if (!allTags.some(function (t2) { return it2[4].indexOf(t2) !== -1; })) continue;
-          if (!best2 || it2[3] < best2[3]) best2 = it2;
-        }
-        if (best2) { minItems.push(best2); minByCategory[plan[q]] = best2; seenMin[best2[1]] = 1; }
-      }
-      minBaseCost = minItems.length ? minItems.reduce(function (s, i) { return s + i[3]; }, 0) : null;
-    }
-
     var minAccessoryCost = Infinity;
     for (var ma = 0; ma < catalog.length; ma++) {
       var minAcc = catalog[ma];
-      if (!isAccessoryCode(minAcc[0]) || !genderOk(minAcc[5], gender) || !seasonOk(minAcc[6], season)) continue;
+      if (!isAccessoryCode(minAcc[0]) || !minAcc[4] || minAcc[4].indexOf(tag) === -1
+          || !genderOk(minAcc[5], gender) || !seasonOk(minAcc[6], season)) continue;
       if (minAcc[3] < minAccessoryCost) minAccessoryCost = minAcc[3];
     }
     // Keep the cheapest available base slots plus one accessory in the minimum
@@ -209,10 +195,11 @@
       for (var i = 0; i < catalog.length; i++) {
         var it = catalog[i];
         if (!isAccessoryCode(it[0]) || usedNames[it[1]]) continue;
+        if (!it[4] || it[4].indexOf(tag) === -1) continue;
         if (excludedTypes && excludedTypes[it[0]]) continue;
         if (!genderOk(it[5], gender) || !seasonOk(it[6], season)) continue;
         if (cap != null && it[3] > cap) continue;
-        var sc = score(it, tags.concat(soft), gender, season) - (usedBrands[it[2]] ? 8 : 0);
+        var sc = score(it, tags, gender, season) - (usedBrands[it[2]] ? 8 : 0);
         if (!best || sc > bestScore || (sc === bestScore && it[3] < best[3])) {
           best = it; bestScore = sc;
         }
@@ -222,10 +209,9 @@
 
     function takeAccessory(slot, cap, preferCheapest) {
       var key = "X#" + slot;
-      var rows = cands(ACCESSORY_CODES, false, cap, softUsed, selectedAccessoryTypes);
-      if (!rows.length && soft.length) rows = cands(ACCESSORY_CODES, false, cap, true, selectedAccessoryTypes);
+      var rows = cands(ACCESSORY_CODES, cap, selectedAccessoryTypes);
       /* Prefer distinct accessory types; repeat only when no affordable alternative remains. */
-      if (!rows.length) rows = cands(ACCESSORY_CODES, false, cap, true, null);
+      if (!rows.length) rows = cands(ACCESSORY_CODES, cap, null);
       if (preferCheapest) {
         rows.sort(function (a, b) { return a[1][3] - b[1][3] || b[0] - a[0] || a[1][1].localeCompare(b[1][1]); });
       }
@@ -241,7 +227,7 @@
 
     if (budget && !tooLow) {
       for (var a = 0; a < plan.length; a++) {
-        take([plan[a]], true, Math.round(budget * weights[plan[a]] / 100 * 1.35), softUsed);
+        take([plan[a]], Math.round(budget * weights[plan[a]] / 100 * 1.35));
       }
       var accBudget = Math.round(budget * 0.25), accSpent = 0;
       for (var b2 = 1; b2 <= accessoryCount; b2++) {
@@ -259,7 +245,7 @@
         var remainingForHeadwear = Math.max(budget - total(), 0);
         if (remainingForHeadwear > 0) {
           var headwearCap = Math.min(Math.max(Math.round(budget * 0.04), 500), remainingForHeadwear);
-          take(["H"], false, headwearCap, softUsed, "H");
+          take(["H"], headwearCap, "H");
         }
       }
     } else if (tooLow) {
@@ -272,9 +258,9 @@
       }
       takeAccessory(1, null, true);
     } else {
-      for (var a2 = 0; a2 < plan.length; a2++) take([plan[a2]], true, null, softUsed);
+      for (var a2 = 0; a2 < plan.length; a2++) take([plan[a2]], null);
       for (var b3 = 1; b3 <= accessoryCount; b3++) takeAccessory(b3, null, false);
-      if (needsHeadwear()) take(["H"], false, null, softUsed, "H");
+      if (needsHeadwear()) take(["H"], null, "H");
     }
 
     if (!Object.keys(chosen).some(function (k) { return k.indexOf("X#") === 0; })) {
@@ -294,7 +280,7 @@
       var relaxes = [1.35, 1.8, 1.0, 0.0];
       for (var r = 0; r < relaxes.length; r++) {
         var cap = !budget ? null : Math.max(Math.round(budget * weights[code] / 100 * relaxes[r]), 500);
-        if (take([code], true, cap, softUsed)) break;
+        if (take([code], cap)) break;
       }
     }
 
@@ -344,10 +330,11 @@
             usedBrands[minItem[2]] = 1;
           }
           var available = Math.max(budget - total(), 0);
-          var fitTags = softUsed ? tags.concat(soft) : tags;
+          var fitTags = tags;
           var affordable = catalog.filter(function (it) {
-            return isAccessoryCode(it[0]) && !usedNames[it[1]]
-              && genderOk(it[5], gender) && seasonOk(it[6], season) && it[3] <= available;
+            return isAccessoryCode(it[0]) && it[4] && it[4].indexOf(tag) !== -1
+              && !usedNames[it[1]] && genderOk(it[5], gender)
+              && seasonOk(it[6], season) && it[3] <= available;
           });
           affordable.sort(function (a, b) {
             return a[3] - b[3] || score(b, fitTags, gender, season) - score(a, fitTags, gender, season)
@@ -380,6 +367,7 @@
             var isAccSlot = key.indexOf("X#") === 0;
             if (isAccSlot ? !isAccessoryCode(it4[0]) : it4[0] !== key) continue;
             if (usedNames[it4[1]] || !genderOk(it4[5], gender) || !seasonOk(it4[6], season)) continue;
+            if (!it4[4] || it4[4].indexOf(tag) === -1) continue;
             if (isAccSlot) {
               var duplicateType = Object.keys(chosen).some(function (otherKey) {
                 return otherKey !== key && otherKey.indexOf("X#") === 0 && chosen[otherKey][0] === it4[0];
@@ -407,7 +395,7 @@
       style: styleId, gender: gender, season: season, budget: budget || null,
       items: items, total: sum,
       withinBudget: !budget || sum <= budget,
-      minCost: minCost, tooLow: tooLow, adapted: softUsed
+      minCost: minCost, tooLow: tooLow, adapted: false
     };
   }
 
@@ -446,6 +434,7 @@
       for (var k = 0; k < (root.CATALOG || []).length; k++) {
         var it = root.CATALOG[k];
         if (codes.indexOf(it[0]) === -1 || used[it[1]] || it[1] === curName) continue;
+        if (!it[4] || it[4].indexOf(tag) === -1) continue;
         if (enforceDiversity && wantsAccessory && otherTypes[it[0]]) continue;
         if (!genderOk(it[5], gender) || !seasonOk(it[6], season)) continue;
         if (limit != null && it[3] > limit) continue;

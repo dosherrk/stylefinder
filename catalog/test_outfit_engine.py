@@ -1,7 +1,10 @@
 """Regression coverage for unified accessory and budget behavior."""
+import copy
 import json
 import sys
+import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
 
@@ -41,14 +44,115 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unsupported style ID"):
             outfit_engine.replace_item("coquette", "f", "summer", None, [], "Верх", "item")
 
-    def test_budget_matrix_respects_limit_when_minimum_fits(self):
+    def test_catalog_style_tags_follow_only_archive_provenance(self):
+        manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        archive_style = {source["name"]: source["style"] for source in catalog_builder.SOURCES}
+        archive_order = [source["name"] for source in catalog_builder.SOURCES]
+        source_style_counts = Counter()
+        shared_items = []
+
+        self.assertEqual(
+            manifest["style_membership_policy"],
+            "source_archive_only; fit_styles_estimate is descriptive metadata and does not affect filters or outfit selection",
+        )
+        for item in manifest["items"]:
+            files = item["source_files"]
+            self.assertTrue(files, item["pid"])
+            source_styles = {archive_style[source_file["archive"]] for source_file in files}
+            source_archives = {source_file["archive"] for source_file in files}
+            expected_styles = [style for style in STYLE_IDS if style in source_styles]
+            expected_archives = [name for name in archive_order if name in source_archives]
+            expected_tags = "".join(STYLE_CONTRACT["tag_codes"][style] for style in expected_styles)
+
+            self.assertEqual(item["styles"], expected_styles, item["pid"])
+            self.assertEqual(item["style_labels"], [DISPLAY_NAMES[style] for style in expected_styles], item["pid"])
+            self.assertEqual(item["source_archives"], expected_archives, item["pid"])
+            self.assertEqual(item["tags"], expected_tags, item["pid"])
+            self.assertEqual(item["row"][4], expected_tags, item["pid"])
+            for style in item["styles"]:
+                source_style_counts[style] += 1
+            if len(expected_styles) > 1:
+                shared_items.append(item)
+
+        self.assertEqual(source_style_counts, Counter({"archive": 268, "indie": 214, "streetwear": 244}))
+        self.assertEqual(len(shared_items), 45)
+        self.assertTrue(all(item["styles"] == ["archive", "indie"] for item in shared_items))
+        self.assertTrue(all(set(item["source_archives"]) == {"archive.zip", "indie sleaze.zip"}
+                            for item in shared_items))
+        self.assertFalse(any("streetwear" in item["styles"] and len(item["styles"]) > 1
+                             for item in manifest["items"]))
+        self.assertTrue(any(
+            "oldmoney" in item["fit_styles_estimate"] and "oldmoney" not in item["styles"]
+            and "om" not in item["tags"] for item in manifest["items"]
+        ), "heuristic fit hints must not add style membership or compact filter tags")
+        catalog_builder.validate_source_membership(manifest["items"])
+
+        corrupted = dict(manifest["items"][0])
+        corrupted["tags"] += "st"
+        with self.assertRaisesRegex(ValueError, "non-source style tag"):
+            catalog_builder.validate_source_membership([corrupted])
+
+    def test_incremental_merge_normalizes_existing_style_fields_and_keeps_duplicates(self):
+        source_manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        existing_items = [
+            copy.deepcopy(item) for item in source_manifest["items"]
+            if "streetwear" not in item["styles"]
+        ]
+        self.assertEqual(len(existing_items), 437)
+        legacy_by_pid = {item["pid"]: item for item in existing_items}
+        corrupt = next(item for item in existing_items if item["styles"] == ["archive"])
+        corrupt["styles"].append("streetwear")
+        corrupt["style_labels"].append(DISPLAY_NAMES["streetwear"])
+        corrupt["tags"] += STYLE_CONTRACT["tag_codes"]["streetwear"]
+        corrupt["row"][4] = corrupt["tags"]
+
+        current = {
+            "source": [source for source in source_manifest["source"]
+                       if source["name"] in {"archive.zip", "indie sleaze.zip"}],
+            "items": existing_items,
+        }
+        staged = copy.deepcopy(source_manifest)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            temp_root = Path(temp_dir)
+            (temp_root / "catalog").mkdir()
+            (temp_root / "catalog/catalog_items.json").write_text(
+                json.dumps(current, ensure_ascii=False), encoding="utf-8"
+            )
+            with patch.object(catalog_builder, "ROOT", temp_root):
+                merged = catalog_builder.preserve_and_extend_current_manifest(staged)
+
+        self.assertEqual(len(merged["items"]), 681)
+        self.assertEqual(merged["incremental_import"]["existing_items_preserved"], 437)
+        self.assertEqual(merged["incremental_import"]["streetwear_items_added"], 244)
+        self.assertIn("source-only style membership", merged["incremental_import"]["strategy"])
+        normalized = {item["pid"]: item for item in merged["items"]}
+        self.assertEqual(normalized[corrupt["pid"]]["styles"], ["archive"])
+        self.assertEqual(normalized[corrupt["pid"]]["tags"], "ar")
+        for pid, old_item in legacy_by_pid.items():
+            new_item = normalized[pid]
+            old_row = list(old_item["row"])
+            new_row = list(new_item["row"])
+            old_row[4] = new_row[4]
+            self.assertEqual(new_row, old_row, pid)
+        catalog_builder.validate_source_membership(merged["items"])
+        shared = [item for item in merged["items"] if len(item["styles"]) > 1]
+        self.assertEqual(len(shared), 45)
+        self.assertTrue(all(item["styles"] == ["archive", "indie"] for item in shared))
+
+    def test_budget_matrix_respects_limit_and_never_borrows_a_neighbor_style(self):
         budgets = (15_000, 50_000, 60_000)
+        source_styles = {style for item in catalog_data._DATA["items"] for style in item["styles"]}
         for style in outfit_engine.STYLE_MAP:
             for gender in ("m", "f"):
                 for season in ("summer", "winter"):
                     for budget in budgets:
                         with self.subTest(style=style, gender=gender, season=season, budget=budget):
                             result = outfit_engine.build_outfit(style, gender, season, budget)
+                            self.assertFalse(result["adapted"])
+                            if style not in source_styles:
+                                self.assertEqual(result["items"], [], "neighbor-style fallback must not populate an absent archive")
+                                continue
+                            self.assertTrue(all(style in item["tags"] for item in result["items"]))
                             accessory_count = sum(
                                 item["category"] == "Аксессуары" for item in result["items"]
                             )
@@ -58,9 +162,11 @@ class OutfitEngineRegressionTests(unittest.TestCase):
                                 self.assertLessEqual(result["total"], budget)
 
     def test_low_budget_is_flagged_as_too_low_and_keeps_one_accessory(self):
-        result = outfit_engine.build_outfit("oldmoney", "f", "summer", 15_000)
+        result = outfit_engine.build_outfit("archive", "f", "summer", 15_000)
         self.assertTrue(result["budget_too_low"])
         self.assertGreater(result["min_cost"], 15_000)
+        self.assertFalse(result["adapted"])
+        self.assertTrue(all("archive" in item["tags"] for item in result["items"]))
         accessory_count = sum(item["category"] == "Аксессуары" for item in result["items"])
         self.assertGreaterEqual(accessory_count, 1)
         self.assertLessEqual(accessory_count, 3)
@@ -98,6 +204,31 @@ class OutfitEngineRegressionTests(unittest.TestCase):
             current_items, "Аксессуары", "current accessory",
         )
         self.assertIsNone(replacement)
+
+    def test_builder_and_accessory_replacement_never_cross_source_archives(self):
+        probe = [
+            ("Верх", "Indie-only top", "Indie brand", 1000, ("indie",), "u", "all", "top"),
+            ("Низ", "Indie-only bottom", "Indie brand", 1000, ("indie",), "u", "all", "bottom"),
+            ("Обувь", "Indie-only shoes", "Indie brand", 1000, ("indie",), "u", "all", "shoes"),
+            ("Аксессуары", "Archive-source charm", "Archive brand", 100, ("archive",), "u", "all", "charm"),
+            ("Аксессуары", "Indie-only accessory", "Indie brand", 50, ("indie",), "u", "all", "accessory"),
+        ]
+        with patch.object(catalog_data, "_ALL", probe):
+            outfit = outfit_engine.build_outfit("archive", "any", "all")
+            self.assertTrue(outfit["items"])
+            self.assertTrue(all("archive" in item["tags"] for item in outfit["items"]))
+            self.assertFalse(any(item["name"].startswith("Indie-only") for item in outfit["items"]))
+
+            source_accessory = next(item for item in outfit["items"]
+                                    if item["category"] == "Аксессуары")
+            replacement = outfit_engine.replace_item(
+                "archive", "any", "all", None, outfit["items"],
+                "Аксессуары", source_accessory["name"],
+            )
+            self.assertIsNone(replacement, "replacement may not borrow the only Indie Sleaze alternative")
+
+        with patch.object(catalog_data, "_ALL", [row for row in probe if "archive" not in row[4]]):
+            self.assertEqual(outfit_engine.build_outfit("archive", "any", "all")["items"], [])
 
     def test_accessory_subtypes_and_manual_category_reviews_are_preserved(self):
         manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))

@@ -32,6 +32,9 @@ public final class StyleCatalogTest {
         }
         if (!StyleCatalog.hasStyleTag("arom", "oldmoney")
                 || StyleCatalog.hasStyleTag("arom", "streetwear")
+                || !StyleCatalog.hasStyleTag("arin", "archive")
+                || !StyleCatalog.hasStyleTag("arin", "indie")
+                || StyleCatalog.hasStyleTag("arin", "streetwear")
                 || StyleCatalog.hasStyleTag("ar", "grunge")) {
             throw new AssertionError("compact style tag match leaked to another/unsupported style");
         }
