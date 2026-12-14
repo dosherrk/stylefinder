@@ -425,47 +425,26 @@ body.sheet-open{overflow:hidden}
 .f-cat{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .f-cat .f-season{letter-spacing:.06em;opacity:.7;text-transform:none}
 .f-brand{display:flex;align-items:center;gap:6px;min-height:15px;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#a9a9b4;margin-bottom:3px}.f-brand-name{flex:0 0 auto;white-space:nowrap}.f-brand-logo{display:block;flex:0 1 auto;min-width:0;width:auto;height:14px;max-width:112px;object-fit:contain;opacity:.82}.f-brand-logo--mono{filter:brightness(0) invert(1)}.f-brand-logo--white{opacity:.76}.f-brand-logo--color{opacity:.92}.f-brand-logo--bw{filter:none;opacity:1}
-/* Standalone brand marks are positioned in page gutters and scroll with the document. */
-.brand-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none}
-.brand-constellation-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
-.brand-constellation-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
-.brand-floater{position:absolute;top:var(--brand-top,0px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--brand-width,108px);min-width:0;min-height:50px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.82);filter:blur(6px);transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .62s cubic-bezier(.2,.7,.2,1),visibility 0s linear .75s}
-.brand-floater--left{left:var(--brand-x,12px)}
-.brand-floater--right{right:var(--brand-x,12px);transform:translate3d(115vw,0,0) scale(.82)}
-.brand-floater.is-visible{visibility:visible;opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),filter .62s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity,filter}
-.brand-floater.is-exiting{visibility:visible;animation:brandFlyOutLeft .6s cubic-bezier(.4,0,.8,.4) both;will-change:transform,opacity,filter}
-.brand-floater--right.is-exiting{animation-name:brandFlyOutRight}
-@keyframes brandFlyOutLeft{0%{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.55;filter:blur(3px);transform:translate3d(-10px,0,0) scale(.88)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(-115vw,0,0) scale(.72)}}
-@keyframes brandFlyOutRight{0%{opacity:1;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.55;filter:blur(3px);transform:translate3d(10px,0,0) scale(.88)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(115vw,0,0) scale(.72)}}
-.brand-floater .f-brand-logo{display:block;flex:0 1 auto;width:100%;height:auto;max-width:none;max-height:50px;object-fit:contain;opacity:.92}
-.brand-floater .f-brand-logo--mono{filter:brightness(0) invert(1)}
-.brand-floater .f-brand-logo--white{opacity:.86}
-.brand-floater .f-brand-logo--color{filter:none;opacity:1}
-.brand-floater .f-brand-logo--bw{filter:none;opacity:1}
-.brand-floater .f-brand-logo--large{max-height:68px}
-.brand-floater-name{display:block;max-width:100%;font-size:12px;line-height:1.2;letter-spacing:.03em;color:#f4f1f6;text-align:center;text-transform:none;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-.brand-floater-name--if-six-was-nine{font-size:16px;font-weight:600;letter-spacing:.06em}
-.brand-floater-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+/* Muted outfit photos sit in the side gutters and never compete with the central subject. */
+.outfit-photo-constellation{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);z-index:3;pointer-events:none;overflow:visible}
+.outfit-photo-list{position:absolute;inset:0;list-style:none;margin:0;padding:0}
+.outfit-photo-floater{position:absolute;top:var(--photo-top,0px);display:block;box-sizing:border-box;width:var(--photo-width,120px);margin:0;padding:0;border:0;background:transparent;opacity:0;visibility:hidden;transform:translate3d(-115vw,0,0) scale(.94);filter:blur(4px);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s linear .78s}
+.outfit-photo-floater--left{left:var(--photo-x,12px)}
+.outfit-photo-floater--right{right:var(--photo-x,12px);transform:translate3d(115vw,0,0) scale(.94)}
+.outfit-photo-floater img{position:relative;z-index:0;display:block;width:100%;height:auto;object-fit:contain;opacity:.9;filter:brightness(.68) saturate(.56) contrast(.9) blur(.55px);-webkit-mask-image:radial-gradient(ellipse 76% 78% at center,rgba(0,0,0,1) 36%,rgba(0,0,0,.94) 54%,rgba(0,0,0,.67) 74%,rgba(0,0,0,.18) 92%,transparent 100%);mask-image:radial-gradient(ellipse 76% 78% at center,rgba(0,0,0,1) 36%,rgba(0,0,0,.94) 54%,rgba(0,0,0,.67) 74%,rgba(0,0,0,.18) 92%,transparent 100%)}
+.outfit-photo-floater::after{content:"";position:absolute;z-index:1;inset:-8px;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(5,6,8,.26) 70%,rgba(5,6,8,.7) 100%);filter:blur(12px)}
+.outfit-photo-floater.is-visible{visibility:visible;opacity:.46;transform:translate3d(0,0,0) scale(1);filter:blur(0);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .68s cubic-bezier(.2,.7,.2,1),visibility 0s;will-change:transform,opacity,filter}
+.outfit-photo-floater.is-exiting{visibility:visible;animation:outfitPhotoFlyOutLeft .62s cubic-bezier(.4,0,.8,.4) both;will-change:transform,opacity,filter}
+.outfit-photo-floater--right.is-exiting{animation-name:outfitPhotoFlyOutRight}
+@keyframes outfitPhotoFlyOutLeft{0%{opacity:.46;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.24;filter:blur(2px);transform:translate3d(-10px,0,0) scale(.97)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(-115vw,0,0) scale(.92)}}
+@keyframes outfitPhotoFlyOutRight{0%{opacity:.46;filter:blur(0);transform:translate3d(0,0,0) scale(1)}55%{opacity:.24;filter:blur(2px);transform:translate3d(10px,0,0) scale(.97)}100%{opacity:0;visibility:hidden;filter:blur(8px);transform:translate3d(115vw,0,0) scale(.92)}}
 @media(max-width:1359px){
-  .brand-constellation{position:relative;top:auto;left:auto;width:calc(100% - 32px);height:auto;transform:none;max-width:1080px;margin:22px auto 4px}
-  .brand-constellation-list{position:relative;inset:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 12px}
-  .brand-floater{position:relative;top:auto;left:auto;right:auto;width:min(100%,160px);min-height:42px;margin:0 auto;justify-self:center}
-  .brand-floater .f-brand-logo{max-height:40px}
-  .brand-floater .f-brand-logo--large{max-height:54px}
-}
-@media(max-width:560px){
-  .brand-constellation{width:calc(100% - 24px);margin:18px auto 4px}
-  .brand-constellation-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
-  .brand-floater{min-height:38px}
-  .brand-floater .f-brand-logo{max-height:34px}
-  .brand-floater .f-brand-logo--large{max-height:46px}
-  .brand-floater-name{font-size:10px}
-  .brand-floater-name--if-six-was-nine{font-size:14px}
+  .outfit-photo-constellation{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .brand-floater,.brand-floater.is-visible,.brand-floater.is-exiting{transition:none!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto}
-  .brand-floater.is-visible{visibility:visible;opacity:1}
-  .brand-floater.is-exiting{visibility:hidden;opacity:0}
+  .outfit-photo-floater,.outfit-photo-floater.is-visible,.outfit-photo-floater.is-exiting{transition:none!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto}
+  .outfit-photo-floater.is-visible{visibility:visible;opacity:.46}
+  .outfit-photo-floater.is-exiting{visibility:hidden;opacity:0}
 }
 
 .f-name{font-size:13px;line-height:1.4;color:#f2f2f4;font-weight:400;margin-bottom:10px;flex:1}
@@ -2415,55 +2394,36 @@ window.CATALOG=CATALOG;
     </div>
   </section>
 
-  <aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">
-    <h2 class="brand-constellation-heading" id="brandConstellationHeading" data-i18n="Популярные бренды">Популярные бренды</h2>
-    <ul class="brand-constellation-list" id="brandFloaterList"></ul>
+  <aside class="outfit-photo-constellation" id="outfitPhotoConstellation" aria-hidden="true">
+    <ul class="outfit-photo-list" id="outfitPhotoList"></ul>
   </aside>
   <script>
-  function brandConstellationGroups(rows){
-    var counts=Object.create(null), labels=Object.create(null);
-    (Array.isArray(rows)?rows:[]).forEach(function(row){
-      var name=String(row&&row[2]||'').trim();
-      if(!name) return;
-      var key=name.toLowerCase();
-      if(!Object.prototype.hasOwnProperty.call(counts,key)){labels[key]=name;counts[key]=0;}
-      counts[key]++;
-    });
-    var popular=Object.keys(counts).map(function(key){return {name:labels[key],count:counts[key]};})
-      .sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name,'en',{sensitivity:'base'});})
-      .filter(function(entry){var key=entry.name.toLowerCase();return key!=='dior homme'&&key!=='comme des garçons homme';})
-      .slice(0,16).map(function(entry){return entry.name;});
-    return {
-      left:popular.filter(function(name,index){return index%2===0;}),
-      right:popular.filter(function(name,index){return index%2===1;})
-    };
+  var OUTFIT_FLOATING_PHOTOS = [
+    {"src":"/photos/outfit-floaters/look-01.jpg","width":736,"height":894},
+    {"src":"/photos/outfit-floaters/look-02.jpg","width":619,"height":1100},
+    {"src":"/photos/outfit-floaters/look-03.jpg","width":828,"height":1024},
+    {"src":"/photos/outfit-floaters/look-04.jpg","width":736,"height":981},
+    {"src":"/photos/outfit-floaters/look-05.jpg","width":736,"height":981},
+    {"src":"/photos/outfit-floaters/look-06.jpg","width":640,"height":796},
+    {"src":"/photos/outfit-floaters/look-07.jpg","width":736,"height":981},
+    {"src":"/photos/outfit-floaters/look-08.jpg","width":660,"height":1100}
+  ];
+  function outfitPhotoItemHtml(photo,index){
+    var side=index%2===0?'left':'right';
+    return '<li class="outfit-photo-floater outfit-photo-floater--'+side+'" data-photo-index="'+index+'"><img src="'+photo.src+'" width="'+photo.width+'" height="'+photo.height+'" alt="" loading="lazy" decoding="async"></li>';
   }
-  function brandFloaterMarkHtml(brand){
-    var name=String(brand||'').trim(); if(!name) return '';
-    var logo=BRAND_LOGOS[name];
-    var fallbackClass=name==='If Six Was Nine'?'brand-floater-name brand-floater-name--if-six-was-nine':'brand-floater-name';
-    return logo ? '<img class=\"f-brand-logo '+logo.className+'\" src=\"'+logo.src+'\" alt=\"\" aria-hidden=\"true\" loading=\"lazy\" decoding=\"async\">' : brandNameHtml(name).replace('f-brand-name',fallbackClass);
+  function outfitPhotoListHtml(photos){
+    return photos.map(function(photo,index){return outfitPhotoItemHtml(photo,index);}).join('');
   }
-  function brandFloaterItemHtml(brand,index,side){
-    return '<li class=\"brand-floater brand-floater--'+side+'\" data-brand-index=\"'+index+'\" aria-hidden=\"true\"><span class=\"brand-floater-sr\">'+brandNameHtml(brand)+'</span>'+brandFloaterMarkHtml(brand)+'</li>';
-  }
-  function brandFloaterListHtml(groups){
-    var items=[],slots=Math.max(groups.left.length,groups.right.length);
-    for(var slot=0;slot<slots;slot++){
-      if(groups.left[slot]) items.push(brandFloaterItemHtml(groups.left[slot],slot*2,'left'));
-      if(groups.right[slot]) items.push(brandFloaterItemHtml(groups.right[slot],slot*2+1,'right'));
-    }
-    return items.join('');
-  }
-  function brandFloaterInViewport(top,bottom,viewportHeight,viewportInset){
+  function outfitPhotoInViewport(top,bottom,viewportHeight,viewportInset){
     var height=Number(viewportHeight)||0,inset=Math.max(0,Number(viewportInset)||0);
     return height>inset*2&&Number(bottom)>inset&&Number(top)<height-inset;
   }
-  function brandFloaterPairInViewport(first,second,viewportHeight,viewportInset){
-    return !!first&&brandFloaterInViewport(first.top,first.bottom,viewportHeight,viewportInset)
-      &&(!second||brandFloaterInViewport(second.top,second.bottom,viewportHeight,viewportInset));
+  function outfitPhotoPairInViewport(first,second,viewportHeight,viewportInset){
+    return !!first&&outfitPhotoInViewport(first.top,first.bottom,viewportHeight,viewportInset)
+      &&(!second||outfitPhotoInViewport(second.top,second.bottom,viewportHeight,viewportInset));
   }
-  function brandFloaterLayout(items,wrap,layer){
+  function outfitPhotoLayout(items,wrap,layer){
     var compact=window.matchMedia&&window.matchMedia('(max-width:1359px)').matches;
     if(compact){
       layer.style.height='';
@@ -2479,10 +2439,10 @@ window.CATALOG=CATALOG;
     var gutter=Math.max(0,Math.min(leftGutter,rightGutter));
     var pageHeight=wrap.offsetHeight||wrap.scrollHeight;
     layer.style.height=pageHeight+'px';
-    var topInset=Math.max(150,Math.round(viewportHeight*.82));
-    var bottomInset=Math.max(120,Math.round(viewportHeight*.13));
+    var topInset=Math.max(160,Math.round(viewportHeight*.74));
+    var bottomInset=Math.max(140,Math.round(viewportHeight*.14));
     var verticalSpace=Math.max(0,pageHeight-topInset-bottomInset);
-    var width=Math.max(64,Math.min(190,Math.round(gutter*.68)));
+    var width=Math.max(64,Math.min(176,Math.round(gutter*.56)));
     var rowCount=Math.max(1,Math.ceil(items.length/2));
     var rowSpan=Math.max(1,rowCount-1);
     var leftX=Math.max(0,Math.round((leftGutter-width)/2));
@@ -2492,7 +2452,7 @@ window.CATALOG=CATALOG;
       var top=topInset+verticalSpace*(row/rowSpan);
       item.style.top=Math.round(top)+'px';
       item.style.width=width+'px';
-      if(item.classList.contains('brand-floater--left')){
+      if(item.classList.contains('outfit-photo-floater--left')){
         item.style.left=leftX+'px';
         item.style.right='auto';
       } else {
@@ -2501,36 +2461,33 @@ window.CATALOG=CATALOG;
       }
     });
   }
-  (function initBrandFloaters(){
-    var list=document.getElementById('brandFloaterList');
-    var layer=document.getElementById('brandConstellation');
+  (function initOutfitPhotoFloaters(){
+    var list=document.getElementById('outfitPhotoList');
+    var layer=document.getElementById('outfitPhotoConstellation');
     var wrap=document.querySelector('.wrap');
-    if(!list||!layer||!wrap||!Array.isArray(window.CATALOG)) return;
-    var groups=brandConstellationGroups(window.CATALOG);
-    list.innerHTML=brandFloaterListHtml(groups);
-    var items=[].slice.call(list.querySelectorAll('.brand-floater'));
-    brandFloaterLayout(items,wrap,layer);
-    var scheduled=false,layoutScheduled=false,hasScrolled=false;
-    function setBrandFloaterVisible(item,visible){
+    if(!list||!layer||!wrap) return;
+    list.innerHTML=outfitPhotoListHtml(OUTFIT_FLOATING_PHOTOS);
+    var items=[].slice.call(list.querySelectorAll('.outfit-photo-floater'));
+    outfitPhotoLayout(items,wrap,layer);
+    var scheduled=false,layoutScheduled=false;
+    function setOutfitPhotoVisible(item,visible){
       if(visible){
         if(item.classList.contains('is-visible')&&!item.classList.contains('is-exiting')) return;
         item.classList.remove('is-exiting');
         item.classList.add('is-visible');
-        item.setAttribute('aria-hidden','false');
         return;
       }
       if(item.classList.contains('is-exiting')||!item.classList.contains('is-visible')) return;
       item.classList.remove('is-visible');
       item.classList.add('is-exiting');
-      item.setAttribute('aria-hidden','true');
     }
     list.addEventListener('animationend',function(event){
       var item=event.target;
       if(!item||!item.classList||!item.classList.contains('is-exiting')) return;
-      if(event.animationName==='brandFlyOutLeft'||event.animationName==='brandFlyOutRight') item.classList.remove('is-exiting');
+      if(event.animationName==='outfitPhotoFlyOutLeft'||event.animationName==='outfitPhotoFlyOutRight') item.classList.remove('is-exiting');
     });
     function syncVisibility(){
-      if(!hasScrolled||scheduled) return;
+      if(scheduled) return;
       scheduled=true;
       window.requestAnimationFrame(function(){
         scheduled=false;
@@ -2540,23 +2497,19 @@ window.CATALOG=CATALOG;
           var item=items[index],partner=items[index+1];
           var firstRect=item.getBoundingClientRect();
           var secondRect=partner?partner.getBoundingClientRect():null;
-          var visible=brandFloaterPairInViewport(firstRect,secondRect,viewportHeight,viewportInset);
-          setBrandFloaterVisible(item,visible);
-          if(partner) setBrandFloaterVisible(partner,visible);
+          var visible=outfitPhotoPairInViewport(firstRect,secondRect,viewportHeight,viewportInset);
+          setOutfitPhotoVisible(item,visible);
+          if(partner) setOutfitPhotoVisible(partner,visible);
         }
       });
     }
-    function handleScroll(){
-      var scrollTop=Number(window.scrollY||window.pageYOffset||0);
-      if(scrollTop>0) hasScrolled=true;
-      syncVisibility();
-    }
+    function handleScroll(){syncVisibility();}
     function scheduleLayout(){
       if(layoutScheduled) return;
       layoutScheduled=true;
       window.requestAnimationFrame(function(){
         layoutScheduled=false;
-        brandFloaterLayout(items,wrap,layer);
+        outfitPhotoLayout(items,wrap,layer);
         syncVisibility();
       });
     }
@@ -2566,6 +2519,7 @@ window.CATALOG=CATALOG;
       var observer=new ResizeObserver(scheduleLayout);
       observer.observe(wrap);
     }
+    syncVisibility();
   })();
   </script>
 

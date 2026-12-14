@@ -193,21 +193,9 @@ function testWebBuild(file, label) {
     `${label}: monochrome marks should not be forced through the white-only filter`);
   const logoMap = JSON.parse(logoMapBlock[1]);
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
-  const groupsFunctionBlock = html.match(/function brandConstellationGroups\(rows\)\{[\s\S]*?\n  \}/);
-  const markFunctionBlock = html.match(/function brandFloaterMarkHtml\(brand\)\{[\s\S]*?\n  \}/);
-  const itemFunctionBlock = html.match(/function brandFloaterItemHtml\(brand,index,side\)\{[\s\S]*?\n  \}/);
-  const listFunctionBlock = html.match(/function brandFloaterListHtml\(groups\)\{[\s\S]*?\n  \}/);
-  const viewportFunctionBlock = html.match(/function brandFloaterInViewport\(top,bottom,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
-  const pairViewportFunctionBlock = html.match(/function brandFloaterPairInViewport\(first,second,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
-  assert(nameFunctionBlock && groupsFunctionBlock && markFunctionBlock
-    && itemFunctionBlock && listFunctionBlock && viewportFunctionBlock && pairViewportFunctionBlock,
-    `${label}: floating-brand renderers or viewport helpers are missing`);
+  assert(nameFunctionBlock, `${label}: outfit-card brand-name renderer is missing`);
   const logoContext = {};
-  vm.runInNewContext([
-    `var BRAND_LOGOS = ${logoMapBlock[1]};`,
-    nameFunctionBlock[0], groupsFunctionBlock[0], markFunctionBlock[0],
-    itemFunctionBlock[0], listFunctionBlock[0], viewportFunctionBlock[0], pairViewportFunctionBlock[0],
-  ].join("\n"), logoContext);
+  vm.runInNewContext([`var BRAND_LOGOS = ${logoMapBlock[1]};`, nameFunctionBlock[0]].join("\n"), logoContext);
   const logoAssets = {
     "Maison Margiela": { file: "maison-margiela.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Rick Owens": { file: "rick-owens.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -243,145 +231,111 @@ function testWebBuild(file, label) {
     assert.strictEqual(logoMap[brand].className, asset.className,
       `${label}: ${brand} logo treatment changed`);
     const safeBrand = brand.replace(/&/g, "&amp;");
-    const cardLabel = logoContext.brandNameHtml(brand);
-    assert.strictEqual(cardLabel, `<span class="f-brand-name">${safeBrand}</span>`,
+    assert.strictEqual(logoContext.brandNameHtml(brand), `<span class="f-brand-name">${safeBrand}</span>`,
       `${label}: outfit-card brand label should be text only`);
-    const floatingMark = logoContext.brandFloaterMarkHtml(brand);
-    assert(floatingMark.startsWith(`<img class="f-brand-logo ${asset.className}"`)
-      && floatingMark.includes(`src="${logoMap[brand].src}"`)
-      && floatingMark.includes('alt="" aria-hidden="true"'),
-      `${label}: ${brand} floating mark should be a standalone accessible logo`);
   }
   const escapedName = '<span class="f-brand-name">&lt;script&gt;&quot;&amp;&#39;</span>';
   assert.strictEqual(logoContext.brandNameHtml(`<script>"&'`), escapedName,
     `${label}: card brand name is not HTML-escaped`);
-  assert.strictEqual(logoContext.brandFloaterMarkHtml(`<script>"&'`),
-    escapedName.replace('f-brand-name', 'brand-floater-name'),
-    `${label}: floating fallback brand name is not HTML-escaped`);
 
-  const constellationBlock = html.match(/<aside class="brand-constellation" id="brandConstellation" aria-labelledby="brandConstellationHeading">([\s\S]*?)<\/aside>\s*<script>/);
-  assert(constellationBlock && /id="brandConstellationHeading"/.test(constellationBlock[1])
-    && /id="brandFloaterList"/.test(constellationBlock[1]),
-    `${label}: accessible floating-brand container is missing`);
-  assert(!/brand-rail|brandRail/.test(html), `${label}: obsolete grouped side-rail markup remains`);
-  const brandCssBlock = html.match(/\/\* Standalone brand marks are positioned[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
-  assert(brandCssBlock && /\.brand-constellation\{position:absolute/.test(brandCssBlock[0])
-    && /\.brand-floater\{position:absolute/.test(brandCssBlock[0])
-    && !/position:fixed/.test(brandCssBlock[0])
-    && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
-    && /\.brand-floater\{[^}]*min-height:50px/.test(brandCssBlock[0])
-    && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
-    && /\.brand-floater \.f-brand-logo--large\{max-height:68px\}/.test(brandCssBlock[0])
-    && /@media\(max-width:1359px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:54px\}/.test(brandCssBlock[0])
-    && /@media\(max-width:560px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:46px\}/.test(brandCssBlock[0])
-    && /\.brand-floater \.f-brand-logo--bw\{filter:none;opacity:1\}/.test(brandCssBlock[0])
-    && /\.brand-floater-name--if-six-was-nine\{font-size:16px;font-weight:600;letter-spacing:\.06em\}/.test(brandCssBlock[0])
-    && /@media\(max-width:560px\)[\s\S]*?\.brand-floater-name--if-six-was-nine\{font-size:14px\}/.test(brandCssBlock[0])
-    && /\.brand-floater\{[^}]*opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.82\);filter:blur\(6px\);transition:opacity \.62s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),filter \.62s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s linear \.75s\}/.test(brandCssBlock[0])
-    && /\.brand-floater--right\{right:var\(--brand-x,12px\);transform:translate3d\(115vw,0,0\) scale\(\.82\)\}/.test(brandCssBlock[0])
-    && /\.brand-floater\.is-visible\{visibility:visible;opacity:1;transform:translate3d\(0,0,0\) scale\(1\);filter:blur\(0\);transition:opacity \.62s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),filter \.62s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s;will-change:transform,opacity,filter\}/.test(brandCssBlock[0])
-    && /\.brand-floater\.is-exiting\{visibility:visible;animation:brandFlyOutLeft \.6s cubic-bezier\(\.4,0,\.8,\.4\) both;will-change:transform,opacity,filter\}/.test(brandCssBlock[0])
-    && /\.brand-floater--right\.is-exiting\{animation-name:brandFlyOutRight\}/.test(brandCssBlock[0])
-    && /@keyframes brandFlyOutLeft\{0%\{opacity:1;filter:blur\(0\);transform:translate3d\(0,0,0\) scale\(1\)\}55%\{opacity:\.55;filter:blur\(3px\);transform:translate3d\(-10px,0,0\) scale\(\.88\)\}100%\{opacity:0;visibility:hidden;filter:blur\(8px\);transform:translate3d\(-115vw,0,0\) scale\(\.72\)\}\}/.test(brandCssBlock[0])
-    && /@keyframes brandFlyOutRight\{0%\{opacity:1;filter:blur\(0\);transform:translate3d\(0,0,0\) scale\(1\)\}55%\{opacity:\.55;filter:blur\(3px\);transform:translate3d\(10px,0,0\) scale\(\.88\)\}100%\{opacity:0;visibility:hidden;filter:blur\(8px\);transform:translate3d\(115vw,0,0\) scale\(\.72\)\}\}/.test(brandCssBlock[0])
-    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.brand-floater,.brand-floater\.is-visible,.brand-floater\.is-exiting\{transition:none!important;animation:none!important;transform:none!important;filter:none!important;will-change:auto\}[\s\S]*?\.brand-floater\.is-visible\{visibility:visible;opacity:1\}[\s\S]*?\.brand-floater\.is-exiting\{visibility:hidden;opacity:0\}/.test(brandCssBlock[0])
-    && /@media\(max-width:1359px\)[\s\S]*?\.brand-constellation-list\{position:relative[^}]*display:grid/.test(brandCssBlock[0]),
-    `${label}: marks must be unboxed, anchored, reversible from both edges, and responsive`);
-  const scrollInitBlock = html.match(/window\.addEventListener\('scroll',handleScroll[\s\S]*?\n  \}\)\(\);/);
-  assert(/addEventListener\('scroll',handleScroll/.test(html)
-    && /var scheduled=false,layoutScheduled=false,hasScrolled=false/.test(html)
-    && /function setBrandFloaterVisible\(item,visible\)\{[\s\S]*?item\.classList\.remove\('is-exiting'\)[\s\S]*?item\.classList\.add\('is-visible'\)[\s\S]*?item\.setAttribute\('aria-hidden','false'\)[\s\S]*?item\.classList\.remove\('is-visible'\)[\s\S]*?item\.classList\.add\('is-exiting'\)[\s\S]*?item\.setAttribute\('aria-hidden','true'\)/.test(html)
-    && /list\.addEventListener\('animationend',function\(event\)\{[\s\S]*?event\.animationName==='brandFlyOutLeft'\|\|event\.animationName==='brandFlyOutRight'[\s\S]*?item\.classList\.remove\('is-exiting'\)/.test(html)
-    && /var viewportInset=Math\.min\(120,Math\.round\(viewportHeight\*\.15\)\)/.test(html)
-    && /for\(var index=0;index<items\.length;index\+=2\)[\s\S]*?var firstRect=item\.getBoundingClientRect\(\);[\s\S]*?var secondRect=partner\?partner\.getBoundingClientRect\(\):null;[\s\S]*?brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)[\s\S]*?setBrandFloaterVisible\(item,visible\)[\s\S]*?if\(partner\) setBrandFloaterVisible\(partner,visible\)/.test(html)
-    && !/revealTarget|revealTimer|scrollStartThreshold|brandFloaterVisibleCount/.test(html)
-    && /if\(!hasScrolled\|\|scheduled\) return/.test(html)
-    && /function handleScroll\(\)\{\s*var scrollTop=Number\(window\.scrollY\|\|window\.pageYOffset\|\|0\);\s*if\(scrollTop>0\) hasScrolled=true;\s*syncVisibility\(\);\s*\}/.test(html)
-    && scrollInitBlock && !/\n\s*syncVisibility\(\);\s*\n/.test(scrollInitBlock[0])
-    && /tag===\"st\"\) labels\.push\(\"Streetwear\"\)/.test(html)
-    && /brandConstellationGroups\(window\.CATALOG\)/.test(html)
-    && /brandFloaterLayout\(items,wrap,layer\)/.test(html)
-    && /var pageHeight=wrap\.offsetHeight\|\|wrap\.scrollHeight/.test(html)
-    && /var topInset=Math\.max\(150,Math\.round\(viewportHeight\*\.82\)\)/.test(html)
-    && /var width=Math\.max\(64,Math\.min\(190,Math\.round\(gutter\*\.68\)\)\)/.test(html)
-    && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
-    && /var rowSpan=Math\.max\(1,rowCount-1\)/.test(html)
-    && /var row=Math\.floor\(index\/2\)/.test(html)
-    && /var top=topInset\+verticalSpace\*\(row\/rowSpan\)/.test(html)
-    && /var leftX=Math\.max\(0,Math\.round\(\(leftGutter-width\)\/2\)\)/.test(html)
-    && /var rightX=Math\.max\(0,Math\.round\(\(rightGutter-width\)\/2\)\)/.test(html)
-    && /item\.style\.left=leftX\+'px'/.test(html)
-    && /item\.style\.right=rightX\+'px'/.test(html)
-    && /brandFloaterPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)/.test(html)
-    && /item\.getBoundingClientRect\(\)/.test(html)
-    && /classList\.add\('is-visible'/.test(html)
-    && /setAttribute\('aria-hidden','false'\)/.test(html),
-    `${label}: pairs should animate out, then return from both sides on reverse scroll`);
-  const counts = new Map();
-  for (const item of catalog) {
-    const brand = String(item[2] || "").trim();
-    if (brand) counts.set(brand, (counts.get(brand) || 0) + 1);
+  const photoContainer = html.match(/<aside class="outfit-photo-constellation" id="outfitPhotoConstellation" aria-hidden="true">([\s\S]*?)<\/aside>\s*<script>/);
+  assert(photoContainer && /id="outfitPhotoList"/.test(photoContainer[1]),
+    `${label}: decorative outfit-photo layer is missing or exposed to assistive technology`);
+  assert(!/brand-constellation|brand-floater|brandConstellation|brandFloater/.test(html),
+    `${label}: old floating-brand component remains`);
+  const photos = readJsonAssignment(html, "var OUTFIT_FLOATING_PHOTOS =");
+  const expectedPhotoFiles = Array.from({ length: 8 }, (_, index) => `look-${String(index + 1).padStart(2, "0")}.jpg`);
+  assert.strictEqual(photos.length, 8, `${label}: exactly eight outfit photos should float at the sides`);
+  assert.deepStrictEqual(photos.map((photo) => photo.src),
+    expectedPhotoFiles.map((file) => `/photos/outfit-floaters/${file}`),
+    `${label}: the floating set should use all eight uploaded outfit photos in order`);
+  assert.deepStrictEqual(fs.readdirSync(path.join(ROOT, "photos", "outfit-floaters")).sort(), expectedPhotoFiles.sort(),
+    `${label}: outfit-photo asset directory should contain exactly the eight selected images`);
+  for (const photo of photos) {
+    assert(Number.isInteger(photo.width) && photo.width > 0
+      && Number.isInteger(photo.height) && photo.height > photo.width * 0.7,
+      `${label}: ${photo.src} should preserve a portrait aspect ratio`);
+    const assetPath = path.join(ROOT, photo.src.replace(/^\//, ""));
+    const bytes = fs.readFileSync(assetPath);
+    assert(bytes[0] === 0xff && bytes[1] === 0xd8,
+      `${label}: ${photo.src} is not a JPEG photo`);
+    assert(bytes.length < 300 * 1024, `${label}: ${photo.src} should stay optimized for the page`);
   }
-  const excludedFloaters = ["Dior Homme", "Comme des Garçons Homme"];
-  const expectedPopular = Array.from(counts.entries())
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
-    .filter(([brand]) => !excludedFloaters.includes(brand))
-    .slice(0, 16)
-    .map(([brand]) => brand);
-  const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
-  assert.deepStrictEqual(textOnlyBrands, [],
-    `${label}: every brand in the popular floating-logo set should use a verified logo asset`);
-  assert(excludedFloaters.every((brand) => !expectedPopular.includes(brand)),
-    `${label}: Dior Homme and Comme des Garçons Homme should not appear as floating labels`);
-  for (const brand of textOnlyBrands) {
-    const safeBrand = brand.replace(/&/g, "&amp;");
-    const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
-    assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
-      `${label}: ${brand} text fallback failed in an outfit card`);
-    const floaterClass = brand === "If Six Was Nine"
-      ? "brand-floater-name brand-floater-name--if-six-was-nine"
-      : "brand-floater-name";
-    assert.strictEqual(logoContext.brandFloaterMarkHtml(brand),
-      `<span class="${floaterClass}">${safeBrand}</span>`,
-      `${label}: ${brand} text-only floating mark should be readable and correctly styled`);
-  }
-  assert(Object.keys(logoMap).every((brand) => counts.has(brand)),
-    `${label}: embedded logo map contains a brand with no catalog items`);
-  const expectedGroups = {
-    left: expectedPopular.filter((_, index) => index % 2 === 0),
-    right: expectedPopular.filter((_, index) => index % 2 === 1),
-  };
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandConstellationGroups(catalog))), expectedGroups,
-    `${label}: floating marks should split the 16 most common catalog brands evenly across both sides`);
-  assert.strictEqual(expectedGroups.left.length, 8, `${label}: left side should have 8 floating marks`);
-  assert.strictEqual(expectedGroups.right.length, 8, `${label}: right side should have 8 floating marks`);
-  const floatingMarkup = logoContext.brandFloaterListHtml(expectedGroups);
-  const floatingItems = Array.from(floatingMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" aria-hidden="true">/g));
-  assert.strictEqual(floatingItems.length, 16, `${label}: each popular brand should get its own floating item`);
-  assert(!/style=|background|border-radius/.test(floatingMarkup),
-    `${label}: generated marks should not have a badge or per-item layout baked into their markup`);
+  const photoItemFunctionBlock = html.match(/function outfitPhotoItemHtml\(photo,index\)\{[\s\S]*?\n  \}/);
+  const photoListFunctionBlock = html.match(/function outfitPhotoListHtml\(photos\)\{[\s\S]*?\n  \}/);
+  const photoViewportFunctionBlock = html.match(/function outfitPhotoInViewport\(top,bottom,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
+  const photoPairViewportFunctionBlock = html.match(/function outfitPhotoPairInViewport\(first,second,viewportHeight,viewportInset\)\{[\s\S]*?\n  \}/);
+  assert(photoItemFunctionBlock && photoListFunctionBlock && photoViewportFunctionBlock && photoPairViewportFunctionBlock,
+    `${label}: outfit-photo renderer or viewport helpers are missing`);
+  const photoContext = {};
+  vm.runInNewContext([
+    photoItemFunctionBlock[0], photoListFunctionBlock[0],
+    photoViewportFunctionBlock[0], photoPairViewportFunctionBlock[0],
+  ].join("\n"), photoContext);
+  const photoMarkup = photoContext.outfitPhotoListHtml(photos);
+  const floatingItems = Array.from(photoMarkup.matchAll(/<li class="outfit-photo-floater outfit-photo-floater--(left|right)" data-photo-index="(\d+)"><img src="([^"]+)" width="(\d+)" height="(\d+)" alt="" loading="lazy" decoding="async"><\/li>/g));
+  assert.strictEqual(floatingItems.length, 8, `${label}: all eight side images should render`);
   floatingItems.forEach((match, index) => {
-    assert.strictEqual(Number(match[2]), index, `${label}: floating items should retain popularity order`);
+    assert.strictEqual(Number(match[2]), index, `${label}: outfit photos should retain their order`);
     assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
-      `${label}: floating brands should alternate between the side margins`);
+      `${label}: four outfit photos should alternate evenly across both sides`);
+    assert.strictEqual(match[3], photos[index].src, `${label}: rendered photo source differs from its approved asset`);
+    assert.strictEqual(Number(match[4]), photos[index].width, `${label}: intrinsic photo width should avoid layout shift`);
+    assert.strictEqual(Number(match[5]), photos[index].height, `${label}: intrinsic photo height should avoid layout shift`);
   });
+  assert.strictEqual(floatingItems.filter((match) => match[1] === "left").length, 4,
+    `${label}: four outfit photos should appear on the left`);
+  assert.strictEqual(floatingItems.filter((match) => match[1] === "right").length, 4,
+    `${label}: four outfit photos should appear on the right`);
+  assert(!/style=|border-radius|<h[1-6]/.test(photoMarkup),
+    `${label}: generated background photos should stay unboxed and purely decorative`);
   assert.deepStrictEqual([
-    logoContext.brandFloaterInViewport(20, 60, 100, 12),
-    logoContext.brandFloaterInViewport(-50, -1, 100, 12),
-    logoContext.brandFloaterInViewport(100, 150, 100, 12),
-    logoContext.brandFloaterInViewport(-40, 10, 100, 12),
-    logoContext.brandFloaterInViewport(90, 110, 100, 12),
-    logoContext.brandFloaterInViewport(0, 10, 0, 12),
-    logoContext.brandFloaterInViewport(-10, 10, 100),
+    photoContext.outfitPhotoInViewport(20, 60, 100, 12),
+    photoContext.outfitPhotoInViewport(-50, -1, 100, 12),
+    photoContext.outfitPhotoInViewport(100, 150, 100, 12),
+    photoContext.outfitPhotoInViewport(-40, 10, 100, 12),
+    photoContext.outfitPhotoInViewport(90, 110, 100, 12),
+    photoContext.outfitPhotoInViewport(0, 10, 0, 12),
+    photoContext.outfitPhotoInViewport(-10, 10, 100),
   ], [true, false, false, false, false, false, true],
-  `${label}: visibility should switch inside the viewport inset, before a mark leaves the screen`);
+  `${label}: side photos should stay inside the viewport inset while entering and exiting`);
   assert.deepStrictEqual([
-    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, { top: 20, bottom: 60 }, 100, 12),
-    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, { top: -40, bottom: 10 }, 100, 12),
-    logoContext.brandFloaterPairInViewport({ top: -50, bottom: -10 }, { top: 20, bottom: 60 }, 100, 12),
-    logoContext.brandFloaterPairInViewport({ top: 20, bottom: 60 }, null, 100, 12),
+    photoContext.outfitPhotoPairInViewport({ top: 20, bottom: 60 }, { top: 20, bottom: 60 }, 100, 12),
+    photoContext.outfitPhotoPairInViewport({ top: 20, bottom: 60 }, { top: -40, bottom: 10 }, 100, 12),
+    photoContext.outfitPhotoPairInViewport({ top: -50, bottom: -10 }, { top: 20, bottom: 60 }, 100, 12),
+    photoContext.outfitPhotoPairInViewport({ top: 20, bottom: 60 }, null, 100, 12),
   ], [true, false, false, true],
-  `${label}: paired marks should cross the inset visibility boundary together`);
+  `${label}: left/right outfit images should cross the visibility boundary together`);
+
+  const photoCssBlock = html.match(/\/\* Muted outfit photos sit[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
+  assert(photoCssBlock
+    && /\.outfit-photo-constellation\{position:absolute/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater\{position:absolute/.test(photoCssBlock[0])
+    && /border:0[^}]*background:transparent/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.68\) saturate\(\.56\) contrast\(\.9\) blur\(\.55px\)/.test(photoCssBlock[0])
+    && /-webkit-mask-image:radial-gradient\(/.test(photoCssBlock[0])
+    && /mask-image:radial-gradient\(/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater::after\{[^}]*filter:blur\(12px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.46/.test(photoCssBlock[0])
+    && /@media\(max-width:1359px\)[\s\S]*?\.outfit-photo-constellation\{display:none!important\}/.test(photoCssBlock[0])
+    && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.46\}/.test(photoCssBlock[0]),
+    `${label}: photos must be dimmed, desaturated, softly feathered, and hidden on narrow screens`);
+  assert(/function outfitPhotoLayout\(items,wrap,layer\)/.test(html)
+    && /var width=Math\.max\(64,Math\.min\(176,Math\.round\(gutter\*\.56\)\)\)/.test(html)
+    && /var rowCount=Math\.max\(1,Math\.ceil\(items\.length\/2\)\)/.test(html)
+    && /var row=Math\.floor\(index\/2\)/.test(html)
+    && /item\.style\.left=leftX\+'px'/.test(html)
+    && /item\.style\.right=rightX\+'px'/.test(html),
+    `${label}: photo pairs should be distributed vertically in the page gutters`);
+  const photoInitBlock = html.match(/\(function initOutfitPhotoFloaters\(\)\{[\s\S]*?\n  \}\)\(\);/);
+  assert(photoInitBlock
+    && /var scheduled=false,layoutScheduled=false/.test(photoInitBlock[0])
+    && /outfitPhotoLayout\(items,wrap,layer\)/.test(photoInitBlock[0])
+    && /outfitPhotoPairInViewport\(firstRect,secondRect,viewportHeight,viewportInset\)/.test(photoInitBlock[0])
+    && /window\.addEventListener\('scroll',handleScroll,\{passive:true\}\)/.test(photoInitBlock[0])
+    && /window\.addEventListener\('resize',scheduleLayout,\{passive:true\}\)/.test(photoInitBlock[0])
+    && /syncVisibility\(\);\s*\}\)\(\);/.test(photoInitBlock[0]),
+    `${label}: side photos should appear on entry, follow scroll/resize, and remain reversible`);
   const authBlock = html.match(/<div\s+id="sfAuthActions"[^>]*>([\s\S]*?)<\/div>/i);
   assert(authBlock && !/\bhidden\b/.test(authBlock[0]), `${label}: top auth controls should be visible initially`);
   assert(/id="sfOpenLogin"/.test(authBlock[1]) && /id="sfOpenSignup"/.test(authBlock[1]),
