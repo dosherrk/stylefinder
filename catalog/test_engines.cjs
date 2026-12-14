@@ -384,17 +384,21 @@ function testWebBuild(file, label) {
   const photoCssBlock = html.match(/\/\* Muted outfit photos sit[\s\S]*?@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?\n\}/);
   assert(photoCssBlock
     && /\.outfit-photo-constellation\{position:absolute[^}]*z-index:1;pointer-events:none/.test(photoCssBlock[0])
+    && /\.outfit-photo-constellation::before\{[^}]*rgba\(7,7,10,\.99\)[^}]*var\(--photo-left-width,0px\)[^}]*var\(--photo-right-width,0px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-list\{position:absolute;z-index:1/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\{position:absolute/.test(photoCssBlock[0])
     && /border:0[^}]*background:#09090c;overflow:hidden/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater--left\{[^}]*border-radius:0 26px 26px 0;[^}]*mask-image:linear-gradient\(90deg,#000 0%,#000 calc\(100% - 12px\),transparent 100%\)/.test(photoCssBlock[0])
-    && /\.outfit-photo-floater--right\{[^}]*border-radius:26px 0 0 26px;[^}]*mask-image:linear-gradient\(90deg,transparent 0%,#000 12px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater--left\{[^}]*border-radius:0 26px 26px 0;[^}]*mask-image:linear-gradient\(90deg,transparent 0%,#000 18px,#000 calc\(100% - 18px\),transparent 100%\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater--right\{[^}]*border-radius:26px 0 0 26px;[^}]*mask-image:linear-gradient\(90deg,transparent 0%,#000 18px,#000 calc\(100% - 18px\),transparent 100%\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater img\{[^}]*filter:brightness\(\.62\) saturate\(\.48\) contrast\(\.9\) blur\(\.55px\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater img\{[^}]*width:100%;height:100%;object-fit:cover/.test(photoCssBlock[0])
     && /\.outfit-photo-floater::after\{[^}]*border-radius:inherit[^}]*filter:blur\(8px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater:nth-child\(-n\+2\)::after\{[^}]*transparent 96px[^}]*filter:blur\(12px\)/.test(photoCssBlock[0])
+    && /\.outfit-photo-floater:nth-last-child\(-n\+2\)::after\{[^}]*calc\(100% - 96px\)[^}]*filter:blur\(12px\)/.test(photoCssBlock[0])
     && /\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34/.test(photoCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.outfit-photo-constellation\{display:none!important\}/.test(photoCssBlock[0])
     && /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.outfit-photo-floater\.is-visible\{visibility:visible;opacity:\.34\}/.test(photoCssBlock[0]),
-    `${label}: photos must stay dark, rounded and softly feathered, behind the UI, and hidden on narrow screens`);
+    `${label}: photos must stay dark, rounded and softly feathered at their sides and top/bottom, behind the UI, and hidden on narrow screens`);
 
   const photoLayoutContext = {
     window: { matchMedia: () => ({ matches: false }), innerWidth: 1568 },
@@ -411,7 +415,7 @@ function testWebBuild(file, label) {
     getBoundingClientRect: () => ({ left: 244, right: 1324 }),
     querySelector: (selector) => selector === "#step1" ? { offsetTop: 400 } : null,
   };
-  const photoLayer = { style: {} };
+  const photoLayer = { style: { setProperty(name, value) { this[name] = value; } } };
   photoLayoutContext.outfitPhotoLayout(photoLayoutItems, photoWrap, photoLayer);
   const columnNudge = Math.min(12, Math.max(8, Math.round(1568 * .006)));
   assert.strictEqual(photoLayoutItems[0].style.top, "400px", `${label}: first remaining photos should align with the upload card top`);
@@ -421,6 +425,9 @@ function testWebBuild(file, label) {
   assert.strictEqual(photoLayoutItems[0].style.left, "0px", `${label}: left photos should remain flush to the viewport edge`);
   assert.strictEqual(photoLayoutItems[1].style.right, "0px", `${label}: right photos should remain flush to the viewport edge`);
   assert.strictEqual(photoLayer.style.height, "1200px", `${label}: photo layer should track the page height`);
+  assert.strictEqual(photoLayer.style["--photo-start"], "400px", `${label}: background video shade should start with the photos`);
+  assert.strictEqual(photoLayer.style["--photo-left-width"], `${244 + 22 + columnNudge}px`, `${label}: left video shade should cover the full photo column`);
+  assert.strictEqual(photoLayer.style["--photo-right-width"], `${1568 - (1324 - 22 + columnNudge)}px`, `${label}: right video shade should cover the full photo column`);
   for (let row = 0; row < 3; row += 1) {
     const left = photoLayoutItems[row * 2];
     const right = photoLayoutItems[row * 2 + 1];
