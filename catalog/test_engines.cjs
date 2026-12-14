@@ -158,6 +158,8 @@ function testWebBuild(file, label) {
     `${label}: brand name spacing is missing`);
   assert(/\.f-brand-logo--color\{opacity:\.92\}/.test(html),
     `${label}: colored brand marks should retain their original colors`);
+  assert(/\.f-brand-logo--bw\{filter:none;opacity:1\}/.test(html),
+    `${label}: monochrome marks should not be forced through the white-only filter`);
   const logoMap = JSON.parse(logoMapBlock[1]);
   const nameFunctionBlock = html.match(/function brandNameHtml\(brand\)\{[\s\S]*?\n\}/);
   const groupsFunctionBlock = html.match(/function brandConstellationGroups\(rows\)\{[\s\S]*?\n  \}/);
@@ -183,7 +185,7 @@ function testWebBuild(file, label) {
     "Jean Paul Gaultier": { file: "jean-paul-gaultier.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Supreme": { file: "supreme.svg", mime: "image/svg+xml", className: "f-brand-logo--color" },
     "BAPE": { file: "bape.png", mime: "image/png", className: "f-brand-logo--mono f-brand-logo--large" },
-    "Diesel": { file: "diesel.png", mime: "image/png", className: "f-brand-logo--color" },
+    "Diesel": { file: "diesel.png", mime: "image/png", className: "f-brand-logo--bw" },
     "If Six Was Nine": { file: "if-six-was-nine.png", mime: "image/png", className: "f-brand-logo--white" },
     "Stüssy": { file: "stussy.png", mime: "image/png", className: "f-brand-logo--mono f-brand-logo--large" },
     "Vetements": { file: "vetements.png", mime: "image/png", className: "f-brand-logo--white" },
@@ -241,6 +243,7 @@ function testWebBuild(file, label) {
     && /\.brand-floater \.f-brand-logo--large\{max-height:68px\}/.test(brandCssBlock[0])
     && /@media\(max-width:1359px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:54px\}/.test(brandCssBlock[0])
     && /@media\(max-width:560px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:46px\}/.test(brandCssBlock[0])
+    && /\.brand-floater \.f-brand-logo--bw\{filter:none;opacity:1\}/.test(brandCssBlock[0])
     && /\.brand-floater-name--if-six-was-nine\{font-size:16px;font-weight:600;letter-spacing:\.06em\}/.test(brandCssBlock[0])
     && /@media\(max-width:560px\)[\s\S]*?\.brand-floater-name--if-six-was-nine\{font-size:14px\}/.test(brandCssBlock[0])
     && /\.brand-floater\{[^}]*opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.82\);filter:blur\(6px\);transition:opacity \.62s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),filter \.62s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s linear \.75s\}/.test(brandCssBlock[0])

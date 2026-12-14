@@ -12,7 +12,7 @@ The feature places the 16 most common catalog brands as standalone marks in two 
 | Balenciaga | `balenciaga.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Balenciaga_Logo.svg); source is a Dover Street Market PDF. |
 | BAPE | `bape.png` | User-provided logo image, cropped and made transparent; displayed in white and enlarged for readability on the dark UI. |
 | Dolce & Gabbana | `dolce-gabbana.svg` | Existing verified local white wordmark; unchanged. |
-| Diesel | `diesel.png` | User-provided image, cropped and made transparent; red emblem retained and wordmark changed to white for contrast. |
+| Diesel | `diesel.png` | User-provided image, cropped and made transparent; monochrome white badge with black Diesel monogram and white wordmark for contrast. |
 | Jean Paul Gaultier | `jean-paul-gaultier.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_logo.svg); stacked wordmark. |
 | If Six Was Nine | `if-six-was-nine.png` | User-provided wordmark image, cropped and made transparent. |
 | Supreme | `supreme.svg` | Based on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Supreme_Logo.svg); recolored as a white box with black lettering for contrast on the dark UI. |
@@ -37,4 +37,4 @@ The **If Six Was Nine** fallback now uses the supplied logo asset. The [CIRCUS b
 
 ## Rendering
 
-Monochrome dark marks are displayed in white directly on the page, with no badge, border, or background. BAPE and Stüssy use a larger responsive max-height to keep their taller marks legible. Supreme uses a white box with black lettering; Diesel keeps its red emblem and white wordmark. Dolce & Gabbana and DC Shoes' supplied white marks remain white. The logo map, responsive mark sizing, reversible viewport-triggered left/right reveal, page-anchored positions, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.
+Monochrome dark marks are displayed in white directly on the page, with no badge, border, or background. BAPE and Stüssy use a larger responsive max-height to keep their taller marks legible. Supreme uses a white box with black lettering; Diesel uses a white badge with a black monogram and white wordmark. Dolce & Gabbana and DC Shoes' supplied white marks remain white. The logo map, responsive mark sizing, reversible viewport-triggered left/right reveal, page-anchored positions, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.
