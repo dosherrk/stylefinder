@@ -10,7 +10,7 @@ The feature places the 16 most common catalog brands as standalone marks in two 
 | Rick Owens | `rick-owens.svg` | Existing verified local asset; unchanged. |
 | Racer Worldwide | `racer-worldwide.svg` | Wordmark from the header of the [official Racer Worldwide site](https://www.racerworldwide.net/). |
 | Balenciaga | `balenciaga.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Balenciaga_Logo.svg); source is a Dover Street Market PDF. |
-| BAPE | `bape.png` | User-provided logo image, cropped and made transparent; displayed in white on the dark UI. |
+| BAPE | `bape.png` | User-provided logo image, cropped and made transparent; displayed in white and enlarged for readability on the dark UI. |
 | Dolce & Gabbana | `dolce-gabbana.svg` | Existing verified local white wordmark; unchanged. |
 | Diesel | `diesel.png` | User-provided image, cropped and made transparent; red emblem retained and wordmark changed to white for contrast. |
 | Jean Paul Gaultier | `jean-paul-gaultier.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean_Paul_Gaultier_logo.svg); stacked wordmark. |
@@ -20,7 +20,7 @@ The feature places the 16 most common catalog brands as standalone marks in two 
 | Chrome Hearts | `chrome-hearts.svg` | Wordmark asset referenced by the [official Chrome Hearts site stylesheet](https://www.chromehearts.com/on/demandware.static/Sites-ChromeHearts-Site/-/en_US/v1797176160418/css/global.css). |
 | DC Shoes | `dc-shoes.png` | White emblem from the header of the [official DC Shoes site](https://www.dcshoes.com/). |
 | Dior | `dior-2022.svg` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dior_Logo_2022.svg); source listed as Dior.com. Used for the catalog brand “Dior” only. |
-| Stüssy | `stussy.png` | User-provided logo image, cropped and made transparent; displayed in white on the dark UI. |
+| Stüssy | `stussy.png` | User-provided logo image, cropped and made transparent; displayed in white and enlarged for readability on the dark UI. |
 | Shine Luxury Studios | `shine-luxury-studios.png` | Header mark from the brand's [shinelux.eu site](https://shinelux.eu/); the artwork uses the shorter “SHINE LUX” wordmark. |
 | Undercover | `undercover.svg` | Existing verified local asset; unchanged. |
 | Vetements | `vetements.png` | User-provided wordmark image, cropped and made transparent. |
@@ -37,4 +37,4 @@ The **If Six Was Nine** fallback now uses the supplied logo asset. The [CIRCUS b
 
 ## Rendering
 
-Monochrome dark marks are displayed in white directly on the page, with no badge, border, or background. Supreme uses a white box with black lettering; Diesel keeps its red emblem and white wordmark. Dolce & Gabbana and DC Shoes' supplied white marks remain white. The logo map, reversible viewport-triggered left/right reveal, page-anchored positions, responsive layout, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.
+Monochrome dark marks are displayed in white directly on the page, with no badge, border, or background. BAPE and Stüssy use a larger responsive max-height to keep their taller marks legible. Supreme uses a white box with black lettering; Diesel keeps its red emblem and white wordmark. Dolce & Gabbana and DC Shoes' supplied white marks remain white. The logo map, responsive mark sizing, reversible viewport-triggered left/right reveal, page-anchored positions, and fallback behavior are covered by `catalog/test_engines.cjs` for both `index.html` and `site/index.html`.

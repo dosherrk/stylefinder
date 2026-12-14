@@ -182,10 +182,10 @@ function testWebBuild(file, label) {
     "Dolce & Gabbana": { file: "dolce-gabbana.svg", mime: "image/svg+xml", className: "f-brand-logo--white" },
     "Jean Paul Gaultier": { file: "jean-paul-gaultier.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Supreme": { file: "supreme.svg", mime: "image/svg+xml", className: "f-brand-logo--color" },
-    "BAPE": { file: "bape.png", mime: "image/png", className: "f-brand-logo--mono" },
+    "BAPE": { file: "bape.png", mime: "image/png", className: "f-brand-logo--mono f-brand-logo--large" },
     "Diesel": { file: "diesel.png", mime: "image/png", className: "f-brand-logo--color" },
     "If Six Was Nine": { file: "if-six-was-nine.png", mime: "image/png", className: "f-brand-logo--white" },
-    "Stüssy": { file: "stussy.png", mime: "image/png", className: "f-brand-logo--mono" },
+    "Stüssy": { file: "stussy.png", mime: "image/png", className: "f-brand-logo--mono f-brand-logo--large" },
     "Vetements": { file: "vetements.png", mime: "image/png", className: "f-brand-logo--white" },
     "adidas": { file: "adidas-2022.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
     "Chrome Hearts": { file: "chrome-hearts.svg", mime: "image/svg+xml", className: "f-brand-logo--mono" },
@@ -238,6 +238,9 @@ function testWebBuild(file, label) {
     && /border:0[^}]*background:none[^}]*box-shadow:none/.test(brandCssBlock[0])
     && /\.brand-floater\{[^}]*min-height:50px/.test(brandCssBlock[0])
     && /\.brand-floater \.f-brand-logo\{[^}]*max-height:50px/.test(brandCssBlock[0])
+    && /\.brand-floater \.f-brand-logo--large\{max-height:68px\}/.test(brandCssBlock[0])
+    && /@media\(max-width:1359px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:54px\}/.test(brandCssBlock[0])
+    && /@media\(max-width:560px\)[\s\S]*?\.brand-floater \.f-brand-logo--large\{max-height:46px\}/.test(brandCssBlock[0])
     && /\.brand-floater-name--if-six-was-nine\{font-size:16px;font-weight:600;letter-spacing:\.06em\}/.test(brandCssBlock[0])
     && /@media\(max-width:560px\)[\s\S]*?\.brand-floater-name--if-six-was-nine\{font-size:14px\}/.test(brandCssBlock[0])
     && /\.brand-floater\{[^}]*opacity:0;visibility:hidden;transform:translate3d\(-115vw,0,0\) scale\(\.82\);filter:blur\(6px\);transition:opacity \.62s cubic-bezier\(\.2,\.7,\.2,1\),transform \.75s cubic-bezier\(\.2,\.7,\.2,1\),filter \.62s cubic-bezier\(\.2,\.7,\.2,1\),visibility 0s linear \.75s\}/.test(brandCssBlock[0])
