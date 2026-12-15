@@ -18,8 +18,10 @@ assert(webSource.includes("analysis:webAnalysisContext(sourceAnalysis)"),
 assert(webSource.includes("sourceImage:imageSnapshot,analysis:analysisSnapshot"),
   "Web replacement requests must keep their source photo and analysis snapshot");
 
-assert.strictEqual(catalog.length, 681, "catalog row count");
-for (const [styleId, expected] of [["archive", 268], ["indie", 214], ["streetwear", 244]]) {
+assert.strictEqual(catalog.length, 1025, "catalog row count");
+for (const [styleId, expected] of [
+  ["archive", 268], ["indie", 214], ["streetwear", 244], ["vintage", 188], ["oldmoney", 157],
+]) {
   const tagged = items.filter((item) => OutfitContract.hasStyleTag(item.tags, OutfitContract.STYLE_TAGS[styleId]));
   assert.strictEqual(tagged.length, expected, `${styleId} exact source tag count`);
   const eligible = OutfitContract.filterEligibleCandidates(items, {
@@ -38,6 +40,9 @@ assert.strictEqual(archiveIndie.length, 45, "the exact Archive + Indie duplicate
 assert.strictEqual(items.filter((item) => OutfitContract.hasStyleTag(item.tags, "st")
   && (OutfitContract.hasStyleTag(item.tags, "ar") || OutfitContract.hasStyleTag(item.tags, "in"))).length, 0,
 "Streetwear has no cross-style source overlaps");
+assert.strictEqual(items.filter((item) => OutfitContract.hasStyleTag(item.tags, "om")
+  && ["ar", "in", "st", "vi"].some((code) => OutfitContract.hasStyleTag(item.tags, code))).length, 0,
+"Old Money has no cross-style source overlaps");
 
 assert.strictEqual(OutfitContract.hasStyleTag("arin", "ar"), true);
 assert.strictEqual(OutfitContract.hasStyleTag("arin", "in"), true);
@@ -97,4 +102,4 @@ assert.strictEqual(OutfitContract.filterEligibleCandidates(candidates, {
   styleId: "archive", gender: "any", season: "all", excludeIds: ["coat"],
 }).some((item) => item.id === "coat"), false, "excluded IDs never reach the model");
 
-console.log("AI outfit contract: catalog source membership, 45 Archive + Indie duplicates, filters, and AI ID validation passed");
+console.log("AI outfit contract: source-only catalog membership, 45 Archive + Indie duplicates, Old Money isolation, filters, and AI ID validation passed");

@@ -20284,5 +20284,3626 @@
     "price_estimated": true,
     "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "93b414fc321b": {
+    "name": "Лонгслив — Argyle Knitted Long Sleeve Polo Shirt",
+    "q_name": "Лонгслив — Argyle Knitted Long Sleeve Polo Shirt",
+    "q_saved": "Marks & Spencer Argyle Knitted Long Sleeve Polo Shirt by Threadbare at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Argyle Knitted Long Sleeve Polo Shirt by Threadbare at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6001419c2c79": {
+    "name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Bordeaux",
+    "q_name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Bordeaux",
+    "q_saved": "Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Bordeaux",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Bordeaux.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "53e49c08b6e3": {
+    "name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Dark Khaki",
+    "q_name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Dark Khaki",
+    "q_saved": "Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e99119c929d7": {
+    "name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Mediumblue (2)",
+    "q_name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Mediumblue (2)",
+    "q_saved": "Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Mediumblue (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Mediumblue (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cb10d9a10464": {
+    "name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Navy",
+    "q_name": "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Navy",
+    "q_saved": "Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Striped Long Sleeve Polo Shirt Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "abdc252630a1": {
+    "name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Black",
+    "q_name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Black",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "795686006164": {
+    "name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Dark Navy",
+    "q_name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Dark Navy",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5e75db695a4d": {
+    "name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Teak (2)",
+    "q_name": "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Teak (2)",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Teak (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Long Sleeve Polo Shirt by Autograph at M&S Teak (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5e01bd735fc6": {
+    "name": "Рубашка — Cotton Rich Textured Polo Shirt Dark Navy (2)",
+    "q_name": "Рубашка — Cotton Rich Textured Polo Shirt Dark Navy (2)",
+    "q_saved": "Marks & Spencer Cotton Rich Textured Polo Shirt by Autograph at M&S Dark Navy (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Textured Polo Shirt by Autograph at M&S Dark Navy (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "37fea05c68d9": {
+    "name": "Рубашка — Cotton Rich Textured Polo Shirt Ivory",
+    "q_name": "Рубашка — Cotton Rich Textured Polo Shirt Ivory",
+    "q_saved": "Marks & Spencer Cotton Rich Textured Polo Shirt by Autograph at M&S Ivory",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Cotton Rich Textured Polo Shirt by Autograph at M&S Ivory.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e3c9c762d844": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Black",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Black",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5049500885dc": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Chocolatemix",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Chocolatemix",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Chocolatemix",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Chocolatemix.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "da77b92b8888": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Dark Navy",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Dark Navy",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "43f675ffbe4e": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Dark Olive",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Dark Olive",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Dark Olive",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Dark Olive.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "03791809bb5e": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Light Blue",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Light Blue",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Light Blue",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Light Blue.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0a0c8b665d0a": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt Teak",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt Teak",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Teak",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S Teak.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f97448a67016": {
+    "name": "Рубашка — Pure Supima Cotton Polo Shirt White",
+    "q_name": "Рубашка — Pure Supima Cotton Polo Shirt White",
+    "q_saved": "Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S White",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Pure Supima Cotton Polo Shirt by Autograph at M&S White.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e780afa9c326": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Black",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Black",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ac906383349a": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Bottlegreen (2)",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Bottlegreen (2)",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Bottlegreen (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Bottlegreen (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "183461cfaa1c": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Cedar",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Cedar",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Cedar",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Cedar.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ca393ea3968c": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Dark Khaki",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Dark Khaki",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "89d8b6652661": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Dark Navy",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Dark Navy",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cf106d11fdc9": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Hessian",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Hessian",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Hessian",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Hessian.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7b6806a6ab46": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt Ivory",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt Ivory",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt Ivory",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt Ivory.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a83728bbb625": {
+    "name": "Рубашка — Ultimate Pique Polo Shirt White",
+    "q_name": "Рубашка — Ultimate Pique Polo Shirt White",
+    "q_saved": "Marks & Spencer Ultimate Pique Polo Shirt White",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Ultimate Pique Polo Shirt White.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6221f8d1fcda": {
+    "name": "Свитер — Argyle Crew Neck Jumper",
+    "q_name": "Свитер — Argyle Crew Neck Jumper",
+    "q_saved": "Marks & Spencer Argyle Crew Neck Jumper by Threadbare at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Argyle Crew Neck Jumper by Threadbare at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "eeea846c5f4e": {
+    "name": "Свитер — Textured Funnel Neck Half Zip Jumper Cobalt (2)",
+    "q_name": "Свитер — Textured Funnel Neck Half Zip Jumper Cobalt (2)",
+    "q_saved": "Marks & Spencer Textured Funnel Neck Half Zip Jumper Cobalt (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Textured Funnel Neck Half Zip Jumper Cobalt (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2ba79ee573c9": {
+    "name": "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Dustyblue",
+    "q_name": "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Dustyblue",
+    "q_saved": "Marks & Spencer Relaxed Fit Pure Cotton Henley T-Shirt Dustyblue",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Relaxed Fit Pure Cotton Henley T-Shirt Dustyblue.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3104b2c01e4f": {
+    "name": "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Ecru (2)",
+    "q_name": "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Ecru (2)",
+    "q_saved": "Marks & Spencer Relaxed Fit Pure Cotton Henley T-Shirt Ecru (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/tops/Marks & Spencer Relaxed Fit Pure Cotton Henley T-Shirt Ecru (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "644f49338e33": {
+    "name": "Брюки — Regular Fit Corduroy Stretch Chinos Black",
+    "q_name": "Брюки — Regular Fit Corduroy Stretch Chinos Black",
+    "q_saved": "Marks & Spencer Regular Fit Corduroy Stretch Chinos Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Corduroy Stretch Chinos Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "42dee47f8eb5": {
+    "name": "Брюки — Regular Fit Corduroy Stretch Chinos Bronze",
+    "q_name": "Брюки — Regular Fit Corduroy Stretch Chinos Bronze",
+    "q_saved": "Marks & Spencer Regular Fit Corduroy Stretch Chinos Bronze",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Corduroy Stretch Chinos Bronze.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0b1e40eeafe1": {
+    "name": "Брюки — Regular Fit Corduroy Stretch Chinos Dark Khaki",
+    "q_name": "Брюки — Regular Fit Corduroy Stretch Chinos Dark Khaki",
+    "q_saved": "Marks & Spencer Regular Fit Corduroy Stretch Chinos Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Corduroy Stretch Chinos Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "76379f341093": {
+    "name": "Брюки — Regular Fit Corduroy Stretch Chinos Ecru",
+    "q_name": "Брюки — Regular Fit Corduroy Stretch Chinos Ecru",
+    "q_saved": "Marks & Spencer Regular Fit Corduroy Stretch Chinos Ecru",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Corduroy Stretch Chinos Ecru.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e69df97b6a6c": {
+    "name": "Брюки — Regular Fit Corduroy Stretch Chinos Navy (2)",
+    "q_name": "Брюки — Regular Fit Corduroy Stretch Chinos Navy (2)",
+    "q_saved": "Marks & Spencer Regular Fit Corduroy Stretch Chinos Navy (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Corduroy Stretch Chinos Navy (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "323a3a289a55": {
+    "name": "Брюки — Regular Fit Stretch Chinos Black",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Black",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "381bcc0aa802": {
+    "name": "Брюки — Regular Fit Stretch Chinos Brown",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Brown",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8a805f8f6c4a": {
+    "name": "Брюки — Regular Fit Stretch Chinos Dark Khaki",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Dark Khaki",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "16a7c5ac7c28": {
+    "name": "Брюки — Regular Fit Stretch Chinos Dark Marine",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Dark Marine",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Dark Marine",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Dark Marine.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c508829afff2": {
+    "name": "Брюки — Regular Fit Stretch Chinos Dark Pewter",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Dark Pewter",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Dark Pewter",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Dark Pewter.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2ef05e8a2784": {
+    "name": "Брюки — Regular Fit Stretch Chinos Mole",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Mole",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Mole",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Mole.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "033113d91e73": {
+    "name": "Брюки — Regular Fit Stretch Chinos Navy",
+    "q_name": "Брюки — Regular Fit Stretch Chinos Navy",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "23fae2677b22": {
+    "name": "Брюки — Regular Fit Stretch Chinos White",
+    "q_name": "Брюки — Regular Fit Stretch Chinos White",
+    "q_saved": "Marks & Spencer Regular Fit Stretch Chinos White",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Regular Fit Stretch Chinos White.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6da538b991ae": {
+    "name": "Брюки — Slim Fit Trousers Black",
+    "q_name": "Брюки — Slim Fit Trousers Black",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "02650c4ee8a0": {
+    "name": "Брюки — Slim Fit Trousers Dark Navy",
+    "q_name": "Брюки — Slim Fit Trousers Dark Navy",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "beebaba77229": {
+    "name": "Брюки — Slim Fit Trousers Dark Olive",
+    "q_name": "Брюки — Slim Fit Trousers Dark Olive",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Olive",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Olive.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1ef7dec41a05": {
+    "name": "Брюки — Slim Fit Trousers Dark Taupe",
+    "q_name": "Брюки — Slim Fit Trousers Dark Taupe",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Taupe",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Dark Taupe.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e2eb2a78c11d": {
+    "name": "Брюки — Slim Fit Trousers Onyx (2)",
+    "q_name": "Брюки — Slim Fit Trousers Onyx (2)",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Onyx (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Onyx (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "52fe11317035": {
+    "name": "Брюки — Slim Fit Trousers Teak",
+    "q_name": "Брюки — Slim Fit Trousers Teak",
+    "q_saved": "Marks & Spencer Slim Fit Trousers by Autograph at M&S Teak",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer Slim Fit Trousers by Autograph at M&S Teak.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "476ab9519b3a": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Black",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Black",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "762b5ac879fa": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Chambray",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Chambray",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Chambray",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Chambray.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e58b4bac6ebe": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Chrome",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Chrome",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Chrome",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Chrome.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ee4ca4d65fcd": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Dark Khaki",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Dark Khaki",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "31e0fc748601": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Dark Sage",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Dark Sage",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Dark Sage",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Dark Sage.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0fa272c9fb7a": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Mocha",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Mocha",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Mocha",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Mocha.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b49cc228f8f6": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Navy",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Navy",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "527f0c1dcf20": {
+    "name": "Брюки — The Ultimate Regular Fit Chinos Pebble",
+    "q_name": "Брюки — The Ultimate Regular Fit Chinos Pebble",
+    "q_saved": "Marks & Spencer The Ultimate Regular Fit Chinos Pebble",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Regular Fit Chinos Pebble.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "818c04f0ed98": {
+    "name": "Брюки — The Ultimate Slim Fit Twill Chinos by M&S (2)",
+    "q_name": "Брюки — The Ultimate Slim Fit Twill Chinos by M&S (2)",
+    "q_saved": "Marks & Spencer The Ultimate Slim Fit Twill Chinos by M&S (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Slim Fit Twill Chinos by M&S (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c57feede31b9": {
+    "name": "Брюки — The Ultimate Slim Fit Twill Chinos Chambray",
+    "q_name": "Брюки — The Ultimate Slim Fit Twill Chinos Chambray",
+    "q_saved": "Marks & Spencer The Ultimate Slim Fit Twill Chinos Chambray",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Slim Fit Twill Chinos Chambray.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "812c31e6d934": {
+    "name": "Брюки — The Ultimate Slim Fit Twill Chinos Chrome",
+    "q_name": "Брюки — The Ultimate Slim Fit Twill Chinos Chrome",
+    "q_saved": "Marks & Spencer The Ultimate Slim Fit Twill Chinos Chrome",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Slim Fit Twill Chinos Chrome.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "25e1d546bb35": {
+    "name": "Брюки — The Ultimate Slim Fit Twill Chinos Dark Sage",
+    "q_name": "Брюки — The Ultimate Slim Fit Twill Chinos Dark Sage",
+    "q_saved": "Marks & Spencer The Ultimate Slim Fit Twill Chinos Dark Sage",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Slim Fit Twill Chinos Dark Sage.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "db950dbbb776": {
+    "name": "Брюки — The Ultimate Slim Fit Twill Chinos Mocha",
+    "q_name": "Брюки — The Ultimate Slim Fit Twill Chinos Mocha",
+    "q_saved": "Marks & Spencer The Ultimate Slim Fit Twill Chinos Mocha",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/bottoms/Marks & Spencer The Ultimate Slim Fit Twill Chinos Mocha.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "67cf6d249c64": {
+    "name": "Верхняя одежда — Relaxed Fit Ribbed Overshirt",
+    "q_name": "Верхняя одежда — Relaxed Fit Ribbed Overshirt",
+    "q_saved": "Marks & Spencer Relaxed Fit Ribbed Overshirt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Relaxed Fit Ribbed Overshirt.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7ed95807d6b6": {
+    "name": "Куртка — Faux Suede Workwear Jacket Bitterchocolate",
+    "q_name": "Куртка — Faux Suede Workwear Jacket Bitterchocolate",
+    "q_saved": "Marks & Spencer Faux Suede Workwear Jacket Bitterchocolate",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Faux Suede Workwear Jacket Bitterchocolate.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7f331ba21b64": {
+    "name": "Куртка — Faux Suede Workwear Jacket Khaki",
+    "q_name": "Куртка — Faux Suede Workwear Jacket Khaki",
+    "q_saved": "Marks & Spencer Faux Suede Workwear Jacket Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Faux Suede Workwear Jacket Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d0d4f96ca0ac": {
+    "name": "Куртка — Knitted Fleece Jacket Black",
+    "q_name": "Куртка — Knitted Fleece Jacket Black",
+    "q_saved": "Marks & Spencer Knitted Fleece Jacket Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Knitted Fleece Jacket Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f900a21b7e0a": {
+    "name": "Куртка — Knitted Fleece Jacket Mushroom",
+    "q_name": "Куртка — Knitted Fleece Jacket Mushroom",
+    "q_saved": "Marks & Spencer Knitted Fleece Jacket Mushroom",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Knitted Fleece Jacket Mushroom.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6e0fc8adddf2": {
+    "name": "Куртка — Knitted Fleece Jacket Navy",
+    "q_name": "Куртка — Knitted Fleece Jacket Navy",
+    "q_saved": "Marks & Spencer Knitted Fleece Jacket Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Knitted Fleece Jacket Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "60a4e9fdc443": {
+    "name": "Куртка — Limited-Edition Mini Moto Jacket for Men",
+    "q_name": "Куртка — Limited-Edition Mini Moto Jacket for Men",
+    "q_saved": "Ralph Lauren Limited-Edition Mini Moto Jacket for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Limited-Edition Mini Moto Jacket for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "95373375d3b2": {
+    "name": "Пальто — Cotton Blend Car Coat Mac Beige",
+    "q_name": "Пальто — Cotton Blend Car Coat Mac Beige",
+    "q_saved": "Marks & Spencer Cotton Blend Car Coat Mac Beige",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Cotton Blend Car Coat Mac Beige.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2b42824a8f33": {
+    "name": "Пальто — Cotton Blend Car Coat Mac Black",
+    "q_name": "Пальто — Cotton Blend Car Coat Mac Black",
+    "q_saved": "Marks & Spencer Cotton Blend Car Coat Mac Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Cotton Blend Car Coat Mac Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "03d8ca97712b": {
+    "name": "Пальто — Cotton Blend Car Coat Mac Navy",
+    "q_name": "Пальто — Cotton Blend Car Coat Mac Navy",
+    "q_saved": "Marks & Spencer Cotton Blend Car Coat Mac Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Cotton Blend Car Coat Mac Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3c977cf66fd5": {
+    "name": "Пальто — Men’s Coats & Jackets (2)",
+    "q_name": "Пальто — Men’s Coats & Jackets (2)",
+    "q_saved": "Marks & Spencer Men’s Coats & Jackets (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Men’s Coats & Jackets (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b045b4014aac": {
+    "name": "Пальто — Revere Overcoat Black",
+    "q_name": "Пальто — Revere Overcoat Black",
+    "q_saved": "Marks & Spencer Revere Overcoat Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Revere Overcoat Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b6976158b58": {
+    "name": "Пальто — Revere Overcoat Charcoal",
+    "q_name": "Пальто — Revere Overcoat Charcoal",
+    "q_saved": "Marks & Spencer Revere Overcoat Charcoal",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Revere Overcoat Charcoal.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a8ff59b11873": {
+    "name": "Пальто — Revere Overcoat Navy",
+    "q_name": "Пальто — Revere Overcoat Navy",
+    "q_saved": "Marks & Spencer Revere Overcoat Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Revere Overcoat Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a390709a772f": {
+    "name": "Пальто — Revere Overcoat Neutral",
+    "q_name": "Пальто — Revere Overcoat Neutral",
+    "q_saved": "Marks & Spencer Revere Overcoat Neutral",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Revere Overcoat Neutral.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "faa48b85bb7c": {
+    "name": "Пальто — Wool Blend Revere Long Coat",
+    "q_name": "Пальто — Wool Blend Revere Long Coat",
+    "q_saved": "Marks & Spencer Wool Blend Revere Long Coat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Wool Blend Revere Long Coat.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "653caa9cdf3c": {
+    "name": "Парка — Water Repellent Thermowarmth Parka Black",
+    "q_name": "Парка — Water Repellent Thermowarmth Parka Black",
+    "q_saved": "Marks & Spencer Water Repellent Thermowarmth Parka Black",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Water Repellent Thermowarmth Parka Black.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d0d710b599c2": {
+    "name": "Парка — Water Repellent Thermowarmth Parka Navy",
+    "q_name": "Парка — Water Repellent Thermowarmth Parka Navy",
+    "q_saved": "Marks & Spencer Water Repellent Thermowarmth Parka Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/outerwear/Marks & Spencer Water Repellent Thermowarmth Parka Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4162e43ac004": {
+    "name": "Лоферы — Airflex Leather Loafers",
+    "q_name": "Лоферы — Airflex Leather Loafers",
+    "q_saved": "Marks & Spencer Airflex Leather Loafers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Airflex Leather Loafers.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bef15b34edc8": {
+    "name": "Лоферы — Faux Leather Saddle Loafers Black (2)",
+    "q_name": "Лоферы — Faux Leather Saddle Loafers Black (2)",
+    "q_saved": "Marks & Spencer Faux Leather Saddle Loafers Black (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Faux Leather Saddle Loafers Black (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ec9b88ebe473": {
+    "name": "Лоферы — Faux Leather Saddle Loafers Tan",
+    "q_name": "Лоферы — Faux Leather Saddle Loafers Tan",
+    "q_saved": "Marks & Spencer Faux Leather Saddle Loafers Tan",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Faux Leather Saddle Loafers Tan.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ca167fe9ee11": {
+    "name": "Лоферы — Leather Fringed Loafers Black (2)",
+    "q_name": "Лоферы — Leather Fringed Loafers Black (2)",
+    "q_saved": "Marks & Spencer Leather Fringed Loafers by M&S SARTORIAL at M&S Black (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Fringed Loafers by M&S SARTORIAL at M&S Black (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "07fd3eee1558": {
+    "name": "Лоферы — Leather Fringed Loafers Dark Brown",
+    "q_name": "Лоферы — Leather Fringed Loafers Dark Brown",
+    "q_saved": "Marks & Spencer Leather Fringed Loafers by M&S SARTORIAL at M&S Dark Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Fringed Loafers by M&S SARTORIAL at M&S Dark Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "15dc3ea16305": {
+    "name": "Лоферы — Leather Loafers Black (2)",
+    "q_name": "Лоферы — Leather Loafers Black (2)",
+    "q_saved": "Marks & Spencer Leather Loafers by Autograph at M&S Black (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Loafers by Autograph at M&S Black (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cbf4e480a84d": {
+    "name": "Лоферы — Leather Loafers Brown",
+    "q_name": "Лоферы — Leather Loafers Brown",
+    "q_saved": "Marks & Spencer Leather Loafers by Charles Tyrwhitt at M&S Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Loafers by Charles Tyrwhitt at M&S Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0b13a254fca9": {
+    "name": "Лоферы — Leather Loafers Dark Brown",
+    "q_name": "Лоферы — Leather Loafers Dark Brown",
+    "q_saved": "Marks & Spencer Leather Loafers by Charles Tyrwhitt at M&S Dark Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Loafers by Charles Tyrwhitt at M&S Dark Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5f182c1cb146": {
+    "name": "Лоферы — Leather Loafers Dark Brown (2)",
+    "q_name": "Лоферы — Leather Loafers Dark Brown (2)",
+    "q_saved": "Marks & Spencer Leather Loafers by Autograph at M&S Dark Brown (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Loafers by Autograph at M&S Dark Brown (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "02a2e80b80b3": {
+    "name": "Лоферы — Leather Penny Loafers Black (2)",
+    "q_name": "Лоферы — Leather Penny Loafers Black (2)",
+    "q_saved": "Marks & Spencer Leather Penny Loafers Black (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Penny Loafers Black (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b34c1f8bd099": {
+    "name": "Лоферы — Leather Penny Loafers Dark Brown",
+    "q_name": "Лоферы — Leather Penny Loafers Dark Brown",
+    "q_saved": "Marks & Spencer Leather Penny Loafers Dark Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Penny Loafers Dark Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fa2aa229aa63": {
+    "name": "Лоферы — Leather Saddle Loafers Chocolate",
+    "q_name": "Лоферы — Leather Saddle Loafers Chocolate",
+    "q_saved": "Marks & Spencer Leather Saddle Loafers by Autograph at M&S Chocolate",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Saddle Loafers by Autograph at M&S Chocolate.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aeb638bc8f64": {
+    "name": "Лоферы — Leather Saddle Loafers Stone (2)",
+    "q_name": "Лоферы — Leather Saddle Loafers Stone (2)",
+    "q_saved": "Marks & Spencer Leather Saddle Loafers by Autograph at M&S Stone (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Saddle Loafers by Autograph at M&S Stone (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cce55297b820": {
+    "name": "Лоферы — Leather Saddle Snaffle Loafers",
+    "q_name": "Лоферы — Leather Saddle Snaffle Loafers",
+    "q_saved": "Marks & Spencer Leather Saddle Snaffle Loafers by Autograph at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Leather Saddle Snaffle Loafers by Autograph at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b28b23d0ba59": {
+    "name": "Лоферы — Suede Chunky Sole Loafers",
+    "q_name": "Лоферы — Suede Chunky Sole Loafers",
+    "q_saved": "Marks & Spencer Suede Chunky Sole Loafers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Chunky Sole Loafers.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d57da06bf706": {
+    "name": "Лоферы — Suede Slip On Loafers Navy",
+    "q_name": "Лоферы — Suede Slip On Loafers Navy",
+    "q_saved": "Marks & Spencer Suede Slip On Loafers Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Slip On Loafers Navy.jpg",
+        "style": "oldmoney"
+      },
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Slip On Loafers Navy (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3ab84e231039": {
+    "name": "Лоферы — Suede Slip On Loafers Stone",
+    "q_name": "Лоферы — Suede Slip On Loafers Stone",
+    "q_saved": "Marks & Spencer Suede Slip On Loafers Stone",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Slip On Loafers Stone.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "603953ca9387": {
+    "name": "Лоферы — Suede Tassel Loafers Dark Navy",
+    "q_name": "Лоферы — Suede Tassel Loafers Dark Navy",
+    "q_saved": "Marks & Spencer Suede Tassel Loafers Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Tassel Loafers Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4e4327639c1f": {
+    "name": "Лоферы — Suede Tassel Loafers Stone (2)",
+    "q_name": "Лоферы — Suede Tassel Loafers Stone (2)",
+    "q_saved": "Marks & Spencer Suede Tassel Loafers Stone (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Tassel Loafers Stone (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "23ed1d5b4baa": {
+    "name": "Лоферы — Suede Tassel Loafers Tan",
+    "q_name": "Лоферы — Suede Tassel Loafers Tan",
+    "q_saved": "Marks & Spencer Suede Tassel Loafers Tan",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Suede Tassel Loafers Tan.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "994e5e8d625d": {
+    "name": "Лоферы — Tassel Loafers Dark Navy",
+    "q_name": "Лоферы — Tassel Loafers Dark Navy",
+    "q_saved": "Marks & Spencer Tassel Loafers by Autograph at M&S Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Tassel Loafers by Autograph at M&S Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "be2a73acd084": {
+    "name": "Лоферы — Tassel Loafers Tan (2)",
+    "q_name": "Лоферы — Tassel Loafers Tan (2)",
+    "q_saved": "Marks & Spencer Tassel Loafers by Autograph at M&S Tan (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Tassel Loafers by Autograph at M&S Tan (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8f99cb42e0ba": {
+    "name": "Лоферы — Ultimate Suede Slip-On Loafers Brown",
+    "q_name": "Лоферы — Ultimate Suede Slip-On Loafers Brown",
+    "q_saved": "Marks & Spencer Ultimate Suede Slip-On Loafers Brown",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Ultimate Suede Slip-On Loafers Brown.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "eeee7a481344": {
+    "name": "Лоферы — Ultimate Suede Slip-On Loafers Stone (2)",
+    "q_name": "Лоферы — Ultimate Suede Slip-On Loafers Stone (2)",
+    "q_saved": "Marks & Spencer Ultimate Suede Slip-On Loafers Stone (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/shoes/Marks & Spencer Ultimate Suede Slip-On Loafers Stone (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7b5a0b268023": {
+    "name": "Кепка — Checked Flat Cap",
+    "q_name": "Кепка — Checked Flat Cap",
+    "q_saved": "Marks & Spencer Checked Flat Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Checked Flat Cap.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f12511b5ff24": {
+    "name": "Кепка — Pure Cotton Flat Cap",
+    "q_name": "Кепка — Pure Cotton Flat Cap",
+    "q_saved": "Marks & Spencer Pure Cotton Flat Cap",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Pure Cotton Flat Cap.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "00f9ccb5fcb3": {
+    "name": "Кепка — Pure Wool Herringbone Flat Cap with Thermowarmth",
+    "q_name": "Кепка — Pure Wool Herringbone Flat Cap with Thermowarmth",
+    "q_saved": "Marks & Spencer Pure Wool Herringbone Flat Cap with Thermowarmth",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Pure Wool Herringbone Flat Cap with Thermowarmth.jpg",
+        "style": "oldmoney"
+      },
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Pure Wool Herringbone Flat Cap with Thermowarmth (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a486a566df13": {
+    "name": "Шапка — Argyle Beanie Hat",
+    "q_name": "Шапка — Argyle Beanie Hat",
+    "q_saved": "Marks & Spencer Argyle Beanie Hat",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Argyle Beanie Hat.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0ef0d03eacfd": {
+    "name": "Шапка — Embroidered Wool-Blend Beanie for Men",
+    "q_name": "Шапка — Embroidered Wool-Blend Beanie for Men",
+    "q_saved": "Ralph Lauren Embroidered Wool-Blend Beanie for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Ralph Lauren Embroidered Wool-Blend Beanie for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3103c6d09255": {
+    "name": "Шапка — Polo Bear Beanie for Men",
+    "q_name": "Шапка — Polo Bear Beanie for Men",
+    "q_saved": "Ralph Lauren Polo Bear Beanie for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Ralph Lauren Polo Bear Beanie for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a2e917beee63": {
+    "name": "Шапка — Ribbed Knitted Beanie Black (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Black (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Black (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Black (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ebc09f85e113": {
+    "name": "Шапка — Ribbed Knitted Beanie Charcoal (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Charcoal (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Charcoal (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Charcoal (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "70717007b1be": {
+    "name": "Шапка — Ribbed Knitted Beanie Dark Brown (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Dark Brown (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Dark Brown (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Dark Brown (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "75b0c347bf2f": {
+    "name": "Шапка — Ribbed Knitted Beanie Dark Khaki",
+    "q_name": "Шапка — Ribbed Knitted Beanie Dark Khaki",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Dark Khaki",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Dark Khaki.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8fe6bde8b17c": {
+    "name": "Шапка — Ribbed Knitted Beanie Dark Navy",
+    "q_name": "Шапка — Ribbed Knitted Beanie Dark Navy",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Dark Navy",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Dark Navy.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9116743e2abc": {
+    "name": "Шапка — Ribbed Knitted Beanie Dark Orange (3)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Dark Orange (3)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Dark Orange (3)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Dark Orange (3).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "21c121fecf29": {
+    "name": "Шапка — Ribbed Knitted Beanie Dark Yellow (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Dark Yellow (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Dark Yellow (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Dark Yellow (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ce625321f6a2": {
+    "name": "Шапка — Ribbed Knitted Beanie Petrol (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Petrol (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Petrol (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Petrol (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5917184913ec": {
+    "name": "Шапка — Ribbed Knitted Beanie Rosewood (2)",
+    "q_name": "Шапка — Ribbed Knitted Beanie Rosewood (2)",
+    "q_saved": "Marks & Spencer Ribbed Knitted Beanie Rosewood (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Ribbed Knitted Beanie Rosewood (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9730c2338edf": {
+    "name": "Шапка — Textured Beanie Hat with Thermowarmth Blackmix",
+    "q_name": "Шапка — Textured Beanie Hat with Thermowarmth Blackmix",
+    "q_saved": "Marks & Spencer Textured Beanie Hat with Thermowarmth Blackmix",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Textured Beanie Hat with Thermowarmth Blackmix.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "75967b1c1d91": {
+    "name": "Шапка — Textured Beanie Hat with Thermowarmth Brownmix",
+    "q_name": "Шапка — Textured Beanie Hat with Thermowarmth Brownmix",
+    "q_saved": "Marks & Spencer Textured Beanie Hat with Thermowarmth Brownmix",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Textured Beanie Hat with Thermowarmth Brownmix.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "ce6b8a9d1343": {
+    "name": "Шапка — Textured Beanie Hat with Thermowarmth Greymix (2)",
+    "q_name": "Шапка — Textured Beanie Hat with Thermowarmth Greymix (2)",
+    "q_saved": "Marks & Spencer Textured Beanie Hat with Thermowarmth Greymix (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Textured Beanie Hat with Thermowarmth Greymix (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "93d20442f12e": {
+    "name": "Шапка — The Ralph Logo Wool-Alpaca Beanie for Men",
+    "q_name": "Шапка — The Ralph Logo Wool-Alpaca Beanie for Men",
+    "q_saved": "Ralph Lauren The Ralph Logo Wool-Alpaca Beanie for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Ralph Lauren The Ralph Logo Wool-Alpaca Beanie for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3a68add7cf2f": {
+    "name": "Шляпа — Mesh-Panelled Utility Bucket Hat for Men",
+    "q_name": "Шляпа — Mesh-Panelled Utility Bucket Hat for Men",
+    "q_saved": "Ralph Lauren Mesh-Panelled Utility Bucket Hat for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Ralph Lauren Mesh-Panelled Utility Bucket Hat for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "36c38431954b": {
+    "name": "Шляпа — Pure Wool Herringbone Baker Boy Hat with Thermowarmth",
+    "q_name": "Шляпа — Pure Wool Herringbone Baker Boy Hat with Thermowarmth",
+    "q_saved": "Marks & Spencer Pure Wool Herringbone Baker Boy Hat with Thermowarmth",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/headwear/Marks & Spencer Pure Wool Herringbone Baker Boy Hat with Thermowarmth.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3bbc32b0304a": {
+    "name": "Сумка — Big Pony Canvas Tote for Men",
+    "q_name": "Сумка — Big Pony Canvas Tote for Men",
+    "q_saved": "Ralph Lauren Big Pony Canvas Tote for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Big Pony Canvas Tote for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "55c5bca5e74f": {
+    "name": "Сумка — Hand-Braided Tote for Men",
+    "q_name": "Сумка — Hand-Braided Tote for Men",
+    "q_saved": "Ralph Lauren Hand-Braided Tote for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Hand-Braided Tote for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2be01861c32c": {
+    "name": "Сумка — Heritage Leather Bag Charm & Key Fob for Men",
+    "q_name": "Сумка — Heritage Leather Bag Charm & Key Fob for Men",
+    "q_saved": "Ralph Lauren Heritage Leather Bag Charm & Key Fob for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Heritage Leather Bag Charm & Key Fob for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a2c2da366a9f": {
+    "name": "Сумка — Indigo Striped Twill Tote for Men",
+    "q_name": "Сумка — Indigo Striped Twill Tote for Men",
+    "q_saved": "Ralph Lauren Indigo Striped Twill Tote for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Indigo Striped Twill Tote for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "789dc05dc315": {
+    "name": "Сумка — Polo Bear Canvas Shopper Tote",
+    "q_name": "Сумка — Polo Bear Canvas Shopper Tote",
+    "q_saved": "Ralph Lauren Polo Bear Canvas Shopper Tote",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo Bear Canvas Shopper Tote.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1b95955d63d2": {
+    "name": "Сумка — Polo Bear Roughout Suede Tote",
+    "q_name": "Сумка — Polo Bear Roughout Suede Tote",
+    "q_saved": "Ralph Lauren Polo Bear Roughout Suede Tote",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo Bear Roughout Suede Tote.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cdf684b2380b": {
+    "name": "Сумка — Polo ID Pebbled Leather Messenger Bag for Men",
+    "q_name": "Сумка — Polo ID Pebbled Leather Messenger Bag for Men",
+    "q_saved": "Ralph Lauren Polo ID Pebbled Leather Messenger Bag for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo ID Pebbled Leather Messenger Bag for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "f53170d5a729": {
+    "name": "Сумка — Suede-Trim Handwoven Jacquard Tote for Men",
+    "q_name": "Сумка — Suede-Trim Handwoven Jacquard Tote for Men",
+    "q_saved": "Ralph Lauren Suede-Trim Handwoven Jacquard Tote for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Suede-Trim Handwoven Jacquard Tote for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "239f5f8f1c8c": {
+    "name": "Сумка — Wool-Cotton Tote for Men",
+    "q_name": "Сумка — Wool-Cotton Tote for Men",
+    "q_saved": "Ralph Lauren Wool-Cotton Tote for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Wool-Cotton Tote for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5bbc21636ee5": {
+    "name": "Ремень — Leather Core Jean Belt by M&S IE Chocolate",
+    "q_name": "Ремень — Leather Core Jean Belt by M&S IE Chocolate",
+    "q_saved": "Marks & Spencer Leather Core Jean Belt by M&S IE Chocolate",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Leather Core Jean Belt by M&S IE Chocolate.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "281fdc233ca7": {
+    "name": "Ремень — Leather Plaited Belt",
+    "q_name": "Ремень — Leather Plaited Belt",
+    "q_saved": "Marks & Spencer Leather Plaited Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Leather Plaited Belt.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "be7af1385d99": {
+    "name": "Ремень — Leather Smart Belt",
+    "q_name": "Ремень — Leather Smart Belt",
+    "q_saved": "Marks & Spencer Leather Smart Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Leather Smart Belt.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d7fe34bfa141": {
+    "name": "Ремень — Men’s Belts at M&S",
+    "q_name": "Ремень — Men’s Belts at M&S",
+    "q_saved": "Marks & Spencer Men’s Belts at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Men’s Belts at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5b1a9d526ac4": {
+    "name": "Ремень — Smart Belt",
+    "q_name": "Ремень — Smart Belt",
+    "q_saved": "Marks & Spencer Smart Belt",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Smart Belt.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "88403828592a": {
+    "name": "Галстук — Check Pure Silk Tie",
+    "q_name": "Галстук — Check Pure Silk Tie",
+    "q_saved": "Marks & Spencer Check Pure Silk Tie by M&S SARTORIAL at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Check Pure Silk Tie by M&S SARTORIAL at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a2fd30ba93ed": {
+    "name": "Галстук — Men’s Ties at M&S",
+    "q_name": "Галстук — Men’s Ties at M&S",
+    "q_saved": "Marks & Spencer Men’s Ties at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Men’s Ties at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4045c6aa51fa": {
+    "name": "Галстук — Striped Wool-Silk Club Bow Tie for Men",
+    "q_name": "Галстук — Striped Wool-Silk Club Bow Tie for Men",
+    "q_saved": "Ralph Lauren Striped Wool-Silk Club Bow Tie for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Striped Wool-Silk Club Bow Tie for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a600bd1325f1": {
+    "name": "Галстук — Textured Pure Silk Tie",
+    "q_name": "Галстук — Textured Pure Silk Tie",
+    "q_saved": "Marks & Spencer Textured Pure Silk Tie by M&S SARTORIAL at M&S",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Marks & Spencer Textured Pure Silk Tie by M&S SARTORIAL at M&S.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "dd87ac442441": {
+    "name": "Перчатки — Cashmere-Lined Wool & Sheepskin Gloves for Men",
+    "q_name": "Перчатки — Cashmere-Lined Wool & Sheepskin Gloves for Men",
+    "q_saved": "Ralph Lauren Cashmere-Lined Wool & Sheepskin Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Cashmere-Lined Wool & Sheepskin Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2aab335246c0": {
+    "name": "Перчатки — Insulated Corduroy & Sheepskin Gloves for Men",
+    "q_name": "Перчатки — Insulated Corduroy & Sheepskin Gloves for Men",
+    "q_saved": "Ralph Lauren Insulated Corduroy & Sheepskin Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Insulated Corduroy & Sheepskin Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "be7f9062e944": {
+    "name": "Перчатки — Insulated Sheepskin Touch Screen Gloves for Men",
+    "q_name": "Перчатки — Insulated Sheepskin Touch Screen Gloves for Men",
+    "q_saved": "Ralph Lauren Insulated Sheepskin Touch Screen Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Insulated Sheepskin Touch Screen Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cb048e76b872": {
+    "name": "Перчатки — Insulated Suede Gloves for Men",
+    "q_name": "Перчатки — Insulated Suede Gloves for Men",
+    "q_saved": "Ralph Lauren Insulated Suede Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Insulated Suede Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "26730a754840": {
+    "name": "Перчатки — Signature Pony Wool Gloves for Men",
+    "q_name": "Перчатки — Signature Pony Wool Gloves for Men",
+    "q_saved": "Ralph Lauren Signature Pony Wool Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Signature Pony Wool Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d8c66c409514": {
+    "name": "Перчатки — Signature Pony Wool Gloves for Men (2)",
+    "q_name": "Перчатки — Signature Pony Wool Gloves for Men (2)",
+    "q_saved": "Ralph Lauren Signature Pony Wool Gloves for Men (2)",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Signature Pony Wool Gloves for Men (2).jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0afd44e75049": {
+    "name": "Перчатки — Wool Gloves for Men",
+    "q_name": "Перчатки — Wool Gloves for Men",
+    "q_saved": "Ralph Lauren Wool Gloves for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Wool Gloves for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "006b9245f660": {
+    "name": "Аксессуары — Heritage Leather Travel Case for Men",
+    "q_name": "Аксессуары — Heritage Leather Travel Case for Men",
+    "q_saved": "Ralph Lauren Heritage Leather Travel Case for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Heritage Leather Travel Case for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bab185befcda": {
+    "name": "Аксессуары — Heritage Lock Leather Large Duffel for Men",
+    "q_name": "Аксессуары — Heritage Lock Leather Large Duffel for Men",
+    "q_saved": "Ralph Lauren Heritage Lock Leather Large Duffel for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Heritage Lock Leather Large Duffel for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e69406c2e239": {
+    "name": "Аксессуары — Linen Pocket Square for Men",
+    "q_name": "Аксессуары — Linen Pocket Square for Men",
+    "q_saved": "Ralph Lauren Linen Pocket Square for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Linen Pocket Square for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c70cc7762575": {
+    "name": "Аксессуары — Pine-Print Silk Pocket Square for Men",
+    "q_name": "Аксессуары — Pine-Print Silk Pocket Square for Men",
+    "q_saved": "Ralph Lauren Pine-Print Silk Pocket Square for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Pine-Print Silk Pocket Square for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa0c25c23d8f": {
+    "name": "Аксессуары — Polo Bear Canvas Backpack",
+    "q_name": "Аксессуары — Polo Bear Canvas Backpack",
+    "q_saved": "Ralph Lauren Polo Bear Canvas Backpack",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo Bear Canvas Backpack.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fea9da191d0f": {
+    "name": "Аксессуары — Polo Bear Leather Key Fob",
+    "q_name": "Аксессуары — Polo Bear Leather Key Fob",
+    "q_saved": "Ralph Lauren Polo Bear Leather Key Fob",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo Bear Leather Key Fob.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d07e19bd5521": {
+    "name": "Аксессуары — Polo Bear Pebbled Leather Luggage Tag",
+    "q_name": "Аксессуары — Polo Bear Pebbled Leather Luggage Tag",
+    "q_saved": "Ralph Lauren Polo Bear Pebbled Leather Luggage Tag",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo Bear Pebbled Leather Luggage Tag.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90e6971f3df1": {
+    "name": "Аксессуары — Polo ID Pebbled Leather Backpack for Men",
+    "q_name": "Аксессуары — Polo ID Pebbled Leather Backpack for Men",
+    "q_saved": "Ralph Lauren Polo ID Pebbled Leather Backpack for Men",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "old money.rar"
+    ],
+    "style_labels": [
+      "Old Money"
+    ],
+    "source_files": [
+      {
+        "archive": "old money.rar",
+        "path": "photos/accessories/Ralph Lauren Polo ID Pebbled Leather Backpack for Men.jpg",
+        "style": "oldmoney"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   }
 }

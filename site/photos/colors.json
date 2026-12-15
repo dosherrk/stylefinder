@@ -6074,5 +6074,1104 @@
     "share": 0.399,
     "confident": false,
     "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Argyle Knitted Long Sleeve Polo Shirt": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.794,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Bordeaux": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.662,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Mediumblue (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.838,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лонгслив — Cotton Rich Striped Long Sleeve Polo Shirt Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лонгслив — Pure Supima Cotton Long Sleeve Polo Shirt Teak (2)": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.675,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Cotton Rich Textured Polo Shirt Dark Navy (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Cotton Rich Textured Polo Shirt Ivory": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Chocolatemix": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.678,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Dark Olive": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Light Blue": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt Teak": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.575,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Pure Supima Cotton Polo Shirt White": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Bottlegreen (2)": {
+    "c": "синий",
+    "accent": "чёрный",
+    "share": 0.492,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Cedar": {
+    "c": "синий",
+    "accent": "чёрный",
+    "share": 0.461,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Hessian": {
+    "c": "оранжевый",
+    "accent": "чёрный",
+    "share": 0.644,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt Ivory": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Рубашка — Ultimate Pique Polo Shirt White": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Свитер — Argyle Crew Neck Jumper": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.305,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Свитер — Textured Funnel Neck Half Zip Jumper Cobalt (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.838,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Dustyblue": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.734,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Футболка — Relaxed Fit Pure Cotton Henley T-Shirt Ecru (2)": {
+    "c": "оранжевый",
+    "accent": "серый",
+    "share": 0.365,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Corduroy Stretch Chinos Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Corduroy Stretch Chinos Bronze": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.73,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Corduroy Stretch Chinos Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Corduroy Stretch Chinos Ecru": {
+    "c": "белый",
+    "accent": "коричневый",
+    "share": 0.358,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Corduroy Stretch Chinos Navy (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Stretch Chinos Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Stretch Chinos Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Stretch Chinos Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Stretch Chinos Dark Marine": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.943,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Stretch Chinos Dark Pewter": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.682,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Stretch Chinos Mole": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.829,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Regular Fit Stretch Chinos Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Regular Fit Stretch Chinos White": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Slim Fit Trousers Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Slim Fit Trousers Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Slim Fit Trousers Dark Olive": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — Slim Fit Trousers Dark Taupe": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.628,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Slim Fit Trousers Onyx (2)": {
+    "c": "коричневый",
+    "accent": "белый",
+    "share": 0.513,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — Slim Fit Trousers Teak": {
+    "c": "красный",
+    "accent": "серый",
+    "share": 0.517,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Chambray": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.777,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Chrome": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.548,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Dark Sage": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Mocha": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.718,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — The Ultimate Regular Fit Chinos Pebble": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.947,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Slim Fit Twill Chinos by M&S (2)": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.757,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Slim Fit Twill Chinos Chambray": {
+    "c": "синий",
+    "accent": "серый",
+    "share": 0.676,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Slim Fit Twill Chinos Chrome": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.764,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Брюки — The Ultimate Slim Fit Twill Chinos Dark Sage": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Брюки — The Ultimate Slim Fit Twill Chinos Mocha": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.62,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Верхняя одежда — Relaxed Fit Ribbed Overshirt": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.671,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Куртка — Faux Suede Workwear Jacket Bitterchocolate": {
+    "c": "синий",
+    "accent": "чёрный",
+    "share": 0.393,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Куртка — Faux Suede Workwear Jacket Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Knitted Fleece Jacket Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Knitted Fleece Jacket Mushroom": {
+    "c": "коричневый",
+    "accent": "оранжевый",
+    "share": 0.493,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Куртка — Knitted Fleece Jacket Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Куртка — Limited-Edition Mini Moto Jacket for Men": {
+    "c": "коричневый",
+    "accent": "чёрный",
+    "share": 0.581,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пальто — Cotton Blend Car Coat Mac Beige": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Cotton Blend Car Coat Mac Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Cotton Blend Car Coat Mac Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Men’s Coats & Jackets (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.868,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пальто — Revere Overcoat Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Revere Overcoat Charcoal": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Revere Overcoat Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Пальто — Revere Overcoat Neutral": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.804,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Пальто — Wool Blend Revere Long Coat": {
+    "c": "красный",
+    "accent": "чёрный",
+    "share": 0.459,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Парка — Water Repellent Thermowarmth Parka Black": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Парка — Water Repellent Thermowarmth Parka Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Airflex Leather Loafers": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.659,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лоферы — Faux Leather Saddle Loafers Black (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Faux Leather Saddle Loafers Tan": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Fringed Loafers Black (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Fringed Loafers Dark Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Loafers Black (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Loafers Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Loafers Dark Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Loafers Dark Brown (2)": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Penny Loafers Black (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Penny Loafers Dark Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Saddle Loafers Chocolate": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Saddle Loafers Stone (2)": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Leather Saddle Snaffle Loafers": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.694,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лоферы — Suede Chunky Sole Loafers": {
+    "c": "коричневый",
+    "accent": "серый",
+    "share": 0.695,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Лоферы — Suede Slip On Loafers Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Suede Slip On Loafers Stone": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Suede Tassel Loafers Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Suede Tassel Loafers Stone (2)": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Suede Tassel Loafers Tan": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Tassel Loafers Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Tassel Loafers Tan (2)": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Ultimate Suede Slip-On Loafers Brown": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Ultimate Suede Slip-On Loafers Stone (2)": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кепка — Checked Flat Cap": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.55,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Pure Cotton Flat Cap": {
+    "c": "коричневый",
+    "accent": "чёрный",
+    "share": 0.616,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Кепка — Pure Wool Herringbone Flat Cap with Thermowarmth": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.98,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Argyle Beanie Hat": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.493,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Embroidered Wool-Blend Beanie for Men": {
+    "c": "жёлтый",
+    "accent": null,
+    "share": 0.844,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Polo Bear Beanie for Men": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.959,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Ribbed Knitted Beanie Black (2)": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Charcoal (2)": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Dark Brown (2)": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Dark Khaki": {
+    "c": "оливковый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Dark Navy": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Dark Orange (3)": {
+    "c": "оранжевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Dark Yellow (2)": {
+    "c": "жёлтый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Шапка — Ribbed Knitted Beanie Petrol (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.936,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Ribbed Knitted Beanie Rosewood (2)": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.931,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Textured Beanie Hat with Thermowarmth Blackmix": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.858,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Textured Beanie Hat with Thermowarmth Brownmix": {
+    "c": "коричневый",
+    "accent": "чёрный",
+    "share": 0.64,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — Textured Beanie Hat with Thermowarmth Greymix (2)": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.984,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шапка — The Ralph Logo Wool-Alpaca Beanie for Men": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.931,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шляпа — Mesh-Panelled Utility Bucket Hat for Men": {
+    "c": "серый",
+    "accent": "коричневый",
+    "share": 0.541,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Шляпа — Pure Wool Herringbone Baker Boy Hat with Thermowarmth": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.968,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Big Pony Canvas Tote for Men": {
+    "c": "белый",
+    "accent": "серый",
+    "share": 0.399,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Hand-Braided Tote for Men": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.562,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Heritage Leather Bag Charm & Key Fob for Men": {
+    "c": "оранжевый",
+    "accent": "коричневый",
+    "share": 0.642,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Indigo Striped Twill Tote for Men": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Сумка — Polo Bear Canvas Shopper Tote": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.698,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Polo Bear Roughout Suede Tote": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.446,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Polo ID Pebbled Leather Messenger Bag for Men": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.776,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Suede-Trim Handwoven Jacquard Tote for Men": {
+    "c": "коричневый",
+    "accent": "оранжевый",
+    "share": 0.597,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Сумка — Wool-Cotton Tote for Men": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.516,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Ремень — Leather Core Jean Belt by M&S IE Chocolate": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ремень — Leather Plaited Belt": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.409,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Ремень — Leather Smart Belt": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.671,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Ремень — Men’s Belts at M&S": {
+    "c": "серый",
+    "accent": "чёрный",
+    "share": 0.775,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Ремень — Smart Belt": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.654,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Галстук — Check Pure Silk Tie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.843,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Галстук — Men’s Ties at M&S": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.813,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Галстук — Striped Wool-Silk Club Bow Tie for Men": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.685,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Галстук — Textured Pure Silk Tie": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.779,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Cashmere-Lined Wool & Sheepskin Gloves for Men": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.832,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Insulated Corduroy & Sheepskin Gloves for Men": {
+    "c": "чёрный",
+    "accent": "синий",
+    "share": 0.413,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Insulated Sheepskin Touch Screen Gloves for Men": {
+    "c": "чёрный",
+    "accent": "серый",
+    "share": 0.634,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Insulated Suede Gloves for Men": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.876,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Signature Pony Wool Gloves for Men": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.984,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Signature Pony Wool Gloves for Men (2)": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.836,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Перчатки — Wool Gloves for Men": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.849,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Heritage Leather Travel Case for Men": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.648,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Heritage Lock Leather Large Duffel for Men": {
+    "c": "красный",
+    "accent": "чёрный",
+    "share": 0.367,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Linen Pocket Square for Men": {
+    "c": "белый",
+    "accent": null,
+    "share": 1.0,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Pine-Print Silk Pocket Square for Men": {
+    "c": "синий",
+    "accent": "зелёный",
+    "share": 0.353,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Polo Bear Canvas Backpack": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.785,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Polo Bear Leather Key Fob": {
+    "c": "красный",
+    "accent": "серый",
+    "share": 0.312,
+    "confident": false,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Polo Bear Pebbled Leather Luggage Tag": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.8,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
+  },
+  "Аксессуары — Polo ID Pebbled Leather Backpack for Men": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.824,
+    "confident": true,
+    "estimated_from": "central image palette heuristic"
   }
 }

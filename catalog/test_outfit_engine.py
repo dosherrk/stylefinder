@@ -46,8 +46,8 @@ class OutfitEngineRegressionTests(unittest.TestCase):
 
     def test_catalog_style_tags_follow_only_archive_provenance(self):
         manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
-        archive_style = {source["name"]: source["style"] for source in catalog_builder.SOURCES}
-        archive_order = [source["name"] for source in catalog_builder.SOURCES]
+        archive_style = catalog_builder.SOURCE_STYLE_BY_ARCHIVE
+        archive_order = list(catalog_builder.SOURCE_ARCHIVE_ORDER)
         source_style_counts = Counter()
         shared_items = []
 
@@ -74,11 +74,22 @@ class OutfitEngineRegressionTests(unittest.TestCase):
             if len(expected_styles) > 1:
                 shared_items.append(item)
 
-        self.assertEqual(source_style_counts, Counter({"archive": 268, "indie": 214, "streetwear": 244}))
-        self.assertEqual(len(shared_items), 45)
-        self.assertTrue(all(item["styles"] == ["archive", "indie"] for item in shared_items))
+        self.assertEqual(source_style_counts, Counter({
+            "archive": 268, "indie": 214, "streetwear": 244, "vintage": 188, "oldmoney": 157,
+        }))
+        self.assertEqual(len(shared_items), 46)
+        archive_indie = [item for item in shared_items if item["styles"] == ["archive", "indie"]]
+        archive_vintage = [item for item in shared_items if item["styles"] == ["archive", "vintage"]]
+        self.assertEqual(len(archive_indie), 45)
+        self.assertEqual(len(archive_vintage), 1)
         self.assertTrue(all(set(item["source_archives"]) == {"archive.zip", "indie sleaze.zip"}
-                            for item in shared_items))
+                            for item in archive_indie))
+        self.assertTrue(all(set(item["source_archives"]) == {"archive.zip", "vintage.zip"}
+                            for item in archive_vintage))
+        old_money = [item for item in manifest["items"] if "oldmoney" in item["styles"]]
+        self.assertEqual(len(old_money), 157)
+        self.assertTrue(all(item["styles"] == ["oldmoney"] and item["tags"] == "om"
+                            and item["source_archives"] == ["old money.rar"] for item in old_money))
         self.assertFalse(any("streetwear" in item["styles"] and len(item["styles"]) > 1
                              for item in manifest["items"]))
         self.assertTrue(any(
@@ -94,9 +105,26 @@ class OutfitEngineRegressionTests(unittest.TestCase):
 
     def test_incremental_merge_normalizes_existing_style_fields_and_keeps_duplicates(self):
         source_manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        legacy_archives = {"archive.zip", "indie sleaze.zip"}
+        def with_source_subset(item, allowed_archives):
+            copied = copy.deepcopy(item)
+            files = [entry for entry in copied["source_files"] if entry["archive"] in allowed_archives]
+            if not files:
+                return None
+            copied["source_files"] = files
+            styles = [style for style in STYLE_IDS if any(entry["style"] == style for entry in files)]
+            archives = [name for name in catalog_builder.SOURCE_ARCHIVE_ORDER
+                        if any(entry["archive"] == name for entry in files)]
+            copied["styles"] = styles
+            copied["style_labels"] = [DISPLAY_NAMES[style] for style in styles]
+            copied["source_archives"] = archives
+            copied["tags"] = "".join(STYLE_CONTRACT["tag_codes"][style] for style in styles)
+            copied["row"][4] = copied["tags"]
+            return copied
+
         existing_items = [
-            copy.deepcopy(item) for item in source_manifest["items"]
-            if "streetwear" not in item["styles"]
+            rebuilt for item in source_manifest["items"]
+            if (rebuilt := with_source_subset(item, legacy_archives)) is not None
         ]
         self.assertEqual(len(existing_items), 437)
         legacy_by_pid = {item["pid"]: item for item in existing_items}
@@ -112,6 +140,19 @@ class OutfitEngineRegressionTests(unittest.TestCase):
             "items": existing_items,
         }
         staged = copy.deepcopy(source_manifest)
+        streetwear_archives = legacy_archives | {"streetwear.zip"}
+        staged["items"] = [
+            rebuilt for item in source_manifest["items"]
+            if (rebuilt := with_source_subset(item, streetwear_archives)) is not None
+        ]
+        staged["source"] = [
+            source for source in source_manifest["source"] if source["name"] in streetwear_archives
+        ]
+        staged["unique_item_count"] = len(staged["items"])
+        staged["source_file_count"] = 726
+        staged["duplicate_image_count"] = 45
+        staged["cross_archive_duplicate_hashes"] = 45
+        staged["within_archive_duplicate_count"] = 0
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_root = Path(temp_dir)
             (temp_root / "catalog").mkdir()
@@ -175,7 +216,7 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
         shorts = [item for item in manifest["items"]
                   if catalog_builder.SHORTS_RE.search(item.get("source_title", ""))]
-        self.assertEqual(len(shorts), 11)
+        self.assertEqual(len(shorts), 12)
         for item in shorts:
             with self.subTest(pid=item["pid"]):
                 self.assertEqual(item["season"], "summer")
@@ -290,9 +331,9 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
         by_pid = {item["pid"]: item for item in manifest["items"]}
         expected_counts = {
-            "T": 137, "B": 127, "S": 129, "O": 112, "H": 91,
-            "G": 30, "J": 18, "R": 10, "F": 5, "X": 16,
-            "Y": 4, "K": 1, "P": 1,
+            "T": 207, "B": 200, "S": 153, "O": 174, "H": 140,
+            "G": 53, "J": 23, "R": 20, "F": 5, "X": 29,
+            "Y": 6, "K": 5, "P": 10,
         }
         actual_counts = {}
         for item in manifest["items"]:
@@ -307,6 +348,7 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         source_counts = {source["name"]: source["file_count"] for source in manifest["source"]}
         self.assertEqual(source_counts, {
             "archive.zip": 268, "indie sleaze.zip": 214, "streetwear.zip": 244,
+            "vintage.zip": 188, "old money.rar": 159,
         })
         streetwear_items = [item for item in manifest["items"] if "streetwear" in item["styles"]]
         self.assertEqual(len(streetwear_items), 244)
@@ -317,11 +359,29 @@ class OutfitEngineRegressionTests(unittest.TestCase):
         outfit = outfit_engine.build_outfit("streetwear", "any", "all", 60_000)
         self.assertTrue(any(item["name"] in streetwear_names for item in outfit["items"]),
                         "Streetwear outfit builder should be able to use the newly imported items")
-        self.assertEqual(manifest["source_file_count"], 726)
-        self.assertEqual(manifest["unique_item_count"], 681)
-        self.assertEqual(manifest["duplicate_image_count"], 45)
-        self.assertEqual(manifest["incremental_import"]["existing_items_preserved"], 437)
+        self.assertEqual(manifest["source_file_count"], 1073)
+        self.assertEqual(manifest["unique_item_count"], 1025)
+        self.assertEqual(manifest["duplicate_image_count"], 48)
+        self.assertEqual(manifest["incremental_import"]["existing_items_preserved"], 681)
         self.assertEqual(manifest["incremental_import"]["streetwear_items_added"], 244)
+        self.assertEqual(manifest["incremental_import"]["oldmoney_items_added"], 157)
+
+    def test_old_money_is_added_only_from_its_own_archive_and_builds_source_isolated_outfits(self):
+        manifest = json.loads((PROJECT_ROOT / "catalog/catalog_items.json").read_text(encoding="utf-8"))
+        old_money = [item for item in manifest["items"] if "oldmoney" in item["styles"]]
+        self.assertEqual(len(old_money), 157)
+        self.assertTrue(all(item["styles"] == ["oldmoney"] and item["style_labels"] == ["Old Money"]
+                            and item["tags"] == "om" and item["row"][4] == "om"
+                            and item["source_archives"] == ["old money.rar"]
+                            for item in old_money))
+        source = next(source for source in manifest["source"] if source["name"] == "old money.rar")
+        self.assertEqual(source, {
+            "name": "old money.rar", "drive_id": "18nWlIZ3IwVLM3U-866Ulo7w2lx3TWwyn", "file_count": 159,
+        })
+        outfit = outfit_engine.build_outfit("oldmoney", "m", "all", 60_000)
+        self.assertTrue(outfit["items"])
+        self.assertFalse(outfit["adapted"])
+        self.assertTrue(all("oldmoney" in item["tags"] for item in outfit["items"]))
 
     def test_socks_are_removed_from_catalog_and_generator_classification(self):
         self.assertNotIn("C", catalog_data.CAT_NAMES)

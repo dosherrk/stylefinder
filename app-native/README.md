@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 31 / versionName 2.7.2 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 32 / versionName 2.7.3 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -26,4 +26,4 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.7.2 release bundles the expanded 868-item catalog, including 187 new Vintage items. Vintage membership is derived from the source archive; fit hints remain descriptive only. It carries forward the 2.7.1 UI and provider-security changes, account data synchronization, seasonal filtering, and source-archive-only outfit selection; paid try-on generation remains disabled. See `../apk/RELEASE_NOTES_2.7.2.md` for release details.
+The 2.7.3 release bundles the expanded 1025-item catalog, including 157 new Old Money cards. Old Money membership is derived only from `old money.rar`; no cards are borrowed from neighboring archives. It preserves the previous Archive, Indie Sleaze, Streetwear, and Vintage source memberships and carries forward provider-security changes, account data synchronization, seasonal filtering, and source-archive-only outfit selection. See `../apk/RELEASE_NOTES_2.7.3.md` for release details.

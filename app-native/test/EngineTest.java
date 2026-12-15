@@ -119,13 +119,15 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 868) {
-            System.out.println("RESULT: FAIL (size; expected the 868-item catalog)");
+        if (items.size() != 1025) {
+            System.out.println("RESULT: FAIL (size; expected the 1025-item catalog)");
             System.exit(1);
         }
         int vintageCount = 0;
         int vintageOnlyCount = 0;
         int archiveVintageMergeCount = 0;
+        int oldMoneyCount = 0;
+        int oldMoneyOnlyCount = 0;
         for (OutfitEngine.Item item : items) {
             if ("C".equals(item.cat)) {
                 System.out.println("RESULT: FAIL (removed socks category C is still present)");
@@ -140,11 +142,24 @@ public class EngineTest {
                     System.exit(1);
                 }
             }
+            if (hasStyleTag(item.tags, "oldmoney")) {
+                oldMoneyCount++;
+                if ("om".equals(item.tags)) oldMoneyOnlyCount++;
+                else {
+                    System.out.println("RESULT: FAIL (Old Money tag leaked across style archives)");
+                    System.exit(1);
+                }
+            }
         }
         if (vintageCount != 188 || vintageOnlyCount != 187 || archiveVintageMergeCount != 1) {
             System.out.println("RESULT: FAIL (Vintage membership counts: " + vintageCount + "/" + vintageOnlyCount + "/" + archiveVintageMergeCount + ")");
             System.exit(1);
         }
+        if (oldMoneyCount != 157 || oldMoneyOnlyCount != 157) {
+            System.out.println("RESULT: FAIL (Old Money source-only membership counts: " + oldMoneyCount + "/" + oldMoneyOnlyCount + ")");
+            System.exit(1);
+        }
+        System.out.println("Old Money membership: 157 cards, all tagged only om");
         String[] accessoryCodes = {"G", "Y", "J", "R", "F", "K", "P", "W", "X"};
         boolean mappingOk = !OutfitEngine.CAT_NAME.containsKey("C")
                 && "Головной убор".equals(OutfitEngine.CAT_NAME.get("H"))

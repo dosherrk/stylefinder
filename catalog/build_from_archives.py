@@ -52,6 +52,19 @@ SOURCES = [
         "file_count": 244,
     },
 ]
+# The active manifest includes earlier/later additive imports that the legacy
+# three-ZIP preparation command does not read. Keep their provenance rules here
+# so source_membership() can still validate the complete active catalog.
+SOURCE_ARCHIVE_ORDER = (
+    "archive.zip", "indie sleaze.zip", "streetwear.zip", "vintage.zip", "old money.rar",
+)
+SOURCE_STYLE_BY_ARCHIVE = {
+    "archive.zip": "archive",
+    "indie sleaze.zip": "indie",
+    "streetwear.zip": "streetwear",
+    "vintage.zip": "vintage",
+    "old money.rar": "oldmoney",
+}
 DEFAULT_ARCHIVE = ROOT.parent / "google_drive" / "archive.zip"
 DEFAULT_INDIE = ROOT.parent / "google_drive" / "indie sleaze.zip"
 DEFAULT_STREETWEAR = ROOT.parent / "google_drive" / "streetwear.zip"
@@ -333,6 +346,8 @@ def classify_category(folder: str, title: str) -> tuple[str | None, str]:
         return classify_accessory(title), "folder/filename subtype"
     if f in FOLDER_CAT:
         return FOLDER_CAT[f], "folder"
+    if f in {"outerwear", "outerwears"}:
+        return "O", "folder"
     if "штан" in f or "bottom" in f:
         return "B", "folder"
     if "обув" in f or "shoe" in f:
@@ -652,9 +667,13 @@ def remove_brand_prefix(title: str, brand: str) -> str:
 
 
 def build_item(group: list[SourceEntry], old_brands: list[str], extras: list[str], price_stats: tuple[dict, dict, dict]):
-    # Prefer the readable archive.zip filename when duplicated; it carries the
-    # clean qualifier text rather than the second ZIP's mojibake copy.
-    group = sorted(group, key=lambda e: (e.archive != "archive.zip", e.path.casefold()))
+    # Prefer the readable archive.zip filename when duplicated; within that
+    # source prefer the unsuffixed original over download copies named "(2)".
+    group = sorted(group, key=lambda e: (
+        e.archive != "archive.zip",
+        bool(re.search(r"\s+\(\d+\)$", Path(e.path).stem)),
+        e.path.casefold(),
+    ))
     canonical = group[0]
     raw_title = Path(canonical.path).stem
     title, markers = clean_title(canonical.path)
@@ -797,7 +816,7 @@ def write_estimates_csv(items: list[dict], path: Path):
 
 def source_membership(item: dict) -> tuple[list[str], list[str], str, list[str]]:
     """Return the source-only style fields derived from the recorded archive files."""
-    archive_styles = {source["name"]: source["style"] for source in SOURCES}
+    archive_styles = SOURCE_STYLE_BY_ARCHIVE
     files = item.get("source_files")
     if not isinstance(files, list) or not files:
         raise ValueError(f"Photo {item.get('pid')} has no source-file provenance.")
@@ -811,7 +830,7 @@ def source_membership(item: dict) -> tuple[list[str], list[str], str, list[str]]
         archives_seen.add(archive_name)
         styles_seen.add(style_id)
     styles = [style_id for style_id in STYLE_IDS if style_id in styles_seen]
-    archives = [source["name"] for source in SOURCES if source["name"] in archives_seen]
+    archives = [name for name in SOURCE_ARCHIVE_ORDER if name in archives_seen]
     labels = [STYLE_LABELS[style_id] for style_id in styles]
     tags = "".join(STYLE_CODE_MAP[style_id] for style_id in styles)
     if not styles:
