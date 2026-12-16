@@ -10,9 +10,12 @@ const source = fs.readFileSync(path.join(ROOT, "site/tryon-ui.js"), "utf8");
 assert(!/new MutationObserver\s*\(/.test(source), "try-on selection must not depend on a broad page observer");
 for (const file of ["index.html", "site/index.html"]) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
-  const includes = html.match(/<script\b[^>]*\bsrc=["'][^"']*tryon-ui\.js["']/gi) || [];
+  const includes = html.match(/<script\b[^>]*\bsrc=["'][^"']*tryon-ui\.js(?:\?[^"']*)?["']/gi) || [];
   assert.strictEqual(includes.length, 1, `${file}: try-on UI must be loaded exactly once`);
+  assert(html.includes("body.sf-tryon-disabled .tryon-scene-controls"), `${file}: try-on controls must be hidden when disabled`);
+  assert(html.includes(".tryon-disabled-note"), `${file}: disabled-state notice must be styled`);
 }
+assert(/enabled:\s*false/.test(fs.readFileSync(path.join(ROOT, "site/tryon-public-config.js"), "utf8")), "public try-on gate must remain closed");
 
 function makeElement(text = "") {
   return {
@@ -52,8 +55,14 @@ const elements = {
   tryonResultImage: makeElement(),
   tryonResultDownload: makeElement(),
 };
+const bodyClasses = new Set();
 const document = {
   documentElement: { lang: "ru" },
+  body: { classList: {
+    add(name) { bodyClasses.add(name); },
+    remove(name) { bodyClasses.delete(name); },
+    contains(name) { return bodyClasses.has(name); },
+  } },
   getElementById(id) { return elements[id] || null; },
   querySelectorAll(selector) {
     if (selector === "[data-tryon-select]") return selectButtons;
@@ -77,6 +86,7 @@ const window = {
 const context = { window, document, console, Promise, Set, Array, Number, String, Object, Boolean, Error };
 vm.createContext(context);
 vm.runInContext(source, context, { timeout: 1000 });
+assert(bodyClasses.has("sf-tryon-disabled"), "the website must enter the disabled try-on UI state");
 
 const button = selectButtons[0];
 assert.strictEqual(button.getAttribute("aria-pressed"), "true");

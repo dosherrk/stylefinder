@@ -27,6 +27,11 @@
 
   const $ = (id) => document.getElementById(id);
   const config = window.StyleSenseTryOnConfig || { enabled: false, turnstileSiteKey: '' };
+  const featureEnabled = Boolean(config.enabled && config.turnstileSiteKey);
+  if (document.body && document.body.classList) {
+    if (featureEnabled) document.body.classList.remove('sf-tryon-disabled');
+    else document.body.classList.add('sf-tryon-disabled');
+  }
 
   function tr(ru, en) {
     if (typeof window.t === 'function') {
