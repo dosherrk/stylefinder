@@ -23905,5 +23905,971 @@
     "price_estimated": true,
     "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
     "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "fe58444cece0": {
+    "name": "Джинсы — Faded Blue Distressed Wide Leg Jeans",
+    "q_name": "Джинсы — Faded Blue Distressed Wide Leg Jeans",
+    "q_saved": "Faded Blue Distressed Wide Leg Jeans",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Джинсы/Из папки обувь 15 Faded Blue Distressed Wide Leg Jeans.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "aa0124a5c249": {
+    "name": "Ботинки — Black Leather Lace Up Ankle Boots",
+    "q_name": "Ботинки — Black Leather Lace Up Ankle Boots",
+    "q_saved": "Black Leather Lace Up Ankle Boots",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 03 Black Leather Lace Up Ankle Boots.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c728e0e5fd8c": {
+    "name": "Ботинки — Black Suede Work Boots",
+    "q_name": "Ботинки — Black Suede Work Boots",
+    "q_saved": "Black Suede Work Boots",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 21 Black Suede Work Boots.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "c31240237206": {
+    "name": "Ботинки — Brown Distressed Leather Lace Up Boots",
+    "q_name": "Ботинки — Brown Distressed Leather Lace Up Boots",
+    "q_saved": "Brown Distressed Leather Lace Up Boots",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 20 Brown Distressed Leather Lace Up Boots.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "3b0b6e4285a3": {
+    "name": "Ботинки — Tan Suede Work Boots",
+    "q_name": "Ботинки — Tan Suede Work Boots",
+    "q_saved": "Tan Suede Work Boots",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 14 Tan Suede Work Boots.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d7d1b2450769": {
+    "name": "Кроссовки — Beige Fleece Lined Suede Sneakers",
+    "q_name": "Кроссовки — Beige Fleece Lined Suede Sneakers",
+    "q_saved": "Beige Fleece Lined Suede Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 26 Beige Fleece Lined Suede Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90de8a686eff": {
+    "name": "Кроссовки — Black Burgundy Low Sneakers",
+    "q_name": "Кроссовки — Black Burgundy Low Sneakers",
+    "q_saved": "Black Burgundy Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 13 Black Burgundy Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6fb9dfa42381": {
+    "name": "Кроссовки — Black Canvas High Top Sneakers",
+    "q_name": "Кроссовки — Black Canvas High Top Sneakers",
+    "q_saved": "Black Canvas High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 42 Black Canvas High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b8dbcc6cd951": {
+    "name": "Кроссовки — Black Chunky Leather Sneakers",
+    "q_name": "Кроссовки — Black Chunky Leather Sneakers",
+    "q_saved": "Black Chunky Leather Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 12 Black Chunky Leather Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4e2b68394942": {
+    "name": "Кроссовки — Black Cream Patchwork Low Sneakers",
+    "q_name": "Кроссовки — Black Cream Patchwork Low Sneakers",
+    "q_saved": "Black Cream Patchwork Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 02 Black Cream Patchwork Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d077afecaa6a": {
+    "name": "Кроссовки — Black Floral Detail Sneakers",
+    "q_name": "Кроссовки — Black Floral Detail Sneakers",
+    "q_saved": "Black Floral Detail Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 29 Black Floral Detail Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a3d72b8d6ebd": {
+    "name": "Кроссовки — Black Plaid Lining High Top Sneakers",
+    "q_name": "Кроссовки — Black Plaid Lining High Top Sneakers",
+    "q_saved": "Black Plaid Lining High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 41 Black Plaid Lining High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1ee7f4cd22e6": {
+    "name": "Кроссовки — Black Star Low Top Sneakers",
+    "q_name": "Кроссовки — Black Star Low Top Sneakers",
+    "q_saved": "Black Star Low Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 24 Black Star Low Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "4b524a546fa1": {
+    "name": "Кроссовки — Black Strap Platform Sneakers",
+    "q_name": "Кроссовки — Black Strap Platform Sneakers",
+    "q_saved": "Black Strap Platform Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 34 Black Strap Platform Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "72c9cd99567c": {
+    "name": "Кроссовки — Black Studded High Top Sneakers",
+    "q_name": "Кроссовки — Black Studded High Top Sneakers",
+    "q_saved": "Black Studded High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 30 Black Studded High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1625e64f2532": {
+    "name": "Кроссовки — Black White Checkerboard Sneakers",
+    "q_name": "Кроссовки — Black White Checkerboard Sneakers",
+    "q_saved": "Black White Checkerboard Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 28 Black White Checkerboard Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "55211ee54072": {
+    "name": "Кроссовки — Black White Stripe Shell Toe Sneakers",
+    "q_name": "Кроссовки — Black White Stripe Shell Toe Sneakers",
+    "q_saved": "Black White Stripe Shell Toe Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 36 Black White Stripe Shell Toe Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "9782ac3f889a": {
+    "name": "Кроссовки — Brown Distressed High Top Sneakers",
+    "q_name": "Кроссовки — Brown Distressed High Top Sneakers",
+    "q_saved": "Brown Distressed High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 04 Brown Distressed High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "57d8edf7f123": {
+    "name": "Кроссовки — Brown Suede Chunky Sneakers",
+    "q_name": "Кроссовки — Brown Suede Chunky Sneakers",
+    "q_saved": "Brown Suede Chunky Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 22 Brown Suede Chunky Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d3684421ed09": {
+    "name": "Кроссовки — Brown Suede High Top Sneakers",
+    "q_name": "Кроссовки — Brown Suede High Top Sneakers",
+    "q_saved": "Brown Suede High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 32 Brown Suede High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e0b44b575787": {
+    "name": "Кроссовки — Brown White Suede Low Sneakers",
+    "q_name": "Кроссовки — Brown White Suede Low Sneakers",
+    "q_saved": "Brown White Suede Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 25 Brown White Suede Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "e1ec45c18fda": {
+    "name": "Кроссовки — Burgundy Canvas High Top Sneakers",
+    "q_name": "Кроссовки — Burgundy Canvas High Top Sneakers",
+    "q_saved": "Burgundy Canvas High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 17 Burgundy Canvas High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "781630156ed2": {
+    "name": "Кроссовки — Burgundy Skull Low Sneakers",
+    "q_name": "Кроссовки — Burgundy Skull Low Sneakers",
+    "q_saved": "Burgundy Skull Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 08 Burgundy Skull Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "8f290e2fb552": {
+    "name": "Кроссовки — Burgundy Suede Low Sneakers",
+    "q_name": "Кроссовки — Burgundy Suede Low Sneakers",
+    "q_saved": "Burgundy Suede Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 06 Burgundy Suede Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "94452d5f98fe": {
+    "name": "Кроссовки — Burgundy White Stripe Low Sneakers",
+    "q_name": "Кроссовки — Burgundy White Stripe Low Sneakers",
+    "q_saved": "Burgundy White Stripe Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 37 Burgundy White Stripe Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "eab21fe7318f": {
+    "name": "Кроссовки — Grey Distressed Chunky Sneakers",
+    "q_name": "Кроссовки — Grey Distressed Chunky Sneakers",
+    "q_saved": "Grey Distressed Chunky Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 07 Grey Distressed Chunky Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "0d1de746c311": {
+    "name": "Кроссовки — Grey Distressed High Top Sneakers",
+    "q_name": "Кроссовки — Grey Distressed High Top Sneakers",
+    "q_saved": "Grey Distressed High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 18 Grey Distressed High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2388313a4cb5": {
+    "name": "Кроссовки — Grey High Top Sneakers",
+    "q_name": "Кроссовки — Grey High Top Sneakers",
+    "q_saved": "Grey High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 39 Grey High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "6f1c51a9c797": {
+    "name": "Кроссовки — Grey Shell Toe Sneakers",
+    "q_name": "Кроссовки — Grey Shell Toe Sneakers",
+    "q_saved": "Grey Shell Toe Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 35 Grey Shell Toe Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a562e42a8bc7": {
+    "name": "Кроссовки — Grey Suede High Top Sneakers",
+    "q_name": "Кроссовки — Grey Suede High Top Sneakers",
+    "q_saved": "Grey Suede High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 31 Grey Suede High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "a783dceacfcf": {
+    "name": "Кроссовки — Navy Silver Running Sneakers",
+    "q_name": "Кроссовки — Navy Silver Running Sneakers",
+    "q_saved": "Navy Silver Running Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 27 Navy Silver Running Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "09e3c02f36d1": {
+    "name": "Кроссовки — Navy Star High Top Sneakers",
+    "q_name": "Кроссовки — Navy Star High Top Sneakers",
+    "q_saved": "Navy Star High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 19 Navy Star High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "b0c86fb476d6": {
+    "name": "Кроссовки — Red Star High Top Sneakers",
+    "q_name": "Кроссовки — Red Star High Top Sneakers",
+    "q_saved": "Red Star High Top Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 05 Red Star High Top Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "2ce5ea2750cd": {
+    "name": "Кроссовки — Silver Metallic Low Sneakers",
+    "q_name": "Кроссовки — Silver Metallic Low Sneakers",
+    "q_saved": "Silver Metallic Low Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 33 Silver Metallic Low Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "7ef2637f7e78": {
+    "name": "Кроссовки — Tan Snakeskin Pattern Sneakers",
+    "q_name": "Кроссовки — Tan Snakeskin Pattern Sneakers",
+    "q_saved": "Tan Snakeskin Pattern Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 09 Tan Snakeskin Pattern Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "1ceb3b13af34": {
+    "name": "Кроссовки — White Black Low Platform Sneakers",
+    "q_name": "Кроссовки — White Black Low Platform Sneakers",
+    "q_saved": "White Black Low Platform Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 11 White Black Low Platform Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "05d699c1efc3": {
+    "name": "Кроссовки — White Navy High Top Basketball Sneakers",
+    "q_name": "Кроссовки — White Navy High Top Basketball Sneakers",
+    "q_saved": "White Navy High Top Basketball Sneakers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 40 White Navy High Top Basketball Sneakers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "5ed255b8fc9e": {
+    "name": "Лоферы — Black Leather Buckle Loafers",
+    "q_name": "Лоферы — Black Leather Buckle Loafers",
+    "q_saved": "Black Leather Buckle Loafers",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 23 Black Leather Buckle Loafers.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "cfd00f0904d0": {
+    "name": "Обувь — Black Brown Chunky Lace Up Shoes",
+    "q_name": "Обувь — Black Brown Chunky Lace Up Shoes",
+    "q_saved": "Black Brown Chunky Lace Up Shoes",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 10 Black Brown Chunky Lace Up Shoes.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "90322b954753": {
+    "name": "Обувь — Black Double Buckle Chunky Shoes",
+    "q_name": "Обувь — Black Double Buckle Chunky Shoes",
+    "q_saved": "Black Double Buckle Chunky Shoes",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 38 Black Double Buckle Chunky Shoes.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "bcb3b2a8e2e8": {
+    "name": "Обувь — Brown Chunky Leather Oxford Shoes",
+    "q_name": "Обувь — Brown Chunky Leather Oxford Shoes",
+    "q_saved": "Brown Chunky Leather Oxford Shoes",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 16 Brown Chunky Leather Oxford Shoes.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog category median plus brand-tier heuristic",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
+  },
+  "d6b781e0f140": {
+    "name": "Обувь — Dr Martens 8053 Arc Brown Platform Shoes",
+    "q_name": "Обувь — Dr Martens 8053 Arc Brown Platform Shoes",
+    "q_saved": "Dr Martens 8053 Arc Brown Platform Shoes",
+    "ok": true,
+    "source": "user-provided Google Drive archive",
+    "source_archives": [
+      "vintage.zip"
+    ],
+    "style_labels": [
+      "Vintage"
+    ],
+    "source_files": [
+      {
+        "archive": "vintage.zip",
+        "path": "Обувь/Из папки обувь 01 Dr Martens 8053 Arc Brown Platform Shoes — возможный вариант.jpg",
+        "style": "vintage"
+      }
+    ],
+    "price_estimated": true,
+    "price_estimate_basis": "previous-catalog brand/category median (heuristic)",
+    "price_currency_assumption": "RUB (assumed from previous catalog; not verified)"
   }
 }

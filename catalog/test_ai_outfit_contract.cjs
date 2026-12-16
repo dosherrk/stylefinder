@@ -18,9 +18,9 @@ assert(webSource.includes("analysis:webAnalysisContext(sourceAnalysis)"),
 assert(webSource.includes("sourceImage:imageSnapshot,analysis:analysisSnapshot"),
   "Web replacement requests must keep their source photo and analysis snapshot");
 
-assert.strictEqual(catalog.length, 1025, "catalog row count");
+assert.strictEqual(catalog.length, 1067, "catalog row count");
 for (const [styleId, expected] of [
-  ["archive", 268], ["indie", 214], ["streetwear", 244], ["vintage", 188], ["oldmoney", 157],
+  ["archive", 268], ["indie", 214], ["streetwear", 244], ["vintage", 230], ["oldmoney", 157],
 ]) {
   const tagged = items.filter((item) => OutfitContract.hasStyleTag(item.tags, OutfitContract.STYLE_TAGS[styleId]));
   assert.strictEqual(tagged.length, expected, `${styleId} exact source tag count`);
@@ -33,6 +33,11 @@ for (const [styleId, expected] of [
       `${styleId}: candidate ${item.id} lacks exact source archive tag`);
   }
 }
+
+const vintageShoes = items.filter((item) => item.cat === "S"
+  && OutfitContract.hasStyleTag(item.tags, "vi"));
+assert.strictEqual(vintageShoes.length, 41, "all newly source-backed Vintage shoes are eligible candidates");
+assert(vintageShoes.every((item) => item.tags === "vi"), "Vintage shoes must not borrow neighboring style tags");
 
 const archiveIndie = items.filter((item) => OutfitContract.hasStyleTag(item.tags, "ar")
   && OutfitContract.hasStyleTag(item.tags, "in"));
@@ -102,4 +107,4 @@ assert.strictEqual(OutfitContract.filterEligibleCandidates(candidates, {
   styleId: "archive", gender: "any", season: "all", excludeIds: ["coat"],
 }).some((item) => item.id === "coat"), false, "excluded IDs never reach the model");
 
-console.log("AI outfit contract: source-only catalog membership, 45 Archive + Indie duplicates, Old Money isolation, filters, and AI ID validation passed");
+console.log("AI outfit contract: source-only catalog membership, 41 Vintage shoes, 45 Archive + Indie duplicates, Old Money isolation, filters, and AI ID validation passed");

@@ -22,7 +22,7 @@ const SOURCE_ARCHIVE_STYLES = {
   "vintage.zip": "vintage",
   "old money.rar": "oldmoney",
 };
-const EXPECTED_CATALOG_COUNT = 1025;
+const EXPECTED_CATALOG_COUNT = 1067;
 const ACCESSORY_TYPES = new Set(["G", "Y", "J", "R", "F", "K", "P", "W", "X"]);
 const REVIEWED_OUTERWEAR = {
   "13b96e89cbb6": "Парка",
@@ -717,13 +717,16 @@ function testCatalogContractParity() {
     return counts;
   }, {});
   assert.deepStrictEqual(categoryCounts, {
-    T: 207, B: 200, S: 153, O: 174, H: 140,
+    T: 207, B: 201, S: 194, O: 174, H: 140,
     G: 53, J: 23, R: 20, F: 5, X: 29, Y: 6, K: 5, P: 10,
-  }, "reviewed category distribution changed after the additive Old Money import");
-  assert.strictEqual(manifest.source_file_count, 1073, "source archive file count changed");
+  }, "reviewed category distribution changed after the Vintage archive update");
+  assert.strictEqual(manifest.source_file_count, 1115, "source archive file count changed");
   assert.strictEqual(manifest.unique_item_count, EXPECTED_CATALOG_COUNT, "unique item count differs from manifest");
   assert.strictEqual(manifest.duplicate_image_count, 48, "duplicate image audit changed");
-  assert.strictEqual(manifest.incremental_import.existing_items_preserved, 681);
+  assert.strictEqual(manifest.incremental_import.existing_items_preserved, 1025);
+  assert.strictEqual(manifest.incremental_import.vintage_items_added, 42);
+  assert.strictEqual(manifest.incremental_import.vintage_items_added_total, 229);
+  assert.strictEqual(manifest.incremental_import.vintage_source_files, 230);
   assert.strictEqual(manifest.incremental_import.streetwear_items_added, 244);
   assert.strictEqual(manifest.incremental_import.oldmoney_items_added, 157);
   assert.strictEqual(manifest.incremental_import.oldmoney_source_files, 159);
@@ -733,8 +736,23 @@ function testCatalogContractParity() {
     return counts;
   }, {});
   assert.deepStrictEqual(sourceStyleCounts, {
-    archive: 268, indie: 214, streetwear: 244, vintage: 188, oldmoney: 157,
+    archive: 268, indie: 214, streetwear: 244, vintage: 230, oldmoney: 157,
   }, "source style labels do not match the imported Drive archives");
+  const vintageSource = manifest.source.find((source) => source.name === "vintage.zip");
+  assert(vintageSource && vintageSource.drive_id === "12jMyuuxiCMEzlU1eHxVO9-XiZ0N-SqEl"
+    && vintageSource.file_count === 230, "updated Vintage Drive source provenance is missing");
+  const newVintageItems = manifest.items.filter((item) => item.source_files.some((source) =>
+    source.archive === "vintage.zip" && source.path.includes("Из папки обувь")));
+  assert.strictEqual(newVintageItems.length, 42, "new Vintage archive additions");
+  assert(newVintageItems.every((item) => item.styles.join("/") === "vintage"
+    && item.tags === "vi" && item.row[4] === "vi"
+    && !item.name.toLowerCase().includes("из папки обувь")
+    && !item.query.toLowerCase().includes("из папки обувь")),
+  "new Vintage cards must be source-only and omit the archive-folder note from display/search text");
+  assert.deepStrictEqual(newVintageItems.reduce((counts, item) => {
+    counts[item.row[0]] = (counts[item.row[0]] || 0) + 1;
+    return counts;
+  }, {}), { B: 1, S: 41 }, "updated Vintage additions should add one bottom and 41 shoe items");
   const streetwearItems = manifest.items.filter((item) => item.styles.includes("streetwear"));
   assert.strictEqual(streetwearItems.length, 244, "Streetwear must add exactly 244 source-tagged items");
   assert(streetwearItems.every((item) => item.style_labels.includes("Streetwear")

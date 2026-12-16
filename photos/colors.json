@@ -7173,5 +7173,299 @@
     "share": 0.824,
     "confident": true,
     "estimated_from": "central image palette heuristic"
+  },
+  "Джинсы — Faded Blue Distressed Wide Leg Jeans": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ботинки — Black Leather Lace Up Ankle Boots": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ботинки — Black Suede Work Boots": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ботинки — Brown Distressed Leather Lace Up Boots": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Ботинки — Tan Suede Work Boots": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Beige Fleece Lined Suede Sneakers": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Burgundy Low Sneakers": {
+    "c": "чёрный",
+    "accent": "красный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Canvas High Top Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Chunky Leather Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Cream Patchwork Low Sneakers": {
+    "c": "чёрный",
+    "accent": "бежевый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Floral Detail Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Plaid Lining High Top Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Star Low Top Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Strap Platform Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black Studded High Top Sneakers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black White Checkerboard Sneakers": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Black White Stripe Shell Toe Sneakers": {
+    "c": "чёрный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown Distressed High Top Sneakers": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown Suede Chunky Sneakers": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown Suede High Top Sneakers": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Brown White Suede Low Sneakers": {
+    "c": "коричневый",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Burgundy Canvas High Top Sneakers": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Burgundy Skull Low Sneakers": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Burgundy Suede Low Sneakers": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Burgundy White Stripe Low Sneakers": {
+    "c": "красный",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Distressed Chunky Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Distressed High Top Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey High Top Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Shell Toe Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Grey Suede High Top Sneakers": {
+    "c": "серый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Navy Silver Running Sneakers": {
+    "c": "синий",
+    "accent": "белый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Navy Star High Top Sneakers": {
+    "c": "синий",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Red Star High Top Sneakers": {
+    "c": "красный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Silver Metallic Low Sneakers": {
+    "c": "белый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — Tan Snakeskin Pattern Sneakers": {
+    "c": "бежевый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Black Low Platform Sneakers": {
+    "c": "белый",
+    "accent": "чёрный",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Кроссовки — White Navy High Top Basketball Sneakers": {
+    "c": "белый",
+    "accent": "синий",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Лоферы — Black Leather Buckle Loafers": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Black Brown Chunky Lace Up Shoes": {
+    "c": "чёрный",
+    "accent": "коричневый",
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Black Double Buckle Chunky Shoes": {
+    "c": "чёрный",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Brown Chunky Leather Oxford Shoes": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
+  },
+  "Обувь — Dr Martens 8053 Arc Brown Platform Shoes": {
+    "c": "коричневый",
+    "accent": null,
+    "share": 0.75,
+    "confident": true,
+    "estimated_from": "filename color words"
   }
 }

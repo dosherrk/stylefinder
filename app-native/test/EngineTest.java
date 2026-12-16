@@ -119,13 +119,14 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 1025) {
-            System.out.println("RESULT: FAIL (size; expected the 1025-item catalog)");
+        if (items.size() != 1067) {
+            System.out.println("RESULT: FAIL (size; expected the 1067-item catalog)");
             System.exit(1);
         }
         int vintageCount = 0;
         int vintageOnlyCount = 0;
         int archiveVintageMergeCount = 0;
+        int vintageFootwearCount = 0;
         int oldMoneyCount = 0;
         int oldMoneyOnlyCount = 0;
         for (OutfitEngine.Item item : items) {
@@ -135,6 +136,7 @@ public class EngineTest {
             }
             if (hasStyleTag(item.tags, "vintage")) {
                 vintageCount++;
+                if ("S".equals(item.cat)) vintageFootwearCount++;
                 if ("vi".equals(item.tags)) vintageOnlyCount++;
                 else if ("arvi".equals(item.tags) && "fc578709fe29".equals(item.pid)) archiveVintageMergeCount++;
                 else {
@@ -151,10 +153,15 @@ public class EngineTest {
                 }
             }
         }
-        if (vintageCount != 188 || vintageOnlyCount != 187 || archiveVintageMergeCount != 1) {
+        if (vintageCount != 230 || vintageOnlyCount != 229 || archiveVintageMergeCount != 1) {
             System.out.println("RESULT: FAIL (Vintage membership counts: " + vintageCount + "/" + vintageOnlyCount + "/" + archiveVintageMergeCount + ")");
             System.exit(1);
         }
+        if (vintageFootwearCount != 41) {
+            System.out.println("RESULT: FAIL (expected 41 source-backed Vintage shoes, found " + vintageFootwearCount + ")");
+            System.exit(1);
+        }
+        System.out.println("Vintage membership: 230 cards, including 41 source-backed shoes");
         if (oldMoneyCount != 157 || oldMoneyOnlyCount != 157) {
             System.out.println("RESULT: FAIL (Old Money source-only membership counts: " + oldMoneyCount + "/" + oldMoneyOnlyCount + ")");
             System.exit(1);
@@ -268,8 +275,10 @@ public class EngineTest {
                 15000, lowBudget.total(), lowBudget.minimumCost, lowBudgetAccessories,
                 lowBudget.budgetTooLow, lowBudgetOk ? "ok" : "BAD"));
         if (!catalogHasCategory(items, "vintage", "S")) {
-            System.out.println("Vintage source coverage: no footwear in vintage.zip; outfit selection remains source-isolated.");
+            System.out.println("RESULT: FAIL (Vintage shoes are absent from the source-only category catalog)");
+            System.exit(1);
         }
+        System.out.println("Vintage source coverage: 41 shoes; selection remains source-isolated.");
         String[] matrixStyles = {"archive", "indie", "casual", "oldmoney", "vintage", "y2k", "streetwear"};
         String[] genders = {"any", "m", "f"};
         String[] seasons = {"all", "summer", "winter", "demi"};
