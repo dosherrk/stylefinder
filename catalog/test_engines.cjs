@@ -327,48 +327,38 @@ function testWebBuild(file, label) {
     const brand = String(item[2] || "").trim();
     if (brand) counts.set(brand, (counts.get(brand) || 0) + 1);
   }
-  const excludedFloaters = ["Dior Homme", "Comme des Garçons Homme"];
-  const expectedPopular = Array.from(counts.entries())
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "en", { sensitivity: "base" }))
-    .filter(([brand]) => !excludedFloaters.includes(brand))
-    .slice(0, 16)
-    .map(([brand]) => brand);
-  const textOnlyBrands = expectedPopular.filter((brand) => !Object.prototype.hasOwnProperty.call(logoAssets, brand));
-  assert(textOnlyBrands.every((brand) => typeof brand === "string" && brand.trim().length > 1),
-    `${label}: text-only popular brands should have a readable fallback label`);
-  assert(excludedFloaters.every((brand) => !expectedPopular.includes(brand)),
-    `${label}: Dior Homme and Comme des Garçons Homme should not appear as floating labels`);
-  for (const brand of textOnlyBrands) {
-    const safeBrand = brand.replace(/&/g, "&amp;");
-    const expectedText = `<span class="f-brand-name">${safeBrand}</span>`;
-    assert.strictEqual(logoContext.brandNameHtml(brand), expectedText,
-      `${label}: ${brand} text fallback failed in an outfit card`);
-    const floaterClass = brand === "If Six Was Nine"
-      ? "brand-floater-name brand-floater-name--if-six-was-nine"
-      : "brand-floater-name";
-    assert.strictEqual(logoContext.brandFloaterMarkHtml(brand),
-      `<span class="${floaterClass}">${safeBrand}</span>`,
-      `${label}: ${brand} text-only floating mark should be readable and correctly styled`);
-  }
+  const fixedLogoOrder = [
+    "Maison Margiela", "Rick Owens", "adidas", "Balenciaga", "Dolce & Gabbana",
+    "Supreme", "Dior", "Jean Paul Gaultier", "BAPE", "Chrome Hearts", "Diesel",
+  ];
+  assert(fixedLogoOrder.every((brand) => Object.prototype.hasOwnProperty.call(logoAssets, brand)),
+    `${label}: every fixed side mark must have a vetted logo asset`);
   assert(Object.keys(logoMap).every((brand) => counts.has(brand)),
     `${label}: embedded logo map contains a brand with no catalog items`);
   const expectedGroups = {
-    left: expectedPopular.filter((_, index) => index % 2 === 0),
-    right: expectedPopular.filter((_, index) => index % 2 === 1),
+    left: fixedLogoOrder.filter((_, index) => index % 2 === 0),
+    right: fixedLogoOrder.filter((_, index) => index % 2 === 1),
   };
-  assert.deepStrictEqual(JSON.parse(JSON.stringify(logoContext.brandConstellationGroups(catalog))), expectedGroups,
-    `${label}: floating marks should split the 16 most common catalog brands evenly across both sides`);
-  assert.strictEqual(expectedGroups.left.length, 8, `${label}: left side should have 8 floating marks`);
-  assert.strictEqual(expectedGroups.right.length, 8, `${label}: right side should have 8 floating marks`);
+  const toPlain = (value) => JSON.parse(JSON.stringify(value));
+  assert.deepStrictEqual(toPlain(logoContext.brandConstellationGroups(catalog)), expectedGroups,
+    `${label}: the old icon-backed side marks should remain in their fixed order`);
+  assert.deepStrictEqual(toPlain(logoContext.brandConstellationGroups([])), expectedGroups,
+    `${label}: an empty catalog must not change the side marks`);
+  assert.deepStrictEqual(toPlain(logoContext.brandConstellationGroups(catalog.slice(0, 3))), expectedGroups,
+    `${label}: catalog changes must not change the side marks`);
+  assert.strictEqual(expectedGroups.left.length, 6, `${label}: left side should have 6 fixed logos`);
+  assert.strictEqual(expectedGroups.right.length, 5, `${label}: right side should have 5 fixed logos`);
   const floatingMarkup = logoContext.brandFloaterListHtml(expectedGroups);
   const floatingItems = Array.from(floatingMarkup.matchAll(/<li class="brand-floater brand-floater--(left|right)" data-brand-index="(\d+)" aria-hidden="true">/g));
-  assert.strictEqual(floatingItems.length, 16, `${label}: each popular brand should get its own floating item`);
+  assert.strictEqual(floatingItems.length, fixedLogoOrder.length, `${label}: each fixed logo should get its own floating item`);
+  assert(!/class="brand-floater-name/.test(floatingMarkup),
+    `${label}: side marks should render icon assets, not text fallbacks`);
   assert(!/style=|background|border-radius/.test(floatingMarkup),
     `${label}: generated marks should not have a badge or per-item layout baked into their markup`);
   floatingItems.forEach((match, index) => {
-    assert.strictEqual(Number(match[2]), index, `${label}: floating items should retain popularity order`);
+    assert.strictEqual(Number(match[2]), index, `${label}: floating items should retain their fixed order`);
     assert.strictEqual(match[1], index % 2 === 0 ? "left" : "right",
-      `${label}: floating brands should alternate between the side margins`);
+      `${label}: floating logos should alternate between the side margins`);
   });
   assert.deepStrictEqual([
     logoContext.brandFloaterInViewport(20, 60, 100, 12),

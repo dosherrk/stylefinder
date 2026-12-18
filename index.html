@@ -2480,21 +2480,14 @@ window.CATALOG=CATALOG;
   </aside>
   <script>
   function brandConstellationGroups(rows){
-    var counts=Object.create(null), labels=Object.create(null);
-    (Array.isArray(rows)?rows:[]).forEach(function(row){
-      var name=String(row&&row[2]||'').trim();
-      if(!name) return;
-      var key=name.toLowerCase();
-      if(!Object.prototype.hasOwnProperty.call(counts,key)){labels[key]=name;counts[key]=0;}
-      counts[key]++;
-    });
-    var popular=Object.keys(counts).map(function(key){return {name:labels[key],count:counts[key]};})
-      .sort(function(a,b){return b.count-a.count||a.name.localeCompare(b.name,'en',{sensitivity:'base'});})
-      .filter(function(entry){var key=entry.name.toLowerCase();return key!=='dior homme'&&key!=='comme des garçons homme';})
-      .slice(0,16).map(function(entry){return entry.name;});
+    // Keep the old icon-backed side marks fixed; catalog growth must not swap them.
+    var fixed=[
+      'Maison Margiela','Rick Owens','adidas','Balenciaga','Dolce & Gabbana',
+      'Supreme','Dior','Jean Paul Gaultier','BAPE','Chrome Hearts','Diesel'
+    ];
     return {
-      left:popular.filter(function(name,index){return index%2===0;}),
-      right:popular.filter(function(name,index){return index%2===1;})
+      left:fixed.filter(function(name,index){return index%2===0;}),
+      right:fixed.filter(function(name,index){return index%2===1;})
     };
   }
   function brandFloaterMarkHtml(brand){
