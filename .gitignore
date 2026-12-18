@@ -29,3 +29,5 @@ app-native/keystore/
 
 # Reproducible archive-import staging (never deploy or commit)
 catalog/import_staging/
+catalog/import_casual_staging/
+catalog/import_y2k_staging/

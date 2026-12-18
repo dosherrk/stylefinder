@@ -7,8 +7,8 @@ SDK=${ANDROID_SDK_ROOT:-/home/user/.cache/sdk}
 BT=$SDK/build-tools/34.0.0
 PLATFORM=$SDK/platforms/android-34/android.jar
 
-VC=${1:-34}
-VN=${2:-2.7.5}
+VC=${1:-35}
+VN=${2:-2.7.6}
 
 BUILD=build
 rm -rf $BUILD
@@ -64,7 +64,7 @@ if [ -z "$KS_KEY_PASS" ]; then
   echo "!! set KS_KEY_PASS in the environment or use the same value as KS_PASS" >&2
   exit 1
 fi
-$BT/apksigner sign \
+$BT/apksigner -JXmx256M -JXX:+UseSerialGC sign \
   --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:KS_PASS --key-pass env:KS_KEY_PASS \
   --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
   --out $BUILD/stylesense.apk $BUILD/aligned.apk

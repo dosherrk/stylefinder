@@ -119,8 +119,8 @@ public class EngineTest {
         String json = new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8);
         List<OutfitEngine.Item> items = parse(json);
         System.out.println("catalog parsed: " + items.size());
-        if (items.size() != 1067) {
-            System.out.println("RESULT: FAIL (size; expected the 1067-item catalog)");
+        if (items.size() != 1548) {
+            System.out.println("RESULT: FAIL (size; expected the 1548-item catalog)");
             System.exit(1);
         }
         int vintageCount = 0;
@@ -129,6 +129,10 @@ public class EngineTest {
         int vintageFootwearCount = 0;
         int oldMoneyCount = 0;
         int oldMoneyOnlyCount = 0;
+        int casualCount = 0;
+        int casualOnlyCount = 0;
+        int y2kCount = 0;
+        int y2kOnlyCount = 0;
         for (OutfitEngine.Item item : items) {
             if ("C".equals(item.cat)) {
                 System.out.println("RESULT: FAIL (removed socks category C is still present)");
@@ -152,6 +156,22 @@ public class EngineTest {
                     System.exit(1);
                 }
             }
+            if (hasStyleTag(item.tags, "casual")) {
+                casualCount++;
+                if ("ca".equals(item.tags)) casualOnlyCount++;
+                else {
+                    System.out.println("RESULT: FAIL (Casual tag leaked across style archives)");
+                    System.exit(1);
+                }
+            }
+            if (hasStyleTag(item.tags, "y2k")) {
+                y2kCount++;
+                if ("y2".equals(item.tags)) y2kOnlyCount++;
+                else {
+                    System.out.println("RESULT: FAIL (Y2K tag leaked across style archives)");
+                    System.exit(1);
+                }
+            }
         }
         if (vintageCount != 230 || vintageOnlyCount != 229 || archiveVintageMergeCount != 1) {
             System.out.println("RESULT: FAIL (Vintage membership counts: " + vintageCount + "/" + vintageOnlyCount + "/" + archiveVintageMergeCount + ")");
@@ -167,6 +187,16 @@ public class EngineTest {
             System.exit(1);
         }
         System.out.println("Old Money membership: 157 cards, all tagged only om");
+        if (casualCount != 238 || casualOnlyCount != 238) {
+            System.out.println("RESULT: FAIL (Casual source-only membership counts: " + casualCount + "/" + casualOnlyCount + ")");
+            System.exit(1);
+        }
+        System.out.println("Casual membership: 238 cards, all tagged only ca");
+        if (y2kCount != 243 || y2kOnlyCount != 243) {
+            System.out.println("RESULT: FAIL (Y2K source-only membership counts: " + y2kCount + "/" + y2kOnlyCount + ")");
+            System.exit(1);
+        }
+        System.out.println("Y2K membership: 243 cards, all tagged only y2");
         String[] accessoryCodes = {"G", "Y", "J", "R", "F", "K", "P", "W", "X"};
         boolean mappingOk = !OutfitEngine.CAT_NAME.containsKey("C")
                 && "Головной убор".equals(OutfitEngine.CAT_NAME.get("H"))

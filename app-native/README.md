@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 33 / versionName 2.7.4 (the current release). Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 35 / versionName 2.7.6. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -26,4 +26,4 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.7.5 release carries forward the 1067-item catalog and adds a native try-on scene time selector (Day / Evening); Evening maps to the server-supported `sunset_twilight` value. The season and background choices remain intact, and production generation stays disabled by the release gate. See `../apk/RELEASE_NOTES_2.7.5.md` for release details. The catalog expansion in 2.7.4 is documented in `../apk/RELEASE_NOTES_2.7.4.md`.
+The 2.7.6 release bundles the 1548-item source catalog, including 243 Y2K cards added to the 1305-item base. The importer keeps the two visually inspected, different-print jeans as separate cards and merges no unconfirmed pHash candidates. The native try-on scene time selector (Day / Evening) remains; Evening maps to the server-supported `sunset_twilight` value, and production generation stays disabled by the release gate. See `../apk/RELEASE_NOTES_2.7.6.md` for the signed build details, `../catalog/y2k_import_report.md` for import review limits, and `../apk/RELEASE_NOTES_2.7.5.md` for the prior release.

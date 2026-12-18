@@ -57,6 +57,7 @@ SOURCES = [
 # so source_membership() can still validate the complete active catalog.
 SOURCE_ARCHIVE_ORDER = (
     "archive.zip", "indie sleaze.zip", "streetwear.zip", "vintage.zip", "old money.rar",
+    "Casual.rar", "Y2K.zip",
 )
 SOURCE_STYLE_BY_ARCHIVE = {
     "archive.zip": "archive",
@@ -64,6 +65,8 @@ SOURCE_STYLE_BY_ARCHIVE = {
     "streetwear.zip": "streetwear",
     "vintage.zip": "vintage",
     "old money.rar": "oldmoney",
+    "Casual.rar": "casual",
+    "Y2K.zip": "y2k",
 }
 DEFAULT_ARCHIVE = ROOT.parent / "google_drive" / "archive.zip"
 DEFAULT_INDIE = ROOT.parent / "google_drive" / "indie sleaze.zip"
@@ -118,7 +121,9 @@ FOLDER_CAT = {
     "новый верх": "T",
     "обувь": "S",
     "новая обувь": "S",
+    "верхняя одежда": "O",
     "самый вверх": "O",
+    "самый верх": "O",
     "новый самый верх": "O",
     "головные уборы": "H",
     "новые головные уборы": "H",
@@ -162,6 +167,18 @@ EXTRA_BRANDS = [
     "Shine Luxury Studios", "Society De Nobodies", "SRPHM", "Tornado Mart",
     "Vanson Leathers", "Vavell", "Ve_tements", "Wild Party", "Wildfox", "Xfrm",
     "Yves Saint Laurent",
+]
+# Explicit brand prefixes verified in the Casual archive filenames. These
+# supplement, rather than infer from, the legacy catalog brand dictionary.
+EXTRA_BRANDS += [
+    "Ally", "AS Colour", "Beechfield", "Beistle", "Blunt", "BOTVELA",
+    "Braid & Bow", "Bronté", "Béis", "Conner Hats", "Cotopaxi", "EVSEG",
+    "Fracap", "Gårda", "Good News", "Hanami of Rome", "H&M", "House of Peaks",
+    "I Love Ugly", "Jaxon & James", "Jaxon Hats", "Karhu", "Kleman",
+    "Kula Tactical", "Lack of Color", "Last Resort AB", "Mikia", "Military Kit",
+    "Minga", "Palladium", "Paraboot", "Percival", "Rains", "Roark", "Seegers",
+    "Soie", "Stepney Workers Club", "Tilley", "Timex", "Topo Designs", "Tula",
+    "Universal Works", "Vandre", "Wallaroo",
 ]
 BRAND_CANONICAL = {
     "dolce gabbana": "Dolce & Gabbana",
@@ -344,8 +361,11 @@ def classify_category(folder: str, title: str) -> tuple[str | None, str]:
     # Headwear remains H because it comes from a separate source folder.
     if f in {"аксессуары", "a ss n p a"} or f == fold("á¬ßÑßπáαδ"):
         return classify_accessory(title), "folder/filename subtype"
-    if f in FOLDER_CAT:
-        return FOLDER_CAT[f], "folder"
+    # Source folders are Unicode-normalized by fold(); normalize mapping keys
+    # too so spellings with й/ё (including Casual's "самый верх") resolve.
+    folder_categories = {fold(name): code for name, code in FOLDER_CAT.items()}
+    if f in folder_categories:
+        return folder_categories[f], "folder"
     if f in {"outerwear", "outerwears"}:
         return "O", "folder"
     if "штан" in f or "bottom" in f:

@@ -21,8 +21,10 @@ const SOURCE_ARCHIVE_STYLES = {
   "streetwear.zip": "streetwear",
   "vintage.zip": "vintage",
   "old money.rar": "oldmoney",
+  "Casual.rar": "casual",
+  "Y2K.zip": "y2k",
 };
-const EXPECTED_CATALOG_COUNT = 1067;
+const EXPECTED_CATALOG_COUNT = 1548;
 const ACCESSORY_TYPES = new Set(["G", "Y", "J", "R", "F", "K", "P", "W", "X"]);
 const REVIEWED_OUTERWEAR = {
   "13b96e89cbb6": "Парка",
@@ -135,7 +137,7 @@ function testWebBuild(file, label) {
   assert(!catalog.some((item) => item[0] === "C"), `${label}: removed category C found`);
   const summerShorts = catalog.filter((item) => item[0] === "B"
     && /\b(?:shorts?|jorts?|bermudas?)\b/i.test(`${item[1]} ${item[7]}`));
-  assert.strictEqual(summerShorts.length, 11, `${label}: expected all 11 shorts/jorts records`);
+  assert.strictEqual(summerShorts.length, 12, `${label}: expected all 12 shorts/jorts records, including Y2K`);
   assert(summerShorts.every((item) => item[6] === "summer"),
     `${label}: shorts/jorts must be marked summer, not all-season`);
   const byPid = new Map(catalog.map((item) => [item[8], item]));
@@ -156,10 +158,10 @@ function testWebBuild(file, label) {
     assert(byPid.has(pid), `${label}: reviewed blazer ${pid} is missing`);
     assert.strictEqual(byPid.get(pid)[0], "T", `${label}: ${pid} should remain in tops`);
   }
-  assert.strictEqual(catalog.filter((item) => item[0] === "T").length, 207,
-    `${label}: expected 207 top items after all additive imports and category review`);
-  assert.strictEqual(catalog.filter((item) => item[0] === "O").length, 174,
-    `${label}: expected 174 outerwear items after all additive imports and category review`);
+  assert.strictEqual(catalog.filter((item) => item[0] === "T").length, 288,
+    `${label}: expected 288 top items after all additive imports and category review`);
+  assert.strictEqual(catalog.filter((item) => item[0] === "O").length, 253,
+    `${label}: expected 253 outerwear items after all additive imports and category review`);
   const misclassifiedOuterwear = catalog.filter((item) => item[0] === "T"
     && OUTERWEAR_TITLE.test(`${item[1]} ${item[7]}`));
   assert.deepStrictEqual(misclassifiedOuterwear.map((item) => item[8]), [],
@@ -717,12 +719,18 @@ function testCatalogContractParity() {
     return counts;
   }, {});
   assert.deepStrictEqual(categoryCounts, {
-    T: 207, B: 201, S: 194, O: 174, H: 140,
-    G: 53, J: 23, R: 20, F: 5, X: 29, Y: 6, K: 5, P: 10,
-  }, "reviewed category distribution changed after the Vintage archive update");
-  assert.strictEqual(manifest.source_file_count, 1115, "source archive file count changed");
+    T: 288, B: 282, S: 274, O: 253, H: 222,
+    G: 79, J: 32, R: 24, F: 9, X: 54, Y: 14, K: 5, P: 12,
+  }, "reviewed category distribution changed after the Y2K archive import");
+  assert.strictEqual(manifest.source_file_count, 1598, "source archive file count changed");
   assert.strictEqual(manifest.unique_item_count, EXPECTED_CATALOG_COUNT, "unique item count differs from manifest");
   assert.strictEqual(manifest.duplicate_image_count, 48, "duplicate image audit changed");
+  assert.strictEqual(manifest.exact_duplicate_image_count, 48, "exact-duplicate image count changed");
+  assert.strictEqual(manifest.near_duplicate_product_image_count, 0, "unconfirmed Y2K pHash candidates must not be merged");
+  assert.strictEqual(manifest.within_archive_duplicate_count, 2, "within-archive exact duplicate count changed");
+  assert.strictEqual(manifest.cross_archive_duplicate_hashes, 46, "cross-archive exact duplicate count changed");
+  assert.strictEqual(manifest.duplicate_image_count_includes_manual_near_duplicate_merges, false);
+  assert.strictEqual(manifest.excluded_source_file_count, 2, "excluded hosiery count changed");
   assert.strictEqual(manifest.incremental_import.existing_items_preserved, 1025);
   assert.strictEqual(manifest.incremental_import.vintage_items_added, 42);
   assert.strictEqual(manifest.incremental_import.vintage_items_added_total, 229);
@@ -731,13 +739,71 @@ function testCatalogContractParity() {
   assert.strictEqual(manifest.incremental_import.oldmoney_items_added, 157);
   assert.strictEqual(manifest.incremental_import.oldmoney_source_files, 159);
   assert.strictEqual(manifest.incremental_import.oldmoney_exact_duplicates_merged, 2);
+  assert.strictEqual(manifest.incremental_import.casual_items_added, 238);
+  assert.strictEqual(manifest.incremental_import.casual_source_files, 240);
+  assert.strictEqual(manifest.incremental_import.casual_exact_duplicates_merged, 0);
+  assert.strictEqual(manifest.incremental_import.casual_excluded_source_files, 2);
+  assert.strictEqual(manifest.incremental_import.casual_existing_items_preserved, 1067);
+  assert.strictEqual(manifest.incremental_import.y2k_items_added, 243);
+  assert.strictEqual(manifest.incremental_import.y2k_source_files, 243);
+  assert.strictEqual(manifest.incremental_import.y2k_near_duplicate_product_images_merged, 0);
+  assert.strictEqual(manifest.incremental_import.y2k_near_duplicate_merge_groups, 0);
   const sourceStyleCounts = manifest.items.reduce((counts, item) => {
     for (const style of item.styles) counts[style] = (counts[style] || 0) + 1;
     return counts;
   }, {});
   assert.deepStrictEqual(sourceStyleCounts, {
-    archive: 268, indie: 214, streetwear: 244, vintage: 230, oldmoney: 157,
+    archive: 268, indie: 214, streetwear: 244, vintage: 230, oldmoney: 157, casual: 238, y2k: 243,
   }, "source style labels do not match the imported Drive archives");
+  const y2kSource = manifest.source.find((source) => source.name === "Y2K.zip");
+  assert(y2kSource && y2kSource.drive_id === "1nPDmdp0q_vXFn3exBbW219LYRiaUsior"
+    && y2kSource.file_count === 243, "Y2K Drive source provenance is missing");
+  const y2kItems = manifest.items.filter((item) => item.styles.includes("y2k"));
+  assert.strictEqual(y2kItems.length, 243, "Y2K source-tag count");
+  assert(y2kItems.every((item) => item.styles.join("/") === "y2k"
+    && item.style_labels.join("/") === "Y2K"
+    && item.tags === "y2" && item.row[4] === "y2"
+    && item.source_archives.join("/") === "Y2K.zip"
+    && item.source_files.length === 1
+    && item.source_files[0].archive === "Y2K.zip"
+    && item.source_files[0].style === "y2k"),
+  "Y2K cards must have one source image each and be isolated to Y2K.zip");
+  assert.deepStrictEqual(y2kItems.reduce((counts, item) => {
+    counts[item.row[0]] = (counts[item.row[0]] || 0) + 1;
+    return counts;
+  }, {}), { B: 41, G: 17, H: 42, J: 7, O: 39, S: 40, T: 41, X: 13, Y: 3 },
+  "Y2K category distribution changed");
+  const reviewedJeansPaths = [
+    "Джинсы/15 Black wing graphic baggy jeans.jpg",
+    "Джинсы/39 Black wing print baggy jeans back view.jpg",
+  ];
+  const reviewedJeans = reviewedJeansPaths.map((sourcePath) => y2kItems.find((item) =>
+    item.source_files[0].path === sourcePath));
+  assert(reviewedJeans.every(Boolean) && new Set(reviewedJeans.map((item) => item.pid)).size === 2,
+    "visually distinct wing-print jeans must remain separate catalog cards");
+  const casualSource = manifest.source.find((source) => source.name === "Casual.rar");
+  assert(casualSource && casualSource.drive_id === "1W-GbMfjwfJmPFhJge6ZN_DgwCXeooh6M"
+    && casualSource.file_count === 240, "Casual Drive source provenance is missing");
+  const casualItems = manifest.items.filter((item) => item.styles.includes("casual"));
+  assert.strictEqual(casualItems.length, 238, "Casual source-tag count");
+  assert(casualItems.every((item) => item.styles.join("/") === "casual"
+    && item.style_labels.join("/") === "Casual"
+    && item.tags === "ca" && item.row[4] === "ca"
+    && item.source_archives.join("/") === "Casual.rar"
+    && item.source_files.length === 1
+    && item.source_files[0].archive === "Casual.rar"
+    && item.source_files[0].style === "casual"
+    && item.source_files[0].path.startsWith("Casual/CASUAL_200/")),
+  "Casual items must be isolated to the Casual RAR source");
+  assert.deepStrictEqual(casualItems.reduce((counts, item) => {
+    counts[item.row[0]] = (counts[item.row[0]] || 0) + 1;
+    return counts;
+  }, {}), { B: 40, F: 4, G: 9, H: 40, J: 2, O: 40, P: 2, R: 4, S: 40, T: 40, X: 12, Y: 5 },
+  "Casual category distribution changed");
+  assert.deepStrictEqual(manifest.incremental_import.casual_excluded_source_paths.sort(), [
+    "Casual/CASUAL_200/аксессуары/16 - Norse Projects Bykle Neps Wool Rib Sock.jpg",
+    "Casual/CASUAL_200/аксессуары/19 - Stan Ray Field Sock (Khaki - Gold).jpg",
+  ], "only the two reviewed hosiery images should be excluded");
   const vintageSource = manifest.source.find((source) => source.name === "vintage.zip");
   assert(vintageSource && vintageSource.drive_id === "12jMyuuxiCMEzlU1eHxVO9-XiZ0N-SqEl"
     && vintageSource.file_count === 230, "updated Vintage Drive source provenance is missing");
@@ -760,8 +826,12 @@ function testCatalogContractParity() {
   const htmlWithFresh = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const freshIds = readJsonAssignment(htmlWithFresh, "const FRESH=");
   assert.strictEqual(Object.keys(freshIds).length, EXPECTED_CATALOG_COUNT, "freshness map must preserve all current IDs");
+  assert(casualItems.every((item) => freshIds[item.pid] === 2),
+    "new Casual items should receive the normal freshness marker");
   assert(streetwearItems.every((item) => freshIds[item.pid] === 2),
     "new Streetwear items should receive the normal freshness marker");
+  assert(y2kItems.every((item) => freshIds[item.pid] === 2),
+    "new Y2K items should receive the normal freshness marker");
   const streetwearSource = manifest.source.find((source) => source.name === "streetwear.zip");
   assert(streetwearSource && streetwearSource.drive_id === "1r8WQpZsaMghMXoKzNwnJ-tI5du3iQdgZ"
     && streetwearSource.file_count === 244, "Streetwear Drive source provenance is missing");

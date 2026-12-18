@@ -18,9 +18,9 @@ assert(webSource.includes("analysis:webAnalysisContext(sourceAnalysis)"),
 assert(webSource.includes("sourceImage:imageSnapshot,analysis:analysisSnapshot"),
   "Web replacement requests must keep their source photo and analysis snapshot");
 
-assert.strictEqual(catalog.length, 1067, "catalog row count");
+assert.strictEqual(catalog.length, 1548, "catalog row count");
 for (const [styleId, expected] of [
-  ["archive", 268], ["indie", 214], ["streetwear", 244], ["vintage", 230], ["oldmoney", 157],
+  ["archive", 268], ["indie", 214], ["casual", 238], ["streetwear", 244], ["vintage", 230], ["oldmoney", 157], ["y2k", 243],
 ]) {
   const tagged = items.filter((item) => OutfitContract.hasStyleTag(item.tags, OutfitContract.STYLE_TAGS[styleId]));
   assert.strictEqual(tagged.length, expected, `${styleId} exact source tag count`);
@@ -107,4 +107,4 @@ assert.strictEqual(OutfitContract.filterEligibleCandidates(candidates, {
   styleId: "archive", gender: "any", season: "all", excludeIds: ["coat"],
 }).some((item) => item.id === "coat"), false, "excluded IDs never reach the model");
 
-console.log("AI outfit contract: source-only catalog membership, 41 Vintage shoes, 45 Archive + Indie duplicates, Old Money isolation, filters, and AI ID validation passed");
+console.log("AI outfit contract: source-only catalog membership, 238 Casual items, 243 Y2K items, 41 Vintage shoes, 45 Archive + Indie duplicates, Old Money isolation, filters, and AI ID validation passed");

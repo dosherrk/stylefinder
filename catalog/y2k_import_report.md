@@ -1,0 +1,273 @@
+# Импорт архива Y2K
+
+Источник: Google Drive `1nPDmdp0q_vXFn3exBbW219LYRiaUsior` (`Y2K.zip`, 17,652,507 байт).
+SHA-256 архива: `5852a2c8ed5ce9e2fd263f14d4cff15974584a736cb2d46b8a7439fec594f4da`.
+
+## Результат и проверки
+
+- В архиве **243 JPEG** в шести папках; все изображения декодируются.
+- SHA-256 всех 243 изображений уникальны внутри архива; точных совпадений с исходным каталогом из 1305 карточек нет.
+- Эвристический pHash-фильтр (одна папка, расстояние Хэмминга ≤16) сформировал **189 кандидатных пар**. Попарно вручную просмотрены 6: пять ближайших (расстояния 2, 2, 4, 6, 8) и пара джинсов (12); остальные 183 кандидатные пары не проверялись попарно. pHash — способ найти кандидатов, не доказательство дубля.
+- В просмотренной паре джинсов принты различаются: на одном изображении есть крупная надпись и крылья, на другом — только крылья. Оба товара сохранены отдельными карточками; подтверждённых ручных near-duplicate объединений нет.
+- Из 243 исходных JPEG добавлено **243 отдельных карточек**. Все новые карточки имеют только стиль `y2k` и тег `y2`; каталог вырос с 1305 до **1548**.
+- Все прежние карточки, изображения, теги и метаданные сохранены append-only; два ранее исключённых носочных файла Casual остаются исключёнными.
+- Категории: `B` 41, `G` 17, `H` 42, `J` 7, `O` 39, `S` 40, `T` 41, `X` 13, `Y` 3.
+- Бренд указан только там, где имя явно распознано (4/243); неопределённые бренды оставлены пустыми.
+- Цены, сезон, гендер и цвет — оценочные поля по имени/изображению; архив не подтверждает цены продавцов.
+- Маркер `возможный вариант` исключён только из display/search, но остаётся в provenance. Шесть обувных файлов с этим маркером просмотрены отдельно; для двух моделей без достаточного визуального подтверждения бренд/модель заменены нейтральным описанием.
+- Оценочная цена и другие выводимые по имени/изображению поля явно помечены как estimates; архив не содержит подтверждённых продавцом цен.
+
+## Папки архива
+
+- Аксессуары: 40
+- Верх: 41
+- Верхняя одежда: 39
+- Головные уборы: 42
+- Джинсы: 41
+- Обувь: 40
+
+## Добавленные карточки
+
+- Лонгслив — Black eyes graphic long sleeve top (`99f7c682d6bc`), Верх, `y2`
+- Лонгслив — Black gothic wing long sleeve top (`98ed68ec0efd`), Верх, `y2`
+- Лонгслив — Black Stockholm lettering long sleeve (`797da3307c7b`), Верх, `y2`
+- Лонгслив — Cream red Union Jack long sleeve top (`a9ac089e6b69`), Верх, `y2`
+- Лонгслив — Grey text print long sleeve top (`fd6605169708`), Верх, `y2`
+- Лонгслив — Red graphic layered long sleeve tee (`9ce5e9ea546e`), Верх, `y2`
+- Лонгслив — Red star layered long sleeve tee (`ddaf8d2ef66e`), Верх, `y2`
+- Лонгслив — White black layered graphic long sleeve tee (`a5cdb545adfe`), Верх, `y2`
+- Футболка — Beige black abstract graphic tee (`4f3b6df4da07`), Верх, `y2`
+- Футболка — Black barcode graphic tee (`870c0f23b4dd`), Верх, `y2`
+- Футболка — Black blurred face graphic tee (`8075bcae4eca`), Верх, `y2`
+- Футболка — Black desert red graphic tee (`a3f15248b97e`), Верх, `y2`
+- Футболка — Black distressed cross photo print tee (`e4554bfd823c`), Верх, `y2`
+- Футболка — Black distressed face red star tee (`a5bf6ca06f49`), Верх, `y2`
+- Футболка — Black distressed photo print tee (`086a1c47e7d1`), Верх, `y2`
+- Футболка — Black face print graphic tee (`6be2780c8f5e`), Верх, `y2`
+- Футболка — Black face red star graphic tee (`9f4fd6b17833`), Верх, `y2`
+- Футболка — Black follow me script tee (`017e638abf1e`), Верх, `y2`
+- Футболка — Black give peace a chance tee (`eec2f2cbb00b`), Верх, `y2`
+- Футболка — Black gothic cross graphic tee (`08c804ccc26f`), Верх, `y2`
+- Футболка — Black skull band graphic tee (`e60965515072`), Верх, `y2`
+- Футболка — Black spider web graphic tee (`43118a506872`), Верх, `y2`
+- Футболка — Black statue face graphic tee (`16bec0a39f12`), Верх, `y2`
+- Футболка — Black tonal wing cross graphic tee (`da84af3c8256`), Верх, `y2`
+- Футболка — Black white cartoon graphic tee (`1e37d9eaa711`), Верх, `y2`
+- Футболка — Black white dice graphic tee (`72a5dfed5723`), Верх, `y2`
+- Футболка — Black white double C graphic tee (`5c75f66cb748`), Верх, `y2`
+- Футболка — Black white hospital text tee (`a6a72e53747e`), Верх, `y2`
+- Футболка — Black white lettering tee (`79070799c2f3`), Верх, `y2`
+- Футболка — Black white wing graphic tee (`d4a3949f401f`), Верх, `y2`
+- Футболка — White black abstract graphic tee (`433f05574a7a`), Верх, `y2`
+- Футболка — White black eight ball graphic tee (`227b26d0e228`), Верх, `y2`
+- Футболка — White blue lettering graphic tee (`98dd705cb548`), Верх, `y2`
+- Футболка — White camo heart graphic tee (`029e9a7dfa07`), Верх, `y2`
+- Футболка — White crying eyes graphic tee (`928bc1615d14`), Верх, `y2`
+- Футболка — White distressed flag print tee (`24bd62f370de`), Верх, `y2`
+- Футболка — White distressed typography tee (`adf875c10c87`), Верх, `y2`
+- Футболка — White flag graphic tee (`ffd4f840c218`), Верх, `y2`
+- Худи — Grey allover text graphic hoodie (`30afd8927038`), Верх, `y2`
+- Худи — White graphic zip hooded sweatshirt (`787e12eac653`), Верх, `y2`
+- Худи — White line drawing zip hoodie (`fb98b447fd96`), Верх, `y2`
+- Брюки — Black camo multi pocket cargo pants (`0b1da4733ef7`), Низ, `y2`
+- Брюки — Black loose straight trousers (`d94d6aa5c1a5`), Низ, `y2`
+- Брюки — Black washed cargo wide leg pants (`783124da604d`), Низ, `y2`
+- Брюки — Black washed white drawstring pants (`443aa5f46d65`), Низ, `y2`
+- Брюки — Black white graphic loose pants (`a330c6cc7401`), Низ, `y2`
+- Брюки — Grey black panel sweatpants (`65dbee5ca8c7`), Низ, `y2`
+- Брюки — Grey camo side stripe pants (`020cd81d4ef8`), Низ, `y2`
+- Брюки — Grey graphic baggy sweatpants (`e1a0597fcb76`), Низ, `y2`
+- Брюки — Grey red stars wide sweatpants (`a9f2b2f7413d`), Низ, `y2`
+- Брюки — Grey ruched wide leg cargo pants (`a4b1a83d85fa`), Низ, `y2`
+- Джинсы — Black distressed multi seam jeans (`bccb31a4a052`), Низ, `y2`
+- Джинсы — Black distressed side stripe jeans (`0f9c2a69de74`), Низ, `y2`
+- Джинсы — Black embroidered wide leg jeans (`8923ddb88202`), Низ, `y2`
+- Джинсы — Black graphic baggy jeans (`0f495b494806`), Низ, `y2`
+- Джинсы — Black white angel graphic baggy jeans (`f30b76147a45`), Низ, `y2`
+- Джинсы — Black white graphic baggy jeans (`ca13f76b5436`), Низ, `y2`
+- Джинсы — Black wide leg denim jeans (`7473b767d850`), Низ, `y2`
+- Джинсы — Black wing graphic baggy jeans (`a39f4e29729f`), Низ, `y2`
+- Джинсы — Black wing print baggy jeans back view (`d9d82475eef5`), Низ, `y2`
+- Джинсы — Blue distressed wide jeans (`d846633c4fcd`), Низ, `y2`
+- Джинсы — Blue faded contrast wide jeans (`2bd78cf4f260`), Низ, `y2`
+- Джинсы — Blue faded distressed baggy jeans (`5d2e44bde3af`), Низ, `y2`
+- Джинсы — Blue faded wide leg Nomad denim (`5b0cb4d1e525`), Низ, `y2`
+- Джинсы — Blue golden faded flared jeans (`f723071fbf7d`), Низ, `y2`
+- Джинсы — Blue leopard panel wide jeans (`e9418419491c`), Низ, `y2`
+- Джинсы — Blue paint handprint wide jeans (`b3e77cc199cc`), Низ, `y2`
+- Джинсы — Blue tribal print baggy jeans (`06dada2fc7c7`), Низ, `y2`
+- Джинсы — Blue washed graphic wide jeans (`c78b21dabd72`), Низ, `y2`
+- Джинсы — Brown leopard print wide jeans (`0a120fe1dc16`), Низ, `y2`
+- Джинсы — Brown washed baggy jeans (`3568141ee2e3`), Низ, `y2`
+- Джинсы — Dark blue distressed straight jeans (`875e0c75c03b`), Низ, `y2`
+- Джинсы — Green tinted faded wide jeans (`6e00805ca6a3`), Низ, `y2`
+- Джинсы — Grey angel graphic barrel leg jeans (`9212655e9a75`), Низ, `y2`
+- Джинсы — Grey distressed straight jeans (`3d07ce6db20d`), Низ, `y2`
+- Джинсы — Light blue faded graphic wide jeans (`c45ad743fcf1`), Низ, `y2`
+- Джинсы — Navy graphic side wide jeans (`5e765bab3e06`), Низ, `y2`
+- Джинсы — Navy oval logo wide jeans (`20a1d9076244`), Низ, `y2`
+- Джинсы — Navy Union Jack graphic baggy jeans (`16e07a5f5646`), Низ, `y2`
+- Спортивные брюки — Black white graphic track pants (`9272173fd084`), Низ, `y2`
+- Спортивные брюки — Black white stripe track pants (`87536aa01d3e`), Низ, `y2`
+- Шорты — Green printed cargo shorts (`ecce4136675c`), Низ, `y2`
+- Анорак — Black logo patch hooded anorak (`25cbf3303c9c`), Верхняя одежда, `y2`
+- Бомбер — Grey graffiti print bomber jacket (`e99f5441642b`), Верхняя одежда, `y2`
+- Бомбер — Olive bomber grey layered hood (`df29c7852012`), Верхняя одежда, `y2`
+- Верхняя одежда — Black white piping hooded windbreaker (`e5c72c4f33c0`), Верхняя одежда, `y2`
+- Верхняя одежда — Green navy colorblock windbreaker (`bc79f473b964`), Верхняя одежда, `y2`
+- Верхняя одежда — Navy beige colorblock windbreaker (`8bf55eb2bed2`), Верхняя одежда, `y2`
+- Верхняя одежда — Teal navy white colorblock windbreaker (`d39d268f5882`), Верхняя одежда, `y2`
+- Куртка — Black panel zip track jacket (`a65d4205270f`), Верхняя одежда, `y2`
+- Куртка — Black white piping track jacket (`fed31faa8a44`), Верхняя одежда, `y2`
+- Куртка — Blue black camo hooded jacket (`285b0a4ad6ca`), Верхняя одежда, `y2`
+- Куртка — Blue gingham hooded jacket (`4769c6006a3e`), Верхняя одежда, `y2`
+- Куртка — Blue white striped hooded jacket (`ea182d490237`), Верхняя одежда, `y2`
+- Куртка — Camo collegiate lettering hooded jacket (`65470388ab0a`), Верхняя одежда, `y2`
+- Куртка — Navy black white stripe track jacket (`faf62e508d5b`), Верхняя одежда, `y2`
+- Куртка — Navy embroidered striped track jacket (`f7e51f7b39f2`), Верхняя одежда, `y2`
+- Куртка — Navy white graphic zip jacket (`8e3e9a65898f`), Верхняя одежда, `y2`
+- Куртка — Purple white black colorblock jacket (`abf042c4acee`), Верхняя одежда, `y2`
+- Куртка — White green stripe track jacket (`efdaa8620cf7`), Верхняя одежда, `y2`
+- Пуховик — Black check lining hooded puffer (`adb023875496`), Верхняя одежда, `y2`
+- Пуховик — Black city graphic puffer jacket (`b932f49366ae`), Верхняя одежда, `y2`
+- Пуховик — Black faux fur hood puffer (`777fd58a2dff`), Верхняя одежда, `y2`
+- Пуховик — Black logo hooded puffer jacket (`c0ff04d72b79`), Верхняя одежда, `y2`
+- Пуховик — Black monochrome figure print puffer (`b50cc3922cfd`), Верхняя одежда, `y2`
+- Пуховик — Black pink lined hooded puffer (`2d821553fc8f`), Верхняя одежда, `y2`
+- Пуховик — Black red lining logo puffer (`8613f299e43f`), Верхняя одежда, `y2`
+- Пуховик — Black Statue of Liberty graphic puffer (`da0a8e297aa3`), Верхняя одежда, `y2`
+- Пуховик — Black turquoise statue graphic puffer (`5da9a5c92bbd`), Верхняя одежда, `y2`
+- Пуховик — Black white lettering puffer (`513d0ccfd777`), Верхняя одежда, `y2`
+- Пуховик — Brown camo graphic hooded puffer (`b55c4a97973a`), Верхняя одежда, `y2`
+- Пуховик — Cream hooded puffer jacket (`af1fa4a3d0e7`), Верхняя одежда, `y2`
+- Пуховик — Dark grey hooded puffer jacket (`7a669093b5d6`), Верхняя одежда, `y2`
+- Пуховик — Grey white graphic hooded puffer (`caa0102750bb`), Верхняя одежда, `y2`
+- Пуховик — Iridescent multicolor puffer jacket (`5adfd082b5e8`), Верхняя одежда, `y2`
+- Пуховик — Lime black hooded puffer (`3c5021524099`), Верхняя одежда, `y2`
+- Пуховик — Olive green hooded puffer jacket (`5a86d70c92fb`), Верхняя одежда, `y2`
+- Пуховик — Turquoise patterned fur hood puffer (`30c9226bccea`), Верхняя одежда, `y2`
+- Пуховик — White black graphic hooded puffer (`7168ac939c61`), Верхняя одежда, `y2`
+- Пуховик — White black logo puffer jacket (`5ed3bb442f6e`), Верхняя одежда, `y2`
+- Пуховик — Yellow black graphic puffer jacket (`c65703387e57`), Верхняя одежда, `y2`
+- Ботинки — Black white graphic lace up boots (`3fd39a4e9c61`), Обувь, `y2`
+- Кроссовки — Black beige high top sneakers (`ef1a379af52f`), Обувь, `y2`
+- Кроссовки — Black grey chunky sneakers (`7da5ebb323c1`), Обувь, `y2`
+- Кроссовки — Black grey patterned skate sneakers (`9e6bef45a906`), Обувь, `y2`
+- Кроссовки — Black lace-up high-top shoes (`0ee02e851d84`), Обувь, `y2`
+- Кроссовки — Black skull chunky sneakers (`4fea7a475940`), Обувь, `y2`
+- Кроссовки — Black white chunky lace sneakers (`5c0410886364`), Обувь, `y2`
+- Кроссовки — Black white chunky skate sneakers · Y2K · c200 (`c200e11335e7`), Обувь, `y2`
+- Кроссовки — Black white graphic chunky sneakers (`cd505ade94bd`), Обувь, `y2`
+- Кроссовки — Black white red star sneakers (`77a6bb11292b`), Обувь, `y2`
+- Кроссовки — Black white star low sneakers (`940857fee6f1`), Обувь, `y2`
+- Кроссовки — Black white stripe chunky skate sneakers (`f4eedac19133`), Обувь, `y2`
+- Кроссовки — Blue sculpted-sole running sneakers (`8c472e8a97ef`), Обувь, `y2`
+- Кроссовки — Blue white graphic high top sneakers (`72be46940657`), Обувь, `y2`
+- Кроссовки — Blue white technical running sneakers (`2b4b32affedc`), Обувь, `y2`
+- Кроссовки — Blue zip low sneakers (`5b077460ef30`), Обувь, `y2`
+- Кроссовки — Brown plaid mid top sneakers (`895a0fc00292`), Обувь, `y2`
+- Кроссовки — Grey blue running sneakers (`fb78ff505994`), Обувь, `y2`
+- Кроссовки — Grey chunky running sneakers (`13769a794672`), Обувь, `y2`
+- Кроссовки — Grey white distressed sneakers (`39cec5aa7396`), Обувь, `y2`
+- Кроссовки — Navy fuzzy low sneakers (`fa8d7902142b`), Обувь, `y2`
+- Кроссовки — Olive star low sneakers (`a49eb817d63d`), Обувь, `y2`
+- Кроссовки — Pink white lace up sneakers (`fcd4aa136e15`), Обувь, `y2`
+- Кроссовки — White black graphic low sneakers (`63fd469d5f19`), Обувь, `y2`
+- Кроссовки — White crystal embellished sneakers (`4c21c4638bfd`), Обувь, `y2`
+- Кроссовки — White red chunky skate sneakers (`bececd4d1530`), Обувь, `y2`
+- Кроссовки — White red graphic skate sneakers (`fa93f1eee718`), Обувь, `y2`
+- Кроссовки — White speaker graphic sneakers (`ecbe97f6b841`), Обувь, `y2`
+- Кроссовки — White studded low sneakers (`412ebbc817b3`), Обувь, `y2`
+- Обувь — Black buckle platform shoes (`217b065a72ab`), Обувь, `y2`
+- Обувь — Black chunky skate shoes (`cbb3d501d59f`), Обувь, `y2`
+- Обувь — Black silver chunky runners (`833dd6488f09`), Обувь, `y2`
+- Обувь — Blue silver running shoes (`a117f17ba962`), Обувь, `y2`
+- Обувь — Corsair (`cebe404aea7c`), Обувь, `y2`
+- Обувь — Cream black chunky runners (`95f20e6941c4`), Обувь, `y2`
+- Обувь — Flip Sta grey (`1e93610af18c`), Обувь, `y2`
+- Обувь — Silver chunky skate shoes (`ec9e097a28d7`), Обувь, `y2`
+- Обувь — Silver oversized lace heels (`9e1dc66a12c9`), Обувь, `y2`
+- Обувь — Superstar black white (`ae9af62206dd`), Обувь, `y2`
+- Обувь — Superstar Up Strap (`cedc9477bf60`), Обувь, `y2`
+- Кепка — Black LA embroidered fitted cap (`8ac1d9602274`), Головной убор, `y2`
+- Кепка — Black star patch mesh trucker cap (`394e0b19236a`), Головной убор, `y2`
+- Кепка — Black white NY fitted cap (`d02edacf03a2`), Головной убор, `y2`
+- Кепка — Blue USA patch baseball cap (`543ed6f8717b`), Головной убор, `y2`
+- Кепка — Burgundy plaid embroidered newsboy cap (`594e8dd19f50`), Головной убор, `y2`
+- Кепка — Grey embroidered baseball cap (`b0e33ec87438`), Головной убор, `y2`
+- Шапка — Black band logo ribbed beanie (`073d75c1e5cf`), Головной убор, `y2`
+- Шапка — Black blue band logo cuff beanie (`5f48edc63769`), Головной убор, `y2`
+- Шапка — Black cuff skull graphic beanie (`0faebec78f2b`), Головной убор, `y2`
+- Шапка — Black green logo beanie (`5dd32657491f`), Головной убор, `y2`
+- Шапка — Black grey cat graphic beanie (`df1bbf1114a9`), Головной убор, `y2`
+- Шапка — Black grey cat logo beanie (`a5f6f103805a`), Головной убор, `y2`
+- Шапка — Black grey striped logo beanie (`c54fd281fd30`), Головной убор, `y2`
+- Шапка — Black oval logo beanie (`7287ce77dd2f`), Головной убор, `y2`
+- Шапка — Black red flame logo cuff beanie (`c6bd2fff9d92`), Головной убор, `y2`
+- Шапка — Black script logo beanie (`9d33da3bb079`), Головной убор, `y2`
+- Шапка — Black small skeletal logo beanie (`0c7337c825aa`), Головной убор, `y2`
+- Шапка — Black tonal graphic beanie (`517c6385187e`), Головной убор, `y2`
+- Шапка — Black white logo knit beanie (`09fa0daa53b8`), Головной убор, `y2`
+- Шапка — Black white NY cuff beanie (`a568c221ae70`), Головной убор, `y2`
+- Шапка — Black white script logo beanie (`9e927b1a3b5f`), Головной убор, `y2`
+- Шапка — Blue flame logo cuff beanie (`a3b7949d5ea4`), Головной убор, `y2`
+- Шапка — Blue skeletal bird logo beanie (`f98d08170c09`), Головной убор, `y2`
+- Шапка — Brown grey lettering beanie (`02d9af350969`), Головной убор, `y2`
+- Шапка — Brown skull pattern knit beanie (`9a3f4e170914`), Головной убор, `y2`
+- Шапка — Brown star graphic beanie (`bd5f48bcc53c`), Головной убор, `y2`
+- Шапка — Camo orange NY graphic beanie (`72fb59e9f8db`), Головной убор, `y2`
+- Шапка — Cream Northeast patch cuff beanie (`b5785c942f23`), Головной убор, `y2`
+- Шапка — Cream red text-logo beanie (`1e6771634032`), Головной убор, `y2`
+- Шапка — Green New England embroidered beanie (`25cd5e9fc3f7`), Головной убор, `y2`
+- Шапка — Green NY patch cuff beanie (`b91e24eea335`), Головной убор, `y2`
+- Шапка — Green plain slouch beanie (`f52e2c5aca84`), Головной убор, `y2`
+- Шапка — Multicolor graphic knit beanie (`bb7b2596ea49`), Головной убор, `y2`
+- Шапка — Navy blue graphic knit beanie (`5dd6d90f87e9`), Головной убор, `y2`
+- Шапка — Navy embroidered cuff beanie (`12fa689cadea`), Головной убор, `y2`
+- Шапка — Navy goggle detail cuff beanie (`3567d8238485`), Головной убор, `y2`
+- Шапка — Navy white script cuff beanie (`6893f0c0fe17`), Головной убор, `y2`
+- Шапка — Orange embroidered knit beanie (`b3e286185f19`), Головной убор, `y2`
+- Шапка — Teal red lettering beanie (`450369a2eae2`), Головной убор, `y2`
+- Шапка — White blue script logo beanie (`c42e3edaf4a9`), Головной убор, `y2`
+- Шапка — White red text knit beanie (`f40a5ecd62fd`), Головной убор, `y2`
+- Шапка — Yellow black graphic beanie (`a5ebbeec43cb`), Головной убор, `y2`
+- Сумка — Black beige trefoil crossbody bag (`f09a6bd8dbdd`), Аксессуары, `y2`
+- Сумка — Black canvas logo wallet (`e36c19fd3452`), Аксессуары, `y2`
+- Сумка — Black cross embellished messenger bag (`2941a80c563f`), Аксессуары, `y2`
+- Сумка — Black embossed bifold wallet (`0d1eb16884b5`), Аксессуары, `y2`
+- Сумка — Black logo duffel bag (`a1888a879a30`), Аксессуары, `y2`
+- Сумка — Black logo shoulder bag (`443dd9864b11`), Аксессуары, `y2`
+- Сумка — Black monogram small crossbody bag (`3af9805addbb`), Аксессуары, `y2`
+- Сумка — Black nylon flap messenger bag (`487d24d73f21`), Аксессуары, `y2`
+- Сумка — Black oval logo leather wallet (`cfb95e9fd279`), Аксессуары, `y2`
+- Сумка — Black patterned orb logo wallet (`f10173fd10ee`), Аксессуары, `y2`
+- Сумка — Black textured orb logo cardholder (`135909f1b82c`), Аксессуары, `y2`
+- Сумка — Black trefoil logo crossbody bag (`015c80a7454c`), Аксессуары, `y2`
+- Сумка — Black workwear patch crossbody bag (`6132de31b648`), Аксессуары, `y2`
+- Сумка — Brown orb logo flap wallet (`3e2a647e0696`), Аксессуары, `y2`
+- Сумка — Mint orange strap waist bag (`5b07dbf98025`), Аксессуары, `y2`
+- Сумка — White black trefoil crossbody bag (`9b000124b2f9`), Аксессуары, `y2`
+- Сумка — White three stripe waist bag (`f5b37b962d0b`), Аксессуары, `y2`
+- Очки — Green rectangular optical glasses (`d187d071267c`), Аксессуары, `y2`
+- Очки — Silver orange lens wraparound glasses (`97365327bc6b`), Аксессуары, `y2`
+- Очки — Silver rectangular optical glasses (`cca3f06c5c85`), Аксессуары, `y2`
+- Браслет — Silver chain bracelet red oval logo (`21f8573ffcfe`), Аксессуары, `y2`
+- Браслет — Silver curb chain bracelet (`39ed7c3cea5c`), Аксессуары, `y2`
+- Браслет — Silver digital bracelet watch (`786b09e1b446`), Аксессуары, `y2`
+- Браслет — Silver rectangular link bracelet (`b067b8b49fcb`), Аксессуары, `y2`
+- Колье — Silver chain multi charm necklace (`3be85b73dcc5`), Аксессуары, `y2`
+- Колье — Silver dog tag pendant necklace (`687c508fe319`), Аксессуары, `y2`
+- Кольцо — Silver black eight ball signet ring (`131c3127af6e`), Аксессуары, `y2`
+- Аксессуары — Black brown base daypack (`2bf4ae8f59c2`), Аксессуары, `y2`
+- Аксессуары — Black classic logo backpack (`37c4208d9e17`), Аксессуары, `y2`
+- Аксессуары — Black digital resin strap watch (`fde7f8999201`), Аксессуары, `y2`
+- Аксессуары — Black gold orb design wristwatch (`f809f56a81c9`), Аксессуары, `y2`
+- Аксессуары — Black logo charm keychain (`f1f8292e8a4d`), Аксессуары, `y2`
+- Аксессуары — Black logo utility crossbody pouch (`cd52cf3741f7`), Аксессуары, `y2`
+- Аксессуары — Black over ear headphones (`b1153d664759`), Аксессуары, `y2`
+- Аксессуары — Black star patch backpack (`148864882c4d`), Аксессуары, `y2`
+- Аксессуары — Black trefoil backpack (`19b592bbcf42`), Аксессуары, `y2`
+- Аксессуары — Black utility crossbody pouch (`7007cb65d182`), Аксессуары, `y2`
+- Аксессуары — Black workwear flap backpack (`c66fd3823981`), Аксессуары, `y2`
+- Аксессуары — Silver dice eight ball keychain (`fb8091d36779`), Аксессуары, `y2`
+- Аксессуары — Silver over ear headphones (`cae0c48ababb`), Аксессуары, `y2`
