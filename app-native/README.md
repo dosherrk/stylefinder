@@ -26,4 +26,4 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.7.4 release bundles the 1067-item catalog. It preserves the 157 source-only Old Money cards and adds 42 new cards from the updated Vintage archive, including 41 pairs of shoes; all 188 previously imported Vintage hashes were retained. The new cards carry only the `vi` tag, and a source-folder note is excluded from display/search names while preserved in provenance. It carries forward provider-security changes, account data synchronization, seasonal filtering, and source-archive-only outfit selection. See `../apk/RELEASE_NOTES_2.7.4.md` for release details.
+The 2.7.5 release carries forward the 1067-item catalog and adds a native try-on scene time selector (Day / Evening); Evening maps to the server-supported `sunset_twilight` value. The season and background choices remain intact, and production generation stays disabled by the release gate. See `../apk/RELEASE_NOTES_2.7.5.md` for release details. The catalog expansion in 2.7.4 is documented in `../apk/RELEASE_NOTES_2.7.4.md`.

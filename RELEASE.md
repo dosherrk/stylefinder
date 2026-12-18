@@ -1,3 +1,22 @@
+# StyleSense Android 2.7.5 (versionCode 34)
+**2026-12-10 · APK `/apk/stylesense.apk` · target SDK 34**
+
+## Нативный выбор времени суток для примерки
+
+- Добавлен переключатель «День / Вечер» с переводами на русский и английский; по умолчанию выбран день.
+- Сезон и фон сохранены. Вечер отправляет `sceneTime: "sunset_twilight"`, день — `sceneTime: "day"`; оба значения соответствуют веб-/серверному контракту.
+- Production-генерация по-прежнему закрыта флагом `FEATURE_ENABLED = false`.
+
+## Проверки и сборка
+
+- APK `com.stylefinder.app`, versionCode 34 / versionName 2.7.5, min SDK 23, target SDK 34.
+- APK SHA-256: `1e593be10a779984835864d50e2adcf24a0aee07dc6f483f610db42cca3d1c04`.
+- Размер: 67,085,807 байт. `aapt2`, `javac`, D8, `zipalign` и проверка `apksigner` прошли.
+- Сертификат совпадает с предыдущим APK (`9e5ddef0f01be3677a75c4c649d3756b572bb5cfb9e05126614afbc4e9bf8b6d`).
+- Нативный offline-контрактный тест и `node catalog/test_tryon_ui_selection.cjs` прошли. Установка на эмулятор/устройство не выполнялась.
+
+---
+
 # StyleSense Android 2.7.4 (versionCode 33)
 **2026-12-10 · APK `/apk/stylesense.apk` · target SDK 34**
 
