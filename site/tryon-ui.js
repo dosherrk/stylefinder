@@ -605,6 +605,9 @@
     if (error && error.status === 429 || code === 'daily_limit_reached') {
       return tr('Лимит на сегодня уже использован. Новая попытка будет доступна после полуночи по Москве.', 'Today’s allowance has been used. The next attempt is available after midnight Moscow time.');
     }
+    if (code === 'tester_access_required') {
+      return tr('Примерка доступна только аккаунтам из списка тестировщиков.', 'Try-on is currently limited to allowlisted tester accounts.');
+    }
     if (code === 'feature_disabled' || code === 'server_not_configured') {
       return tr('Серверная примерка пока не активирована. Фото не отправлено.', 'Server-side try-on is not active yet. No photo was sent.');
     }

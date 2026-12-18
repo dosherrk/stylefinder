@@ -279,7 +279,10 @@ final class LocaleText {
         add("Ваше фото", "Your photo");
         add("Выберите фото в полный рост, чтобы подготовить примерку.", "Choose a full-length photo to prepare your try-on.");
         add("Изменить фото", "Change photo");
-        add("Исходное фото остаётся в памяти приложения; при запуске оно передавалось бы через Supabase в GenAPI.", "The source photo stays in app memory; if started, it would be sent through Supabase to GenAPI.");
+        add("Исходное фото остаётся в памяти приложения; при запуске оно будет передано через Supabase в GenAPI.", "The source photo stays in app memory; if you start a try-on, it is sent through Supabase to GenAPI.");
+        add("Доступ тестовый", "Tester access");
+        add("Доступ открыт только тестовым аккаунтам; сервер разрешает один платный запуск на аккаунт за московский календарный день.", "Access is limited to tester accounts; the server allows one paid run per account per Moscow calendar day.");
+        add("Примерка доступна только аккаунтам из списка тестировщиков.", "Try-on is currently limited to allowlisted tester accounts.");
         add("Вещи из текущего образа", "Pieces from the current outfit");
         add("Сначала соберите комплект во вкладке «Образ».", "Build an outfit first in the Outfit tab.");
         add("Выберите вещи, которые хотите добавить в визуализацию.", "Select the pieces to include in the visualization.");

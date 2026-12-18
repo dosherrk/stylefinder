@@ -10,7 +10,7 @@ Requires Android SDK build-tools 34.0.0 and platform 34. Set `ANDROID_SDK_ROOT` 
 ./build.sh
 ```
 
-The build script defaults to versionCode 35 / versionName 2.7.6. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
+The build script defaults to versionCode 36 / versionName 2.7.7. Never commit keystores, signing passwords, credential files, or generated files under `build/`.
 
 ## AI providers and key handling
 
@@ -26,4 +26,4 @@ The schema and least-privilege migrations are `../supabase/migrations/2026121403
 
 ## Release
 
-The 2.7.6 release bundles the 1548-item source catalog, including 243 Y2K cards added to the 1305-item base. The importer keeps the two visually inspected, different-print jeans as separate cards and merges no unconfirmed pHash candidates. The native try-on scene time selector (Day / Evening) remains; Evening maps to the server-supported `sunset_twilight` value, and production generation stays disabled by the release gate. See `../apk/RELEASE_NOTES_2.7.6.md` for the signed build details, `../catalog/y2k_import_report.md` for import review limits, and `../apk/RELEASE_NOTES_2.7.5.md` for the prior release.
+The 2.7.7 release bundles the 1548-item source catalog, including 243 Y2K cards added to the 1305-item base. The two visually compared, different-print jeans remain separate; no unconfirmed pHash candidates were merged. Try-on is enabled in the web and native clients, but the Edge Function independently restricts start and status actions to a server-side tester allowlist, requires confirmed Supabase Auth and Turnstile, and keeps the one-paid-generation-per-account-per-Moscow-day quota. The tester allowlist value is stored only as a Supabase secret, never in the app. See `../apk/RELEASE_NOTES_2.7.7.md` for rollout and verification details, `../catalog/y2k_import_report.md` for import review limits, and `../apk/RELEASE_NOTES_2.7.6.md` for the previous release.

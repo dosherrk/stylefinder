@@ -22,12 +22,12 @@ public final class TryOnContractTest {
         if (TryOnClient.isSceneTime("night") || TryOnClient.isSceneTime("")) {
             throw new AssertionError("unsupported scene-time values must be rejected");
         }
-        if (TryOnConfig.FEATURE_ENABLED) throw new AssertionError("release gate must stay closed before backend rollout");
+        if (!TryOnConfig.FEATURE_ENABLED) throw new AssertionError("native try-on client gate must be enabled for the allowlisted rollout");
         if (TryOnConfig.MAX_ITEMS != 15) throw new AssertionError("server/client max-item contract changed");
         if (TryOnConfig.MAX_PERSON_BYTES != 1_500_000 || TryOnConfig.MAX_ITEM_BYTES != 450_000) {
             throw new AssertionError("compressed image budgets differ from the web client/server contract");
         }
-        System.out.println("native try-on offline contract passed (category roles, day/evening allowlist, image limits, closed feature gate)");
+        System.out.println("native try-on offline contract passed (category roles, day/evening allowlist, image limits, enabled client gate with server-enforced access)");
     }
 
     private static void assertEquals(String expected, String actual) {

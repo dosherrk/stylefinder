@@ -3,6 +3,9 @@ GENAPI_API_KEY=
 TRYON_TURNSTILE_SECRET_KEY=
 TRYON_CLEANUP_SECRET=
 TRYON_PUBLIC_ENABLED=false
+# Server-only comma-separated confirmed Supabase Auth emails permitted to start and poll try-ons.
+# Empty or malformed entries fail closed; never copy this list into the app or public config.
+TRYON_ALLOWED_EMAILS=
 
 # Existing Supabase Edge Function environment variables are normally injected by Supabase:
 # SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
@@ -18,7 +21,7 @@ GENAPI_IMAGE_VARIANT=sunburst
 GENAPI_RESULT_HOSTS=gen-api.storage.yandexcloud.net
 
 # Public frontend values (not secrets):
-# site/tryon-public-config.js: enabled=false until coordinated rollout
+# site/tryon-public-config.js: enabled=true only for the allowlisted tester rollout; server policy remains authoritative
 # site/tryon-public-config.js: turnstileSiteKey=<Cloudflare site key>
 
 # Vercel production environment:

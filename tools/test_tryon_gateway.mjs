@@ -53,11 +53,16 @@ function loadHandler(env = {}) {
 
 const { handler, fetchCalls, authCalls, context } = loadHandler({
   TRYON_PUBLIC_ENABLED: "false",
+  TRYON_ALLOWED_EMAILS: " offline@example.test , NOT-ALLOWED@example.test ",
   TRYON_ALLOWED_ORIGINS: "https://stylesense-eight.vercel.app",
   SUPABASE_URL: "https://sckvvierunssukuhmivv.supabase.co",
   SUPABASE_ANON_KEY: "offline-public-key",
   TRYON_MAX_REQUEST_BYTES: "1048576",
 });
+
+assert.equal(context.isAllowedTester("  OFFLINE@example.test "), true, "tester email matching is normalized and case-insensitive");
+assert.equal(context.isAllowedTester("outsider@example.test"), false, "non-allowlisted accounts are denied");
+assert.equal(context.isAllowedTester("not-an-email"), false, "malformed allowlist entries cannot grant access");
 
 assert.equal(context.validateScene("winter", "studio").season, "winter", "supported season is accepted");
 assert.equal(context.validateScene("spring", "japanese_school").background, "japanese_school", "Japanese school scene is allowlisted");
@@ -183,6 +188,36 @@ response = await handler(new Request("https://edge.example/tryon", {
 assert.equal(response.status, 503, "a verified user still cannot start while the feature gate is closed");
 assert.equal((await response.json()).error, "feature_disabled");
 assert.equal(authCalls(), 1, "bearer token was verified with Supabase Auth");
+
+const restricted = loadHandler({
+  TRYON_PUBLIC_ENABLED: "true",
+  TRYON_ALLOWED_EMAILS: "tester@example.test",
+  TRYON_ALLOWED_ORIGINS: "https://stylesense-eight.vercel.app",
+  SUPABASE_URL: "https://sckvvierunssukuhmivv.supabase.co",
+  SUPABASE_ANON_KEY: "offline-public-key",
+});
+response = await restricted.handler(new Request("https://edge.example/tryon", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    origin: "https://stylesense-eight.vercel.app",
+    authorization: "Bearer valid-test-token",
+  },
+  body: JSON.stringify({ action: "start" }),
+}));
+assert.equal(response.status, 403, "authenticated non-testers are denied even when the production gate is enabled");
+assert.equal((await response.json()).error, "tester_access_required");
+response = await restricted.handler(new Request("https://edge.example/tryon", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    origin: "https://stylesense-eight.vercel.app",
+    authorization: "Bearer valid-test-token",
+  },
+  body: JSON.stringify({ action: "status", jobId: "offline-job", jobToken: "offline-capability" }),
+}));
+assert.equal(response.status, 403, "non-testers cannot poll a job even if they know its capability");
+assert.equal(restricted.fetchCalls(), 2, "allowlist denials make only the independent Auth lookups; no paid/external call");
 
 response = await handler(new Request("https://edge.example/tryon", {
   method: "POST",
@@ -366,4 +401,4 @@ for (const markup of progressPages) {
 }
 
 assert.equal(fetchCalls(), 3, "only three mocked Auth lookups ran; no Turnstile, GenAPI or external request was made");
-console.log("try-on offline tests passed (day/twilight prompt and payload, closed gate, 15-item selection, 12 MiB payload, auth, quota date, zero provider calls)");
+console.log("try-on offline tests passed (tester allowlist, non-tester start/status denial, day/twilight contract, closed gate, 15-item selection, 12 MiB payload, auth, quota date, zero provider calls)");

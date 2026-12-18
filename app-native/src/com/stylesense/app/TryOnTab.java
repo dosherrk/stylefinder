@@ -30,7 +30,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Native try-on screen. The client gate is intentionally closed until server rollout is approved. */
+/** Native try-on screen. The server independently enforces the tester allowlist and quota. */
 final class TryOnTab {
     private static final String[] SEASONS = {"", "spring", "summer", "autumn", "winter"};
     private static final String[] SEASON_LABELS = {
@@ -192,7 +192,7 @@ final class TryOnTab {
                     ViewGroup.LayoutParams.MATCH_PARENT, a.dp(250));
             imageLp.topMargin = a.dp(10);
             card.addView(preview, imageLp);
-            TextView hint = a.label("Исходное фото остаётся в памяти приложения; при запуске оно передавалось бы через Supabase в GenAPI.",
+            TextView hint = a.label("Исходное фото остаётся в памяти приложения; при запуске оно будет передано через Supabase в GenAPI.",
                     10.5f, MainActivity.MUTED2);
             hint.setLineSpacing(a.dp(2), 1f);
             LinearLayout.LayoutParams hintLp = matchWrap();
@@ -355,10 +355,14 @@ final class TryOnTab {
         banner.setOrientation(LinearLayout.VERTICAL);
         banner.setPadding(a.dp(13), a.dp(12), a.dp(13), a.dp(12));
         banner.setBackground(a.outlined(MainActivity.SOFT_FILL, MainActivity.STROKE_SOFT, a.dp(16)));
-        TextView title = a.label("Примерка пока не активирована", 12, MainActivity.INK);
+        boolean enabled = TryOnConfig.FEATURE_ENABLED;
+        TextView title = a.label(enabled ? "Доступ тестовый" : "Примерка пока не активирована",
+                12, MainActivity.INK);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         banner.addView(title);
-        TextView detail = a.label("Серверная функция ещё не развёрнута. В этой версии фото не отправляется и платная генерация не запускается.",
+        TextView detail = a.label(enabled
+                        ? "Доступ открыт только тестовым аккаунтам; сервер разрешает один платный запуск на аккаунт за московский календарный день."
+                        : "Серверная функция ещё не развёрнута. В этой версии фото не отправляется и платная генерация не запускается.",
                 10.5f, MainActivity.MUTED);
         detail.setLineSpacing(a.dp(2), 1f);
         LinearLayout.LayoutParams detailLp = matchWrap();
@@ -533,6 +537,9 @@ final class TryOnTab {
         }
         if ("daily_limit_reached".equals(code) || e.status == 429) {
             return a.t("Лимит на сегодня уже использован. Новая попытка будет доступна после полуночи по Москве.");
+        }
+        if ("tester_access_required".equals(code)) {
+            return a.t("Примерка доступна только аккаунтам из списка тестировщиков.");
         }
         if ("feature_disabled".equals(code) || "server_not_configured".equals(code)) {
             return a.t("Серверная примерка пока не активирована. Фото не отправлено.");

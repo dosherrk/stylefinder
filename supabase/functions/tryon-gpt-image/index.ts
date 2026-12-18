@@ -79,6 +79,18 @@ function enabled() {
   return env("TRYON_PUBLIC_ENABLED").toLowerCase() === "true";
 }
 
+// Server-only tester allowlist. Empty or malformed configuration fails closed.
+function allowedTesterEmails() {
+  return env("TRYON_ALLOWED_EMAILS").split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter((email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+}
+
+function isAllowedTester(email) {
+  const normalized = typeof email === "string" ? email.trim().toLowerCase() : "";
+  return Boolean(normalized && allowedTesterEmails().includes(normalized));
+}
+
 function supabaseConfig() {
   const base = env("SUPABASE_URL").replace(/\/$/, "");
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
@@ -98,7 +110,7 @@ function serviceHeaders(extra = {}) {
 // Independently verify the user access token with Supabase Auth. This function
 // keeps verify_jwt=false so its secret-protected cleanup action can be called by
 // Vercel Cron; user-facing actions never trust an unverified JWT claim.
-async function authenticatedUserId(req) {
+async function authenticatedUser(req) {
   const match = (req.headers.get("authorization") ?? "").match(/^Bearer\s+([^\s]+)$/i);
   if (!match) return null;
   const base = env("SUPABASE_URL").replace(/\/$/, "");
@@ -117,9 +129,10 @@ async function authenticatedUserId(req) {
   if (!res.ok) throw new Error("auth_service_unavailable");
   const user = await res.json();
   const id = typeof user?.id === "string" ? user.id : "";
+  const email = typeof user?.email === "string" ? user.email.trim().toLowerCase() : "";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return null;
-  if (!(user.email_confirmed_at || user.confirmed_at)) return null;
-  return id;
+  if (!email || !(user.email_confirmed_at || user.confirmed_at)) return null;
+  return { id, email };
 }
 
 function encodeStoragePath(path) {
@@ -745,11 +758,12 @@ Deno.serve(async (req) => {
   if (action !== "start" && action !== "status") return json(req, { error: "unknown_action" }, 400);
 
   if (!allowedOrigin(req)) return json(req, { error: "origin_not_allowed" }, 403);
-  let userId;
-  try { userId = await authenticatedUserId(req); } catch {
+  let user;
+  try { user = await authenticatedUser(req); } catch {
     return json(req, { error: "auth_service_unavailable" }, 503);
   }
-  if (!userId) return json(req, { error: "auth_required" }, 401);
-  if (action === "start") return await startAction(req, body, userId);
-  return await statusAction(req, body, userId);
+  if (!user) return json(req, { error: "auth_required" }, 401);
+  if (!isAllowedTester(user.email)) return json(req, { error: "tester_access_required" }, 403);
+  if (action === "start") return await startAction(req, body, user.id);
+  return await statusAction(req, body, user.id);
 });

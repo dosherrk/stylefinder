@@ -19,8 +19,9 @@ for (const file of ["index.html", "site/index.html"]) {
   assert.match(html, /sceneTime:\s*(?:timeEl|time)\s*\?\s*(?:timeEl|time)\.value\s*:\s*['"]day['"]/,
     `${file}: selected scene time must be returned and older markup must default to day`);
 }
-assert(/enabled:\s*false/.test(fs.readFileSync(path.join(ROOT, "site/tryon-public-config.js"), "utf8")), "public try-on gate must remain closed");
+assert(/enabled:\s*true/.test(fs.readFileSync(path.join(ROOT, "site/tryon-public-config.js"), "utf8")), "public try-on UI gate must be enabled for the tester rollout");
 assert.match(source, /sceneTime:\s*scene\.sceneTime/, "the selected time must be forwarded to the try-on client");
+assert.match(source, /tester_access_required/, "non-allowlisted accounts receive a tester-only access message");
 assert.match(source, /'tryonSceneTime'/, "the time selector must use the accessible custom-select UI");
 
 function makeElement(text = "") {

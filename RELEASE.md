@@ -1,3 +1,23 @@
+# StyleSense Android 2.7.7 (versionCode 36)
+**2026-12-10 · APK `/apk/stylesense.apk` · target SDK 34**
+
+## Тестовый rollout визуальной примерки
+
+- Веб- и Android-клиентские gates включены; серверный Supabase allowlist остаётся окончательной проверкой доступа.
+- Edge Function `tryon-gpt-image` обновлена до версии 13. Она проверяет подтверждённый email через Supabase Auth и допускает только единственный адрес из серверного секрета для `start` и `status`; email не включается в Git, APK или публичный конфиг.
+- Turnstile, подтверждённое согласие на передачу фото и серверный лимит одной платной попытки на аккаунт за московский календарный день сохранены. На старте не запускали платную генерацию.
+- Smoke-check production функции: неподписанные `start` и `status` возвращают `401 auth_required`; CORS preflight возвращает `204`. Это не заменяет платную end-to-end проверку под tester-аккаунтом.
+
+## Проверки и сборка
+
+- APK `com.stylefinder.app`, versionCode 36 / versionName 2.7.7, min SDK 23, target SDK 34.
+- APK SHA-256: `df95d4911218b7284f084a78f72aba2dd02515c02cb6536e72b83c82e9c2e371`.
+- Размер: 91,121,308 байт. Подписи V1/V2/V3 проверены; certificate SHA-256: `9e5ddef0f01be3677a75c4c649d3756b572bb5cfb9e05126614afbc4e9bf8b6d`.
+- Прошли 31 Python-тест, все 7 Node.js наборов и 6 Java-тестовых запусков; движок проверил 588 комбинаций.
+- Установка на эмулятор/устройство и платная генерация не выполнялись.
+
+---
+
 # StyleSense Android 2.7.6 (versionCode 35)
 **2026-12-10 · APK `/apk/stylesense.apk` · target SDK 34**
 

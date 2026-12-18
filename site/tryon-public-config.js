@@ -1,9 +1,8 @@
-/* Public, non-secret settings for the try-on UI.
- * Fill the site key only after the matching TURNSTILE secret is installed in
- * Supabase Edge Function secrets. The public gate is deliberately closed while
- * the try-on rollout is paused. Keep this file free of secret values.
+/* Public, non-secret switch for the try-on UI.
+ * The Edge Function enforces the tester allowlist and account quota server-side.
+ * Never place tester emails or provider/Turnstile secrets in this file.
  */
 window.StyleSenseTryOnConfig = Object.freeze({
-  enabled: false,
+  enabled: true,
   turnstileSiteKey: "0x4AAAAAAGsaoEyMIMyKOv8Z",
 });
