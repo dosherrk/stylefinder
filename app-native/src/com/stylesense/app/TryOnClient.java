@@ -18,6 +18,9 @@ import java.util.Set;
 
 /** Authenticated, single-submit client for the Supabase try-on Edge Function. */
 final class TryOnClient {
+    static final String SCENE_TIME_DAY = "day";
+    static final String SCENE_TIME_EVENING = "sunset_twilight";
+
     private static final int CONNECT_TIMEOUT_MS = 18000;
     private static final int READ_TIMEOUT_MS = 120000;
     private static final int MAX_RESPONSE_BYTES = 1024 * 1024;
@@ -27,7 +30,8 @@ final class TryOnClient {
     private TryOnClient() {}
 
     static Job start(Context context, SupabaseAuth auth, Bitmap person, List<OutfitEngine.Item> outfit,
-                     String season, String sceneBackground, String turnstileToken) throws TryOnException {
+                     String season, String sceneBackground, String sceneTime,
+                     String turnstileToken) throws TryOnException {
         if (!TryOnConfig.FEATURE_ENABLED) throw new TryOnException("feature_disabled", 503, true);
         if (auth == null || !auth.isSignedIn()) throw new TryOnException("auth_required", 401, true);
         if (person == null || person.isRecycled()) throw new TryOnException("person_photo_required", 400, true);
@@ -39,7 +43,9 @@ final class TryOnClient {
         }
         if (season == null) season = "";
         if (!season.isEmpty() && !isSeason(season)) throw new TryOnException("bad_scene", 400, true);
-        if (!isBackground(sceneBackground)) throw new TryOnException("bad_scene", 400, true);
+        if (!isBackground(sceneBackground) || !isSceneTime(sceneTime)) {
+            throw new TryOnException("bad_scene", 400, true);
+        }
 
         try {
             String personImage = TryOnImages.personJpegDataUrl(person);
@@ -60,6 +66,7 @@ final class TryOnClient {
                     .put("items", items)
                     .put("season", season)
                     .put("sceneBackground", sceneBackground)
+                    .put("sceneTime", sceneTime)
                     .put("turnstileToken", turnstileToken);
             JSONObject result = post(auth, payload);
             if ("submission_unknown".equals(result.optString("status", ""))) {
@@ -199,6 +206,10 @@ final class TryOnClient {
     private static boolean isBackground(String value) {
         return "studio".equals(value) || "moscow_city".equals(value)
                 || "park".equals(value) || "japanese_school".equals(value);
+    }
+
+    static boolean isSceneTime(String value) {
+        return SCENE_TIME_DAY.equals(value) || SCENE_TIME_EVENING.equals(value);
     }
 
     private static boolean safeResultUrl(String value) {

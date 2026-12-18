@@ -288,6 +288,9 @@ final class LocaleText {
         add("Добавить вещь в примерку", "Add piece to try-on");
         add("Сцена для примерки", "Try-on scene");
         add("Сезон сцены", "Scene season");
+        add("Время суток", "Time of day");
+        add("День", "Day");
+        add("Вечер", "Evening");
         add("Не выбран", "Not selected");
         add("Весна", "Spring");
         add("Осень", "Autumn");
@@ -295,7 +298,7 @@ final class LocaleText {
         add("Город — Москва-Сити", "City — Moscow City");
         add("Парк", "Park");
         add("Японская школа", "Japanese school");
-        add("Сезон меняет атмосферу и освещение; выбранные вещи остаются прежними.", "The season changes the scene atmosphere and lighting; selected pieces stay the same.");
+        add("Сезон и время суток меняют атмосферу и освещение; выбранные вещи остаются прежними.", "The season and time of day change the scene atmosphere and lighting; selected pieces stay the same.");
         add("Подтверждаю право использовать фото и понимаю, что исходное фото и выбранные изображения вещей будут переданы Supabase и GenAPI для генерации. Условия хранения GenAPI определяются политикой провайдера.", "I confirm I have the right to use this photo and understand the source photo and selected item images will be sent to Supabase and GenAPI for generation. GenAPI data retention is governed by the provider's policy.");
         add("Примерка пока не активирована", "Try-on is not active yet");
         add("Серверная функция ещё не развёрнута. В этой версии фото не отправляется и платная генерация не запускается.", "The server function is not deployed yet. This version does not send photos or start paid generation.");

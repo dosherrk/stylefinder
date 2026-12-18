@@ -40,6 +40,10 @@ final class TryOnTab {
     private static final String[] BACKGROUND_LABELS = {
             "Студия", "Город — Москва-Сити", "Парк", "Японская школа"
     };
+    private static final String[] SCENE_TIME_VALUES = {
+            TryOnClient.SCENE_TIME_DAY, TryOnClient.SCENE_TIME_EVENING
+    };
+    private static final String[] SCENE_TIME_LABELS = {"День", "Вечер"};
 
     private final MainActivity a;
     private final ScrollView scroll;
@@ -49,6 +53,7 @@ final class TryOnTab {
     private String outfitSignature = "";
     private String sceneSeason = "";
     private String sceneBackground = "studio";
+    private String sceneTime = TryOnClient.SCENE_TIME_DAY;
     private Bitmap sourcePhoto;
     private Bitmap resultBitmap;
     private String resultUrl = "";
@@ -288,7 +293,7 @@ final class TryOnTab {
     private void addScenePanel() {
         LinearLayout card = card();
         addSectionTitle(card, "Сцена для примерки");
-        TextView note = a.label("Сезон меняет атмосферу и освещение; выбранные вещи остаются прежними.",
+        TextView note = a.label("Сезон и время суток меняют атмосферу и освещение; выбранные вещи остаются прежними.",
                 10.5f, MainActivity.MUTED2);
         note.setLineSpacing(a.dp(2), 1f);
         LinearLayout.LayoutParams noteLp = matchWrap();
@@ -309,6 +314,18 @@ final class TryOnTab {
         addChoice(row, "Фон", backgroundLabel(), false,
                 () -> showChoice("Фон", BACKGROUND_LABELS, BACKGROUNDS, sceneBackground, value -> {
                     sceneBackground = value;
+                    clearResult();
+                    refresh();
+                }));
+
+        LinearLayout timeRow = new LinearLayout(a);
+        timeRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams timeRowLp = matchWrap();
+        timeRowLp.topMargin = a.dp(10);
+        card.addView(timeRow, timeRowLp);
+        addChoice(timeRow, "Время суток", sceneTimeLabel(), true,
+                () -> showChoice("Время суток", SCENE_TIME_LABELS, SCENE_TIME_VALUES, sceneTime, value -> {
+                    sceneTime = value;
                     clearResult();
                     refresh();
                 }));
@@ -445,6 +462,7 @@ final class TryOnTab {
         final List<OutfitEngine.Item> items = selectedItems();
         final String season = sceneSeason;
         final String background = sceneBackground;
+        final String timeOfDay = sceneTime;
         final long runId = System.nanoTime();
         activeRunId = runId;
         busy = true;
@@ -458,7 +476,7 @@ final class TryOnTab {
             String failure = "";
             boolean error = true;
             try {
-                TryOnClient.Job job = TryOnClient.start(a, a.auth, person, items, season, background, token);
+                TryOnClient.Job job = TryOnClient.start(a, a.auth, person, items, season, background, timeOfDay, token);
                 statusOnUi(runId, "Генерация выполняется. Не закрывайте экран…", false);
                 completedUrl = TryOnClient.waitForResult(a.auth, job, (state, percent) -> {
                     if (percent > 0 && percent < 100) statusOnUi(runId,
@@ -633,6 +651,13 @@ final class TryOnTab {
     private String backgroundLabel() {
         for (int i = 0; i < BACKGROUNDS.length; i++) if (BACKGROUNDS[i].equals(sceneBackground)) return a.t(BACKGROUND_LABELS[i]);
         return a.t(BACKGROUND_LABELS[0]);
+    }
+
+    private String sceneTimeLabel() {
+        for (int i = 0; i < SCENE_TIME_VALUES.length; i++) {
+            if (SCENE_TIME_VALUES[i].equals(sceneTime)) return a.t(SCENE_TIME_LABELS[i]);
+        }
+        return a.t(SCENE_TIME_LABELS[0]);
     }
 
     private void showChoice(String title, String[] labels, String[] values, String current,
