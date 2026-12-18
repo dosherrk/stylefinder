@@ -510,7 +510,7 @@
       generate.dataset.tryonBound = '1';
       generate.addEventListener('click', startTryOn);
     }
-    ['tryonSceneSeason', 'tryonSceneBackground'].forEach((id) => {
+    ['tryonSceneSeason', 'tryonSceneBackground', 'tryonSceneTime'].forEach((id) => {
       const control = $(id);
       if (control) upgradeSceneSelect(control);
       if (control && control.dataset.tryonBound !== '1') {
@@ -574,7 +574,7 @@
       const auth = window.StyleSenseAuth;
       if (!auth || typeof auth.getSupabaseConfig !== 'function') throw new Error('auth_required');
       const { url, publishableKey } = auth.getSupabaseConfig();
-      const module = await import('/site/genapi-tryon-client.js');
+      const module = await import('/site/genapi-tryon-client.js?v=scene-time');
       return module.createTryOnClient({
         supabaseUrl: url,
         publishableKey,
@@ -662,6 +662,7 @@
         items,
         season: scene.season,
         sceneBackground: scene.sceneBackground,
+        sceneTime: scene.sceneTime,
         turnstileToken: widgetToken,
       });
 

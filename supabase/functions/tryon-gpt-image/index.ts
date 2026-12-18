@@ -21,11 +21,12 @@ const roleLabels = {
 };
 const allowedSeasons = new Set(["spring", "summer", "autumn", "winter"]);
 const allowedBackgrounds = new Set(["studio", "moscow_city", "park", "japanese_school"]);
+const allowedSceneTimes = new Set(["day", "sunset_twilight"]);
 const seasonPrompts = {
-  spring: "spring atmosphere with fresh greenery, a few delicate blossoms and mild soft daylight",
-  summer: "summer atmosphere with lush greenery and warm, soft daylight",
-  autumn: "autumn atmosphere with amber and russet foliage and gentle golden light",
-  winter: "winter atmosphere with bare trees, subtle snow or frost where appropriate, and cool diffused light",
+  spring: "spring atmosphere with fresh greenery and a few delicate blossoms",
+  summer: "summer atmosphere with lush greenery",
+  autumn: "autumn atmosphere with amber and russet foliage",
+  winter: "winter atmosphere with bare trees, subtle snow or frost where appropriate",
 };
 const backgroundPrompts = {
   studio: "a clean neutral medium-gray photography studio with a seamless backdrop and soft diffused key and fill lighting",
@@ -317,11 +318,13 @@ function validateItems(value) {
   });
 }
 
-function validateScene(seasonValue, backgroundValue) {
+function validateScene(seasonValue, backgroundValue, sceneTimeValue) {
   const season = typeof seasonValue === "string" ? seasonValue : "";
   const background = typeof backgroundValue === "string" ? backgroundValue : "studio";
-  if ((season !== "" && !allowedSeasons.has(season)) || !allowedBackgrounds.has(background)) throw new Error("bad_scene");
-  return { season, background };
+  const sceneTime = typeof sceneTimeValue === "string" ? sceneTimeValue : "day";
+  if ((season !== "" && !allowedSeasons.has(season)) || !allowedBackgrounds.has(background) ||
+      !allowedSceneTimes.has(sceneTime)) throw new Error("bad_scene");
+  return { season, background, sceneTime };
 }
 
 function bytesToDataUrl(bytes, mime) {
@@ -337,11 +340,19 @@ function buildPrompt(items, scene) {
   const refs = items.map((item, index) => `${index + 2}: ${roleLabels[item.role]}`).join("; ");
   const season = scene.season ? seasonPrompts[scene.season] : "";
   const background = backgroundPrompts[scene.background];
+  const sceneTime = scene.sceneTime || "day";
   const seasonTreatment = !scene.season
-    ? "Use neutral, timeless ambient lighting; do not imply a particular season."
+    ? "Do not add seasonal foliage, weather or styling cues."
     : scene.background === "studio"
-      ? `In the studio, evoke ${scene.season} only with a very subtle warm/cool light balance; keep the gray backdrop neutral, uncluttered and prop-free.`
+      ? `Evoking ${season}, if appropriate, must be limited to a restrained environmental cue; keep the gray backdrop neutral, uncluttered and prop-free.`
       : `The environment should feel like ${season}.`;
+  const timeTreatment = sceneTime === "sunset_twilight"
+    ? scene.background === "studio"
+      ? "Use a late-sunset-to-twilight studio lighting look, not a literal outdoor sky: a low, warm amber side key with soft elongated shadows, balanced by cool dusky blue-violet ambient fill. Make it feel as though the sun has just reached the horizon and darkness is approaching. Keep the seamless gray backdrop neutral gray, not orange or blue. Maintain enough realistic exposure and soft fill to clearly see the person's face and every garment; do not make it full night."
+      : "Set the outdoor scene at the last light of sunset, fading into blue-hour twilight: the sun is barely above or just below the horizon, a narrow warm amber glow is fading at the horizon, the sky is deepening into dusky blue-violet, warm natural light is fading quickly, shadows are long and soft, and a few distant practical lights are just beginning to glow. Make it unmistakably late sunset with darkness arriving soon—not daytime or bright golden hour, but not full night. Keep realistic restrained colors and enough soft fill/exposure to clearly see the person's face and every garment."
+    : scene.background === "studio"
+      ? "Use soft, balanced neutral-white daytime studio lighting with even key and fill. Avoid sunset colors, blue-hour lighting or a night-time look."
+      : "Set the scene in daytime with clear, soft natural daylight and balanced exposure. Avoid sunset colors, twilight or a night-time sky.";
   return [
     "Create one photorealistic full-body fashion try-on image, not a collage.",
     "Reference image 1 is the person. Preserve the person's identity, recognizable facial structure and features, hairstyle, natural underlying skin tone, body proportions and visible anatomy, but do not copy source-photo lighting or pose when they conflict with the generated scene.",
@@ -349,8 +360,8 @@ function buildPrompt(items, scene) {
     "Keep the face with a calm, neutral expression: relaxed facial muscles and brows, relaxed closed lips, no smile, frown or exaggerated emotion. Preserve the person's identity, facial features and natural underlying skin tone; do not change or beautify them.",
     "Show the person in a natural, relaxed mid-stride walking pose, as if casually walking past the camera. Turn the head slightly to one side and direct the gaze off-camera, rather than at the lens or center of the frame. Place both hands casually inside existing pockets of the selected garments where possible; do not invent pockets or alter clothing. If no suitable pockets are present, keep the hands relaxed and natural close to the body. Keep movement subtle, anatomy realistic, and garments visible. No crossed arms or legs, props, bags, or hands covering garment details.",
     `The remaining reference images are the selected catalog items in this order: ${refs}. Use each reference as the corresponding garment/accessory and combine the selected pieces into one coherent outfit.`,
-    "Preserve the selected garments exactly as references allow: do not add, remove, recolor, replace or seasonally layer clothing. The season may affect only the scene, foliage, atmosphere and environmental lighting.",
-    `Set the scene to ${background}. ${seasonTreatment}`,
+    "Preserve the selected garments exactly as references allow: do not add, remove, recolor, replace or seasonally layer clothing. The selected season may affect only environmental foliage, weather and atmosphere; the selected time of day alone controls lighting. Neither selection may change the outfit.",
+    `Set the scene to ${background}. ${seasonTreatment} ${timeTreatment}`,
     "Keep the whole person visible from head to toe, with realistic fabric folds and natural proportions. No extra people, text, labels, watermarks, split panels or before/after layout.",
     "This is an illustrative styling visualization; do not imply exact size, fit, fabric or product fidelity.",
   ].join(" ");
@@ -474,7 +485,7 @@ async function startAction(req, body, userId) {
   try {
     items = validateItems(body.items);
     image = decodeImageDataUrl(body.personImage);
-    scene = validateScene(body.season, body.sceneBackground);
+    scene = validateScene(body.season, body.sceneBackground, body.sceneTime);
     if (image.mime !== "image/jpeg") throw new Error("person_image_must_be_jpeg");
   } catch (error) {
     const code = error instanceof Error ? error.message : "bad_request";

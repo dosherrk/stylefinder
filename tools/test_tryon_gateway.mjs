@@ -62,17 +62,24 @@ const { handler, fetchCalls, authCalls, context } = loadHandler({
 assert.equal(context.validateScene("winter", "studio").season, "winter", "supported season is accepted");
 assert.equal(context.validateScene("spring", "japanese_school").background, "japanese_school", "Japanese school scene is allowlisted");
 assert.equal(context.validateScene("", "studio").season, "", "an unselected season is allowed");
+assert.equal(context.validateScene("", "studio").sceneTime, "day", "older clients default to daytime");
+assert.equal(context.validateScene("spring", "japanese_school", "sunset_twilight").sceneTime,
+  "sunset_twilight", "late-sunset/twilight is an allowlisted scene time");
 assert.equal(context.moscowDateDaysAgo(0, new Date("2026-12-11T21:30:00.000Z")), "2026-12-12", "quota dates follow Moscow midnight, not UTC midnight");
 assert.equal(context.moscowDateDaysAgo(7, new Date("2026-12-11T21:30:00.000Z")), "2026-12-05", "old quota rows are cleaned using the same Moscow calendar");
 let invalidScene = "";
 try { context.validateScene("monsoon", "studio"); } catch (error) { invalidScene = error.message; }
 assert.equal(invalidScene, "bad_scene", "unsupported seasons are rejected");
+let invalidSceneTime = "";
+try { context.validateScene("", "studio", "night"); } catch (error) { invalidSceneTime = error.message; }
+assert.equal(invalidSceneTime, "bad_scene", "unsupported scene times are rejected");
 
 const emptySeasonPrompt = context.buildPrompt(
   [{ photoId: "d4911bb4e1dc", role: "top" }],
   { season: "", background: "studio" },
 );
-assert.match(emptySeasonPrompt, /neutral, timeless ambient lighting/i);
+assert.match(emptySeasonPrompt, /soft, balanced neutral-white daytime studio lighting/i);
+assert.match(emptySeasonPrompt, /do not add seasonal foliage, weather or styling cues/i);
 assert.match(emptySeasonPrompt, /relight the face and neck/i);
 assert.match(emptySeasonPrompt, /do not copy source-photo lighting/i);
 assert.match(emptySeasonPrompt, /blend face, neck and body lighting seamlessly/i);
@@ -81,15 +88,28 @@ assert.match(emptySeasonPrompt, /no smile, frown or exaggerated emotion/i);
 assert.doesNotMatch(emptySeasonPrompt, /undefined/i);
 const scenePrompt = context.buildPrompt(
   [{ photoId: "d4911bb4e1dc", role: "top" }, { photoId: "aabbccddeeff", role: "bottom" }],
-  { season: "spring", background: "japanese_school" },
+  { season: "spring", background: "japanese_school", sceneTime: "sunset_twilight" },
 );
 assert.match(scenePrompt, /Japanese school/);
+assert.match(scenePrompt, /last light of sunset, fading into blue-hour twilight/i);
+assert.match(scenePrompt, /darkness arriving soon/i);
+assert.match(scenePrompt, /spring atmosphere with fresh greenery/i);
+assert.match(scenePrompt, /selected time of day alone controls lighting/i);
+assert.doesNotMatch(scenePrompt, /mild soft daylight/i);
+const studioTwilightPrompt = context.buildPrompt(
+  [{ photoId: "d4911bb4e1dc", role: "top" }],
+  { season: "", background: "studio", sceneTime: "sunset_twilight" },
+);
+assert.match(studioTwilightPrompt, /late-sunset-to-twilight studio lighting look/i);
+assert.match(studioTwilightPrompt, /cool dusky blue-violet ambient fill/i);
+assert.match(studioTwilightPrompt, /keep the seamless gray backdrop neutral gray/i);
+assert.match(studioTwilightPrompt, /do not make it full night/i);
 assert.match(scenePrompt, /mid-stride walking pose/i);
 assert.match(scenePrompt, /hands casually inside existing pockets/i);
 assert.match(scenePrompt, /gaze off-camera/i);
 assert.match(scenePrompt, /rather than at the lens or center of the frame/i);
 assert.match(scenePrompt, /do not invent pockets/i);
-assert.match(scenePrompt, /season may affect only the scene/i);
+assert.match(scenePrompt, /selected season may affect only environmental foliage, weather and atmosphere/i);
 assert.match(scenePrompt, /do not add, remove, recolor, replace/i);
 
 const tinyJpegDataUrl = context.bytesToDataUrl(new Uint8Array([0xff, 0xd8, 0xff]), "image/jpeg");
@@ -240,6 +260,7 @@ const maxRequestBodyBytes = new TextEncoder().encode(JSON.stringify({
   })),
   season: "winter",
   sceneBackground: "studio",
+  sceneTime: "day",
   turnstileToken: "t".repeat(2048),
 })).byteLength;
 assert.ok(maxRequestBodyBytes > 10_000_000, "boundary payload includes 15 base64-encoded item references and the person photo");
@@ -282,10 +303,29 @@ await client.start({
   items: clientItems,
   season: "",
   sceneBackground: "studio",
+  sceneTime: "sunset_twilight",
   turnstileToken: "offline-turnstile-token",
 });
 assert.equal(clientFetchCalls, 1, "the frontend sends a single start request for all 15 catalog pieces");
 assert.equal(JSON.parse(capturedClientBody).items.length, 15, "the client forwards every selected catalog piece");
+assert.equal(JSON.parse(capturedClientBody).sceneTime, "sunset_twilight", "the selected twilight mode reaches the Edge Function");
+await client.start({
+  personImage: tinyJpegDataUrl,
+  items: clientItems.slice(0, 1),
+  season: "",
+  sceneBackground: "studio",
+  turnstileToken: "offline-turnstile-token",
+});
+assert.equal(clientFetchCalls, 2, "a backward-compatible daytime request is accepted");
+assert.equal(JSON.parse(capturedClientBody).sceneTime, "day", "omitting sceneTime defaults to daytime");
+assert.throws(() => client.start({
+  personImage: tinyJpegDataUrl,
+  items: clientItems.slice(0, 1),
+  season: "",
+  sceneBackground: "studio",
+  sceneTime: "night",
+  turnstileToken: "offline-turnstile-token",
+}), /Choose a supported time of day/, "the frontend rejects unsupported scene times");
 assert.throws(() => client.start({
   personImage: tinyJpegDataUrl,
   items: [...clientItems, { ...clientItems[0], photoId: "ffffffffffff" }],
@@ -300,7 +340,7 @@ await assert.rejects(client.start({
   sceneBackground: "studio",
   turnstileToken: "offline-turnstile-token",
 }), /request_too_large/, "the client refuses a payload beyond the Edge Function body limit before sending it");
-assert.equal(clientFetchCalls, 1, "oversized and over-limit inputs never reach the Edge Function");
+assert.equal(clientFetchCalls, 2, "oversized, invalid and over-limit inputs never reach the Edge Function");
 
 const uiSource = await readFile(new URL("../site/tryon-ui.js", import.meta.url), "utf8");
 assert.match(uiSource, /function initialSelection\(entries\)\s*\{\s*return new Set\(entries\.map\(\(entry\) => entry\.index\)\);/);
@@ -309,6 +349,8 @@ assert.match(uiSource, /function beginProgress\(/, "the try-on UI starts a live 
 assert.match(uiSource, /function completeProgress\(/, "the progress display reaches 100% only after a result is received");
 assert.match(uiSource, /MAX_IN_FLIGHT_PROGRESS = 94/, "the estimated bar stays below 100% until completion is confirmed");
 assert.match(uiSource, /onProgress: \(\{ progress \}\) => updateProgress\(progress\)/, "provider progress is merged into the live estimate");
+assert.match(uiSource, /sceneTime:\s*scene\.sceneTime/, "the UI forwards the selected scene time");
+assert.match(uiSource, /tryonSceneTime/, "the time field participates in custom-select setup");
 const progressPages = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../site/index.html", import.meta.url), "utf8"),
@@ -317,9 +359,11 @@ for (const markup of progressPages) {
   assert.match(markup, /id="tryonProgress" class="tryon-progress" hidden/, "both web routes include the animated progress card");
   assert.match(markup, /role="progressbar"[^>]*aria-valuenow="0"/, "the progress bar exposes accessible status");
   assert.match(markup, /id="tryonProgressEta"/, "the user sees an estimated remaining time");
+  assert.match(markup, /id="tryonSceneTime"[\s\S]*?value="sunset_twilight"/, "both web routes expose the dusk lighting selection");
+  assert.match(markup, /sceneTime:\s*(?:timeEl|time)\s*\?\s*(?:timeEl|time)\.value\s*:\s*['"]day['"]/, "both web routes return the selected time with a daytime fallback");
   assert.match(markup, /@keyframes tryonProgressShimmer/, "the progress bar has a shimmer animation");
   assert.ok(markup.includes("prefers-reduced-motion:reduce){.tryon-progress:not([hidden])"), "the animation respects reduced-motion preferences");
 }
 
 assert.equal(fetchCalls(), 3, "only three mocked Auth lookups ran; no Turnstile, GenAPI or external request was made");
-console.log("try-on offline tests passed (15-item selection, 16-reference boundary, 12 MiB payload, auth, quota date, animated ETA progress, zero provider calls)");
+console.log("try-on offline tests passed (day/twilight prompt and payload, closed gate, 15-item selection, 12 MiB payload, auth, quota date, zero provider calls)");

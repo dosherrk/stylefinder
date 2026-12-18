@@ -14,8 +14,14 @@ for (const file of ["index.html", "site/index.html"]) {
   assert.strictEqual(includes.length, 1, `${file}: try-on UI must be loaded exactly once`);
   assert(html.includes("body.sf-tryon-disabled .tryon-scene-controls"), `${file}: try-on controls must be hidden when disabled`);
   assert(html.includes(".tryon-disabled-note"), `${file}: disabled-state notice must be styled`);
+  assert.match(html, /id="tryonSceneTime"[\s\S]*?<option value="day" selected data-i18n="День">День<\/option>[\s\S]*?<option value="sunset_twilight" data-i18n="Закат-сумерки">Закат-сумерки<\/option>/,
+    `${file}: time-of-day select must expose day and late-sunset/twilight, with day as the default`);
+  assert.match(html, /sceneTime:\s*(?:timeEl|time)\s*\?\s*(?:timeEl|time)\.value\s*:\s*['"]day['"]/,
+    `${file}: selected scene time must be returned and older markup must default to day`);
 }
 assert(/enabled:\s*false/.test(fs.readFileSync(path.join(ROOT, "site/tryon-public-config.js"), "utf8")), "public try-on gate must remain closed");
+assert.match(source, /sceneTime:\s*scene\.sceneTime/, "the selected time must be forwarded to the try-on client");
+assert.match(source, /'tryonSceneTime'/, "the time selector must use the accessible custom-select UI");
 
 function makeElement(text = "") {
   return {

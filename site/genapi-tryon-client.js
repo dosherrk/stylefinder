@@ -5,6 +5,7 @@ const MAX_CATALOG_ITEMS = 15; // GenAPI allows 1–16 image_urls; one reference 
 const MAX_REQUEST_BYTES = 12 * 1024 * 1024; // keep in sync with TRYON_MAX_REQUEST_BYTES on the Edge Function
 const ALLOWED_SEASONS = new Set(["spring", "summer", "autumn", "winter"]);
 const ALLOWED_BACKGROUNDS = new Set(["studio", "moscow_city", "park", "japanese_school"]);
+const ALLOWED_SCENE_TIMES = new Set(["day", "sunset_twilight"]);
 
 export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken }) {
   if (!supabaseUrl || !publishableKey || typeof getAccessToken !== "function") {
@@ -44,7 +45,7 @@ export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken 
   }
 
   return Object.freeze({
-    start({ personImage, items, season, sceneBackground = "studio", turnstileToken }) {
+    start({ personImage, items, season, sceneBackground = "studio", sceneTime = "day", turnstileToken }) {
       if (typeof personImage !== "string" || !personImage.startsWith("data:image/")) {
         throw new Error("A prepared image data URL is required");
       }
@@ -64,10 +65,13 @@ export function createTryOnClient({ supabaseUrl, publishableKey, getAccessToken 
       if (!ALLOWED_BACKGROUNDS.has(sceneBackground)) {
         throw new Error("Choose a supported try-on background");
       }
+      if (!ALLOWED_SCENE_TIMES.has(sceneTime)) {
+        throw new Error("Choose a supported time of day");
+      }
       if (typeof turnstileToken !== "string" || !turnstileToken) {
         throw new Error("Complete the human verification first");
       }
-      return post({ action: "start", personImage, items: preparedItems, season, sceneBackground, turnstileToken });
+      return post({ action: "start", personImage, items: preparedItems, season, sceneBackground, sceneTime, turnstileToken });
     },
 
     status({ jobId, jobToken }) {
