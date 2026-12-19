@@ -228,6 +228,13 @@ async function claimDailySlot(userId) {
   return result === true;
 }
 
+// Server-allowlisted testers are exempt from the app's daily quota.
+// Keep the atomic database claim for any future non-tester rollout.
+async function hasGenerationAllowance(email, userId) {
+  if (isAllowedTester(email)) return true;
+  return claimDailySlot(userId);
+}
+
 function hex(bytes) {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -480,7 +487,7 @@ function safeProgress(value) {
   return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 0;
 }
 
-async function startAction(req, body, userId) {
+async function startAction(req, body, userId, userEmail) {
   if (!enabled()) return json(req, { error: "feature_disabled" }, 503);
   if (!allowedOrigin(req)) return json(req, { error: "origin_not_allowed" }, 403);
   const apiKey = env("GENAPI_API_KEY");
@@ -508,9 +515,10 @@ async function startAction(req, body, userId) {
   const totalImageBytes = image.bytes.length + items.reduce((total, item) => total + item.imageBytes, 0);
   if (totalImageBytes > 10_000_000) return json(req, { error: "images_too_large" }, 413);
 
-  // The database RPC is an atomic, hard-coded one-per-account-per-Moscow-day claim.
+  // Server-allowlisted testers have no app-side daily cap; future non-test access
+  // still falls back to the atomic one-per-account-per-Moscow-day database claim.
   let allowed;
-  try { allowed = await claimDailySlot(userId); } catch {
+  try { allowed = await hasGenerationAllowance(userEmail, userId); } catch {
     return json(req, { error: "rate_limit_unavailable" }, 503);
   }
   if (!allowed) return json(req, { error: "daily_limit_reached" }, 429);
@@ -764,6 +772,6 @@ Deno.serve(async (req) => {
   }
   if (!user) return json(req, { error: "auth_required" }, 401);
   if (!isAllowedTester(user.email)) return json(req, { error: "tester_access_required" }, 403);
-  if (action === "start") return await startAction(req, body, user.id);
+  if (action === "start") return await startAction(req, body, user.id, user.email);
   return await statusAction(req, body, user.id);
 });

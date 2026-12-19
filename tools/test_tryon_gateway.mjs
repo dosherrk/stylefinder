@@ -12,6 +12,7 @@ function loadHandler(env = {}) {
   let handler;
   let fetchCalls = 0;
   let authCalls = 0;
+  let dailyClaimCalls = 0;
   const context = {
     Deno: {
       env: { get: (name) => env[name] ?? "" },
@@ -42,13 +43,17 @@ function loadHandler(env = {}) {
         }
         return new Response(JSON.stringify({ message: "invalid token" }), { status: 401 });
       }
+      if (url.endsWith("/rest/v1/rpc/tryon_claim_daily_slot")) {
+        dailyClaimCalls++;
+        return new Response("false", { status: 200, headers: { "content-type": "application/json" } });
+      }
       throw new Error(`unexpected network call: ${url}`);
     },
     console,
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: "tryon-gpt-image/index.ts" });
-  return { handler, fetchCalls: () => fetchCalls, authCalls: () => authCalls, context };
+  return { handler, fetchCalls: () => fetchCalls, authCalls: () => authCalls, dailyClaimCalls: () => dailyClaimCalls, context };
 }
 
 const { handler, fetchCalls, authCalls, context } = loadHandler({
@@ -63,6 +68,18 @@ const { handler, fetchCalls, authCalls, context } = loadHandler({
 assert.equal(context.isAllowedTester("  OFFLINE@example.test "), true, "tester email matching is normalized and case-insensitive");
 assert.equal(context.isAllowedTester("outsider@example.test"), false, "non-allowlisted accounts are denied");
 assert.equal(context.isAllowedTester("not-an-email"), false, "malformed allowlist entries cannot grant access");
+
+const quotaProbe = loadHandler({
+  TRYON_ALLOWED_EMAILS: "offline@example.test",
+  SUPABASE_URL: "https://sckvvierunssukuhmivv.supabase.co",
+  SUPABASE_SERVICE_ROLE_KEY: "offline-service-role-key",
+});
+assert.equal(await quotaProbe.context.hasGenerationAllowance("offline@example.test", TEST_USER_ID), true,
+  "allowlisted testers bypass the app-side daily quota");
+assert.equal(quotaProbe.dailyClaimCalls(), 0, "unlimited tester requests do not consume a daily-slot RPC");
+assert.equal(await quotaProbe.context.hasGenerationAllowance("future-user@example.test", TEST_USER_ID), false,
+  "non-test accounts retain the database daily-slot decision if later admitted");
+assert.equal(quotaProbe.dailyClaimCalls(), 1, "the quota fallback remains active for non-test accounts");
 
 assert.equal(context.validateScene("winter", "studio").season, "winter", "supported season is accepted");
 assert.equal(context.validateScene("spring", "japanese_school").background, "japanese_school", "Japanese school scene is allowlisted");
@@ -401,4 +418,4 @@ for (const markup of progressPages) {
 }
 
 assert.equal(fetchCalls(), 3, "only three mocked Auth lookups ran; no Turnstile, GenAPI or external request was made");
-console.log("try-on offline tests passed (tester allowlist, non-tester start/status denial, day/twilight contract, closed gate, 15-item selection, 12 MiB payload, auth, quota date, zero provider calls)");
+console.log("try-on offline tests passed (tester allowlist, unlimited tester quota bypass, quota fallback, non-tester denial, day/twilight contract, payload and auth guards, zero provider calls)");
